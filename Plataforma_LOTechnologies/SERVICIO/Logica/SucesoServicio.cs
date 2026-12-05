@@ -7,14 +7,19 @@ using BE;
 using DAL;
 namespace SERVICIO.Logica
 {
+    // Patrón Singleton: un único servicio de bitácora para toda la aplicación (SucesoServicio.Instancia)
     public class SucesoServicio
     {
-        SucesoDAL sucesoDAL = new SucesoDAL();
+        #region Singleton
         private static SucesoServicio instancia;
         public static SucesoServicio Instancia
         {
             get { if(instancia == null) instancia = new SucesoServicio(); return instancia; }            
         }
+        private SucesoServicio() { }
+        #endregion
+
+        SucesoDAL sucesoDAL = new SucesoDAL();
         public void RegistrarSuceso(string pUsuario, string pDescripcion, string pTipoSuceso, int pCriticidad)
         {
             Suceso suceso = new Suceso(DateTime.Now, pUsuario, pDescripcion, pTipoSuceso, pCriticidad);

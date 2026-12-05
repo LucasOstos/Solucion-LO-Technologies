@@ -9,7 +9,9 @@ using BE;
 using SERVICIO.Logica;
 
 /// <summary>
-/// Descripción breve de PaginaBase
+/// Página base de todas las pantallas: traducción de textos, idioma del HTML y utilidades comunes.
+/// Patrón Observer — rol: OBSERVADOR CONCRETO. Cada página se suscribe a GestorIdioma (el sujeto) al iniciar
+/// y se desuscribe al terminar; cuando el usuario cambia de idioma, GestorIdioma llama a ActualizarIdioma.
 /// </summary>
 public class PaginaBase : Page, IObservadorIdioma
 {
@@ -27,11 +29,24 @@ public class PaginaBase : Page, IObservadorIdioma
     {
         get { return GestorIdioma.Instancia.IdiomaActual; }
     }
+    #region Observer — Observador concreto: suscripción y aviso
     protected override void OnInit(EventArgs e)
     {
         GestorIdioma.Instancia.Suscribir(this);
         base.OnInit(e);
     }
+    protected override void OnUnload(EventArgs e)
+    {
+        // Observer: al terminar el pedido la página deja de observar
+        GestorIdioma.Instancia.Desuscribir(this);
+        base.OnUnload(e);
+    }
+    // Lo llama GestorIdioma.Notificar cuando cambia el idioma
+    public virtual void ActualizarIdioma(Idioma pIdioma)
+    {
+        AplicarIdioma(pIdioma);
+    }
+    #endregion
     protected override void OnLoad(EventArgs e)
     {
         if (IsPostBack) OcultarModales(this);
@@ -49,15 +64,6 @@ public class PaginaBase : Page, IObservadorIdioma
             }
             if (control.HasControls()) OcultarModales(control);
         }
-    }
-    protected override void OnUnload(EventArgs e)
-    {
-        GestorIdioma.Instancia.Desuscribir(this);
-        base.OnUnload(e);
-    }
-    public virtual void ActualizarIdioma(Idioma pIdioma)
-    {
-        AplicarIdioma(pIdioma);
     }
     protected override void OnPreRender(EventArgs e)
     {
@@ -122,6 +128,15 @@ public class PaginaBase : Page, IObservadorIdioma
         string clave = "idioma." + pIdioma.Codigo;
         string nombre = Traducir(clave);
         return nombre == clave ? pIdioma.Nombre : nombre;
+    }
+    // Descarga un archivo XML generado en el servidor (exportaciones)
+    protected void DescargarXml(byte[] pContenido, string pNombreArchivo)
+    {
+        Response.Clear();
+        Response.ContentType = "application/xml";
+        Response.AppendHeader("Content-Disposition", "attachment; filename=" + pNombreArchivo);
+        Response.BinaryWrite(pContenido);
+        Response.End();
     }
     protected string TraducirError(Exception pError)
     {

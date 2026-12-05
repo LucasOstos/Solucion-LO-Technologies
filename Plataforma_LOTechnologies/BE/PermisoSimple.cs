@@ -6,6 +6,11 @@ using System.Threading.Tasks;
 
 namespace BE
 {
+    /// <summary>
+    /// Patrón Composite — rol: HOJA. Un permiso concreto sobre una pantalla o acción ("Gestionar usuarios").
+    /// No tiene hijos: responde TienePermiso comparando su propio nombre.
+    /// </summary>
+    #region Composite — Hoja
     public class PermisoSimple : Permiso
     {
         public PermisoSimple(int pCodigo, string pNombre) : base(pCodigo, pNombre) { }
@@ -23,6 +28,7 @@ namespace BE
             return EsMismo(pPermiso);
         }
     }
+    #endregion
     public static class PermisoNombres
     {
         public const string GestionarEmpresas = "Gestionar empresas";

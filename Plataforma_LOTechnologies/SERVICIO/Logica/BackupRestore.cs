@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BE;
 using DAL;
 
 namespace SERVICIO.Logica
@@ -53,8 +55,16 @@ namespace SERVICIO.Logica
             {
                 Directory.CreateDirectory(rutaBackups);
             }
-            string nombreArchivo = backupRestoreDAL.RealizarBackup(rutaBackups);
-            SucesoServicio.Instancia.RegistrarSuceso($"{Sesion.Instancia.Usuario.Nombre} {Sesion.Instancia.Usuario.Apellido}", "Realizar backup/restore", "Seguridad", 1);
+            string nombreArchivo;
+            try
+            {
+                nombreArchivo = backupRestoreDAL.RealizarBackup(rutaBackups);
+            }
+            catch (SqlException error)
+            {
+                throw TraducirErrorSql(error, "backup");
+            }
+            SucesoServicio.Instancia.RegistrarSuceso(NombreUsuario(), "Realizar backup/restore", "Seguridad", 1);
             return ObtenerBackupPorNombreArchivo(nombreArchivo);
         }
         public void RealizarRestore(string pNombreArchivo)
@@ -64,8 +74,15 @@ namespace SERVICIO.Logica
             {
                 throw new FileNotFoundException("El backup seleccionado ya no existe en el servidor.");
             }
-            backupRestoreDAL.RealizarRestore(backup.RutaArchivo);
-            SucesoServicio.Instancia.RegistrarSuceso($"{Sesion.Instancia.Usuario.Nombre} {Sesion.Instancia.Usuario.Apellido}", "Realizar backup/restore", "Seguridad", 1);
+            try
+            {
+                backupRestoreDAL.RealizarRestore(backup.RutaArchivo);
+            }
+            catch (SqlException error)
+            {
+                throw TraducirErrorSql(error, "restore");
+            }
+            SucesoServicio.Instancia.RegistrarSuceso(NombreUsuario(), "Realizar backup/restore", "Seguridad", 1);
         }
         public void RealizarRestoreDigito(string pRutaArchivo)
         {
@@ -80,6 +97,38 @@ namespace SERVICIO.Logica
         {
             return backupRestoreDAL.ValidarArchivoBackup(pRutaArchivo);
         }
+        #region Errores de SQL Server
+        // Números de error de SQL Server agrupados por causa
+        private static readonly int[] ERRORES_PERMISOS = { 229, 262, 300, 916, 3110, 5011, 15247 }; // falta de permisos del login
+        private static readonly int[] ERRORES_CARPETA = { 3201 };                                   // SQL Server no puede abrir el archivo / la carpeta
+        private static readonly int[] ERRORES_ARCHIVO = { 3119, 3203, 3241, 3242, 3243 };           // el archivo no es un backup válido
+
+        // Registra el error técnico en la bitácora (criticidad alta) y devuelve un mensaje entendible para la pantalla
+        private ExcepcionTraducible TraducirErrorSql(SqlException pError, string pOperacion)
+        {
+            List<int> numeros = pError.Errors.Cast<SqlError>().Select(e => e.Number).ToList();
+            string detalle = string.Join(" | ", pError.Errors.Cast<SqlError>().Select(e => $"{e.Number}: {e.Message}"));
+            if (detalle.Length > 230) detalle = detalle.Substring(0, 230); // la descripción de la bitácora tiene largo limitado
+            try
+            {
+                SucesoServicio.Instancia.RegistrarSuceso(NombreUsuario(), $"Error en {pOperacion} — {detalle}", "Seguridad", 3);
+            }
+            catch (Exception)
+            {
+                // Si la base quedó inaccesible no se puede registrar; igual se muestra el mensaje
+            }
+            if (numeros.Any(n => ERRORES_PERMISOS.Contains(n))) return new ExcepcionTraducible("backup.errSinPermisos");
+            if (numeros.Any(n => ERRORES_CARPETA.Contains(n))) return new ExcepcionTraducible("backup.errCarpeta", rutaBackups);
+            if (numeros.Any(n => ERRORES_ARCHIVO.Contains(n))) return new ExcepcionTraducible("backup.errArchivoInvalido");
+            return new ExcepcionTraducible(pOperacion == "backup" ? "backup.errRealizar" : "comun.errRestaurar");
+        }
+        private static string NombreUsuario()
+        {
+            Usuario usuario = Sesion.Instancia.Usuario;
+            return usuario == null ? "Sistema" : $"{usuario.Nombre} {usuario.Apellido}";
+        }
+        #endregion
+
         private string FormatearTamanio(long bytes)
         {
             double mb = bytes / 1024.0 / 1024.0;

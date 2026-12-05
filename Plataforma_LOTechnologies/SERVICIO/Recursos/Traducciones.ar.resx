@@ -2043,10 +2043,10 @@
     <value>استيراد ملف</value>
   </data>
   <data name="importar.descripcion" xml:space="preserve">
-    <value>استورد المبيعات أو المخزون المُصدَّرة من نظام نقاط البيع في المتجر، في ملف CSV أو Excel (.xlsx).</value>
+    <value>استورد المبيعات أو المخزون المُصدَّرة من نظام نقاط البيع في المتجر، في ملف CSV أو Excel (.xlsx) أو XML.</value>
   </data>
   <data name="importar.archivo" xml:space="preserve">
-    <value>الملف (.csv أو .xlsx، حتى 2 ميغابايت) *</value>
+    <value>الملف (.csv أو .xlsx أو .xml، حتى 2 ميغابايت) *</value>
   </data>
   <data name="importar.formato" xml:space="preserve">
     <value>التنسيق</value>
@@ -2100,7 +2100,7 @@
     <value>تم حذف عملية البيع.</value>
   </data>
   <data name="importar.errArchivoIlegible" xml:space="preserve">
-    <value>تعذرت قراءة الملف. تأكد من أنه ملف CSV أو Excel (.xlsx) صالح.</value>
+    <value>تعذرت قراءة الملف. تأكد من أنه ملف CSV أو Excel (.xlsx) أو XML صالح.</value>
   </data>
   <data name="importar.errFaltaColumna" xml:space="preserve">
     <value>العمود "{0}" غير موجود في الترويسة.</value>
@@ -2109,7 +2109,7 @@
     <value>اختر ملفاً لاستيراده.</value>
   </data>
   <data name="importar.errFormato" xml:space="preserve">
-    <value>تنسيق غير مدعوم. استخدم ملف .csv أو .xlsx (ملف .xls من Excel 97-2003 غير مدعوم).</value>
+    <value>تنسيق غير مدعوم. استخدم ملف .csv أو .xlsx أو .xml (ملف .xls من Excel 97-2003 غير مدعوم).</value>
   </data>
   <data name="importar.errTamanio" xml:space="preserve">
     <value>يتجاوز الملف الحد الأقصى البالغ {0} ميغابايت.</value>
@@ -3006,10 +3006,10 @@
     <value>استيراد المبيعات أو المخزون من ملف</value>
   </data>
   <data name="ayuda.stock.importar.cuerpo" xml:space="preserve">
-    <value>إنها الطريقة السريعة لإدخال بيانات كثيرة: الملف الذي يصدّره نظام نقاط البيع في المتجر، بصيغة **CSV** أو **Excel (.xlsx)**، حتى 2 ميغابايت.</value>
+    <value>إنها الطريقة السريعة لإدخال بيانات كثيرة: الملف الذي يصدّره نظام نقاط البيع في المتجر، بصيغة **CSV** أو **Excel (.xlsx)** أو **XML**، حتى 2 ميغابايت. يُتحقَّق من ملف XML وفق مخططه (XSD) قبل قراءته.</value>
   </data>
   <data name="ayuda.stock.importar.pasos" xml:space="preserve">
-    <value>اختر المتجر وانقر على **استيراد ملف**.|حدّد ما إذا كان الملف يحتوي على **بيع** أو **المخزون**.|إذا لم يكن لديك التنسيق، نزّل قالب Excel أو CSV واملأه.|اختر الملف وانقر على **استيراد**.</value>
+    <value>اختر المتجر وانقر على **استيراد ملف**.|حدّد ما إذا كان الملف يحتوي على **بيع** أو **المخزون**.|إذا لم يكن لديك التنسيق، نزّل قالب Excel أو CSV أو XML واملأه.|اختر الملف وانقر على **استيراد**.</value>
   </data>
   <data name="ayuda.stock.importar.consejo" xml:space="preserve">
     <value>يُتحقَّق من الملف بالكامل: إذا كان في صف واحد خطأ فلن يُستورد أي صف، ويبيّن النظام رقم الصف والسبب لتصحيحه.</value>
@@ -3219,7 +3219,7 @@
     <value>لأسباب أمنية، يُحظر المستخدم بعد **3 محاولات فاشلة** لإدخال كلمة المرور. وتظهر في القائمة علامة **محظور**.</value>
   </data>
   <data name="ayuda.usuarios.desbloquear.pasos" xml:space="preserve">
-    <value>في صف المستخدم، انقر على **إلغاء الحظر** وأكّد.|يرسل النظام إليه بريدًا برابط لتعيين كلمة مرور جديدة.|تنتهي صلاحية الرابط بعد 5 دقائق: أبلغه ليستخدمه فورًا.</value>
+    <value>في صف المستخدم، انقر على **إلغاء الحظر** وأكّد.|يرسل النظام إليه بريدًا برابط لتعيين كلمة مرور جديدة.|تنتهي صلاحية الرابط بعد 60 دقيقة: أبلغه ليستخدمه فورًا.</value>
   </data>
   <data name="ayuda.usuarios.errores.titulo" xml:space="preserve">
     <value>لماذا لا يمكنني حفظ المستخدم؟</value>
@@ -3445,5 +3445,71 @@
   </data>
   <data name="ayuda.recuperar.nueva.pasos" xml:space="preserve">
     <value>اكتب كلمة المرور الجديدة.|كرّرها للتأكيد.|أكّد وعُد إلى صفحة الدخول لاستخدامها.|إذا انتهت صلاحية الرابط أو استُخدم من قبل، فاطلب رابطًا جديدًا من **¿Olvidaste tu contraseña?**.</value>
+  </data>
+  <data name="importar.plantillaXml" xml:space="preserve">
+    <value>تنزيل قالب XML</value>
+  </data>
+  <data name="importar.esquemaXsd" xml:space="preserve">
+    <value>تنزيل مخطط XSD</value>
+  </data>
+  <data name="importar.errXmlMalFormado" xml:space="preserve">
+    <value>ملف XML غير سليم البنية (السطر {0}). تأكد من إغلاق كل وسم وعدم نقص علامات الاقتباس.</value>
+  </data>
+  <data name="importar.errXmlRaiz" xml:space="preserve">
+    <value>ملف XML لا يطابق نوع البيانات المختار: كان المتوقع &lt;{0}&gt; والملف يبدأ بـ &lt;{1}&gt;.</value>
+  </data>
+  <data name="importar.errXmlEsquema" xml:space="preserve">
+    <value>ملف XML لا يتبع المخطط (السطر {0}): {1}</value>
+  </data>
+  <data name="importar.errSinEsquema" xml:space="preserve">
+    <value>لم يُعثر على المخطط {0} في مجلد Esquemas بالموقع. أبلغ المسؤول.</value>
+  </data>
+  <data name="exportar.btnVentas" xml:space="preserve">
+    <value>تصدير المبيعات (XML)</value>
+  </data>
+  <data name="exportar.btnStock" xml:space="preserve">
+    <value>تصدير المخزون (XML)</value>
+  </data>
+  <data name="exportar.btnProductos" xml:space="preserve">
+    <value>تصدير XML</value>
+  </data>
+  <data name="exportar.ayudaVentas" xml:space="preserve">
+    <value>ينزّل مبيعات الفترة المختارة بصيغة XML، بنفس التنسيق المستخدم في الاستيراد.</value>
+  </data>
+  <data name="exportar.ayudaStock" xml:space="preserve">
+    <value>ينزّل المخزون الحالي للمتجر بصيغة XML، بنفس التنسيق المستخدم في الاستيراد.</value>
+  </data>
+  <data name="exportar.ayudaProductos" xml:space="preserve">
+    <value>ينزّل كتالوج الشركة بصيغة XML، مع قسم ومخزون كل منتج في هذا المتجر.</value>
+  </data>
+  <data name="backup.errSinPermisos" xml:space="preserve">
+    <value>لا يملك الخادم صلاحية لهذه العملية: الحساب الذي يتصل به التطبيق بـ SQL Server يحتاج إلى دور sysadmin. سُجّلت التفاصيل في سجل التدقيق.</value>
+  </data>
+  <data name="backup.errCarpeta" xml:space="preserve">
+    <value>لا يستطيع SQL Server القراءة من مجلد النسخ الاحتياطية ({0}) أو الكتابة فيه. تحقق من صلاحيات المجلد لحساب خدمة SQL Server.</value>
+  </data>
+  <data name="backup.errArchivoInvalido" xml:space="preserve">
+    <value>الملف المختار ليس نسخة احتياطية صالحة لقاعدة بيانات LO Technologies. لم تتغير قاعدة البيانات.</value>
+  </data>
+  <data name="ayuda.stock.exportar.titulo" xml:space="preserve">
+    <value>تصدير المبيعات أو المخزون إلى XML</value>
+  </data>
+  <data name="ayuda.stock.exportar.cuerpo" xml:space="preserve">
+    <value>يمكن تنزيل البيانات المُدخلة بصيغة **XML** بنفس تنسيق الاستيراد: كنسخة، أو لنقلها إلى نظام آخر، أو لإعادة استيرادها.</value>
+  </data>
+  <data name="ayuda.stock.exportar.pasos" xml:space="preserve">
+    <value>اختر المتجر والفترة وانقر على **تطبيق**.|في **بيانات المبيعات**، انقر على **تصدير المبيعات (XML)**: تُنزَّل مبيعات الفترة، سجلًّا لكل عملية.|في **بيانات المخزون**، انقر على **تصدير المخزون (XML)**: يُنزَّل المخزون الحالي لكل منتج.</value>
+  </data>
+  <data name="ayuda.productos.exportar.titulo" xml:space="preserve">
+    <value>تصدير الكتالوج إلى XML</value>
+  </data>
+  <data name="ayuda.productos.exportar.cuerpo" xml:space="preserve">
+    <value>ينزّل جميع منتجات الشركة بصيغة **XML**، مع الفئة والسعر والحالة، والقسم والمخزون في المتجر المختار.</value>
+  </data>
+  <data name="ayuda.productos.exportar.pasos" xml:space="preserve">
+    <value>اختر المتجر في أعلى اليمين.|انقر على **تصدير XML**.|يُنزَّل الملف باسم Productos مع التاريخ.</value>
+  </data>
+  <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
+    <value>إذا ظهر خطأ في الصلاحيات فالخادم غير مُعدّ: الحساب الذي يتصل به التطبيق بـ SQL Server يحتاج إلى دور **sysadmin** (البرنامج النصي Configurar_IIS_SQL.sql في دليل التثبيت). تبقى التفاصيل التقنية في **سجل التدقيق**.</value>
   </data>
 </root>

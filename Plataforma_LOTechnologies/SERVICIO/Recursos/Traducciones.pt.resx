@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -2043,10 +2043,10 @@
     <value>Importar arquivo</value>
   </data>
   <data name="importar.descripcion" xml:space="preserve">
-    <value>Importe as vendas ou o estoque exportados do sistema de ponto de venda da loja, em um arquivo CSV ou Excel (.xlsx).</value>
+    <value>Importe as vendas ou o estoque exportados do sistema de ponto de venda da loja, em um arquivo CSV, Excel (.xlsx) ou XML.</value>
   </data>
   <data name="importar.archivo" xml:space="preserve">
-    <value>Arquivo (.csv ou .xlsx, até 2 MB) *</value>
+    <value>Arquivo (.csv, .xlsx ou .xml, até 2 MB) *</value>
   </data>
   <data name="importar.formato" xml:space="preserve">
     <value>Formato</value>
@@ -2100,7 +2100,7 @@
     <value>Venda excluída.</value>
   </data>
   <data name="importar.errArchivoIlegible" xml:space="preserve">
-    <value>Não foi possível ler o arquivo. Verifique se é um CSV ou Excel (.xlsx) válido.</value>
+    <value>Não foi possível ler o arquivo. Verifique se é um CSV, Excel (.xlsx) ou XML válido.</value>
   </data>
   <data name="importar.errFaltaColumna" xml:space="preserve">
     <value>Falta a coluna "{0}" no cabeçalho.</value>
@@ -2109,7 +2109,7 @@
     <value>Escolha um arquivo para importar.</value>
   </data>
   <data name="importar.errFormato" xml:space="preserve">
-    <value>Formato não suportado. Use um arquivo .csv ou .xlsx (o .xls do Excel 97-2003 não é aceito).</value>
+    <value>Formato não suportado. Use um arquivo .csv, .xlsx ou .xml (o .xls do Excel 97-2003 não é aceito).</value>
   </data>
   <data name="importar.errTamanio" xml:space="preserve">
     <value>O arquivo excede o máximo de {0} MB.</value>
@@ -3006,10 +3006,10 @@
     <value>Importar vendas ou estoque de um arquivo</value>
   </data>
   <data name="ayuda.stock.importar.cuerpo" xml:space="preserve">
-    <value>É a forma rápida de carregar muitos dados: o arquivo exportado pelo sistema de ponto de venda da loja, em **CSV** ou **Excel (.xlsx)**, de até 2 MB.</value>
+    <value>É a forma rápida de carregar muitos dados: o arquivo exportado pelo sistema de ponto de venda da loja, em **CSV**, **Excel (.xlsx)** ou **XML**, de até 2 MB. O XML é validado contra seu esquema (XSD) antes da leitura.</value>
   </data>
   <data name="ayuda.stock.importar.pasos" xml:space="preserve">
-    <value>Escolha a loja e clique em **Importar arquivo**.|Escolha se o arquivo é de **Venda** ou de **Estoque**.|Se não tiver o formato, baixe o modelo Excel ou CSV e preencha-o.|Escolha o arquivo e clique em **Importar**.</value>
+    <value>Escolha a loja e clique em **Importar arquivo**.|Escolha se o arquivo é de **Venda** ou de **Estoque**.|Se não tiver o formato, baixe o modelo Excel, CSV ou XML e preencha-o.|Escolha o arquivo e clique em **Importar**.</value>
   </data>
   <data name="ayuda.stock.importar.consejo" xml:space="preserve">
     <value>O arquivo é validado por inteiro: se uma linha tiver erro, nenhuma é importada, e o sistema indica a linha e o motivo para você corrigir.</value>
@@ -3219,7 +3219,7 @@
     <value>Por segurança, um usuário é bloqueado após **3 tentativas erradas** de senha. Na lista aparece a etiqueta **Bloqueado**.</value>
   </data>
   <data name="ayuda.usuarios.desbloquear.pasos" xml:space="preserve">
-    <value>Na linha do usuário, clique em **Desbloquear** e confirme.|O sistema envia um e-mail com um link para definir uma nova senha.|O link vence em 5 minutos: avise a pessoa para usá-lo logo.</value>
+    <value>Na linha do usuário, clique em **Desbloquear** e confirme.|O sistema envia um e-mail com um link para definir uma nova senha.|O link vence em 60 minutos: avise a pessoa para usá-lo logo.</value>
   </data>
   <data name="ayuda.usuarios.errores.titulo" xml:space="preserve">
     <value>Por que não consigo salvar o usuário?</value>
@@ -3445,5 +3445,71 @@
   </data>
   <data name="ayuda.recuperar.nueva.pasos" xml:space="preserve">
     <value>Digite a nova senha.|Repita-a para confirmar.|Confirme e volte ao login para entrar com ela.|Se o link venceu ou já foi usado, peça outro em **¿Olvidaste tu contraseña?**.</value>
+  </data>
+  <data name="importar.plantillaXml" xml:space="preserve">
+    <value>Baixar modelo XML</value>
+  </data>
+  <data name="importar.esquemaXsd" xml:space="preserve">
+    <value>Baixar esquema XSD</value>
+  </data>
+  <data name="importar.errXmlMalFormado" xml:space="preserve">
+    <value>O arquivo XML está mal formado (linha {0}). Verifique se cada tag está fechada e se não faltam aspas.</value>
+  </data>
+  <data name="importar.errXmlRaiz" xml:space="preserve">
+    <value>O XML não corresponde ao tipo de dado escolhido: era esperado &lt;{0}&gt; e o arquivo começa com &lt;{1}&gt;.</value>
+  </data>
+  <data name="importar.errXmlEsquema" xml:space="preserve">
+    <value>O XML não segue o esquema (linha {0}): {1}</value>
+  </data>
+  <data name="importar.errSinEsquema" xml:space="preserve">
+    <value>O esquema {0} não foi encontrado na pasta Esquemas do site. Avise o administrador.</value>
+  </data>
+  <data name="exportar.btnVentas" xml:space="preserve">
+    <value>Exportar vendas (XML)</value>
+  </data>
+  <data name="exportar.btnStock" xml:space="preserve">
+    <value>Exportar estoque (XML)</value>
+  </data>
+  <data name="exportar.btnProductos" xml:space="preserve">
+    <value>Exportar XML</value>
+  </data>
+  <data name="exportar.ayudaVentas" xml:space="preserve">
+    <value>Baixa em XML as vendas do período escolhido, no mesmo formato usado para importar.</value>
+  </data>
+  <data name="exportar.ayudaStock" xml:space="preserve">
+    <value>Baixa em XML o estoque atual da loja, no mesmo formato usado para importar.</value>
+  </data>
+  <data name="exportar.ayudaProductos" xml:space="preserve">
+    <value>Baixa em XML o catálogo da empresa, com o setor e o estoque de cada produto nesta loja.</value>
+  </data>
+  <data name="backup.errSinPermisos" xml:space="preserve">
+    <value>O servidor não tem permissão para esta operação: o usuário com que a aplicação se conecta ao SQL Server precisa da função sysadmin. O detalhe foi registrado no registro de eventos.</value>
+  </data>
+  <data name="backup.errCarpeta" xml:space="preserve">
+    <value>O SQL Server não consegue ler ou gravar na pasta de backups ({0}). Verifique as permissões da pasta para a conta do serviço do SQL Server.</value>
+  </data>
+  <data name="backup.errArchivoInvalido" xml:space="preserve">
+    <value>O arquivo escolhido não é um backup válido do banco da LO Technologies. O banco não foi alterado.</value>
+  </data>
+  <data name="ayuda.stock.exportar.titulo" xml:space="preserve">
+    <value>Exportar vendas ou estoque para XML</value>
+  </data>
+  <data name="ayuda.stock.exportar.cuerpo" xml:space="preserve">
+    <value>Os dados carregados podem ser baixados em **XML**, no mesmo formato usado para importar: servem como cópia, para levá-los a outro sistema ou para importá-los de novo.</value>
+  </data>
+  <data name="ayuda.stock.exportar.pasos" xml:space="preserve">
+    <value>Escolha a loja e o período e clique em **Aplicar**.|Em **Dados de vendas**, clique em **Exportar vendas (XML)**: baixa as vendas do período, uma por registro.|Em **Dados de estoque**, clique em **Exportar estoque (XML)**: baixa o estoque atual de cada produto.</value>
+  </data>
+  <data name="ayuda.productos.exportar.titulo" xml:space="preserve">
+    <value>Exportar o catálogo para XML</value>
+  </data>
+  <data name="ayuda.productos.exportar.cuerpo" xml:space="preserve">
+    <value>Baixa todos os produtos da empresa em **XML**, com categoria, preço, situação e o setor e o estoque que têm na loja escolhida.</value>
+  </data>
+  <data name="ayuda.productos.exportar.pasos" xml:space="preserve">
+    <value>Escolha a loja no canto superior direito.|Clique em **Exportar XML**.|O arquivo é baixado com o nome Productos e a data.</value>
+  </data>
+  <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
+    <value>Se aparecer um erro de permissões, o servidor não está configurado: o usuário com que a aplicação se conecta ao SQL Server precisa da função **sysadmin** (script Configurar_IIS_SQL.sql do manual de instalação). O detalhe técnico fica no **registro de eventos**.</value>
   </data>
 </root>

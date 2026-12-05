@@ -10,9 +10,13 @@ using iTextSharp.text;
 using iTextSharp.text.pdf;
 
 /// <summary>
-/// Descripción breve de ConstructorReportePdf
+/// Patrón Builder — rol: CONSTRUCTOR CONCRETO.
+/// Implementa cada paso de IConstructorReporte dibujando el reporte en PDF con iTextSharp.
+/// No decide qué secciones lleva el reporte ni en qué orden: eso lo resuelve DirectorReporte.
+/// El producto que arma es el PDF (byte[]) que devuelve ObtenerResultado().
+/// Para los gráficos usa una estrategia (IGeneradorGraficos), que recibe en el constructor.
 /// </summary>
-public class ConstructorReportePdf
+public class ConstructorReportePdf : IConstructorReporte
 {
     #region Estilo
     private static readonly BaseColor AZUL_OSCURO = new BaseColor(0x17, 0x22, 0x3a);
@@ -46,11 +50,13 @@ public class ConstructorReportePdf
     #endregion
 
     private readonly Func<string, object[], string> traducir;
+    // Strategy — rol: CONTEXTO. Pide los gráficos a la estrategia recibida sin saber cómo los dibuja.
     private readonly IGeneradorGraficos graficos;
     private readonly FuentesReporte fuentes;
     private readonly CultureInfo cultura;
     private Document documento;
     private PdfWriter escritor;
+    private MemoryStream memoria;
     private DatosReporte datos;
 
     public ConstructorReportePdf(Func<string, object[], string> pTraducir, IGeneradorGraficos pGraficos, FuentesReporte pFuentes, CultureInfo pCultura)
@@ -60,39 +66,34 @@ public class ConstructorReportePdf
         fuentes = pFuentes;
         cultura = pCultura ?? CultureInfo.CurrentCulture;
     }
-    public byte[] Construir(DatosReporte pDatos)
+    #region Builder — Constructor concreto: inicio y producto
+    // Paso inicial: crea el documento vacío donde se van a ir agregando las secciones
+    public void Iniciar(DatosReporte pDatos)
     {
         datos = pDatos;
-        byte[] contenido;
-        using (var memoria = new MemoryStream())
-        {
-            documento = new Document(PageSize.A4, MARGEN_LATERAL, MARGEN_LATERAL, MARGEN_SUPERIOR_PRIMERA, MARGEN_INFERIOR);
-            escritor = PdfWriter.GetInstance(documento, memoria);
-            documento.AddTitle(datos.TituloTipo + " - " + datos.NombreLocal);
-            documento.AddAuthor("LO Technologies");
-            documento.AddCreator("LO Technologies");
-            documento.AddSubject(datos.TextoPeriodo);
-            documento.Open();
-            // Desde la segunda página el encabezado es más chico (los márgenes nuevos aplican a la página siguiente)
-            documento.SetMargins(MARGEN_LATERAL, MARGEN_LATERAL, MARGEN_SUPERIOR, MARGEN_INFERIOR);
-
-            if (datos.IncluirResumen) AgregarResumen();
-            if (datos.IncluirEvolucion) AgregarEvolucion();
-            if (datos.IncluirIndicadores) AgregarIndicadores();
-            if (datos.IncluirRecomendaciones) AgregarRecomendaciones();
-            if (datos.IncluirComparacion) AgregarComparacion();
-            if (datos.IncluirOportunidades) AgregarOportunidades();
-            if (datos.IncluirStock) AgregarStock();
-            if (datos.IncluirHistorial) AgregarHistorial();
-            if (datos.IncluirProductos) AgregarProductos();
-            documento.Close();
-            contenido = memoria.ToArray();
-        }
+        memoria = new MemoryStream();
+        documento = new Document(PageSize.A4, MARGEN_LATERAL, MARGEN_LATERAL, MARGEN_SUPERIOR_PRIMERA, MARGEN_INFERIOR);
+        escritor = PdfWriter.GetInstance(documento, memoria);
+        documento.AddTitle(datos.TituloTipo + " - " + datos.NombreLocal);
+        documento.AddAuthor("LO Technologies");
+        documento.AddCreator("LO Technologies");
+        documento.AddSubject(datos.TextoPeriodo);
+        documento.Open();
+        // Desde la segunda página el encabezado es más chico (los márgenes nuevos aplican a la página siguiente)
+        documento.SetMargins(MARGEN_LATERAL, MARGEN_LATERAL, MARGEN_SUPERIOR, MARGEN_INFERIOR);
+    }
+    // Último paso: cierra el documento y devuelve el producto terminado (el PDF con encabezados y pies)
+    public byte[] ObtenerResultado()
+    {
+        documento.Close();
+        byte[] contenido = memoria.ToArray();
+        memoria.Dispose();
         return AgregarEncabezadosYPies(contenido);
     }
+    #endregion
 
-    #region Secciones
-    private void AgregarResumen()
+    #region Builder — Constructor concreto: pasos (una sección del reporte por método)
+    public void AgregarResumen()
     {
         Seccion(T("reportes.resumen"));
         List<IndicadorSectorListado> indicadores = datos.Indicadores ?? new List<IndicadorSectorListado>();
@@ -151,7 +152,7 @@ public class ConstructorReportePdf
         }
         documento.Add(new Paragraph(T("pdf.planoVigente", datos.NombrePlano), Fuente(7.5f, false, GRIS)) { Alignment = Element.ALIGN_CENTER, SpacingBefore = 4 });
     }
-    private void AgregarEvolucion()
+    public void AgregarEvolucion()
     {
         Seccion(T("indicadores.evolucion"));
         List<VentaMensual> meses = datos.Evolucion ?? new List<VentaMensual>();
@@ -165,7 +166,7 @@ public class ConstructorReportePdf
         AgregarGrafico(graficos.Barras(etiquetas, meses.Select(m => (double)m.Monto).ToList(), enCurso, false, 515 * ESCALA_GRAFICO, 165 * ESCALA_GRAFICO), 515, 165);
         if (enCurso >= 0) Nota(T("pdf.notaEnCurso"));
     }
-    private void AgregarIndicadores()
+    public void AgregarIndicadores()
     {
         Seccion(T("indicadores.porSector"));
         List<IndicadorSectorListado> indicadores = (datos.Indicadores ?? new List<IndicadorSectorListado>()).OrderByDescending(i => i.IndiceGlobal).ToList();
@@ -201,7 +202,7 @@ public class ConstructorReportePdf
         AgregarGrafico(graficos.Barras(porVentas.Select(i => i.Sector).ToList(), porVentas.Select(i => (double)i.Ventas).ToList(), -1, true,
                                        515 * ESCALA_GRAFICO, alto * ESCALA_GRAFICO), 515, alto);
     }
-    private void AgregarRecomendaciones()
+    public void AgregarRecomendaciones()
     {
         Seccion(T("reportes.recomendaciones"));
         if (datos.Recomendaciones == null || datos.Recomendaciones.Count == 0)
@@ -226,7 +227,7 @@ public class ConstructorReportePdf
         }
         documento.Add(tabla);
     }
-    private void AgregarComparacion()
+    public void AgregarComparacion()
     {
         Seccion(T("principal.comparacion.titulo"));
         DatosComparacionReporte comp = datos.Comparacion;
@@ -304,7 +305,7 @@ public class ConstructorReportePdf
         documento.Add(caja);
         Nota(T("pdf.notaSimulacion"));
     }
-    private void AgregarOportunidades()
+    public void AgregarOportunidades()
     {
         Seccion(T("pdf.oportunidades"));
         if (datos.Oportunidades == null || datos.Oportunidades.Count == 0)
@@ -331,7 +332,7 @@ public class ConstructorReportePdf
         }
         documento.Add(tabla);
     }
-    private void AgregarStock()
+    public void AgregarStock()
     {
         Seccion(T("reportes.estadoStock"));
         if (datos.Stock == null || datos.Stock.Count == 0)
@@ -357,7 +358,7 @@ public class ConstructorReportePdf
         }
         documento.Add(tabla);
     }
-    private void AgregarHistorial()
+    public void AgregarHistorial()
     {
         Seccion(T("reportes.historialVentas"));
         if (datos.Historial == null || datos.Historial.Count == 0)
@@ -380,7 +381,7 @@ public class ConstructorReportePdf
         }
         documento.Add(tabla);
     }
-    private void AgregarProductos()
+    public void AgregarProductos()
     {
         Seccion(T("reportes.detalleProductos"));
         if (datos.Productos == null || datos.Productos.Count == 0)

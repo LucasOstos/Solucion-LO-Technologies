@@ -27,6 +27,7 @@ public partial class PaginaStockVentas : PaginaSegura
     private VentaBLL ventaBLL = new VentaBLL();
     private StockBLL stockBLL = new StockBLL();
     private ImportacionBLL importacionBLL = new ImportacionBLL();
+    private ExportacionBLL exportacionBLL = new ExportacionBLL();
     private int CodigoLocalActual
     {
         get { return string.IsNullOrEmpty(ddlLocal.SelectedValue) ? 0 : int.Parse(ddlLocal.SelectedValue); }
@@ -250,6 +251,19 @@ public partial class PaginaStockVentas : PaginaSegura
         MostrarMensaje(mensaje, esExito: true);
         hfPestania.Value = esVenta ? "ventas" : "stock";
         ActualizarVistas();
+    }
+    protected void btnExportarVentas_Click(object sender, EventArgs e)
+    {
+        if (CodigoLocalActual == 0) return;
+        // Exporta las ventas del período elegido en el filtro, una por registro
+        byte[] xml = exportacionBLL.ExportarVentas(CodigoLocalActual, PeriodoDesde(MesesDelFiltro(ddlPeriodo.SelectedValue)));
+        DescargarXml(xml, $"Ventas_{CodigoLocalActual}_{DateTime.Now:yyyyMMdd_HHmm}.xml");
+    }
+    protected void btnExportarStock_Click(object sender, EventArgs e)
+    {
+        if (CodigoLocalActual == 0) return;
+        byte[] xml = exportacionBLL.ExportarStock(CodigoLocalActual);
+        DescargarXml(xml, $"Stock_{CodigoLocalActual}_{DateTime.Now:yyyyMMdd_HHmm}.xml");
     }
     protected void btnCargaManual_Click(object sender, EventArgs e)
     {

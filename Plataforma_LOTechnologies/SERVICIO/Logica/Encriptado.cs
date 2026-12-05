@@ -8,8 +8,10 @@ using System.Threading.Tasks;
 
 namespace SERVICIO.Logica
 {
+    // Patrón Singleton: una única instancia compartida por toda la aplicación (Encriptado.Instancia)
     public class Encriptado
     {
+        #region Singleton
         private static Encriptado instancia;
         public static Encriptado Instancia
         {
@@ -22,6 +24,9 @@ namespace SERVICIO.Logica
                 return instancia;
             }
         }
+        // Constructor privado: nadie puede crear otra instancia con new
+        private Encriptado() { }
+        #endregion
         private static readonly byte[] clave = Encoding.UTF8.GetBytes("claveAES_1234567");
         private static readonly byte[] iv = Encoding.UTF8.GetBytes("vectorInit654321");
         public string EncriptarContraseña(string contraseña) //SHA256

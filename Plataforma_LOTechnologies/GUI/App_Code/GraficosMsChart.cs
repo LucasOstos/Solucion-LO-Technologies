@@ -7,9 +7,12 @@ using System.Web;
 using System.Windows.Forms.DataVisualization.Charting;
 
 /// <summary>
-/// Descripción breve de GraficosReporte
+/// Patrón Strategy — rol: ESTRATEGIA CONCRETA.
+/// Dibuja los gráficos del reporte con el control Chart de .NET (System.Windows.Forms.DataVisualization)
+/// y los devuelve como imagen PNG. Otra estrategia (por ejemplo, una que dibuje con otra librería)
+/// podría reemplazarla sin cambiar ConstructorReportePdf.
 /// </summary>
-public class GraficosReporte : IGeneradorGraficos
+public class GraficosMsChart : IGeneradorGraficos
 {
     private static readonly Color AZUL = ColorTranslator.FromHtml("#3b82f6");
     private static readonly Color AZUL_OSCURO = ColorTranslator.FromHtml("#17223a");
@@ -21,10 +24,11 @@ public class GraficosReporte : IGeneradorGraficos
     private const float TAMANIO_ETIQUETA = 17f;
     private const float TAMANIO_VALOR = 17f;
     private readonly string familia;
-    public GraficosReporte(string pFamilia)
+    public GraficosMsChart(string pFamilia)
     {
         familia = string.IsNullOrEmpty(pFamilia) ? "Arial" : pFamilia;
     }
+    #region Strategy — Estrategia concreta: implementación de IGeneradorGraficos
     public byte[] Barras(List<string> pEtiquetas, List<double> pValores, int pDestacado, bool pHorizontal, int pAncho, int pAlto)
     {
         using (Chart grafico = NuevoGrafico(pAncho, pAlto))
@@ -77,6 +81,8 @@ public class GraficosReporte : IGeneradorGraficos
             return Guardar(grafico);
         }
     }
+    #endregion
+
     #region Estilo común
     private static Chart NuevoGrafico(int pAncho, int pAlto)
     {

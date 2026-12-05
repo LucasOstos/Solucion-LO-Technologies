@@ -10,10 +10,14 @@ using BE;
 
 namespace SERVICIO.Logica
 {
+    // Patrón Singleton (por sesión): cada usuario conectado tiene una única instancia de Sesion,
+    // guardada en la sesión web. Desde cualquier capa se accede con Sesion.Instancia.
     public class Sesion
     {
         public Usuario Usuario;
         public bool IntegridadComprometida;
+
+        #region Singleton
         private Sesion() { }
         public static Sesion Instancia
         {
@@ -24,6 +28,7 @@ namespace SERVICIO.Logica
                 return instancia;
             }
         }
+        #endregion
         //public string IdiomaSesion;
 
         public void Login(Usuario pUsuario)
@@ -57,10 +62,13 @@ namespace SERVICIO.Logica
             return Usuario.Perfil.TienePermiso(pNombrePermiso);
         }
     }
+    // Patrón Singleton: un único servicio que valida al superusuario contra su archivo cifrado
     public class SuperUsuarioServicio
     {
         private const string RUTA_ARCHIVO = "~/App_Data/SuperUsuario.json";
         private const int CODIGO_PERFIL = -1;
+
+        #region Singleton
         private static SuperUsuarioServicio instancia;
         public static SuperUsuarioServicio Instancia
         {
@@ -71,6 +79,7 @@ namespace SERVICIO.Logica
             }
         }
         private SuperUsuarioServicio() { }
+        #endregion
         public Usuario ValidarCredenciales(string pEmail, string pContrasenia)
         {
             string contenido = LeerArchivo();

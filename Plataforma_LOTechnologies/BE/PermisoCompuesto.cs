@@ -6,6 +6,12 @@ using System.Threading.Tasks;
 
 namespace BE
 {
+    /// <summary>
+    /// Patrón Composite — rol: COMPUESTO. Agrupa permisos simples y otros compuestos, y delega en sus hijos:
+    /// tiene un permiso si alguno de sus hijos lo tiene.
+    /// Compuestos concretos: Familia (puede contener familias) y Perfil (el que se asigna al usuario).
+    /// </summary>
+    #region Composite — Compuesto
     public abstract class PermisoCompuesto : Permiso
     {
         private readonly List<Permiso> hijos = new List<Permiso>();
@@ -17,6 +23,7 @@ namespace BE
         }
         public override bool TienePermiso(string pNombrePermiso)
         {
+            // Composite: el compuesto delega en sus hijos, sean hojas u otros compuestos
             return hijos.Any(h => h.TienePermiso(pNombrePermiso));
         }
         public override bool Contiene(Permiso pPermiso)
@@ -50,6 +57,9 @@ namespace BE
         }
         protected abstract void ValidarHijo(Permiso pPermiso);
     }
+    #endregion
+
+    #region Composite — Compuestos concretos
     public class Familia : PermisoCompuesto
     {
         public Familia(int pCodigo, string pNombre) : base(pCodigo, pNombre) { }
@@ -71,4 +81,5 @@ namespace BE
             if (pPermiso is Perfil) throw new InvalidOperationException("Un perfil no puede contener otro perfil.");
         }
     }
+    #endregion
 }

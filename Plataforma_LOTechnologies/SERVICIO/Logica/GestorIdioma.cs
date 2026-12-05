@@ -9,11 +9,19 @@ using DAL;
 
 namespace SERVICIO.Logica
 {
+    /// <summary>
+    /// Patrón Observer — rol: SUJETO CONCRETO. Cuando el usuario cambia de idioma, avisa a todas las páginas
+    /// suscriptas (PaginaBase, el observador) para que se traduzcan.
+    /// Patrón Singleton: una única instancia para toda la aplicación (GestorIdioma.Instancia).
+    /// </summary>
     public class GestorIdioma : ISujetoIdioma
     {
+        #region Singleton
         private static readonly GestorIdioma instancia = new GestorIdioma();
         public static GestorIdioma Instancia { get { return instancia; } }
         private GestorIdioma() { }
+        #endregion
+
         private const string CLAVE_OBSERVADORES = "ObservadoresIdioma";
         private readonly IdiomaDAL idiomaDAL = new IdiomaDAL();
         private readonly UsuarioDAL usuarioDAL = new UsuarioDAL();
@@ -32,6 +40,7 @@ namespace SERVICIO.Logica
                 return observadores;
             }
         }
+        #region Observer — Sujeto concreto: suscribir, desuscribir y notificar
         public void Suscribir(IObservadorIdioma pObservador)
         {
             if (!Observadores.Contains(pObservador)) Observadores.Add(pObservador);
@@ -47,6 +56,7 @@ namespace SERVICIO.Logica
                 observador.ActualizarIdioma(pIdioma);
             }
         }
+        #endregion
         public List<Idioma> ObtenerIdiomas()
         {
             lock (bloqueo)
@@ -91,7 +101,7 @@ namespace SERVICIO.Logica
                 new DigitoVerificador().ActualizarDigitoFila("Usuario", usuario.DNI);
             }
             SucesoServicio.Instancia.RegistrarSuceso($"{usuario.Nombre} {usuario.Apellido}", $"Cambio de idioma a {nuevo.Nombre}", "Idiomas", 3);
-            Notificar(nuevo);
+            Notificar(nuevo); // Observer: el cambio de estado dispara el aviso a los observadores
         }
         public string Traducir(string pClave)
         {

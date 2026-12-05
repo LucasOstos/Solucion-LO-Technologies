@@ -10,11 +10,14 @@ using BE;
 
 namespace SERVICIO.Logica
 {
+    // Patrón Singleton: una única instancia que lee los textos base de los archivos de recursos
     public class CatalogoTraducciones
     {
+        #region Singleton
         private static readonly CatalogoTraducciones instancia = new CatalogoTraducciones();
         public static CatalogoTraducciones Instancia { get { return instancia; } }
         private CatalogoTraducciones() { }
+        #endregion
         private const string NOMBRE_RECURSO = "SERVICIO.Recursos.Traducciones";
         public const string CODIGO_BASE = "es";
         private static readonly Dictionary<string, string> NOMBRES_EN_ESPANIOL = new Dictionary<string, string>

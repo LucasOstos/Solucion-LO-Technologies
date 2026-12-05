@@ -81,6 +81,11 @@ public partial class PaginaBackupRestore : PaginaSegura
             gestorBackup.RealizarBackup();
             MostrarMensaje(Traducir("backup.msgRealizado"), esExito: true);
         }
+        catch (ExcepcionTraducible error)
+        {
+            // Mensaje según la causa (permisos, carpeta...). El detalle técnico ya quedó en la bitácora.
+            MostrarMensaje(TraducirError(error), esExito: false);
+        }
         catch (Exception)
         {
             MostrarMensaje(Traducir("backup.errRealizar"), esExito: false);
@@ -120,6 +125,12 @@ public partial class PaginaBackupRestore : PaginaSegura
             pnlModalRestaurar.Style["display"] = "none";
             GestorIdioma.Instancia.RecargarIdiomas();
             MostrarMensaje(Traducir("backup.msgRestaurada"), esExito: true);
+        }
+        catch (ExcepcionTraducible error)
+        {
+            // Mensaje según la causa (permisos, archivo inválido...). El detalle técnico ya quedó en la bitácora.
+            pnlModalRestaurar.Style["display"] = "none";
+            MostrarMensaje(TraducirError(error), esExito: false);
         }
         catch (Exception)
         {

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Esquema de un archivo de ventas de LO Technologies.
+     Lo usan la importación de archivos XML y la integración con el sistema de punto de venta.
+     Ejemplo:
+     <Ventas local="Sucursal Belgrano">
+       <Venta codigo="PROD-001" fecha="2026-11-20" cantidad="40" importe="72000"/>
+     </Ventas> -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="Ventas">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Venta" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <!-- Código interno del producto: PROD-001 -->
+            <xs:attribute name="codigo" type="CodigoProducto" use="required"/>
+            <!-- Fecha de la venta en formato AAAA-MM-DD -->
+            <xs:attribute name="fecha" type="xs:date" use="required"/>
+            <!-- Unidades vendidas: entero mayor que 0 -->
+            <xs:attribute name="cantidad" type="xs:positiveInteger" use="required"/>
+            <!-- Importe total con punto decimal. Opcional: si no viene se usa precio × cantidad -->
+            <xs:attribute name="importe" type="Importe" use="optional"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <!-- Datos informativos: no se usan al importar (el local es el elegido en la pantalla) -->
+      <xs:attribute name="local" type="xs:string" use="optional"/>
+      <xs:attribute name="generado" type="xs:dateTime" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="CodigoProducto">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="20"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Importe">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

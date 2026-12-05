@@ -28,6 +28,7 @@
                     <div class="acciones-encabezado">
                         <uc:PanelAyuda ID="ayuda" runat="server" Pantalla="productos" />
                         <asp:DropDownList ID="ddlLocal" runat="server" CssClass="selector" ClaveAria="comun.local" AutoPostBack="true" OnSelectedIndexChanged="ddlLocal_SelectedIndexChanged" />
+                        <asp:Button ID="btnExportarXml" runat="server" CssClass="boton-secundario" Text="Exportar XML" Clave="exportar.btnProductos" ClaveTitle="exportar.ayudaProductos" OnClick="btnExportarXml_Click" CausesValidation="false" />
                         <asp:Button ID="btnNuevo" runat="server" CssClass="boton-nuevo" Text="Nuevo Producto" Clave="productos.btnNuevo" OnClick="btnNuevo_Click" CausesValidation="false" />
                     </div>
                 </div>

@@ -2043,10 +2043,10 @@
     <value>Dosya içe aktar</value>
   </data>
   <data name="importar.descripcion" xml:space="preserve">
-    <value>Mağazanın satış noktası sisteminden dışa aktarılan satışları veya stoğu CSV ya da Excel (.xlsx) dosyası olarak içe aktarın.</value>
+    <value>Mağazanın satış noktası sisteminden dışa aktarılan satışları veya stoğu CSV, Excel (.xlsx) ya da XML dosyası olarak içe aktarın.</value>
   </data>
   <data name="importar.archivo" xml:space="preserve">
-    <value>Dosya (.csv veya .xlsx, en fazla 2 MB) *</value>
+    <value>Dosya (.csv, .xlsx veya .xml, en fazla 2 MB) *</value>
   </data>
   <data name="importar.formato" xml:space="preserve">
     <value>Biçim</value>
@@ -2100,7 +2100,7 @@
     <value>Satış silindi.</value>
   </data>
   <data name="importar.errArchivoIlegible" xml:space="preserve">
-    <value>Dosya okunamadı. Geçerli bir CSV veya Excel (.xlsx) dosyası olduğundan emin olun.</value>
+    <value>Dosya okunamadı. Geçerli bir CSV, Excel (.xlsx) veya XML dosyası olduğundan emin olun.</value>
   </data>
   <data name="importar.errFaltaColumna" xml:space="preserve">
     <value>Başlıkta "{0}" sütunu eksik.</value>
@@ -2109,7 +2109,7 @@
     <value>İçe aktarılacak bir dosya seçin.</value>
   </data>
   <data name="importar.errFormato" xml:space="preserve">
-    <value>Desteklenmeyen biçim. .csv veya .xlsx dosyası kullanın (Excel 97-2003 .xls desteklenmez).</value>
+    <value>Desteklenmeyen biçim. .csv, .xlsx veya .xml dosyası kullanın (Excel 97-2003 .xls desteklenmez).</value>
   </data>
   <data name="importar.errTamanio" xml:space="preserve">
     <value>Dosya {0} MB sınırını aşıyor.</value>
@@ -3006,10 +3006,10 @@
     <value>Dosyadan satış veya stok içe aktarma</value>
   </data>
   <data name="ayuda.stock.importar.cuerpo" xml:space="preserve">
-    <value>Çok veriyi hızlıca girmenin yoludur: mağazanın satış noktası sisteminin dışa aktardığı **CSV** veya **Excel (.xlsx)** dosyası, en fazla 2 MB.</value>
+    <value>Çok veriyi hızlıca girmenin yoludur: mağazanın satış noktası sisteminin dışa aktardığı **CSV**, **Excel (.xlsx)** veya **XML** dosyası, en fazla 2 MB. XML dosyası okunmadan önce şemasına (XSD) göre doğrulanır.</value>
   </data>
   <data name="ayuda.stock.importar.pasos" xml:space="preserve">
-    <value>Mağazayı seçin ve **Dosya içe aktar** düğmesine tıklayın.|Dosyanın **Satış** mı yoksa **Stok** mu olduğunu seçin.|Biçim elinizde yoksa Excel veya CSV şablonunu indirip doldurun.|Dosyayı seçin ve **İçe aktar** düğmesine tıklayın.</value>
+    <value>Mağazayı seçin ve **Dosya içe aktar** düğmesine tıklayın.|Dosyanın **Satış** mı yoksa **Stok** mu olduğunu seçin.|Biçim elinizde yoksa Excel, CSV veya XML şablonunu indirip doldurun.|Dosyayı seçin ve **İçe aktar** düğmesine tıklayın.</value>
   </data>
   <data name="ayuda.stock.importar.consejo" xml:space="preserve">
     <value>Dosya bütün olarak doğrulanır: bir satırda hata varsa hiçbiri içe aktarılmaz ve düzeltebilmeniz için sistem satırı ve nedeni gösterir.</value>
@@ -3219,7 +3219,7 @@
     <value>Güvenlik için kullanıcı **3 hatalı** şifre denemesinden sonra kilitlenir. Listede **Kilitli** etiketi görünür.</value>
   </data>
   <data name="ayuda.usuarios.desbloquear.pasos" xml:space="preserve">
-    <value>Kullanıcının satırında **Kilidi aç** düğmesine tıklayıp onaylayın.|Sistem ona yeni şifre belirlemesi için bir bağlantı içeren e-posta gönderir.|Bağlantı 5 dakika sonra geçersiz olur: hemen kullanması için haber verin.</value>
+    <value>Kullanıcının satırında **Kilidi aç** düğmesine tıklayıp onaylayın.|Sistem ona yeni şifre belirlemesi için bir bağlantı içeren e-posta gönderir.|Bağlantı 60 dakika sonra geçersiz olur: hemen kullanması için haber verin.</value>
   </data>
   <data name="ayuda.usuarios.errores.titulo" xml:space="preserve">
     <value>Kullanıcıyı neden kaydedemiyorum?</value>
@@ -3445,5 +3445,71 @@
   </data>
   <data name="ayuda.recuperar.nueva.pasos" xml:space="preserve">
     <value>Yeni şifreyi yazın.|Onaylamak için tekrar yazın.|Onaylayın ve onunla giriş yapmak için giriş sayfasına dönün.|Bağlantının süresi dolduysa veya kullanıldıysa **¿Olvidaste tu contraseña?** ile yenisini isteyin.</value>
+  </data>
+  <data name="importar.plantillaXml" xml:space="preserve">
+    <value>XML şablonunu indir</value>
+  </data>
+  <data name="importar.esquemaXsd" xml:space="preserve">
+    <value>XSD şemasını indir</value>
+  </data>
+  <data name="importar.errXmlMalFormado" xml:space="preserve">
+    <value>XML dosyası hatalı biçimlendirilmiş (satır {0}). Her etiketin kapatıldığını ve tırnak işaretlerinin eksik olmadığını kontrol edin.</value>
+  </data>
+  <data name="importar.errXmlRaiz" xml:space="preserve">
+    <value>XML seçilen veri türüyle eşleşmiyor: &lt;{0}&gt; bekleniyordu, dosya &lt;{1}&gt; ile başlıyor.</value>
+  </data>
+  <data name="importar.errXmlEsquema" xml:space="preserve">
+    <value>XML şemaya uymuyor (satır {0}): {1}</value>
+  </data>
+  <data name="importar.errSinEsquema" xml:space="preserve">
+    <value>{0} şeması sitenin Esquemas klasöründe bulunamadı. Yöneticiye bildirin.</value>
+  </data>
+  <data name="exportar.btnVentas" xml:space="preserve">
+    <value>Satışları dışa aktar (XML)</value>
+  </data>
+  <data name="exportar.btnStock" xml:space="preserve">
+    <value>Stoğu dışa aktar (XML)</value>
+  </data>
+  <data name="exportar.btnProductos" xml:space="preserve">
+    <value>XML dışa aktar</value>
+  </data>
+  <data name="exportar.ayudaVentas" xml:space="preserve">
+    <value>Seçilen dönemin satışlarını, içe aktarmayla aynı biçimde XML olarak indirir.</value>
+  </data>
+  <data name="exportar.ayudaStock" xml:space="preserve">
+    <value>Mağazanın güncel stoğunu, içe aktarmayla aynı biçimde XML olarak indirir.</value>
+  </data>
+  <data name="exportar.ayudaProductos" xml:space="preserve">
+    <value>Şirketin kataloğunu, her ürünün bu mağazadaki reyonu ve stoğuyla birlikte XML olarak indirir.</value>
+  </data>
+  <data name="backup.errSinPermisos" xml:space="preserve">
+    <value>Sunucunun bu işlem için izni yok: uygulamanın SQL Server'a bağlandığı hesabın sysadmin rolüne ihtiyacı var. Ayrıntı denetim kaydına yazıldı.</value>
+  </data>
+  <data name="backup.errCarpeta" xml:space="preserve">
+    <value>SQL Server yedek klasörünü ({0}) okuyamıyor veya yazamıyor. SQL Server hizmet hesabı için klasör izinlerini kontrol edin.</value>
+  </data>
+  <data name="backup.errArchivoInvalido" xml:space="preserve">
+    <value>Seçilen dosya geçerli bir LO Technologies veritabanı yedeği değil. Veritabanı değiştirilmedi.</value>
+  </data>
+  <data name="ayuda.stock.exportar.titulo" xml:space="preserve">
+    <value>Satışları veya stoğu XML'e aktarma</value>
+  </data>
+  <data name="ayuda.stock.exportar.cuerpo" xml:space="preserve">
+    <value>Girilen veriler, içe aktarmayla aynı biçimde **XML** olarak indirilebilir: kopya olarak, başka bir sisteme aktarmak veya yeniden içe aktarmak için.</value>
+  </data>
+  <data name="ayuda.stock.exportar.pasos" xml:space="preserve">
+    <value>Mağazayı ve dönemi seçip **Uygula** düğmesine tıklayın.|**Satış verileri** bölümünde **Satışları dışa aktar (XML)** düğmesine tıklayın: dönemin satışları kayıt kayıt iner.|**Stok verileri** bölümünde **Stoğu dışa aktar (XML)** düğmesine tıklayın: her ürünün güncel stoğu iner.</value>
+  </data>
+  <data name="ayuda.productos.exportar.titulo" xml:space="preserve">
+    <value>Kataloğu XML'e aktarma</value>
+  </data>
+  <data name="ayuda.productos.exportar.cuerpo" xml:space="preserve">
+    <value>Şirketin tüm ürünlerini kategori, fiyat, durum ile seçilen mağazadaki reyon ve stoklarıyla birlikte **XML** olarak indirir.</value>
+  </data>
+  <data name="ayuda.productos.exportar.pasos" xml:space="preserve">
+    <value>Sağ üstten mağazayı seçin.|**XML dışa aktar** düğmesine tıklayın.|Dosya Productos adı ve tarihle iner.</value>
+  </data>
+  <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
+    <value>İzin hatası çıkarsa sunucu yapılandırılmamıştır: uygulamanın SQL Server'a bağlandığı hesabın **sysadmin** rolüne ihtiyacı vardır (kurulum kılavuzundaki Configurar_IIS_SQL.sql betiği). Teknik ayrıntı **denetim kaydında** kalır.</value>
   </data>
 </root>

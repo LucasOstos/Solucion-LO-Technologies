@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -2043,10 +2043,10 @@
     <value>Import file</value>
   </data>
   <data name="importar.descripcion" xml:space="preserve">
-    <value>Import the sales or stock exported from the store's point-of-sale system, as a CSV or Excel (.xlsx) file.</value>
+    <value>Import the sales or stock exported from the store's point-of-sale system, as a CSV, Excel (.xlsx) or XML file.</value>
   </data>
   <data name="importar.archivo" xml:space="preserve">
-    <value>File (.csv or .xlsx, up to 2 MB) *</value>
+    <value>File (.csv, .xlsx or .xml, up to 2 MB) *</value>
   </data>
   <data name="importar.formato" xml:space="preserve">
     <value>Format</value>
@@ -2100,7 +2100,7 @@
     <value>Sale deleted.</value>
   </data>
   <data name="importar.errArchivoIlegible" xml:space="preserve">
-    <value>The file could not be read. Make sure it is a valid CSV or Excel (.xlsx) file.</value>
+    <value>The file could not be read. Make sure it is a valid CSV, Excel (.xlsx) or XML file.</value>
   </data>
   <data name="importar.errFaltaColumna" xml:space="preserve">
     <value>The header is missing the "{0}" column.</value>
@@ -2109,7 +2109,7 @@
     <value>Choose a file to import.</value>
   </data>
   <data name="importar.errFormato" xml:space="preserve">
-    <value>Unsupported format. Use a .csv or .xlsx file (Excel 97-2003 .xls is not supported).</value>
+    <value>Unsupported format. Use a .csv, .xlsx or .xml file (Excel 97-2003 .xls is not supported).</value>
   </data>
   <data name="importar.errTamanio" xml:space="preserve">
     <value>The file exceeds the {0} MB limit.</value>
@@ -3006,10 +3006,10 @@
     <value>Importing sales or stock from a file</value>
   </data>
   <data name="ayuda.stock.importar.cuerpo" xml:space="preserve">
-    <value>It is the quick way to load a lot of data: the file exported by the store's point-of-sale system, in **CSV** or **Excel (.xlsx)**, up to 2 MB.</value>
+    <value>It is the quick way to load a lot of data: the file exported by the store's point-of-sale system, in **CSV**, **Excel (.xlsx)** or **XML**, up to 2 MB. XML files are validated against their schema (XSD) before being read.</value>
   </data>
   <data name="ayuda.stock.importar.pasos" xml:space="preserve">
-    <value>Choose the store and click **Import file**.|Choose whether the file contains **Sale** or **Stock** data.|If you don't have the format, download the Excel or CSV template and fill it in.|Choose the file and click **Import**.</value>
+    <value>Choose the store and click **Import file**.|Choose whether the file contains **Sale** or **Stock** data.|If you don't have the format, download the Excel, CSV or XML template and fill it in.|Choose the file and click **Import**.</value>
   </data>
   <data name="ayuda.stock.importar.consejo" xml:space="preserve">
     <value>The whole file is validated: if one row has an error, none are imported, and the system shows the row and the reason so you can fix it.</value>
@@ -3219,7 +3219,7 @@
     <value>For security, a user is locked after **3 failed** password attempts. The list shows the **Locked** label.</value>
   </data>
   <data name="ayuda.usuarios.desbloquear.pasos" xml:space="preserve">
-    <value>On the user's row, click **Unlock** and confirm.|The system emails them a link to set a new password.|The link expires after 5 minutes: let them know so they use it right away.</value>
+    <value>On the user's row, click **Unlock** and confirm.|The system emails them a link to set a new password.|The link expires after 60 minutes: let them know so they use it soon.</value>
   </data>
   <data name="ayuda.usuarios.errores.titulo" xml:space="preserve">
     <value>Why can't I save the user?</value>
@@ -3445,5 +3445,71 @@
   </data>
   <data name="ayuda.recuperar.nueva.pasos" xml:space="preserve">
     <value>Enter the new password.|Repeat it to confirm.|Confirm and go back to the sign-in page to use it.|If the link expired or was already used, request a new one with **¿Olvidaste tu contraseña?**.</value>
+  </data>
+  <data name="importar.plantillaXml" xml:space="preserve">
+    <value>Download XML template</value>
+  </data>
+  <data name="importar.esquemaXsd" xml:space="preserve">
+    <value>Download XSD schema</value>
+  </data>
+  <data name="importar.errXmlMalFormado" xml:space="preserve">
+    <value>The XML file is not well formed (line {0}). Check that every tag is closed and no quotes are missing.</value>
+  </data>
+  <data name="importar.errXmlRaiz" xml:space="preserve">
+    <value>The XML does not match the selected data type: &lt;{0}&gt; was expected and the file starts with &lt;{1}&gt;.</value>
+  </data>
+  <data name="importar.errXmlEsquema" xml:space="preserve">
+    <value>The XML does not follow the schema (line {0}): {1}</value>
+  </data>
+  <data name="importar.errSinEsquema" xml:space="preserve">
+    <value>Schema {0} was not found in the site's Esquemas folder. Contact the administrator.</value>
+  </data>
+  <data name="exportar.btnVentas" xml:space="preserve">
+    <value>Export sales (XML)</value>
+  </data>
+  <data name="exportar.btnStock" xml:space="preserve">
+    <value>Export stock (XML)</value>
+  </data>
+  <data name="exportar.btnProductos" xml:space="preserve">
+    <value>Export XML</value>
+  </data>
+  <data name="exportar.ayudaVentas" xml:space="preserve">
+    <value>Downloads the sales for the selected period as XML, in the same format used to import.</value>
+  </data>
+  <data name="exportar.ayudaStock" xml:space="preserve">
+    <value>Downloads the store's current stock as XML, in the same format used to import.</value>
+  </data>
+  <data name="exportar.ayudaProductos" xml:space="preserve">
+    <value>Downloads the company's catalog as XML, with each product's section and stock in this store.</value>
+  </data>
+  <data name="backup.errSinPermisos" xml:space="preserve">
+    <value>The server does not have permission for this operation: the account the application uses to connect to SQL Server needs the sysadmin role. The details were recorded in the log.</value>
+  </data>
+  <data name="backup.errCarpeta" xml:space="preserve">
+    <value>SQL Server cannot read or write the backup folder ({0}). Check the folder permissions for the SQL Server service account.</value>
+  </data>
+  <data name="backup.errArchivoInvalido" xml:space="preserve">
+    <value>The selected file is not a valid LO Technologies database backup. The database was not changed.</value>
+  </data>
+  <data name="ayuda.stock.exportar.titulo" xml:space="preserve">
+    <value>Export sales or stock to XML</value>
+  </data>
+  <data name="ayuda.stock.exportar.cuerpo" xml:space="preserve">
+    <value>The loaded data can be downloaded as **XML**, in the same format used to import: use it as a copy, to move the data to another system or to import it again.</value>
+  </data>
+  <data name="ayuda.stock.exportar.pasos" xml:space="preserve">
+    <value>Choose the store and the period, and click **Apply**.|In **Sales data**, click **Export sales (XML)**: it downloads the sales for the period, one per record.|In **Stock data**, click **Export stock (XML)**: it downloads the current stock of each product.</value>
+  </data>
+  <data name="ayuda.productos.exportar.titulo" xml:space="preserve">
+    <value>Export the catalog to XML</value>
+  </data>
+  <data name="ayuda.productos.exportar.cuerpo" xml:space="preserve">
+    <value>Downloads all of the company's products as **XML**, with their category, price, status, and their section and stock in the selected store.</value>
+  </data>
+  <data name="ayuda.productos.exportar.pasos" xml:space="preserve">
+    <value>Choose the store at the top right.|Click **Export XML**.|The file downloads named Productos plus the date.</value>
+  </data>
+  <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
+    <value>If a permission error appears, the server is not configured: the account the application uses to connect to SQL Server needs the **sysadmin** role (script Configurar_IIS_SQL.sql in the installation manual). The technical details are kept in the **log**.</value>
   </data>
 </root>

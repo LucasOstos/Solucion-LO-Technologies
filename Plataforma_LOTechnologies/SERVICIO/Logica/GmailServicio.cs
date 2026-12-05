@@ -9,8 +9,10 @@ using System.Net.Mail;
 
 namespace SERVICIO.Logica
 {
+    // Patrón Singleton: un único servicio de envío de correos para toda la aplicación
     public class GmailServicio
     {
+        #region Singleton
         private static GmailServicio instancia;
         public static GmailServicio Instancia
         {
@@ -19,6 +21,8 @@ namespace SERVICIO.Logica
                 if (instancia == null) instancia = new GmailServicio(); return instancia;
             }
         }
+        private GmailServicio() { }
+        #endregion
         public void EnviarMailRecuperacion(string pDestinatario, string pNombreCompleto, Guid pToken)
         {
             string urlBase = ConfigurationManager.AppSettings["UrlBase"];
@@ -27,7 +31,7 @@ namespace SERVICIO.Logica
             string cuerpo = $@"
                             <p>Hola {pNombreCompleto},</p>
                             <p>Recibimos una solicitud para restablecer tu contraseña.</p>
-                            <p><a href='{link}'>Hacé clic acá para reestablecer tu contraseña</a></p>
+                            <p><a href='{link}'>Hacé clic acá para restablecer tu contraseña</a></p>
                             <p>Este link expira en 5 minutos. Si no solicitaste este cambio, ignorá este mensaje.</p>";
             EnviarMail(pDestinatario, asunto, cuerpo);
         }

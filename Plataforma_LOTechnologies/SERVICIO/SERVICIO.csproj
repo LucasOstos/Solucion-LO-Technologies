@@ -47,16 +47,19 @@
     <Compile Include="Logica\BackupRestore.cs" />
     <Compile Include="Logica\CatalogoTraducciones.cs" />
     <Compile Include="Logica\DigitoVerificador.cs" />
+    <Compile Include="Logica\Encriptado.cs" />
     <Compile Include="Logica\ExcepcionTraducible.cs" />
     <Compile Include="Logica\GestorIdioma.cs" />
     <Compile Include="Logica\GmailServicio.cs" />
+    <Compile Include="Logica\ILectorDatos.cs" />
     <Compile Include="Logica\IObservadorIdioma.cs" />
     <Compile Include="Logica\ISujetoIdioma.cs" />
-    <Compile Include="Logica\LectorArchivoTabular.cs" />
-    <Compile Include="Logica\SucesoServicio.cs" />
-    <Compile Include="Logica\Encriptado.cs" />
+    <Compile Include="Logica\LectorCsv.cs" />
+    <Compile Include="Logica\LectorExcel.cs" />
+    <Compile Include="Logica\LectorXml.cs" />
     <Compile Include="Logica\ResultadoLogin.cs" />
     <Compile Include="Logica\Sesion.cs" />
+    <Compile Include="Logica\SucesoServicio.cs" />
     <Compile Include="Logica\Traductor.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

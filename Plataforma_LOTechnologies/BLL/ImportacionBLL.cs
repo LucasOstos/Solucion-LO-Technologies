@@ -11,8 +11,32 @@ using SERVICIO.Logica;
 
 namespace BLL
 {
+    /// <summary>
+    /// Importación de ventas y stock desde archivos.
+    /// Patrón Strategy — rol: CONTEXTO. Elige el lector (ILectorDatos) según la extensión del archivo
+    /// y trabaja con las filas que devuelve, sin saber si venían de un CSV, un Excel o un XML.
+    /// </summary>
     public class ImportacionBLL
     {
+        #region Strategy — Contexto: estrategias de lectura disponibles
+        // Para aceptar un formato nuevo alcanza con agregar su lector a esta lista
+        private static readonly List<ILectorDatos> LECTORES = new List<ILectorDatos>
+        {
+            new LectorCsv(),
+            new LectorExcel(),
+            new LectorXml()
+        };
+        private static ILectorDatos ElegirLector(string pNombreArchivo)
+        {
+            string extension = Path.GetExtension(pNombreArchivo ?? "").ToLowerInvariant();
+            return LECTORES.FirstOrDefault(l => l.Extension == extension);
+        }
+        public static string ExtensionesAceptadas
+        {
+            get { return string.Join(",", LECTORES.Select(l => l.Extension)); }
+        }
+        #endregion
+
         public const int MAXIMO_FILAS = 5000;
         public const int MAXIMO_BYTES = 2 * 1024 * 1024;
 
@@ -54,7 +78,7 @@ namespace BLL
             var resultado = new ResultadoImportacion();
             bool esVenta = pTipo == ImportacionBE.TIPO_VENTA;
 
-            List<string[]> filas = LeerArchivo(pNombreArchivo, pArchivo, resultado);
+            List<string[]> filas = LeerArchivo(pNombreArchivo, pArchivo, pTipo, resultado);
             if (filas == null) return resultado;
 
             Dictionary<string, int> columnas = MapearColumnas(filas[0]);
@@ -142,14 +166,15 @@ namespace BLL
         }
 
         #region Lectura y validación
-        private static List<string[]> LeerArchivo(string pNombreArchivo, Stream pArchivo, ResultadoImportacion pResultado)
+        private static List<string[]> LeerArchivo(string pNombreArchivo, Stream pArchivo, string pTipo, ResultadoImportacion pResultado)
         {
             if (pArchivo == null || string.IsNullOrEmpty(pNombreArchivo))
             {
                 pResultado.Errores.Add(new ErrorImportacion(0, "importar.errSinArchivo"));
                 return null;
             }
-            if (!LectorArchivoTabular.EsFormatoSoportado(pNombreArchivo))
+            ILectorDatos lector = ElegirLector(pNombreArchivo);
+            if (lector == null)
             {
                 pResultado.Errores.Add(new ErrorImportacion(0, "importar.errFormato"));
                 return null;
@@ -162,11 +187,23 @@ namespace BLL
             List<string[]> filas;
             try
             {
-                filas = LectorArchivoTabular.Leer(pArchivo, pNombreArchivo);
+                byte[] contenido;
+                using (var memoria = new MemoryStream())
+                {
+                    pArchivo.CopyTo(memoria);
+                    contenido = memoria.ToArray();
+                }
+                // Strategy: cada lector sabe leer su formato; acá solo se usa el resultado
+                filas = lector.Leer(contenido, pTipo).Where(f => f.Any(c => !string.IsNullOrWhiteSpace(c))).ToList();
             }
             catch (ExcepcionTraducible error)
             {
                 pResultado.Errores.Add(new ErrorImportacion(0, error.Clave, error.Parametros));
+                return null;
+            }
+            catch (Exception)
+            {
+                pResultado.Errores.Add(new ErrorImportacion(0, "importar.errArchivoIlegible"));
                 return null;
             }
             if (filas.Count < 2)

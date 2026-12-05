@@ -22,6 +22,7 @@ public partial class PaginaProductos : PaginaSegura
     private SectorBLL sectorBLL = new SectorBLL();
     private CategoriaBLL categoriaBLL = new CategoriaBLL();
     private ProductoBLL productoBLL = new ProductoBLL();
+    private ExportacionBLL exportacionBLL = new ExportacionBLL();
     private int CodigoLocalActual
     {
         get { return string.IsNullOrEmpty(ddlLocal.SelectedValue) ? 0 : int.Parse(ddlLocal.SelectedValue); }
@@ -165,6 +166,13 @@ public partial class PaginaProductos : PaginaSegura
     }
     #endregion
 
+    protected void btnExportarXml_Click(object sender, EventArgs e)
+    {
+        if (CodigoLocalActual == 0) return;
+        // Catálogo de la empresa, con el sector y el stock de cada producto en el local elegido
+        byte[] xml = exportacionBLL.ExportarProductos(CodigoLocalActual);
+        DescargarXml(xml, $"Productos_{CodigoLocalActual}_{DateTime.Now:yyyyMMdd_HHmm}.xml");
+    }
     protected void btnNuevo_Click(object sender, EventArgs e)
     {
         if(CodigoLocalActual == 0)

@@ -2043,10 +2043,10 @@
     <value>ファイルをインポート</value>
   </data>
   <data name="importar.descripcion" xml:space="preserve">
-    <value>店舗のPOSシステムから書き出した売上または在庫を、CSVまたはExcel（.xlsx）ファイルでインポートします。</value>
+    <value>店舗のPOSシステムから書き出した売上または在庫を、CSV、Excel（.xlsx）またはXMLファイルでインポートします。</value>
   </data>
   <data name="importar.archivo" xml:space="preserve">
-    <value>ファイル（.csv または .xlsx、2 MB まで）*</value>
+    <value>ファイル（.csv、.xlsx または .xml、2 MB まで）*</value>
   </data>
   <data name="importar.formato" xml:space="preserve">
     <value>形式</value>
@@ -2100,7 +2100,7 @@
     <value>売上を削除しました。</value>
   </data>
   <data name="importar.errArchivoIlegible" xml:space="preserve">
-    <value>ファイルを読み込めませんでした。有効なCSVまたはExcel（.xlsx）か確認してください。</value>
+    <value>ファイルを読み込めませんでした。有効なCSV、Excel（.xlsx）またはXMLか確認してください。</value>
   </data>
   <data name="importar.errFaltaColumna" xml:space="preserve">
     <value>見出し行に「{0}」列がありません。</value>
@@ -2109,7 +2109,7 @@
     <value>インポートするファイルを選択してください。</value>
   </data>
   <data name="importar.errFormato" xml:space="preserve">
-    <value>サポートされていない形式です。.csv または .xlsx ファイルを使用してください（Excel 97-2003 の .xls は使用できません）。</value>
+    <value>サポートされていない形式です。.csv、.xlsx または .xml ファイルを使用してください（Excel 97-2003 の .xls は使用できません）。</value>
   </data>
   <data name="importar.errTamanio" xml:space="preserve">
     <value>ファイルが上限の {0} MB を超えています。</value>
@@ -3006,10 +3006,10 @@
     <value>ファイルから売上・在庫をインポートする</value>
   </data>
   <data name="ayuda.stock.importar.cuerpo" xml:space="preserve">
-    <value>大量のデータを素早く登録する方法です。店舗のPOSシステムから書き出した**CSV**または**Excel（.xlsx）**ファイル（最大2MB）を使います。</value>
+    <value>大量のデータを素早く登録する方法です。店舗のPOSシステムから書き出した**CSV**、**Excel（.xlsx）**または**XML**ファイル（最大2MB）を使います。XMLは読み込む前にスキーマ（XSD）で検証されます。</value>
   </data>
   <data name="ayuda.stock.importar.pasos" xml:space="preserve">
-    <value>店舗を選び、**ファイルをインポート**をクリックします。|ファイルが**売上**か**在庫**かを選びます。|形式がわからない場合は、ExcelまたはCSVのテンプレートをダウンロードして記入します。|ファイルを選び、**インポート**をクリックします。</value>
+    <value>店舗を選び、**ファイルをインポート**をクリックします。|ファイルが**売上**か**在庫**かを選びます。|形式がわからない場合は、Excel、CSVまたはXMLのテンプレートをダウンロードして記入します。|ファイルを選び、**インポート**をクリックします。</value>
   </data>
   <data name="ayuda.stock.importar.consejo" xml:space="preserve">
     <value>ファイルは全体がチェックされます。1行でもエラーがあると1行もインポートされず、修正できるよう行番号と理由が表示されます。</value>
@@ -3219,7 +3219,7 @@
     <value>安全のため、パスワードを**3回間違える**とユーザーはロックされます。一覧に**ロック中**と表示されます。</value>
   </data>
   <data name="ayuda.usuarios.desbloquear.pasos" xml:space="preserve">
-    <value>ユーザーの行で**ロック解除**をクリックし、確定します。|新しいパスワードを設定するリンクがメールで送られます。|リンクの有効期限は5分です。すぐに使うよう本人に伝えてください。</value>
+    <value>ユーザーの行で**ロック解除**をクリックし、確定します。|新しいパスワードを設定するリンクがメールで送られます。|リンクの有効期限は60分です。すぐに使うよう本人に伝えてください。</value>
   </data>
   <data name="ayuda.usuarios.errores.titulo" xml:space="preserve">
     <value>ユーザーを保存できないのはなぜですか？</value>
@@ -3445,5 +3445,71 @@
   </data>
   <data name="ayuda.recuperar.nueva.pasos" xml:space="preserve">
     <value>新しいパスワードを入力します。|確認のためもう一度入力します。|確定し、ログイン画面に戻ってそのパスワードでログインします。|リンクの期限切れや使用済みの場合は、**¿Olvidaste tu contraseña?**から新しいリンクを依頼します。</value>
+  </data>
+  <data name="importar.plantillaXml" xml:space="preserve">
+    <value>XMLテンプレートをダウンロード</value>
+  </data>
+  <data name="importar.esquemaXsd" xml:space="preserve">
+    <value>XSDスキーマをダウンロード</value>
+  </data>
+  <data name="importar.errXmlMalFormado" xml:space="preserve">
+    <value>XMLファイルの形式が正しくありません（{0}行目）。すべてのタグが閉じられ、引用符が欠けていないか確認してください。</value>
+  </data>
+  <data name="importar.errXmlRaiz" xml:space="preserve">
+    <value>XMLが選択したデータの種類と一致しません。&lt;{0}&gt;が必要ですが、ファイルは&lt;{1}&gt;で始まっています。</value>
+  </data>
+  <data name="importar.errXmlEsquema" xml:space="preserve">
+    <value>XMLがスキーマに従っていません（{0}行目）：{1}</value>
+  </data>
+  <data name="importar.errSinEsquema" xml:space="preserve">
+    <value>サイトのEsquemasフォルダーにスキーマ{0}が見つかりません。管理者に連絡してください。</value>
+  </data>
+  <data name="exportar.btnVentas" xml:space="preserve">
+    <value>売上をエクスポート（XML）</value>
+  </data>
+  <data name="exportar.btnStock" xml:space="preserve">
+    <value>在庫をエクスポート（XML）</value>
+  </data>
+  <data name="exportar.btnProductos" xml:space="preserve">
+    <value>XMLエクスポート</value>
+  </data>
+  <data name="exportar.ayudaVentas" xml:space="preserve">
+    <value>選択した期間の売上を、インポートと同じ形式のXMLでダウンロードします。</value>
+  </data>
+  <data name="exportar.ayudaStock" xml:space="preserve">
+    <value>店舗の現在の在庫を、インポートと同じ形式のXMLでダウンロードします。</value>
+  </data>
+  <data name="exportar.ayudaProductos" xml:space="preserve">
+    <value>会社の商品カタログを、この店舗での各商品の売り場と在庫を含めてXMLでダウンロードします。</value>
+  </data>
+  <data name="backup.errSinPermisos" xml:space="preserve">
+    <value>サーバーにこの操作の権限がありません。アプリケーションがSQL Serverに接続するアカウントにsysadminロールが必要です。詳細は監査ログに記録されました。</value>
+  </data>
+  <data name="backup.errCarpeta" xml:space="preserve">
+    <value>SQL Serverがバックアップフォルダー（{0}）を読み書きできません。SQL Serverのサービスアカウントに対するフォルダーの権限を確認してください。</value>
+  </data>
+  <data name="backup.errArchivoInvalido" xml:space="preserve">
+    <value>選択したファイルはLO Technologiesのデータベースの有効なバックアップではありません。データベースは変更されていません。</value>
+  </data>
+  <data name="ayuda.stock.exportar.titulo" xml:space="preserve">
+    <value>売上・在庫をXMLにエクスポートする</value>
+  </data>
+  <data name="ayuda.stock.exportar.cuerpo" xml:space="preserve">
+    <value>登録したデータは、インポートと同じ形式の**XML**でダウンロードできます。控えとして、別のシステムへの受け渡しや再インポートに使えます。</value>
+  </data>
+  <data name="ayuda.stock.exportar.pasos" xml:space="preserve">
+    <value>店舗と期間を選び、**適用**をクリックします。|**売上データ**で**売上をエクスポート（XML）**をクリックすると、期間内の売上が1件ずつダウンロードされます。|**在庫データ**で**在庫をエクスポート（XML）**をクリックすると、各商品の現在の在庫がダウンロードされます。</value>
+  </data>
+  <data name="ayuda.productos.exportar.titulo" xml:space="preserve">
+    <value>カタログをXMLにエクスポートする</value>
+  </data>
+  <data name="ayuda.productos.exportar.cuerpo" xml:space="preserve">
+    <value>会社のすべての商品を**XML**でダウンロードします。カテゴリ、価格、状態のほか、選択した店舗での売り場と在庫も含まれます。</value>
+  </data>
+  <data name="ayuda.productos.exportar.pasos" xml:space="preserve">
+    <value>右上で店舗を選びます。|**XMLエクスポート**をクリックします。|ファイルはProductosと日付の名前でダウンロードされます。</value>
+  </data>
+  <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
+    <value>権限エラーが出た場合はサーバーの設定が済んでいません。アプリケーションがSQL Serverに接続するアカウントに**sysadmin**ロールが必要です（インストール手順書のConfigurar_IIS_SQL.sqlスクリプト）。技術的な詳細は**監査ログ**に残ります。</value>
   </data>
 </root>

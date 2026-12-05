@@ -425,8 +425,11 @@ public partial class PaginaReportes : PaginaSegura
             PrepararIdiomaReporte();
             DatosReporte datos = ArmarDatos(indicadores, desde, hasta, fin, local);
             FuentesReporte fuentes = FuentesReporte.Preparar(idiomaReporte == null ? "es" : idiomaReporte.Codigo, Server.MapPath("~/"));
-            var constructor = new ConstructorReportePdf(T, new GraficosReporte(fuentes.FamiliaGrafico), fuentes, CulturaReporte());
-            byte[] pdf = constructor.Construir(datos);
+            // Builder: el director arma el reporte con el constructor concreto de PDF,
+            // que a su vez dibuja los gráficos con la estrategia GraficosMsChart (Strategy)
+            IGeneradorGraficos graficos = new GraficosMsChart(fuentes.FamiliaGrafico);
+            IConstructorReporte constructor = new ConstructorReportePdf(T, graficos, fuentes, CulturaReporte());
+            byte[] pdf = new DirectorReporte(constructor).Construir(datos);
 
             string nombreArchivo = $"reporte_{CodigoLocalActual}_{DateTime.Now:yyyyMMddHHmmss}.pdf";
             string carpetaDestino = Server.MapPath("~/Subidas/Reportes/");

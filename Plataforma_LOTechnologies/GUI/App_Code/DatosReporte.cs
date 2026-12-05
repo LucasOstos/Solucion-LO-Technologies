@@ -5,7 +5,8 @@ using System.Web;
 using BE;
 
 /// <summary>
-/// Descripción breve de DatosReporte
+/// Datos que necesita el reporte, ya calculados y traducidos. El director los usa para decidir
+/// qué secciones pedir y el constructor concreto para dibujarlas (patrón Builder).
 /// </summary>
 public class DatosReporte
 {
@@ -69,9 +70,4 @@ public class DatosComparacionReporte
     public List<string> CambiosPropuesto { get; set; }
     public string ConclusionTitulo { get; set; }
     public string ConclusionDetalle { get; set; }
-}
-public interface IGeneradorGraficos
-{
-    byte[] Barras(List<string> pEtiquetas, List<double> pValores, int pDestacado, bool pHorizontal, int pAncho, int pAlto);
-    byte[] Comparacion(List<string> pEtiquetas, List<double> pBase, List<double> pPropuesto, string pNombreBase, string pNombrePropuesto, int pAncho, int pAlto);
 }

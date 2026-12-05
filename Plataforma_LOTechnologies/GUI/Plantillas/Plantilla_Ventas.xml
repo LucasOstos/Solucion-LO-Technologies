@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plantilla de ventas. Estructura validada con /Esquemas/Ventas.xsd
+     codigo: PROD-001 · fecha: AAAA-MM-DD · cantidad: entero mayor que 0 · importe: opcional, con punto decimal -->
+<Ventas local="Sucursal Belgrano">
+  <Venta codigo="PROD-001" fecha="2026-10-01" cantidad="12" importe="8400"/>
+  <Venta codigo="PROD-002" fecha="2026-10-01" cantidad="5"/>
+</Ventas>

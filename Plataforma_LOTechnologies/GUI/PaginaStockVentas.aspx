@@ -94,7 +94,10 @@
                     </div>
 
                     <div class="tarjeta">
-                        <h2 runat="server" clave="stock.detalleVentas">Detalle de Ventas</h2>
+                        <div class="sv-tarjeta-encabezado">
+                            <h2 runat="server" clave="stock.detalleVentas">Detalle de Ventas</h2>
+                            <asp:Button ID="btnExportarVentas" runat="server" CssClass="boton-secundario" Text="Exportar ventas (XML)" Clave="exportar.btnVentas" ClaveTitle="exportar.ayudaVentas" OnClick="btnExportarVentas_Click" CausesValidation="false" />
+                        </div>
                         <table class="tabla">
                             <thead>
                                 <tr>
@@ -162,7 +165,10 @@
                 <%-- ===================== STOCK ===================== --%>
                 <div id="panelStock" class="panel-pestania" role="tabpanel" style="display: none;">
                     <div class="tarjeta">
-                        <h2 runat="server" clave="stock.inventario">Inventario por Producto</h2>
+                        <div class="sv-tarjeta-encabezado">
+                            <h2 runat="server" clave="stock.inventario">Inventario por Producto</h2>
+                            <asp:Button ID="btnExportarStock" runat="server" CssClass="boton-secundario" Text="Exportar stock (XML)" Clave="exportar.btnStock" ClaveTitle="exportar.ayudaStock" OnClick="btnExportarStock_Click" CausesValidation="false" />
+                        </div>
                         <p class="texto-secundario" runat="server" clave="stock.ayudaEstados">Crítico: sin stock. Bajo: en el mínimo o por debajo. Sobrestock: por encima del máximo.</p>
                         <table class="tabla">
                             <thead>
@@ -318,7 +324,7 @@
                     <h3 runat="server" clave="importar.titulo">Importar archivo</h3>
                     <span class="modal-cerrar" onclick="cerrarModal('pnlModalImportar')">&times;</span>
                 </div>
-                <p class="texto-secundario" runat="server" clave="importar.descripcion">Importá las ventas o el stock exportados del sistema de punto de venta del local, en un archivo CSV o Excel (.xlsx).</p>
+                <p class="texto-secundario" runat="server" clave="importar.descripcion">Importá las ventas o el stock exportados del sistema de punto de venta del local, en un archivo CSV, Excel (.xlsx) o XML.</p>
 
                 <asp:Panel ID="pnlErroresImportacion" runat="server" CssClass="mensaje mensaje-error" Visible="false">
                     <asp:Literal ID="litErroresImportacion" runat="server" />
@@ -333,8 +339,8 @@
                 </div>
 
                 <div class="grupo-campo">
-                    <asp:Label runat="server" Text="Archivo (.csv o .xlsx, hasta 2 MB) *" AssociatedControlID="fuArchivo" Clave="importar.archivo" />
-                    <asp:FileUpload ID="fuArchivo" runat="server" CssClass="modal-campo" accept=".csv,.xlsx" />
+                    <asp:Label runat="server" Text="Archivo (.csv, .xlsx o .xml, hasta 2 MB) *" AssociatedControlID="fuArchivo" Clave="importar.archivo" />
+                    <asp:FileUpload ID="fuArchivo" runat="server" CssClass="modal-campo" accept=".csv,.xlsx,.xml" />
                 </div>
 
                 <div class="sv-formato" id="ayudaImportVentas">
@@ -344,6 +350,8 @@
                     <span class="sv-plantillas">
                         <a href="/Plantillas/Plantilla_Ventas.xlsx" download="Plantilla_Ventas.xlsx" runat="server" clave="importar.plantillaExcel">Descargar plantilla Excel</a>
                         <a href="/Plantillas/Plantilla_Ventas.csv" download="Plantilla_Ventas.csv" runat="server" clave="importar.plantillaCsv">Descargar plantilla CSV</a>
+                        <a href="/Plantillas/Plantilla_Ventas.xml" download="Plantilla_Ventas.xml" runat="server" clave="importar.plantillaXml">Descargar plantilla XML</a>
+                        <a href="/Esquemas/Ventas.xsd" download="Ventas.xsd" runat="server" clave="importar.esquemaXsd">Descargar esquema XSD</a>
                     </span>
                 </div>
                 <div class="sv-formato" id="ayudaImportStock" style="display: none;">
@@ -353,6 +361,8 @@
                     <span class="sv-plantillas">
                         <a href="/Plantillas/Plantilla_Stock.xlsx" download="Plantilla_Stock.xlsx" runat="server" clave="importar.plantillaExcel">Descargar plantilla Excel</a>
                         <a href="/Plantillas/Plantilla_Stock.csv" download="Plantilla_Stock.csv" runat="server" clave="importar.plantillaCsv">Descargar plantilla CSV</a>
+                        <a href="/Plantillas/Plantilla_Stock.xml" download="Plantilla_Stock.xml" runat="server" clave="importar.plantillaXml">Descargar plantilla XML</a>
+                        <a href="/Esquemas/Stock.xsd" download="Stock.xsd" runat="server" clave="importar.esquemaXsd">Descargar esquema XSD</a>
                     </span>
                 </div>
                 <p class="texto-secundario" runat="server" clave="importar.todoONada">El archivo se valida completo: si alguna fila tiene un error no se importa ninguna y se indica la fila y el motivo.</p>

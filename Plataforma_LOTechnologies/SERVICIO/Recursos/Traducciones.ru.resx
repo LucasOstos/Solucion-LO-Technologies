@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -2043,10 +2043,10 @@
     <value>Импорт файла</value>
   </data>
   <data name="importar.descripcion" xml:space="preserve">
-    <value>Импортируйте продажи или остатки, выгруженные из кассовой системы магазина, в файле CSV или Excel (.xlsx).</value>
+    <value>Импортируйте продажи или остатки, выгруженные из кассовой системы магазина, в файле CSV, Excel (.xlsx) или XML.</value>
   </data>
   <data name="importar.archivo" xml:space="preserve">
-    <value>Файл (.csv или .xlsx, до 2 МБ) *</value>
+    <value>Файл (.csv, .xlsx или .xml, до 2 МБ) *</value>
   </data>
   <data name="importar.formato" xml:space="preserve">
     <value>Формат</value>
@@ -2100,7 +2100,7 @@
     <value>Продажа удалена.</value>
   </data>
   <data name="importar.errArchivoIlegible" xml:space="preserve">
-    <value>Не удалось прочитать файл. Убедитесь, что это корректный файл CSV или Excel (.xlsx).</value>
+    <value>Не удалось прочитать файл. Убедитесь, что это корректный файл CSV, Excel (.xlsx) или XML.</value>
   </data>
   <data name="importar.errFaltaColumna" xml:space="preserve">
     <value>В заголовке нет столбца «{0}».</value>
@@ -2109,7 +2109,7 @@
     <value>Выберите файл для импорта.</value>
   </data>
   <data name="importar.errFormato" xml:space="preserve">
-    <value>Неподдерживаемый формат. Используйте файл .csv или .xlsx (.xls из Excel 97-2003 не поддерживается).</value>
+    <value>Неподдерживаемый формат. Используйте файл .csv, .xlsx или .xml (.xls из Excel 97-2003 не поддерживается).</value>
   </data>
   <data name="importar.errTamanio" xml:space="preserve">
     <value>Файл превышает максимальный размер {0} МБ.</value>
@@ -2286,7 +2286,7 @@
     <value>Ещё у {0} товаров избыток остатка</value>
   </data>
   <data name="recomendacion.verStock" xml:space="preserve">
-    <value>Подробнее: «Остатки и продажи» &gt; «Данные об остатках».</value>
+    <value>Подробнее: «Остатки и продажи» &gt; «Данные о запасах».</value>
   </data>
   <data name="recomendacion.faltaSuperficie" xml:space="preserve">
     <value>Указать площадь {0} секторов</value>
@@ -3006,10 +3006,10 @@
     <value>Импорт продаж или запасов из файла</value>
   </data>
   <data name="ayuda.stock.importar.cuerpo" xml:space="preserve">
-    <value>Это быстрый способ внести много данных: файл, выгруженный из кассовой системы магазина, в формате **CSV** или **Excel (.xlsx)**, до 2 МБ.</value>
+    <value>Это быстрый способ внести много данных: файл, выгруженный из кассовой системы магазина, в формате **CSV**, **Excel (.xlsx)** или **XML**, до 2 МБ. XML перед чтением проверяется по своей схеме (XSD).</value>
   </data>
   <data name="ayuda.stock.importar.pasos" xml:space="preserve">
-    <value>Выберите магазин и нажмите **Импорт файла**.|Укажите, что содержит файл: **Продажа** или **Запас**.|Если формата нет, скачайте шаблон Excel или CSV и заполните его.|Выберите файл и нажмите **Импортировать**.</value>
+    <value>Выберите магазин и нажмите **Импорт файла**.|Укажите, что содержит файл: **Продажа** или **Запас**.|Если формата нет, скачайте шаблон Excel, CSV или XML и заполните его.|Выберите файл и нажмите **Импортировать**.</value>
   </data>
   <data name="ayuda.stock.importar.consejo" xml:space="preserve">
     <value>Файл проверяется целиком: если в одной строке ошибка, не импортируется ни одна строка, а система показывает номер строки и причину, чтобы вы её исправили.</value>
@@ -3219,7 +3219,7 @@
     <value>В целях безопасности пользователь блокируется после **3 неудачных** попыток ввода пароля. В списке появляется отметка **Заблокирован**.</value>
   </data>
   <data name="ayuda.usuarios.desbloquear.pasos" xml:space="preserve">
-    <value>В строке пользователя нажмите **Разблокировать** и подтвердите.|Система отправит ему письмо со ссылкой для задания нового пароля.|Ссылка действует 5 минут: предупредите пользователя, чтобы он воспользовался ею сразу.</value>
+    <value>В строке пользователя нажмите **Разблокировать** и подтвердите.|Система отправит ему письмо со ссылкой для задания нового пароля.|Ссылка действует 60 минут: предупредите пользователя, чтобы он воспользовался ею сразу.</value>
   </data>
   <data name="ayuda.usuarios.errores.titulo" xml:space="preserve">
     <value>Почему не удаётся сохранить пользователя?</value>
@@ -3445,5 +3445,71 @@
   </data>
   <data name="ayuda.recuperar.nueva.pasos" xml:space="preserve">
     <value>Введите новый пароль.|Повторите его для подтверждения.|Подтвердите и вернитесь на страницу входа, чтобы войти с ним.|Если ссылка устарела или уже использована, запросите новую через **¿Olvidaste tu contraseña?**.</value>
+  </data>
+  <data name="importar.plantillaXml" xml:space="preserve">
+    <value>Скачать шаблон XML</value>
+  </data>
+  <data name="importar.esquemaXsd" xml:space="preserve">
+    <value>Скачать схему XSD</value>
+  </data>
+  <data name="importar.errXmlMalFormado" xml:space="preserve">
+    <value>XML-файл составлен неправильно (строка {0}). Проверьте, что все теги закрыты и не пропущены кавычки.</value>
+  </data>
+  <data name="importar.errXmlRaiz" xml:space="preserve">
+    <value>XML не соответствует выбранному типу данных: ожидался &lt;{0}&gt;, а файл начинается с &lt;{1}&gt;.</value>
+  </data>
+  <data name="importar.errXmlEsquema" xml:space="preserve">
+    <value>XML не соответствует схеме (строка {0}): {1}</value>
+  </data>
+  <data name="importar.errSinEsquema" xml:space="preserve">
+    <value>Схема {0} не найдена в папке Esquemas сайта. Сообщите администратору.</value>
+  </data>
+  <data name="exportar.btnVentas" xml:space="preserve">
+    <value>Экспорт продаж (XML)</value>
+  </data>
+  <data name="exportar.btnStock" xml:space="preserve">
+    <value>Экспорт запасов (XML)</value>
+  </data>
+  <data name="exportar.btnProductos" xml:space="preserve">
+    <value>Экспорт XML</value>
+  </data>
+  <data name="exportar.ayudaVentas" xml:space="preserve">
+    <value>Скачивает продажи за выбранный период в XML, в том же формате, что и для импорта.</value>
+  </data>
+  <data name="exportar.ayudaStock" xml:space="preserve">
+    <value>Скачивает текущие запасы магазина в XML, в том же формате, что и для импорта.</value>
+  </data>
+  <data name="exportar.ayudaProductos" xml:space="preserve">
+    <value>Скачивает каталог компании в XML с секцией и остатком каждого товара в этом магазине.</value>
+  </data>
+  <data name="backup.errSinPermisos" xml:space="preserve">
+    <value>У сервера нет прав на эту операцию: учётной записи, под которой приложение подключается к SQL Server, нужна роль sysadmin. Подробности записаны в журнал.</value>
+  </data>
+  <data name="backup.errCarpeta" xml:space="preserve">
+    <value>SQL Server не может читать или записывать папку резервных копий ({0}). Проверьте права на папку для учётной записи службы SQL Server.</value>
+  </data>
+  <data name="backup.errArchivoInvalido" xml:space="preserve">
+    <value>Выбранный файл не является корректной резервной копией базы LO Technologies. База не изменена.</value>
+  </data>
+  <data name="ayuda.stock.exportar.titulo" xml:space="preserve">
+    <value>Экспорт продаж или остатков в XML</value>
+  </data>
+  <data name="ayuda.stock.exportar.cuerpo" xml:space="preserve">
+    <value>Внесённые данные можно скачать в **XML** в том же формате, что и для импорта: как копию, для передачи в другую систему или для повторного импорта.</value>
+  </data>
+  <data name="ayuda.stock.exportar.pasos" xml:space="preserve">
+    <value>Выберите магазин и период и нажмите **Применить**.|В разделе **Данные о продажах** нажмите **Экспорт продаж (XML)**: скачаются продажи за период, по одной на запись.|В разделе **Данные о запасах** нажмите **Экспорт запасов (XML)**: скачается текущий запас каждого товара.</value>
+  </data>
+  <data name="ayuda.productos.exportar.titulo" xml:space="preserve">
+    <value>Экспорт каталога в XML</value>
+  </data>
+  <data name="ayuda.productos.exportar.cuerpo" xml:space="preserve">
+    <value>Скачивает все товары компании в **XML** с категорией, ценой, статусом, а также секцией и остатком в выбранном магазине.</value>
+  </data>
+  <data name="ayuda.productos.exportar.pasos" xml:space="preserve">
+    <value>Выберите магазин справа вверху.|Нажмите **Экспорт XML**.|Файл скачается с именем Productos и датой.</value>
+  </data>
+  <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
+    <value>Если появилась ошибка прав, сервер не настроен: учётной записи, под которой приложение подключается к SQL Server, нужна роль **sysadmin** (скрипт Configurar_IIS_SQL.sql из руководства по установке). Технические подробности остаются в **журнале**.</value>
   </data>
 </root>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Esquema del catálogo de productos que exporta LO Technologies (solo exportación).
+     Ejemplo:
+     <Productos local="Sucursal Belgrano">
+       <Producto codigo="PROD-001" nombre="Banana (kg)" categoria="Frutas y verduras" sector="Frutería y verdulería" precio="1800" stock="120" activo="true"/>
+     </Productos> -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="Productos">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Producto" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="codigo" type="xs:string" use="required"/>
+            <xs:attribute name="nombre" type="xs:string" use="required"/>
+            <xs:attribute name="categoria" type="xs:string" use="required"/>
+            <!-- Sector del producto en el local exportado (no viene si el producto no está ubicado) -->
+            <xs:attribute name="sector" type="xs:string" use="optional"/>
+            <xs:attribute name="precio" type="xs:decimal" use="optional"/>
+            <!-- Stock disponible en el local exportado -->
+            <xs:attribute name="stock" type="xs:int" use="required"/>
+            <xs:attribute name="activo" type="xs:boolean" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="local" type="xs:string" use="optional"/>
+      <xs:attribute name="generado" type="xs:dateTime" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

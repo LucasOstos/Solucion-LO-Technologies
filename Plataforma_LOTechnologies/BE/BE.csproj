@@ -45,6 +45,7 @@
     <Compile Include="ComparacionBE.cs" />
     <Compile Include="EmpresaBE.cs" />
     <Compile Include="EscenarioBE.cs" />
+    <Compile Include="ExportacionBE.cs" />
     <Compile Include="Idioma.cs" />
     <Compile Include="ImportacionBE.cs" />
     <Compile Include="IndicadorBE.cs" />

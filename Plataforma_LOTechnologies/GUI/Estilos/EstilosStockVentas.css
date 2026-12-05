@@ -140,3 +140,12 @@
         text-align: left;
     }
 }
+
+/* Título de tarjeta con un botón a la derecha (Exportar XML) */
+.sv-tarjeta-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}

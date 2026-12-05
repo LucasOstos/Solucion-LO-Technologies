@@ -42,7 +42,8 @@ public static class CatalogoAyuda
                 new TemaAyuda("productos.categorias", "&#9776;", "#tbNombreCategoria|#btnNuevaCategoria|#tabCategorias", false, "productos.crear"),
                 new TemaAyuda("productos.crear", "+", "#tbCosto|#btnNuevo", true, "productos.categorias", "productos.ubicar"),
                 new TemaAyuda("productos.ubicar", "&#8982;", "#ddlSectorProducto|#ddlFiltroSector|#tabProductos", false, "productos.crear"),
-                new TemaAyuda("productos.estado", "&#9998;", "#panelProductos|#tabProductos", false, "productos.ubicar"))
+                new TemaAyuda("productos.estado", "&#9998;", "#panelProductos|#tabProductos", false, "productos.ubicar"),
+                new TemaAyuda("productos.exportar", "&#8681;", "#btnExportarXml", false, "productos.crear"))
         },
         {
             "stock", Pantalla("stock", "principal.stockVentas.titulo", "PaginaStockVentas.aspx", PermisoNombres.CargarStockVentas, new[] { "productos", "indicadores" },
@@ -50,7 +51,8 @@ public static class CatalogoAyuda
                 new TemaAyuda("stock.manual", "&#9998;", "#ddlTipoCarga|#btnCargaManual", false, "stock.importar"),
                 new TemaAyuda("stock.consultar", "&#9636;", "#ddlPeriodo|#tabVentas", false, "stock.deshacer"),
                 new TemaAyuda("stock.deshacer", "&#8630;", "#panelImportaciones|#tabImportaciones", false, "stock.importar"),
-                new TemaAyuda("stock.errores", "!", "#pnlErroresImportacion|#fuArchivo|#lblMensaje|#btnImportar", false, "stock.importar"))
+                new TemaAyuda("stock.errores", "!", "#pnlErroresImportacion|#fuArchivo|#lblMensaje|#btnImportar", false, "stock.importar"),
+                new TemaAyuda("stock.exportar", "&#8681;", "#btnExportarVentas|#btnExportarStock", false, "stock.importar", "stock.consultar"))
         },
         {
             "escenarios", Pantalla("escenarios", "principal.escenarios.titulo", "PaginaEscenarios.aspx", PermisoNombres.GestionarEscenarios, new[] { "comparacion", "indicadores" },
@@ -129,7 +131,7 @@ public static class CatalogoAyuda
         {
             "backup", Pantalla("backup", "principal.backup.titulo", "PaginaBackupRestore.aspx", PermisoNombres.RealizarBackupRestore, new[] { "auditoria" },
                 new TemaAyuda("backup.crear", "+", "#btnCrearBackup", false, "backup.restaurar"),
-                new TemaAyuda("backup.restaurar", "&#8630;", "#tbConfirmarRestauracion|.tabla .boton-icono|#btnCrearBackup", false, "backup.crear"))
+                new TemaAyuda("backup.restaurar", "&#8630;", "#tbConfirmarRestauracion|.tabla .boton-icono|#btnCrearBackup", true, "backup.crear"))
         },
         {
             "integridad", SinPrimerosPasos(Pantalla("integridad", "integridad.encabezado", "PaginaDigitosVerificadores.aspx", PermisoNombres.RecalcularDigitos, new[] { "backup", "auditoria" },

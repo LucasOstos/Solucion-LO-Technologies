@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plantilla de stock. Estructura validada con /Esquemas/Stock.xsd
+     codigo: PROD-001 · cantidad: entero mayor o igual a 0 · minimo y maximo: opcionales -->
+<Stock local="Sucursal Belgrano">
+  <Producto codigo="PROD-001" cantidad="120" minimo="20" maximo="300"/>
+  <Producto codigo="PROD-002" cantidad="8" minimo="10" maximo="80"/>
+</Stock>

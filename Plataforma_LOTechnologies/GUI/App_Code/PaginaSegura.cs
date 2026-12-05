@@ -7,10 +7,15 @@ using System.Web.UI.WebControls;
 using SERVICIO.Logica;
 
 /// <summary>
-/// Descripción breve de PaginaSegura
+/// Página base de las pantallas que requieren sesión iniciada.
+/// Patrón Template Method — rol: CLASE ABSTRACTA. OnInit es el método plantilla: fija los pasos del control de acceso
+/// (sesión iniciada → integridad de la base → permiso de la pantalla) y deja que cada página complete los pasos
+/// variables sobrescribiendo PermisoRequerido y PermitidaConIntegridadComprometida (las clases concretas son
+/// PaginaUsuarios, PaginaStockVentas, etc.).
 /// </summary>
 public class PaginaSegura : PaginaBase
 {
+    #region Template Method — Pasos variables (los define cada página)
     protected virtual bool PermitidaConIntegridadComprometida
     {
         get { return false; }
@@ -19,6 +24,9 @@ public class PaginaSegura : PaginaBase
     {
         get { return null; }
     }
+    #endregion
+
+    #region Template Method — Método plantilla (el orden de los pasos no cambia)
     protected override void OnInit(EventArgs e)
     {
         base.OnInit(e);
@@ -37,6 +45,7 @@ public class PaginaSegura : PaginaBase
             Response.Redirect("~/PaginaPrincipal.aspx", true);
         }
     }
+    #endregion
     protected override void OnPreRender(EventArgs e)
     {
         AplicarPermisosAControles(this);

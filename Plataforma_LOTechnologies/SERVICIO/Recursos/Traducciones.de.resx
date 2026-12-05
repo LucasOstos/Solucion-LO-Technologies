@@ -2043,10 +2043,10 @@
     <value>Datei importieren</value>
   </data>
   <data name="importar.descripcion" xml:space="preserve">
-    <value>Importieren Sie die aus dem Kassensystem der Filiale exportierten Verkäufe oder Bestände als CSV- oder Excel-Datei (.xlsx).</value>
+    <value>Importieren Sie die aus dem Kassensystem der Filiale exportierten Verkäufe oder Bestände als CSV-, Excel- (.xlsx) oder XML-Datei.</value>
   </data>
   <data name="importar.archivo" xml:space="preserve">
-    <value>Datei (.csv oder .xlsx, bis 2 MB) *</value>
+    <value>Datei (.csv, .xlsx oder .xml, bis 2 MB) *</value>
   </data>
   <data name="importar.formato" xml:space="preserve">
     <value>Format</value>
@@ -2100,7 +2100,7 @@
     <value>Verkauf gelöscht.</value>
   </data>
   <data name="importar.errArchivoIlegible" xml:space="preserve">
-    <value>Die Datei konnte nicht gelesen werden. Prüfen Sie, ob es eine gültige CSV- oder Excel-Datei (.xlsx) ist.</value>
+    <value>Die Datei konnte nicht gelesen werden. Prüfen Sie, ob es eine gültige CSV-, Excel- (.xlsx) oder XML-Datei ist.</value>
   </data>
   <data name="importar.errFaltaColumna" xml:space="preserve">
     <value>In der Kopfzeile fehlt die Spalte „{0}“.</value>
@@ -2109,7 +2109,7 @@
     <value>Wählen Sie eine Datei zum Importieren.</value>
   </data>
   <data name="importar.errFormato" xml:space="preserve">
-    <value>Nicht unterstütztes Format. Verwenden Sie eine .csv- oder .xlsx-Datei (.xls aus Excel 97-2003 wird nicht unterstützt).</value>
+    <value>Nicht unterstütztes Format. Verwenden Sie eine .csv-, .xlsx- oder .xml-Datei (.xls aus Excel 97-2003 wird nicht unterstützt).</value>
   </data>
   <data name="importar.errTamanio" xml:space="preserve">
     <value>Die Datei überschreitet das Maximum von {0} MB.</value>
@@ -3006,10 +3006,10 @@
     <value>Verkäufe oder Bestand aus einer Datei importieren</value>
   </data>
   <data name="ayuda.stock.importar.cuerpo" xml:space="preserve">
-    <value>So erfassen Sie schnell viele Daten: die vom Kassensystem der Filiale exportierte Datei als **CSV** oder **Excel (.xlsx)**, bis 2 MB.</value>
+    <value>So erfassen Sie schnell viele Daten: die vom Kassensystem der Filiale exportierte Datei als **CSV**, **Excel (.xlsx)** oder **XML**, bis 2 MB. XML-Dateien werden vor dem Lesen anhand ihres Schemas (XSD) geprüft.</value>
   </data>
   <data name="ayuda.stock.importar.pasos" xml:space="preserve">
-    <value>Wählen Sie die Filiale und klicken Sie auf **Datei importieren**.|Wählen Sie, ob die Datei **Verkauf** oder **Bestand** enthält.|Wenn Sie das Format nicht haben, laden Sie die Excel- oder CSV-Vorlage herunter und füllen Sie sie aus.|Wählen Sie die Datei und klicken Sie auf **Importieren**.</value>
+    <value>Wählen Sie die Filiale und klicken Sie auf **Datei importieren**.|Wählen Sie, ob die Datei **Verkauf** oder **Bestand** enthält.|Wenn Sie das Format nicht haben, laden Sie die Excel-, CSV- oder XML-Vorlage herunter und füllen Sie sie aus.|Wählen Sie die Datei und klicken Sie auf **Importieren**.</value>
   </data>
   <data name="ayuda.stock.importar.consejo" xml:space="preserve">
     <value>Die Datei wird vollständig geprüft: Hat eine Zeile einen Fehler, wird keine importiert, und das System nennt Zeile und Grund, damit Sie ihn korrigieren.</value>
@@ -3219,7 +3219,7 @@
     <value>Aus Sicherheitsgründen wird ein Benutzer nach **3 fehlgeschlagenen** Passwortversuchen gesperrt. In der Liste erscheint die Markierung **Gesperrt**.</value>
   </data>
   <data name="ayuda.usuarios.desbloquear.pasos" xml:space="preserve">
-    <value>Klicken Sie in der Zeile des Benutzers auf **Entsperren** und bestätigen Sie.|Das System sendet ihm eine E-Mail mit einem Link zum Festlegen eines neuen Passworts.|Der Link läuft nach 5 Minuten ab: Sagen Sie ihm Bescheid, damit er ihn sofort nutzt.</value>
+    <value>Klicken Sie in der Zeile des Benutzers auf **Entsperren** und bestätigen Sie.|Das System sendet ihm eine E-Mail mit einem Link zum Festlegen eines neuen Passworts.|Der Link läuft nach 60 Minuten ab: Sagen Sie ihm Bescheid, damit er ihn sofort nutzt.</value>
   </data>
   <data name="ayuda.usuarios.errores.titulo" xml:space="preserve">
     <value>Warum kann ich den Benutzer nicht speichern?</value>
@@ -3445,5 +3445,71 @@
   </data>
   <data name="ayuda.recuperar.nueva.pasos" xml:space="preserve">
     <value>Geben Sie das neue Passwort ein.|Wiederholen Sie es zur Bestätigung.|Bestätigen Sie und melden Sie sich damit auf der Anmeldeseite an.|Ist der Link abgelaufen oder schon benutzt, fordern Sie über **¿Olvidaste tu contraseña?** einen neuen an.</value>
+  </data>
+  <data name="importar.plantillaXml" xml:space="preserve">
+    <value>XML-Vorlage herunterladen</value>
+  </data>
+  <data name="importar.esquemaXsd" xml:space="preserve">
+    <value>XSD-Schema herunterladen</value>
+  </data>
+  <data name="importar.errXmlMalFormado" xml:space="preserve">
+    <value>Die XML-Datei ist nicht wohlgeformt (Zeile {0}). Prüfen Sie, ob jedes Tag geschlossen ist und keine Anführungszeichen fehlen.</value>
+  </data>
+  <data name="importar.errXmlRaiz" xml:space="preserve">
+    <value>Die XML-Datei passt nicht zum gewählten Datentyp: Erwartet wurde &lt;{0}&gt;, die Datei beginnt mit &lt;{1}&gt;.</value>
+  </data>
+  <data name="importar.errXmlEsquema" xml:space="preserve">
+    <value>Die XML-Datei entspricht nicht dem Schema (Zeile {0}): {1}</value>
+  </data>
+  <data name="importar.errSinEsquema" xml:space="preserve">
+    <value>Das Schema {0} wurde im Ordner Esquemas der Website nicht gefunden. Wenden Sie sich an den Administrator.</value>
+  </data>
+  <data name="exportar.btnVentas" xml:space="preserve">
+    <value>Verkäufe exportieren (XML)</value>
+  </data>
+  <data name="exportar.btnStock" xml:space="preserve">
+    <value>Bestand exportieren (XML)</value>
+  </data>
+  <data name="exportar.btnProductos" xml:space="preserve">
+    <value>XML exportieren</value>
+  </data>
+  <data name="exportar.ayudaVentas" xml:space="preserve">
+    <value>Lädt die Verkäufe des gewählten Zeitraums als XML herunter, im selben Format wie beim Import.</value>
+  </data>
+  <data name="exportar.ayudaStock" xml:space="preserve">
+    <value>Lädt den aktuellen Bestand der Filiale als XML herunter, im selben Format wie beim Import.</value>
+  </data>
+  <data name="exportar.ayudaProductos" xml:space="preserve">
+    <value>Lädt den Katalog des Unternehmens als XML herunter, mit Bereich und Bestand jedes Produkts in dieser Filiale.</value>
+  </data>
+  <data name="backup.errSinPermisos" xml:space="preserve">
+    <value>Der Server hat keine Berechtigung für diesen Vorgang: Das Konto, mit dem sich die Anwendung bei SQL Server anmeldet, benötigt die Rolle sysadmin. Die Details wurden im Protokoll erfasst.</value>
+  </data>
+  <data name="backup.errCarpeta" xml:space="preserve">
+    <value>SQL Server kann den Sicherungsordner ({0}) nicht lesen oder beschreiben. Prüfen Sie die Ordnerberechtigungen für das Dienstkonto von SQL Server.</value>
+  </data>
+  <data name="backup.errArchivoInvalido" xml:space="preserve">
+    <value>Die gewählte Datei ist keine gültige Sicherung der LO-Technologies-Datenbank. Die Datenbank wurde nicht geändert.</value>
+  </data>
+  <data name="ayuda.stock.exportar.titulo" xml:space="preserve">
+    <value>Verkäufe oder Bestand als XML exportieren</value>
+  </data>
+  <data name="ayuda.stock.exportar.cuerpo" xml:space="preserve">
+    <value>Die erfassten Daten lassen sich als **XML** herunterladen, im selben Format wie beim Import: als Kopie, zur Übergabe an ein anderes System oder zum erneuten Import.</value>
+  </data>
+  <data name="ayuda.stock.exportar.pasos" xml:space="preserve">
+    <value>Wählen Sie Filiale und Zeitraum und klicken Sie auf **Anwenden**.|Klicken Sie unter **Verkaufsdaten** auf **Verkäufe exportieren (XML)**: Die Verkäufe des Zeitraums werden heruntergeladen, einer pro Datensatz.|Klicken Sie unter **Bestandsdaten** auf **Bestand exportieren (XML)**: Der aktuelle Bestand jedes Produkts wird heruntergeladen.</value>
+  </data>
+  <data name="ayuda.productos.exportar.titulo" xml:space="preserve">
+    <value>Katalog als XML exportieren</value>
+  </data>
+  <data name="ayuda.productos.exportar.cuerpo" xml:space="preserve">
+    <value>Lädt alle Produkte des Unternehmens als **XML** herunter, mit Kategorie, Preis, Status sowie Bereich und Bestand in der gewählten Filiale.</value>
+  </data>
+  <data name="ayuda.productos.exportar.pasos" xml:space="preserve">
+    <value>Wählen Sie oben rechts die Filiale.|Klicken Sie auf **XML exportieren**.|Die Datei wird mit dem Namen Productos und dem Datum heruntergeladen.</value>
+  </data>
+  <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
+    <value>Erscheint ein Berechtigungsfehler, ist der Server nicht eingerichtet: Das Konto, mit dem sich die Anwendung bei SQL Server anmeldet, benötigt die Rolle **sysadmin** (Skript Configurar_IIS_SQL.sql im Installationshandbuch). Die technischen Details stehen im **Protokoll**.</value>
   </data>
 </root>

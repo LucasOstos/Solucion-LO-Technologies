@@ -47,6 +47,7 @@
     <Compile Include="ControlAcceso.cs" />
     <Compile Include="EmpresaBLL.cs" />
     <Compile Include="EscenarioBLL.cs" />
+    <Compile Include="ExportacionBLL.cs" />
     <Compile Include="IdiomaBLL.cs" />
     <Compile Include="ImportacionBLL.cs" />
     <Compile Include="IndicadorBLL.cs" />

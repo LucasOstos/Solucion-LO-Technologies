@@ -6,6 +6,12 @@ using System.Threading.Tasks;
 
 namespace BE
 {
+    /// <summary>
+    /// Patrón Composite — rol: COMPONENTE. Define lo común a un permiso simple y a un grupo de permisos
+    /// (familia o perfil), para tratarlos igual: preguntar TienePermiso a un perfil recorre todo su árbol.
+    /// Hoja: PermisoSimple. Compuesto: PermisoCompuesto (Familia y Perfil).
+    /// </summary>
+    #region Composite — Componente
     public abstract class Permiso
     {
         public int Codigo { get; set; }
@@ -28,6 +34,7 @@ namespace BE
             return Nombre;
         }
     }
+    #endregion
     public class RelacionPermiso
     {
         public int CodigoPadre { get; set; }

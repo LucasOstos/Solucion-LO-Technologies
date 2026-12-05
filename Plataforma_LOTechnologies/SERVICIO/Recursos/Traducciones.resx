@@ -2043,10 +2043,10 @@
     <value>Importar archivo</value>
   </data>
   <data name="importar.descripcion" xml:space="preserve">
-    <value>Importá las ventas o el stock exportados del sistema de punto de venta del local, en un archivo CSV o Excel (.xlsx).</value>
+    <value>Importá las ventas o el stock exportados del sistema de punto de venta del local, en un archivo CSV, Excel (.xlsx) o XML.</value>
   </data>
   <data name="importar.archivo" xml:space="preserve">
-    <value>Archivo (.csv o .xlsx, hasta 2 MB) *</value>
+    <value>Archivo (.csv, .xlsx o .xml, hasta 2 MB) *</value>
   </data>
   <data name="importar.formato" xml:space="preserve">
     <value>Formato</value>
@@ -2100,7 +2100,7 @@
     <value>Venta eliminada.</value>
   </data>
   <data name="importar.errArchivoIlegible" xml:space="preserve">
-    <value>No se pudo leer el archivo. Verificá que sea un CSV o un Excel (.xlsx) válido.</value>
+    <value>No se pudo leer el archivo. Verificá que sea un CSV, un Excel (.xlsx) o un XML válido.</value>
   </data>
   <data name="importar.errFaltaColumna" xml:space="preserve">
     <value>Falta la columna "{0}" en el encabezado.</value>
@@ -2109,7 +2109,7 @@
     <value>Elegí un archivo para importar.</value>
   </data>
   <data name="importar.errFormato" xml:space="preserve">
-    <value>Formato no soportado. Usá un archivo .csv o .xlsx (el .xls de Excel 97-2003 no se admite).</value>
+    <value>Formato no soportado. Usá un archivo .csv, .xlsx o .xml (el .xls de Excel 97-2003 no se admite).</value>
   </data>
   <data name="importar.errTamanio" xml:space="preserve">
     <value>El archivo supera el máximo de {0} MB.</value>
@@ -3006,10 +3006,10 @@
     <value>Importar ventas o stock desde un archivo</value>
   </data>
   <data name="ayuda.stock.importar.cuerpo" xml:space="preserve">
-    <value>Es la forma rápida de cargar muchos datos: el archivo que exporta el sistema de punto de venta del local, en **CSV** o **Excel (.xlsx)**, de hasta 2 MB.</value>
+    <value>Es la forma rápida de cargar muchos datos: el archivo que exporta el sistema de punto de venta del local, en **CSV**, **Excel (.xlsx)** o **XML**, de hasta 2 MB. El XML se valida contra su esquema (XSD) antes de leerlo.</value>
   </data>
   <data name="ayuda.stock.importar.pasos" xml:space="preserve">
-    <value>Elegí el local y hacé clic en **Importar archivo**.|Elegí si el archivo es de **Venta** o de **Stock**.|Si no tenés el formato, bajá la plantilla Excel o CSV y completala.|Elegí el archivo y hacé clic en **Importar**.</value>
+    <value>Elegí el local y hacé clic en **Importar archivo**.|Elegí si el archivo es de **Venta** o de **Stock**.|Si no tenés el formato, bajá la plantilla Excel, CSV o XML y completala.|Elegí el archivo y hacé clic en **Importar**.</value>
   </data>
   <data name="ayuda.stock.importar.consejo" xml:space="preserve">
     <value>El archivo se valida completo: si una fila tiene un error no se importa ninguna, y el sistema indica la fila y el motivo para que lo corrijas.</value>
@@ -3219,7 +3219,7 @@
     <value>Por seguridad, un usuario se bloquea después de **3 intentos fallidos** de contraseña. En la lista aparece la etiqueta **Bloqueado**.</value>
   </data>
   <data name="ayuda.usuarios.desbloquear.pasos" xml:space="preserve">
-    <value>En la fila del usuario, hacé clic en **Desbloquear** y confirmá.|El sistema le manda un correo con un link para definir una contraseña nueva.|El link vence a los 5 minutos: avisale para que lo use enseguida.</value>
+    <value>En la fila del usuario, hacé clic en **Desbloquear** y confirmá.|El sistema le manda un correo con un link para definir una contraseña nueva.|El link vence a los 60 minutos: avisale para que lo use pronto.</value>
   </data>
   <data name="ayuda.usuarios.errores.titulo" xml:space="preserve">
     <value>¿Por qué no me deja guardar el usuario?</value>
@@ -3445,5 +3445,71 @@
   </data>
   <data name="ayuda.recuperar.nueva.pasos" xml:space="preserve">
     <value>Escribí la contraseña nueva.|Repetila para confirmarla.|Confirmá y volvé al inicio de sesión para ingresar con ella.|Si el link venció o ya se usó, pedí uno nuevo desde **¿Olvidaste tu contraseña?**.</value>
+  </data>
+  <data name="importar.plantillaXml" xml:space="preserve">
+    <value>Descargar plantilla XML</value>
+  </data>
+  <data name="importar.esquemaXsd" xml:space="preserve">
+    <value>Descargar esquema XSD</value>
+  </data>
+  <data name="importar.errXmlMalFormado" xml:space="preserve">
+    <value>El archivo XML está mal formado (línea {0}). Revisá que cada etiqueta esté cerrada y que no falten comillas.</value>
+  </data>
+  <data name="importar.errXmlRaiz" xml:space="preserve">
+    <value>El XML no corresponde al tipo de dato elegido: se esperaba &lt;{0}&gt; y el archivo empieza con &lt;{1}&gt;.</value>
+  </data>
+  <data name="importar.errXmlEsquema" xml:space="preserve">
+    <value>El XML no respeta el esquema (línea {0}): {1}</value>
+  </data>
+  <data name="importar.errSinEsquema" xml:space="preserve">
+    <value>No se encontró el esquema {0} en la carpeta Esquemas del sitio. Avisá al administrador.</value>
+  </data>
+  <data name="exportar.btnVentas" xml:space="preserve">
+    <value>Exportar ventas (XML)</value>
+  </data>
+  <data name="exportar.btnStock" xml:space="preserve">
+    <value>Exportar stock (XML)</value>
+  </data>
+  <data name="exportar.btnProductos" xml:space="preserve">
+    <value>Exportar XML</value>
+  </data>
+  <data name="exportar.ayudaVentas" xml:space="preserve">
+    <value>Descarga en XML las ventas del período elegido, con el mismo formato que se importa.</value>
+  </data>
+  <data name="exportar.ayudaStock" xml:space="preserve">
+    <value>Descarga en XML el stock actual del local, con el mismo formato que se importa.</value>
+  </data>
+  <data name="exportar.ayudaProductos" xml:space="preserve">
+    <value>Descarga en XML el catálogo de la empresa, con el sector y el stock de cada producto en este local.</value>
+  </data>
+  <data name="backup.errSinPermisos" xml:space="preserve">
+    <value>El servidor no tiene permisos para esta operación: el usuario con el que la aplicación se conecta a SQL Server necesita el rol sysadmin. El detalle quedó registrado en la bitácora.</value>
+  </data>
+  <data name="backup.errCarpeta" xml:space="preserve">
+    <value>SQL Server no puede leer o escribir en la carpeta de backups ({0}). Revisá los permisos de la carpeta para la cuenta del servicio de SQL Server.</value>
+  </data>
+  <data name="backup.errArchivoInvalido" xml:space="preserve">
+    <value>El archivo elegido no es un backup válido de la base de LO Technologies. La base no se modificó.</value>
+  </data>
+  <data name="ayuda.stock.exportar.titulo" xml:space="preserve">
+    <value>Exportar ventas o stock a XML</value>
+  </data>
+  <data name="ayuda.stock.exportar.cuerpo" xml:space="preserve">
+    <value>Los datos cargados se pueden descargar en **XML**, con el mismo formato que se importa: sirven como copia, para pasarlos a otro sistema o para volver a importarlos.</value>
+  </data>
+  <data name="ayuda.stock.exportar.pasos" xml:space="preserve">
+    <value>Elegí el local y el período, y hacé clic en **Aplicar**.|En **Datos de ventas**, hacé clic en **Exportar ventas (XML)**: baja las ventas del período, una por registro.|En **Datos de stock**, hacé clic en **Exportar stock (XML)**: baja el stock actual de cada producto.</value>
+  </data>
+  <data name="ayuda.productos.exportar.titulo" xml:space="preserve">
+    <value>Exportar el catálogo a XML</value>
+  </data>
+  <data name="ayuda.productos.exportar.cuerpo" xml:space="preserve">
+    <value>Descarga todos los productos de la empresa en **XML**, con su categoría, precio, estado y el sector y el stock que tienen en el local elegido.</value>
+  </data>
+  <data name="ayuda.productos.exportar.pasos" xml:space="preserve">
+    <value>Elegí el local arriba a la derecha.|Hacé clic en **Exportar XML**.|El archivo se descarga con el nombre Productos y la fecha.</value>
+  </data>
+  <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
+    <value>Si aparece un error de permisos, el servidor no está configurado: el usuario con el que la aplicación se conecta a SQL Server necesita el rol **sysadmin** (script Configurar_IIS_SQL.sql del manual de instalación). El detalle técnico queda en la **bitácora**.</value>
   </data>
 </root>

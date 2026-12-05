@@ -7,11 +7,14 @@ using DAL;
 
 namespace SERVICIO.Logica
 {
+    // Patrón Singleton: una única instancia, que guarda en memoria las traducciones de cada idioma (caché compartida)
     public class Traductor
     {
+        #region Singleton
         private static readonly Traductor instancia = new Traductor();
         public static Traductor Instancia { get { return instancia; } }
         private Traductor() { }
+        #endregion
         private readonly TraduccionDAL traduccionDAL = new TraduccionDAL();
         private readonly Dictionary<int, Dictionary<string, string>> cache = new Dictionary<int, Dictionary<string, string>>();
         private readonly object bloqueo = new object();
