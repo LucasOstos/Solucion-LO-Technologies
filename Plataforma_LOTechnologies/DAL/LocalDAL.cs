@@ -24,14 +24,13 @@ namespace DAL
                              (SELECT COUNT(*) FROM Stock st WHERE st.CodigoLocal = l.CodigoLocal) AS ProductosConStock,
                              (SELECT COUNT(*) FROM Venta v WHERE v.CodigoLocal = l.CodigoLocal AND v.Periodo = @PeriodoActual) AS VentasDelMes
                              FROM Local l
-                             INNER JOIN Empresa e ON l.CodigoEmpresa = e.CodigoEmpresa WHERE (@Busqueda = '' OR l.Nombre LIKE @BusquedaLike OR l.Direccion LIKE @BusquedaLike)
-                             AND (@CodigoEmpresa IS NULL OR l.CodigoEmpresa = @CodigoEmpresa) AND (@Estado = '' OR l.Estado = @Estado) ORDER BY l.Nombre";
+                             INNER JOIN Empresa e ON l.CodigoEmpresa = e.CodigoEmpresa
+                             WHERE (@CodigoEmpresa IS NULL OR l.CodigoEmpresa = @CodigoEmpresa) AND (@Estado = '' OR l.Estado = @Estado)";
+            // Nombre y dirección están cifrados: la búsqueda y el orden se hacen en C# después de descifrar
+            string busqueda = (pBusqueda ?? "").Trim();
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
-                string busqueda = pBusqueda ?? "";
-                CM.Parameters.AddWithValue("@Busqueda", busqueda);
-                CM.Parameters.AddWithValue("@BusquedaLike", "%" + busqueda + "%");
                 CM.Parameters.AddWithValue("@CodigoEmpresa", (object)pCodigoEmpresa ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@Estado", pEstado ?? "");
                 CM.Parameters.AddWithValue("@PeriodoActual", DateTime.Now.ToString("yyyy-MM"));
@@ -44,9 +43,9 @@ namespace DAL
                         {
                             CodigoLocal = int.Parse(DR["CodigoLocal"].ToString()),
                             CodigoEmpresa = int.Parse(DR["CodigoEmpresa"].ToString()),
-                            NombreEmpresa = DR["NombreEmpresa"].ToString(),
-                            Nombre = DR["Nombre"].ToString(),
-                            Direccion = DR["Direccion"].ToString(),
+                            NombreEmpresa = CifradoCampos.DescifrarTexto(DR["NombreEmpresa"]),
+                            Nombre = CifradoCampos.DescifrarTexto(DR["Nombre"]),
+                            Direccion = CifradoCampos.DescifrarTexto(DR["Direccion"]),
                             TipoLocal = DR["TipoLocal"] == DBNull.Value ? "" : DR["TipoLocal"].ToString(),
                             SuperficieAprox = DR["SuperficieAprox"] == DBNull.Value ? (decimal?)null : decimal.Parse(DR["SuperficieAprox"].ToString()),
                             Estado = DR["Estado"].ToString() == "Activo" ? 1 : 0,
@@ -61,7 +60,10 @@ namespace DAL
                     }
                 }
             }
-            return locales;
+            return locales
+                .Where(l => busqueda == "" || CifradoCampos.Contiene(l.Nombre, busqueda) || CifradoCampos.Contiene(l.Direccion, busqueda))
+                .OrderBy(l => l.Nombre, CifradoCampos.COMPARADOR)
+                .ToList();
         }
         public LocalBE ObtenerLocalPorCodigo(int pCodigoLocal)
         {
@@ -76,26 +78,33 @@ namespace DAL
                 {
                     if (DR.Read())
                     {
-                        local = new LocalBE(int.Parse(DR["CodigoLocal"].ToString()), int.Parse(DR["CodigoEmpresa"].ToString()), DR["Nombre"].ToString(), DR["Direccion"].ToString(),
+                        local = new LocalBE(int.Parse(DR["CodigoLocal"].ToString()), int.Parse(DR["CodigoEmpresa"].ToString()), CifradoCampos.DescifrarTexto(DR["Nombre"]), CifradoCampos.DescifrarTexto(DR["Direccion"]),
                                             DR["TipoLocal"] == DBNull.Value ? "" : DR["TipoLocal"].ToString(), DR["SuperficieAprox"] == DBNull.Value ? (decimal?)null : decimal.Parse(DR["SuperficieAprox"].ToString()),
-                                            DR["Telefono"] == DBNull.Value ? "" : DR["Telefono"].ToString(), DR["Observaciones"] == DBNull.Value ? "" : DR["Observaciones"].ToString(), DR["Estado"].ToString());
+                                            CifradoCampos.DescifrarTexto(DR["Telefono"]), CifradoCampos.DescifrarTexto(DR["Observaciones"]), DR["Estado"].ToString());
                     }
                 }
             }
             return local;
         }
+        // El nombre está cifrado: se comparan en C# los nombres descifrados (sin distinguir mayúsculas ni espacios)
         public bool ExisteNombre(int pCodigoEmpresa, string pNombre, int pExcluirCodigoLocal)
         {
-            string query = "SELECT COUNT(1) FROM Local WHERE CodigoEmpresa = @CodigoEmpresa AND UPPER(LTRIM(RTRIM(Nombre))) = UPPER(@Nombre) AND CodigoLocal <> @Excluir";
+            string query = "SELECT Nombre FROM Local WHERE CodigoEmpresa = @CodigoEmpresa AND CodigoLocal <> @Excluir";
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
                 CM.Parameters.AddWithValue("@CodigoEmpresa", pCodigoEmpresa);
-                CM.Parameters.AddWithValue("@Nombre", (pNombre ?? "").Trim());
                 CM.Parameters.AddWithValue("@Excluir", pExcluirCodigoLocal);
                 CO.Open();
-                return (int)CM.ExecuteScalar() > 0;
+                using (SqlDataReader DR = CM.ExecuteReader())
+                {
+                    while (DR.Read())
+                    {
+                        if (CifradoCampos.MismoTexto(CifradoCampos.DescifrarTexto(DR["Nombre"]), pNombre)) return true;
+                    }
+                }
             }
+            return false;
         }
         public int AgregarLocal(LocalBE pLocal)
         {
@@ -107,12 +116,12 @@ namespace DAL
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
                 CM.Parameters.AddWithValue("@CodigoEmpresa", pLocal.CodigoEmpresa);
-                CM.Parameters.AddWithValue("@Nombre", pLocal.Nombre);
-                CM.Parameters.AddWithValue("@Direccion", pLocal.Direccion);
+                CM.Parameters.AddWithValue("@Nombre", CifradoCampos.Cifrar(pLocal.Nombre));
+                CM.Parameters.AddWithValue("@Direccion", CifradoCampos.Cifrar(pLocal.Direccion));
                 CM.Parameters.AddWithValue("@TipoLocal", (object)pLocal.TipoLocal ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@SuperficieAprox", (object)pLocal.SuperficieAprox ?? DBNull.Value);
-                CM.Parameters.AddWithValue("@Telefono", (object)pLocal.Telefono ?? DBNull.Value);
-                CM.Parameters.AddWithValue("@Observaciones", (object)pLocal.Observaciones ?? DBNull.Value);
+                CM.Parameters.AddWithValue("@Telefono", (object)CifradoCampos.Cifrar(pLocal.Telefono) ?? DBNull.Value);
+                CM.Parameters.AddWithValue("@Observaciones", (object)CifradoCampos.Cifrar(pLocal.Observaciones) ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@Estado", pLocal.Estado);
                 CO.Open();
                 return (int)CM.ExecuteScalar();
@@ -127,12 +136,12 @@ namespace DAL
             {
                 CM.Parameters.AddWithValue("@CodigoLocal", pLocal.CodigoLocal);
                 CM.Parameters.AddWithValue("@CodigoEmpresa", pLocal.CodigoEmpresa);
-                CM.Parameters.AddWithValue("@Nombre", pLocal.Nombre);
-                CM.Parameters.AddWithValue("@Direccion", pLocal.Direccion);
+                CM.Parameters.AddWithValue("@Nombre", CifradoCampos.Cifrar(pLocal.Nombre));
+                CM.Parameters.AddWithValue("@Direccion", CifradoCampos.Cifrar(pLocal.Direccion));
                 CM.Parameters.AddWithValue("@TipoLocal", (object)pLocal.TipoLocal ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@SuperficieAprox", (object)pLocal.SuperficieAprox ?? DBNull.Value);
-                CM.Parameters.AddWithValue("@Telefono", (object)pLocal.Telefono ?? DBNull.Value);
-                CM.Parameters.AddWithValue("@Observaciones", (object)pLocal.Observaciones ?? DBNull.Value);
+                CM.Parameters.AddWithValue("@Telefono", (object)CifradoCampos.Cifrar(pLocal.Telefono) ?? DBNull.Value);
+                CM.Parameters.AddWithValue("@Observaciones", (object)CifradoCampos.Cifrar(pLocal.Observaciones) ?? DBNull.Value);
                 CO.Open();
                 CM.ExecuteNonQuery();
             }

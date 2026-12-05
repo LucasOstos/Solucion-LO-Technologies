@@ -61,7 +61,7 @@ namespace DAL
                         stock.Add(new StockExportado
                         {
                             CodigoInterno = $"PROD-{int.Parse(DR["NumeroSerie"].ToString()):D3}",
-                            NombreProducto = DR["Nombre"].ToString(),
+                            NombreProducto = CifradoCampos.DescifrarTexto(DR["Nombre"]),
                             Cantidad = int.Parse(DR["CantidadDisponible"].ToString()),
                             Minimo = DR["Minimo"] == DBNull.Value ? (int?)null : int.Parse(DR["Minimo"].ToString()),
                             Maximo = DR["Maximo"] == DBNull.Value ? (int?)null : int.Parse(DR["Maximo"].ToString())

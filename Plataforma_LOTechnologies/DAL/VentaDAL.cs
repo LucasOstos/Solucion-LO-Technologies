@@ -44,8 +44,9 @@ namespace DAL
                     while (DR.Read())
                     {
                         string grupo;
-                        if (pAgrupacion == AGRUPAR_PRODUCTO) grupo = $"PROD-{int.Parse(DR["NumeroSerie"].ToString()):D3} - {DR["Nombre"]}";
-                        else grupo = DR["Nombre"] == DBNull.Value ? null : DR["Nombre"].ToString(); // sector null = producto sin ubicar
+                        // El nombre está cifrado con AES determinístico: el GROUP BY agrupa igual que con el texto normal
+                        if (pAgrupacion == AGRUPAR_PRODUCTO) grupo = $"PROD-{int.Parse(DR["NumeroSerie"].ToString()):D3} - {CifradoCampos.DescifrarTexto(DR["Nombre"])}";
+                        else grupo = CifradoCampos.Descifrar(DR["Nombre"]); // sector null = producto sin ubicar
                         ventas.Add(new VentaListado
                         {
                             Periodo = DR["Periodo"].ToString(),
@@ -169,7 +170,7 @@ namespace DAL
                         {
                             CodigoVenta = int.Parse(DR["CodigoVenta"].ToString()),
                             Fecha = Convert.ToDateTime(DR["Fecha"]),
-                            Producto = $"PROD-{int.Parse(DR["NumeroSerie"].ToString()):D3} - {DR["Nombre"]}",
+                            Producto = $"PROD-{int.Parse(DR["NumeroSerie"].ToString()):D3} - {CifradoCampos.DescifrarTexto(DR["Nombre"])}",
                             Cantidad = int.Parse(DR["Cantidad"].ToString()),
                             ImporteTotal = decimal.Parse(DR["ImporteTotal"].ToString()),
                             CodigoImportacion = DR["CodigoImportacion"] == DBNull.Value ? (int?)null : int.Parse(DR["CodigoImportacion"].ToString())

@@ -30,8 +30,8 @@ namespace DAL
                         {
                             CodigoEscenario = int.Parse(DR["CodigoEscenario"].ToString()),
                             CodigoLocal = int.Parse(DR["CodigoLocal"].ToString()),
-                            Nombre = DR["Nombre"].ToString(),
-                            Descripcion = DR["Descripcion"] == DBNull.Value ? "" : DR["Descripcion"].ToString(),
+                            Nombre = CifradoCampos.DescifrarTexto(DR["Nombre"]),
+                            Descripcion = CifradoCampos.DescifrarTexto(DR["Descripcion"]),
                             Estado = DR["Estado"].ToString(),
                             CantidadCambios = int.Parse(DR["CantidadCambios"].ToString()),
                             // Las estimaciones las calcula la GUI con IndicadorBLL.ProyectarIndicadores
@@ -39,7 +39,7 @@ namespace DAL
                             CirculacionEstimada = 0,
                             SatisfaccionEstimada = 0,
                             CodigoLayout = DR["CodigoLayout"] == DBNull.Value ? (int?)null : int.Parse(DR["CodigoLayout"].ToString()),
-                            NombreLayout = DR["NombreLayout"] == DBNull.Value ? null : DR["NombreLayout"].ToString()
+                            NombreLayout = CifradoCampos.Descifrar(DR["NombreLayout"])
                         });
                     }
                 }
@@ -59,8 +59,8 @@ namespace DAL
                 {
                     if (DR.Read())
                     {
-                        escenario = new EscenarioBE(int.Parse(DR["CodigoEscenario"].ToString()), int.Parse(DR["CodigoLocal"].ToString()), DR["Nombre"].ToString(),
-                                                    DR["Descripcion"] == DBNull.Value ? "" : DR["Descripcion"].ToString(), DR["Objetivo"] == DBNull.Value ? "" : DR["Objetivo"].ToString(),
+                        escenario = new EscenarioBE(int.Parse(DR["CodigoEscenario"].ToString()), int.Parse(DR["CodigoLocal"].ToString()), CifradoCampos.DescifrarTexto(DR["Nombre"]),
+                                                    CifradoCampos.DescifrarTexto(DR["Descripcion"]), CifradoCampos.DescifrarTexto(DR["Objetivo"]),
                                                     Convert.ToDateTime(DR["FechaCreacion"]), DR["Estado"].ToString());
                         escenario.CodigoLayout = DR["CodigoLayout"] == DBNull.Value ? (int?)null : int.Parse(DR["CodigoLayout"].ToString());
                     }
@@ -113,9 +113,9 @@ namespace DAL
                         using (SqlCommand CM = new SqlCommand(queryEscenario, CO, TR))
                         {
                             CM.Parameters.AddWithValue("@CodigoLocal", pEscenario.CodigoLocal);
-                            CM.Parameters.AddWithValue("@Nombre", pEscenario.Nombre);
-                            CM.Parameters.AddWithValue("@Descripcion", (object)pEscenario.Descripcion ?? DBNull.Value);
-                            CM.Parameters.AddWithValue("@Objetivo", (object)pEscenario.Objetivo ?? DBNull.Value);
+                            CM.Parameters.AddWithValue("@Nombre", CifradoCampos.Cifrar(pEscenario.Nombre));
+                            CM.Parameters.AddWithValue("@Descripcion", (object)CifradoCampos.Cifrar(pEscenario.Descripcion) ?? DBNull.Value);
+                            CM.Parameters.AddWithValue("@Objetivo", (object)CifradoCampos.Cifrar(pEscenario.Objetivo) ?? DBNull.Value);
                             CM.Parameters.AddWithValue("@FechaCreacion", pEscenario.FechaCreacion);
                             CM.Parameters.AddWithValue("@Estado", pEscenario.Estado);
                             CM.Parameters.AddWithValue("@CodigoLayout", (object)pEscenario.CodigoLayout ?? DBNull.Value);
@@ -145,17 +145,24 @@ namespace DAL
                 }
             }
         }
+        // El nombre está cifrado: se comparan en C# los nombres descifrados (sin distinguir mayúsculas ni espacios)
         public bool ExisteNombre(int pCodigoLocal, string pNombre)
         {
-            string query = "SELECT COUNT(1) FROM Escenario WHERE CodigoLocal = @CodigoLocal AND UPPER(LTRIM(RTRIM(Nombre))) = UPPER(@Nombre)";
+            string query = "SELECT Nombre FROM Escenario WHERE CodigoLocal = @CodigoLocal";
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
                 CM.Parameters.AddWithValue("@CodigoLocal", pCodigoLocal);
-                CM.Parameters.AddWithValue("@Nombre", (pNombre ?? "").Trim());
                 CO.Open();
-                return (int)CM.ExecuteScalar() > 0;
+                using (SqlDataReader DR = CM.ExecuteReader())
+                {
+                    while (DR.Read())
+                    {
+                        if (CifradoCampos.MismoTexto(CifradoCampos.DescifrarTexto(DR["Nombre"]), pNombre)) return true;
+                    }
+                }
             }
+            return false;
         }
         public void CambiarEstado(int pCodigoEscenario, string pEstado)
         {
@@ -176,9 +183,9 @@ namespace DAL
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
                 CM.Parameters.AddWithValue("@CodigoLocal", pEscenario.CodigoLocal);
-                CM.Parameters.AddWithValue("@Nombre", pEscenario.Nombre);
-                CM.Parameters.AddWithValue("@Descripcion", (object)pEscenario.Descripcion ?? DBNull.Value);
-                CM.Parameters.AddWithValue("@Objetivo", (object)pEscenario.Objetivo ?? DBNull.Value);
+                CM.Parameters.AddWithValue("@Nombre", CifradoCampos.Cifrar(pEscenario.Nombre));
+                CM.Parameters.AddWithValue("@Descripcion", (object)CifradoCampos.Cifrar(pEscenario.Descripcion) ?? DBNull.Value);
+                CM.Parameters.AddWithValue("@Objetivo", (object)CifradoCampos.Cifrar(pEscenario.Objetivo) ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@FechaCreacion", pEscenario.FechaCreacion);
                 CM.Parameters.AddWithValue("@Estado", pEscenario.Estado);
                 CM.Parameters.AddWithValue("@CodigoLayout", (object)pEscenario.CodigoLayout ?? DBNull.Value);

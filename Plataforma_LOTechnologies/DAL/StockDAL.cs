@@ -16,7 +16,8 @@ namespace DAL
             List<StockListado> stocks = new List<StockListado>();
             string query = @"SELECT st.CodigoStock, st.CodigoProducto, p.Nombre AS Producto, c.Nombre AS Categoria, st.CantidadDisponible, st.Minimo, st.Maximo FROM Stock st
                              INNER JOIN Producto p ON st.CodigoProducto = p.CodigoProducto INNER JOIN Categoria c ON p.CodigoCategoria = c.CodigoCategoria
-                             WHERE st.CodigoLocal = @CodigoLocal ORDER BY p.Nombre";
+                             WHERE st.CodigoLocal = @CodigoLocal";
+            // Producto y categoría están cifrados: el orden alfabético se hace en C# después de descifrar
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
@@ -33,8 +34,8 @@ namespace DAL
                         {
                             CodigoStock = int.Parse(DR["CodigoStock"].ToString()),
                             CodigoProducto = int.Parse(DR["CodigoProducto"].ToString()),
-                            Producto = DR["Producto"].ToString(),
-                            Categoria = DR["Categoria"].ToString(),
+                            Producto = CifradoCampos.DescifrarTexto(DR["Producto"]),
+                            Categoria = CifradoCampos.DescifrarTexto(DR["Categoria"]),
                             CantidadDisponible = cantidad,
                             Minimo = minimo,
                             Maximo = maximo,
@@ -45,7 +46,7 @@ namespace DAL
                     }
                 }
             }
-            return stocks;
+            return stocks.OrderBy(s => s.Producto, CifradoCampos.COMPARADOR).ToList();
         }
         // Crítico: sin stock. Bajo: en el mínimo o debajo. Sobrestock: por encima del máximo.
         private string CalcularEstadoStock(int cantidad, int? minimo, int? maximo)

@@ -83,15 +83,41 @@ namespace SERVICIO.Logica
                 throw TraducirErrorSql(error, "restore");
             }
             SucesoServicio.Instancia.RegistrarSuceso(NombreUsuario(), "Realizar backup/restore", "Seguridad", 1);
+            CifrarDespuesDeRestore();
         }
         public void RealizarRestoreDigito(string pRutaArchivo)
         {
             backupRestoreDAL.RealizarRestore(pRutaArchivo);
+            CifrarDespuesDeRestore();
 
             if (Sesion.Instancia.IsLogueado())
             {
                 SucesoServicio.Instancia.RegistrarSuceso($"{Sesion.Instancia.Usuario.Nombre} {Sesion.Instancia.Usuario.Apellido}", "Restore (integridad)", "Seguridad", 1);
             }
+        }
+        // Un backup anterior al cifrado trae los datos sensibles en texto normal (y columnas más chicas):
+        // se vuelven a cifrar. Si falla, el restore igual quedó hecho; el error queda en la bitácora.
+        private void CifrarDespuesDeRestore()
+        {
+            try
+            {
+                new MigracionCifrado().CifrarDatosPendientes();
+            }
+            catch (Exception error)
+            {
+                try
+                {
+                    SucesoServicio.Instancia.RegistrarSuceso(NombreUsuario(), Recortar($"Error al cifrar datos después del restore — {error.Message}"), "Seguridad", 3);
+                }
+                catch (Exception)
+                {
+                    // Sin bitácora disponible no hay dónde registrarlo
+                }
+            }
+        }
+        private static string Recortar(string pTexto)
+        {
+            return pTexto.Length <= 230 ? pTexto : pTexto.Substring(0, 230);
         }
         public bool ValidarArchivoBackup(string pRutaArchivo)
         {

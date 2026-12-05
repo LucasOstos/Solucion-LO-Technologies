@@ -18,9 +18,9 @@ namespace DAL
         {
             return new Usuario(
                 Convert.ToInt32(DR["UsuarioDNI"]),
-                DR["UsuarioNombre"].ToString(),
-                DR["UsuarioApellido"].ToString(),
-                DR["UsuarioEmail"].ToString(),
+                CifradoCampos.DescifrarTexto(DR["UsuarioNombre"]),
+                CifradoCampos.DescifrarTexto(DR["UsuarioApellido"]),
+                CifradoCampos.DescifrarTexto(DR["UsuarioEmail"]),
                 DR["UsuarioContrasenia"].ToString(),
                 new Perfil(Convert.ToInt32(DR["UsuarioCodigoPerfil"]), DR["Nombre_Perfil"].ToString()),
                 Convert.ToBoolean(DR["UsuarioEstadoActivo"]),
@@ -71,11 +71,12 @@ namespace DAL
         public Usuario ObtenerUsuario(string pEmail)
         {
             Usuario usuario = null;
+            // El email está cifrado con AES determinístico: se cifra el valor buscado y se compara por igualdad
             string query = SELECT_USUARIO + " WHERE u.UsuarioEmail = @UsuarioEmail";
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
-                CM.Parameters.AddWithValue("@UsuarioEmail", pEmail);
+                CM.Parameters.AddWithValue("@UsuarioEmail", CifradoCampos.Cifrar(CifradoCampos.NormalizarEmail(pEmail)) ?? "");
                 CO.Open();
                 using (SqlDataReader DR = CM.ExecuteReader())
                 {
@@ -171,15 +172,12 @@ namespace DAL
             string query = @"SELECT u.UsuarioDNI, u.UsuarioNombre, u.UsuarioApellido, u.UsuarioEmail, u.UsuarioCodigoPerfil, p.Nombre_Perfil,
                             u.UsuarioEstadoActivo, u.UsuarioEstadoBloqueado, u.UsuarioUltimoAcceso, u.UsuarioCodigoEmpresa, e.RazonSocial AS NombreEmpresa FROM Usuario u
                             INNER JOIN Perfil p ON u.UsuarioCodigoPerfil = p.Cod_Perfil LEFT JOIN Empresa e ON u.UsuarioCodigoEmpresa = e.CodigoEmpresa
-                            WHERE (@Busqueda = '' OR u.UsuarioNombre LIKE @BusquedaLike OR u.UsuarioApellido LIKE @BusquedaLike OR u.UsuarioEmail LIKE @BusquedaLike
-                            OR (u.UsuarioNombre + ' ' + u.UsuarioApellido) LIKE @BusquedaLike OR (u.UsuarioApellido + ' ' + u.UsuarioNombre) LIKE @BusquedaLike)
-                            AND (@CodigoPerfil IS NULL OR u.UsuarioCodigoPerfil = @CodigoPerfil) AND (@CodigoEmpresa IS NULL OR u.UsuarioCodigoEmpresa = @CodigoEmpresa) ORDER BY u.UsuarioApellido, u.UsuarioNombre";
+                            WHERE (@CodigoPerfil IS NULL OR u.UsuarioCodigoPerfil = @CodigoPerfil) AND (@CodigoEmpresa IS NULL OR u.UsuarioCodigoEmpresa = @CodigoEmpresa)";
+            // Nombre, apellido y email están cifrados: la búsqueda y el orden se hacen en C# después de descifrar
+            string busqueda = (pBusqueda ?? "").Trim();
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
-                string busqueda = pBusqueda ?? "";
-                CM.Parameters.AddWithValue("@Busqueda", busqueda);
-                CM.Parameters.AddWithValue("@BusquedaLike", "%" + busqueda + "%");
                 CM.Parameters.AddWithValue("@CodigoPerfil", (object)pCodigoPerfil ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@CodigoEmpresa", (object)pCodigoEmpresa ?? DBNull.Value);
                 CO.Open();
@@ -190,21 +188,25 @@ namespace DAL
                         usuarios.Add(new UsuarioListado
                         {
                             DNI = Convert.ToInt32(DR["UsuarioDNI"]),
-                            Nombre = DR["UsuarioNombre"].ToString(),
-                            Apellido = DR["UsuarioApellido"].ToString(),
-                            Email = DR["UsuarioEmail"].ToString(),
+                            Nombre = CifradoCampos.DescifrarTexto(DR["UsuarioNombre"]),
+                            Apellido = CifradoCampos.DescifrarTexto(DR["UsuarioApellido"]),
+                            Email = CifradoCampos.DescifrarTexto(DR["UsuarioEmail"]),
                             CodigoPerfil = Convert.ToInt32(DR["UsuarioCodigoPerfil"]),
                             NombrePerfil = DR["Nombre_Perfil"].ToString(),
                             estadoActivo = Convert.ToBoolean(DR["UsuarioEstadoActivo"]),
                             estadoBloqueado = Convert.ToBoolean(DR["UsuarioEstadoBloqueado"]),
                             ultimoAcceso = Convert.ToDateTime(DR["UsuarioUltimoAcceso"]),
                             CodigoEmpresa = DR["UsuarioCodigoEmpresa"] == DBNull.Value ? (int?)null : Convert.ToInt32(DR["UsuarioCodigoEmpresa"]),
-                            NombreEmpresa = DR["NombreEmpresa"] == DBNull.Value ? "-" : DR["NombreEmpresa"].ToString()
+                            NombreEmpresa = DR["NombreEmpresa"] == DBNull.Value ? "-" : CifradoCampos.DescifrarTexto(DR["NombreEmpresa"])
                         });
                     }
                 }
             }
-            return usuarios;
+            return usuarios
+                .Where(u => busqueda == "" || CifradoCampos.Contiene(u.Nombre, busqueda) || CifradoCampos.Contiene(u.Apellido, busqueda) || CifradoCampos.Contiene(u.Email, busqueda)
+                            || CifradoCampos.Contiene(u.Nombre + " " + u.Apellido, busqueda) || CifradoCampos.Contiene(u.Apellido + " " + u.Nombre, busqueda))
+                .OrderBy(u => u.Apellido, CifradoCampos.COMPARADOR).ThenBy(u => u.Nombre, CifradoCampos.COMPARADOR)
+                .ToList();
         }
         public bool ExisteDNI(int pDNI)
         {
@@ -226,9 +228,9 @@ namespace DAL
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
                 CM.Parameters.AddWithValue("@DNI", pUsuario.DNI);
-                CM.Parameters.AddWithValue("@Nombre", pUsuario.Nombre);
-                CM.Parameters.AddWithValue("@Apellido", pUsuario.Apellido);
-                CM.Parameters.AddWithValue("@Email", pUsuario.Email);
+                CM.Parameters.AddWithValue("@Nombre", CifradoCampos.Cifrar(pUsuario.Nombre));
+                CM.Parameters.AddWithValue("@Apellido", CifradoCampos.Cifrar(pUsuario.Apellido));
+                CM.Parameters.AddWithValue("@Email", CifradoCampos.Cifrar(CifradoCampos.NormalizarEmail(pUsuario.Email)));
                 CM.Parameters.AddWithValue("@Contrasenia", pUsuario.Contrasenia);
                 CM.Parameters.AddWithValue("@Rol", pUsuario.Perfil.Codigo);
                 CM.Parameters.AddWithValue("@estadoActivo", pUsuario.estadoActivo);
@@ -247,9 +249,9 @@ namespace DAL
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
                 CM.Parameters.AddWithValue("@DNI", pUsuario.DNI);
-                CM.Parameters.AddWithValue("@Nombre", pUsuario.Nombre);
-                CM.Parameters.AddWithValue("@Apellido", pUsuario.Apellido);
-                CM.Parameters.AddWithValue("@Email", pUsuario.Email);
+                CM.Parameters.AddWithValue("@Nombre", CifradoCampos.Cifrar(pUsuario.Nombre));
+                CM.Parameters.AddWithValue("@Apellido", CifradoCampos.Cifrar(pUsuario.Apellido));
+                CM.Parameters.AddWithValue("@Email", CifradoCampos.Cifrar(CifradoCampos.NormalizarEmail(pUsuario.Email)));
                 CM.Parameters.AddWithValue("@Rol", pUsuario.Perfil.Codigo);
                 CM.Parameters.AddWithValue("@estadoActivo", pUsuario.estadoActivo);
                 CM.Parameters.AddWithValue("@CodigoEmpresa", pUsuario.CodigoEmpresa > 0 ? (object)pUsuario.CodigoEmpresa : DBNull.Value);

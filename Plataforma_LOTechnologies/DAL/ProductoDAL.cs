@@ -20,14 +20,12 @@ namespace DAL
                              FROM Producto p INNER JOIN Categoria c ON p.CodigoCategoria = c.CodigoCategoria
                              LEFT JOIN ProductoUbicacion pu ON pu.CodigoProducto = p.CodigoProducto AND pu.CodigoLocal = @CodigoLocal
                              LEFT JOIN Sector s ON pu.CodigoSector = s.CodigoSector
-                             WHERE p.CodigoEmpresa = @CodigoEmpresa AND (@Busqueda = '' OR p.Nombre LIKE @BusquedaLike)
-                             AND (@CodigoSector IS NULL OR pu.CodigoSector = @CodigoSector) ORDER BY p.Nombre";
+                             WHERE p.CodigoEmpresa = @CodigoEmpresa AND (@CodigoSector IS NULL OR pu.CodigoSector = @CodigoSector)";
+            // El nombre está cifrado: la búsqueda y el orden se hacen en C# después de descifrar
+            string busqueda = (pBusqueda ?? "").Trim();
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
-                string busqueda = pBusqueda ?? "";
-                CM.Parameters.AddWithValue("@Busqueda", busqueda);
-                CM.Parameters.AddWithValue("@BusquedaLike", "%" + busqueda + "%");
                 CM.Parameters.AddWithValue("@CodigoSector", (object)pCodigoSector ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@CodigoEmpresa", pCodigoEmpresa);
                 CM.Parameters.AddWithValue("@CodigoLocal", pCodigoLocal);
@@ -41,9 +39,9 @@ namespace DAL
                         {
                             CodigoProducto = int.Parse(DR["CodigoProducto"].ToString()),
                             CodigoInterno = $"PROD-{numeroSerie:D3}",
-                            Nombre = DR["Nombre"].ToString(),
-                            NombreCategoria = DR["NombreCategoria"].ToString(),
-                            NombreSector = DR["NombreSector"] == DBNull.Value ? null : DR["NombreSector"].ToString(),
+                            Nombre = CifradoCampos.DescifrarTexto(DR["Nombre"]),
+                            NombreCategoria = CifradoCampos.DescifrarTexto(DR["NombreCategoria"]),
+                            NombreSector = CifradoCampos.Descifrar(DR["NombreSector"]),
                             Precio = DR["Precio"] == DBNull.Value ? (decimal?)null : decimal.Parse(DR["Precio"].ToString()),
                             Stock = int.Parse(DR["Stock"].ToString()),
                             Estado = bool.Parse(DR["Estado"].ToString()) ? 1 : 0
@@ -51,7 +49,10 @@ namespace DAL
                     }
                 }
             }
-            return productos;
+            return productos
+                .Where(p => busqueda == "" || CifradoCampos.Contiene(p.Nombre, busqueda))
+                .OrderBy(p => p.Nombre, CifradoCampos.COMPARADOR)
+                .ToList();
         }
         public ProductoBE ObtenerProductoPorCodigo(int pCodigoProducto)
         {
@@ -67,7 +68,7 @@ namespace DAL
                     if (DR.Read())
                     {
                         producto = new ProductoBE(int.Parse(DR["CodigoProducto"].ToString()), int.Parse(DR["CodigoCategoria"].ToString()), int.Parse(DR["NumeroSerie"].ToString()),
-                                                  DR["Nombre"].ToString(), DR["Descripcion"] == DBNull.Value ? "" : DR["Descripcion"].ToString(),
+                                                  CifradoCampos.DescifrarTexto(DR["Nombre"]), CifradoCampos.DescifrarTexto(DR["Descripcion"]),
                                                   DR["Precio"] == DBNull.Value ? (decimal?)null : decimal.Parse(DR["Precio"].ToString()), bool.Parse(DR["Estado"].ToString()),
                                                   DR["Costo"] == DBNull.Value ? (decimal?)null : decimal.Parse(DR["Costo"].ToString()));
                     }
@@ -96,8 +97,8 @@ namespace DAL
             {
                 CM.Parameters.AddWithValue("@CodigoCategoria", pProducto.CodigoCategoria);
                 CM.Parameters.AddWithValue("@NumeroSerie", pProducto.NumeroSerie);
-                CM.Parameters.AddWithValue("@Nombre", pProducto.Nombre);
-                CM.Parameters.AddWithValue("@Descripcion", (object)pProducto.Descripcion ?? DBNull.Value);
+                CM.Parameters.AddWithValue("@Nombre", CifradoCampos.Cifrar(pProducto.Nombre));
+                CM.Parameters.AddWithValue("@Descripcion", (object)CifradoCampos.Cifrar(pProducto.Descripcion) ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@Precio", (object)pProducto.Precio ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@Costo", (object)pProducto.Costo ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@Estado", pProducto.Estado);
@@ -115,8 +116,8 @@ namespace DAL
             {
                 CM.Parameters.AddWithValue("@CodigoProducto", pProducto.CodigoProducto);
                 CM.Parameters.AddWithValue("@CodigoCategoria", pProducto.CodigoCategoria);
-                CM.Parameters.AddWithValue("@Nombre", pProducto.Nombre);
-                CM.Parameters.AddWithValue("@Descripcion", (object)pProducto.Descripcion ?? DBNull.Value);
+                CM.Parameters.AddWithValue("@Nombre", CifradoCampos.Cifrar(pProducto.Nombre));
+                CM.Parameters.AddWithValue("@Descripcion", (object)CifradoCampos.Cifrar(pProducto.Descripcion) ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@Precio", (object)pProducto.Precio ?? DBNull.Value);
                 CM.Parameters.AddWithValue("@Costo", (object)pProducto.Costo ?? DBNull.Value);
                 CO.Open();

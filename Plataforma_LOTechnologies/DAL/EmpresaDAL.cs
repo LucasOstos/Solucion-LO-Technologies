@@ -25,8 +25,8 @@ namespace DAL
                 {
                     while (DR.Read())
                     {
-                        EmpresaBE empresa = new EmpresaBE(int.Parse(DR["CodigoEmpresa"].ToString()), DR["RazonSocial"].ToString(),
-                                            DR["CUIT"].ToString(), DR["Correo"].ToString(), LeerTelefono(DR), DR["Direccion"].ToString(), bool.Parse(DR["Estado"].ToString()));
+                        EmpresaBE empresa = new EmpresaBE(int.Parse(DR["CodigoEmpresa"].ToString()), CifradoCampos.DescifrarTexto(DR["RazonSocial"]),
+                                            CifradoCampos.DescifrarTexto(DR["CUIT"]), CifradoCampos.DescifrarTexto(DR["Correo"]), LeerTelefono(DR), CifradoCampos.DescifrarTexto(DR["Direccion"]), bool.Parse(DR["Estado"].ToString()));
                         empresas.Add(empresa);
                     }
                 }
@@ -40,16 +40,14 @@ namespace DAL
                       (SELECT COUNT(*) FROM Local l WHERE l.CodigoEmpresa = e.CodigoEmpresa) AS CantidadLocales,
                       (SELECT COUNT(*) FROM Usuario u WHERE u.UsuarioCodigoEmpresa = e.CodigoEmpresa AND u.UsuarioEstadoActivo = 1) AS CantidadUsuarios
                       FROM Empresa e
-                      WHERE (@Busqueda = '' OR e.RazonSocial LIKE @BusquedaLike OR REPLACE(e.CUIT, '-', '') LIKE @BusquedaCuit)
-                      AND (@Estado IS NULL OR e.Estado = @Estado) ORDER BY e.RazonSocial";
+                      WHERE (@Estado IS NULL OR e.Estado = @Estado)";
+            // Razón social y CUIT están cifrados: la búsqueda y el orden se hacen en C# después de descifrar
+            string busqueda = (pBusqueda ?? "").Trim();
+            string busquedaCuit = busqueda.Replace("-", "");
 
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
-                string busqueda = pBusqueda ?? "";
-                CM.Parameters.AddWithValue("@Busqueda", busqueda);
-                CM.Parameters.AddWithValue("@BusquedaLike", "%" + busqueda + "%");
-                CM.Parameters.AddWithValue("@BusquedaCuit", "%" + busqueda.Replace("-", "") + "%");
                 CM.Parameters.AddWithValue("@Estado", (object)pEstado ?? DBNull.Value);
 
                 CO.Open();
@@ -59,11 +57,11 @@ namespace DAL
                     {
                         EmpresaBE empresa = new EmpresaBE(
                             int.Parse(DR["CodigoEmpresa"].ToString()),
-                            DR["RazonSocial"].ToString(),
-                            DR["CUIT"].ToString(),
-                            DR["Correo"].ToString(),
+                            CifradoCampos.DescifrarTexto(DR["RazonSocial"]),
+                            CifradoCampos.DescifrarTexto(DR["CUIT"]),
+                            CifradoCampos.DescifrarTexto(DR["Correo"]),
                             LeerTelefono(DR),
-                            DR["Direccion"].ToString(),
+                            CifradoCampos.DescifrarTexto(DR["Direccion"]),
                             bool.Parse(DR["Estado"].ToString()));
                         empresa.CantidadLocales = int.Parse(DR["CantidadLocales"].ToString());
                         empresa.CantidadUsuarios = int.Parse(DR["CantidadUsuarios"].ToString());
@@ -71,23 +69,35 @@ namespace DAL
                     }
                 }
             }
-            return empresas;
+            return empresas
+                .Where(e => busqueda == "" || CifradoCampos.Contiene(e.RazonSocial, busqueda)
+                            || (busquedaCuit != "" && (e.CUIT ?? "").Replace("-", "").Contains(busquedaCuit)))
+                .OrderBy(e => e.RazonSocial, CifradoCampos.COMPARADOR)
+                .ToList();
         }
         private static string LeerTelefono(SqlDataReader DR)
         {
-            return DR["Telefono"] == DBNull.Value ? "" : DR["Telefono"].ToString();
+            return CifradoCampos.DescifrarTexto(DR["Telefono"]);
         }
+        // El CUIT está cifrado y puede estar guardado con o sin guiones: se compara en C# después de descifrar
         public bool ExisteCUIT(string pCUIT, int pExcluirCodigoEmpresa = 0)
         {
-            string query = "SELECT COUNT(1) FROM Empresa WHERE REPLACE(CUIT, '-', '') = @CUIT AND CodigoEmpresa <> @Excluir";
+            string buscado = (pCUIT ?? "").Replace("-", "");
+            string query = "SELECT CUIT FROM Empresa WHERE CodigoEmpresa <> @Excluir";
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
-                CM.Parameters.AddWithValue("@CUIT", (pCUIT ?? "").Replace("-", ""));
                 CM.Parameters.AddWithValue("@Excluir", pExcluirCodigoEmpresa);
                 CO.Open();
-                return (int)CM.ExecuteScalar() > 0;
+                using (SqlDataReader DR = CM.ExecuteReader())
+                {
+                    while (DR.Read())
+                    {
+                        if (CifradoCampos.DescifrarTexto(DR["CUIT"]).Replace("-", "") == buscado) return true;
+                    }
+                }
             }
+            return false;
         }
         public int AgregarEmpresa(EmpresaBE pEmpresa)
         {
@@ -96,11 +106,11 @@ namespace DAL
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
-                CM.Parameters.AddWithValue("@RazonSocial", pEmpresa.RazonSocial);
-                CM.Parameters.AddWithValue("@CUIT", pEmpresa.CUIT);
-                CM.Parameters.AddWithValue("@Correo", pEmpresa.Correo);
-                CM.Parameters.AddWithValue("@Telefono", string.IsNullOrEmpty(pEmpresa.Telefono) ? (object)DBNull.Value : pEmpresa.Telefono);
-                CM.Parameters.AddWithValue("@Direccion", pEmpresa.Direccion);
+                CM.Parameters.AddWithValue("@RazonSocial", CifradoCampos.Cifrar(pEmpresa.RazonSocial));
+                CM.Parameters.AddWithValue("@CUIT", CifradoCampos.Cifrar(pEmpresa.CUIT));
+                CM.Parameters.AddWithValue("@Correo", CifradoCampos.Cifrar(pEmpresa.Correo));
+                CM.Parameters.AddWithValue("@Telefono", string.IsNullOrEmpty(pEmpresa.Telefono) ? (object)DBNull.Value : CifradoCampos.Cifrar(pEmpresa.Telefono));
+                CM.Parameters.AddWithValue("@Direccion", CifradoCampos.Cifrar(pEmpresa.Direccion));
                 CM.Parameters.AddWithValue("@Estado", pEmpresa.Estado);
                 CO.Open();
                 return (int)CM.ExecuteScalar();
@@ -113,11 +123,11 @@ namespace DAL
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
                 CM.Parameters.AddWithValue("@CodigoEmpresa", pEmpresa.CodigoEmpresa);
-                CM.Parameters.AddWithValue("@RazonSocial", pEmpresa.RazonSocial);
-                CM.Parameters.AddWithValue("@CUIT", pEmpresa.CUIT);
-                CM.Parameters.AddWithValue("@Correo", pEmpresa.Correo);
-                CM.Parameters.AddWithValue("@Telefono", string.IsNullOrEmpty(pEmpresa.Telefono) ? (object)DBNull.Value : pEmpresa.Telefono);
-                CM.Parameters.AddWithValue("@Direccion", pEmpresa.Direccion);
+                CM.Parameters.AddWithValue("@RazonSocial", CifradoCampos.Cifrar(pEmpresa.RazonSocial));
+                CM.Parameters.AddWithValue("@CUIT", CifradoCampos.Cifrar(pEmpresa.CUIT));
+                CM.Parameters.AddWithValue("@Correo", CifradoCampos.Cifrar(pEmpresa.Correo));
+                CM.Parameters.AddWithValue("@Telefono", string.IsNullOrEmpty(pEmpresa.Telefono) ? (object)DBNull.Value : CifradoCampos.Cifrar(pEmpresa.Telefono));
+                CM.Parameters.AddWithValue("@Direccion", CifradoCampos.Cifrar(pEmpresa.Direccion));
                 CO.Open();
                 CM.ExecuteNonQuery();
             }
@@ -161,11 +171,11 @@ namespace DAL
                     {
                         empresa = new EmpresaBE(
                             int.Parse(DR["CodigoEmpresa"].ToString()),
-                            DR["RazonSocial"].ToString(),
-                            DR["CUIT"].ToString(),
-                            DR["Correo"].ToString(),
+                            CifradoCampos.DescifrarTexto(DR["RazonSocial"]),
+                            CifradoCampos.DescifrarTexto(DR["CUIT"]),
+                            CifradoCampos.DescifrarTexto(DR["Correo"]),
                             LeerTelefono(DR),
-                            DR["Direccion"].ToString(),
+                            CifradoCampos.DescifrarTexto(DR["Direccion"]),
                             bool.Parse(DR["Estado"].ToString()));
                     }
                 }

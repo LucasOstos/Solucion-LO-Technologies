@@ -1,15 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using DAL;
 
 namespace SERVICIO.Logica
 {
     // Patrón Singleton: una única instancia compartida por toda la aplicación (Encriptado.Instancia)
-    public class Encriptado
+    // Implementa ICifradorDatos para que la DAL cifre los datos sensibles con AES sin depender de SERVICIO
+    public class Encriptado : ICifradorDatos
     {
         #region Singleton
         private static Encriptado instancia;
@@ -27,8 +30,30 @@ namespace SERVICIO.Logica
         // Constructor privado: nadie puede crear otra instancia con new
         private Encriptado() { }
         #endregion
-        private static readonly byte[] clave = Encoding.UTF8.GetBytes("claveAES_1234567");
-        private static readonly byte[] iv = Encoding.UTF8.GetBytes("vectorInit654321");
+        #region Clave AES (Web.config)
+        // La clave y el vector de AES-128 se leen de Web.config (ClaveAES y VectorAES, 16 caracteres cada uno),
+        // así no quedan escritos en el código fuente
+        private static byte[] claveLeida;
+        private static byte[] ivLeido;
+        private static byte[] clave
+        {
+            get { return claveLeida ?? (claveLeida = LeerClave("ClaveAES")); }
+        }
+        private static byte[] iv
+        {
+            get { return ivLeido ?? (ivLeido = LeerClave("VectorAES")); }
+        }
+        private static byte[] LeerClave(string pNombre)
+        {
+            string valor = ConfigurationManager.AppSettings[pNombre];
+            if (string.IsNullOrEmpty(valor))
+                throw new InvalidOperationException($"Falta la clave '{pNombre}' en appSettings del Web.config (16 caracteres).");
+            byte[] bytes = Encoding.UTF8.GetBytes(valor);
+            if (bytes.Length != 16)
+                throw new InvalidOperationException($"La clave '{pNombre}' del Web.config tiene que tener exactamente 16 caracteres (tiene {bytes.Length} bytes).");
+            return bytes;
+        }
+        #endregion
         public string EncriptarContraseña(string contraseña) //SHA256
         {
             using (SHA256 encrypt = SHA256.Create())
@@ -55,6 +80,16 @@ namespace SERVICIO.Logica
                 return SB.ToString();
             }
         }
+        #region Cifrado de datos sensibles (ICifradorDatos, lo usa la DAL)
+        public string Cifrar(string pTexto)
+        {
+            return EncriptacionReversible(pTexto);
+        }
+        public string Descifrar(string pTextoCifrado)
+        {
+            return DesencriptacionReversible(pTextoCifrado);
+        }
+        #endregion
         public string EncriptacionReversible(string pTexto) //AES
         {
             using (Aes aes = Aes.Create())

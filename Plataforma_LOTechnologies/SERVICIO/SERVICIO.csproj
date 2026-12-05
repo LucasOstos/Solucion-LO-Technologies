@@ -57,6 +57,7 @@
     <Compile Include="Logica\LectorCsv.cs" />
     <Compile Include="Logica\LectorExcel.cs" />
     <Compile Include="Logica\LectorXml.cs" />
+    <Compile Include="Logica\MigracionCifrado.cs" />
     <Compile Include="Logica\ResultadoLogin.cs" />
     <Compile Include="Logica\Sesion.cs" />
     <Compile Include="Logica\SucesoServicio.cs" />

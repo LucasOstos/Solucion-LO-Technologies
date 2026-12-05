@@ -46,6 +46,8 @@
     <Compile Include="AnalisisProductoDAL.cs" />
     <Compile Include="BackupRestoreDAL.cs" />
     <Compile Include="CategoriaDAL.cs" />
+    <Compile Include="CifradoCampos.cs" />
+    <Compile Include="CifradoDAL.cs" />
     <Compile Include="ComparacionDAL.cs" />
     <Compile Include="DigitoVerificadorDAL.cs" />
     <Compile Include="EmpresaDAL.cs" />

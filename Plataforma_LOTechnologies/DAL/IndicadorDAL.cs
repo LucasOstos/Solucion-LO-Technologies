@@ -51,7 +51,7 @@ namespace DAL
                         indicadores.Add(new IndicadorSectorListado
                         {
                             CodigoSector = int.Parse(DR["CodigoSector"].ToString()),
-                            Sector = DR["Sector"].ToString(),
+                            Sector = CifradoCampos.DescifrarTexto(DR["Sector"]),
                             Ventas = ventas,
                             Margen = CalcularMargen(ventasConCosto, costoVendido),
                             Superficie = superficie,

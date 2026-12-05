@@ -24,7 +24,7 @@ namespace DAL
                 {
                     while (DR.Read())
                     {
-                        LayoutBE layout = new LayoutBE(int.Parse(DR["CodigoLayout"].ToString()), int.Parse(DR["CodigoLocal"].ToString()), DR["Nombre"].ToString(), DR["Descripcion"].ToString(),
+                        LayoutBE layout = new LayoutBE(int.Parse(DR["CodigoLayout"].ToString()), int.Parse(DR["CodigoLocal"].ToString()), CifradoCampos.DescifrarTexto(DR["Nombre"]), CifradoCampos.DescifrarTexto(DR["Descripcion"]),
                                                        DR["NombreArchivo"].ToString(), DR["TamanioArchivo"].ToString(), Convert.ToDateTime(DR["Fecha"]), DR["Estado"].ToString());
                         layouts.Add(layout);
                     }
@@ -45,7 +45,7 @@ namespace DAL
                 {
                     if (DR.Read())
                     {
-                        layout = new LayoutBE(int.Parse(DR["CodigoLayout"].ToString()), int.Parse(DR["CodigoLocal"].ToString()), DR["Nombre"].ToString(), DR["Descripcion"].ToString(),
+                        layout = new LayoutBE(int.Parse(DR["CodigoLayout"].ToString()), int.Parse(DR["CodigoLocal"].ToString()), CifradoCampos.DescifrarTexto(DR["Nombre"]), CifradoCampos.DescifrarTexto(DR["Descripcion"]),
                                                        DR["NombreArchivo"].ToString(), DR["TamanioArchivo"].ToString(), Convert.ToDateTime(DR["Fecha"]), DR["Estado"].ToString());
                     }
                 }
@@ -60,8 +60,8 @@ namespace DAL
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
                 CM.Parameters.AddWithValue("@CodigoLocal", pLayout.CodigoLocal);
-                CM.Parameters.AddWithValue("@Nombre", pLayout.Nombre);
-                CM.Parameters.AddWithValue("@Descripcion", pLayout.Descripcion);
+                CM.Parameters.AddWithValue("@Nombre", CifradoCampos.Cifrar(pLayout.Nombre));
+                CM.Parameters.AddWithValue("@Descripcion", CifradoCampos.Cifrar(pLayout.Descripcion));
                 CM.Parameters.AddWithValue("@NombreArchivo", pLayout.NombreArchivo);
                 CM.Parameters.AddWithValue("@TamanioArchivo", pLayout.TamanioArchivo);
                 CM.Parameters.AddWithValue("@Fecha", pLayout.Fecha);
