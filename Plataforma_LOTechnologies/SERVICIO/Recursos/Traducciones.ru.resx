@@ -1920,7 +1920,7 @@
     <value>Карта магазина: прогноз продаж</value>
   </data>
   <data name="mapa.ayuda" xml:space="preserve">
-    <value>Каждая секция размещается в одной из 9 зон плана по своему расположению. Передняя часть (вход) — низ изображения.</value>
+    <value>Цвет каждой секции показывает значение выбранного показателя (от красного — меньше до зелёного — больше). Внизу — передняя часть магазина со входом.</value>
   </data>
   <data name="mapa.ayudaComparacion" xml:space="preserve">
     <value>Обе карты используют одну цветовую шкалу: видно, в каких зонах предлагаемый сценарий лучше или хуже.</value>
@@ -2913,16 +2913,16 @@
     <value>**Название повторяется**: в компании уже есть магазин с таким названием.|**Компания неактивна**: её магазины нельзя регистрировать и изменять.|**Площадь равна 0**: она должна быть больше 0 (или оставьте поле пустым).|**Неверный телефон**: только цифры и + в начале, от 6 до 15 цифр.</value>
   </data>
   <data name="ayuda.layout.cargar.titulo" xml:space="preserve">
-    <value>Загрузка плана магазина</value>
+    <value>Как нарисовать план магазина</value>
   </data>
   <data name="ayuda.layout.cargar.cuerpo" xml:space="preserve">
-    <value>Планировка — это план магазина: изображение или PDF с расположением. Она сохраняется с датой, поэтому видно, как магазин менялся со временем.</value>
+    <value>Планировка — это план магазина, нарисованный на сетке: каждая клетка — часть секции, проход, вход или кассы. По плану система рассчитывает площадь, расположение и расстояние до входа для каждой секции.</value>
   </data>
   <data name="ayuda.layout.cargar.pasos" xml:space="preserve">
-    <value>Выберите магазин справа вверху.|На вкладке **Планировка магазина** нажмите **Загрузить планировку**.|Заполните название, дату, статус и описание.|Прикрепите файл: PNG, JPG или PDF до 5 МБ.|Нажмите **Подтвердить загрузку**.</value>
+    <value>Выберите магазин справа вверху.|В разделе **Планировка магазина** нажмите **Новая планировка**: она начинается с копии действующего плана.|Заполните название, дату, статус и описание и настройте столбцы, строки и м² на клетку.|Выберите инструмент (секцию, **Проход**, **Вход**, **Кассы** или **Стереть**) и закрашивайте нажатием или протягиванием.|Проверьте **Сводку** и нажмите **Сохранить планировку**.</value>
   </data>
   <data name="ayuda.layout.cargar.consejo" xml:space="preserve">
-    <value>Статус **Активен** выбирайте только для плана, который действует сейчас: он заменит предыдущий в качестве действующего.</value>
+    <value>Выбирайте статус **Активный** только для плана, который действует сейчас: он заменяет предыдущий, а его площади и расположение переносятся в секции.</value>
   </data>
   <data name="ayuda.layout.vigente.titulo" xml:space="preserve">
     <value>Действующий план</value>
@@ -2931,7 +2931,7 @@
     <value>У каждого магазина **только один действующий план**. Его используют сценарии как основу, и он показывается на картах.</value>
   </data>
   <data name="ayuda.layout.vigente.pasos" xml:space="preserve">
-    <value>В списке планировок действующая отмечена как **Действующий план**.|**Подробнее** показывает изображение или PDF плана.|**Сделать действующим** делает действующим другой план.|Корзина удаляет план; система попросит подтверждение.</value>
+    <value>В списке действующая планировка отмечена как **Действующий план**.|**Подробнее** показывает план с цветом каждой секции.|**Изменить план** открывает редактор; для старой планировки, загруженной как изображение, он начинает с предложения по секциям.|**Сделать действующим** делает действующим другой план.|Корзина удаляет план; система запросит подтверждение.</value>
   </data>
   <data name="ayuda.layout.sectores.titulo" xml:space="preserve">
     <value>Создание и изменение секций</value>
@@ -2940,7 +2940,7 @@
     <value>Секции — это зоны магазина (фрукты, напитки, бытовая химия...). Показатели, рекомендации и сценарии работают по секциям.</value>
   </data>
   <data name="ayuda.layout.sectores.pasos" xml:space="preserve">
-    <value>Откройте вкладку **Управление секциями**.|Нажмите **Новая секция**.|Заполните название, тип и **Расположение** (одна из 9 зон плана).|Укажите **Расчётная проходимость (%)** и **Площадь (м²)**.|Сохраните. Чтобы исправить позже, нажмите **Изменить** в таблице.</value>
+    <value>Откройте вкладку **Управление секциями**.|Нажмите **Новая секция**.|Заполните название, тип и **Расчётная проходимость (%)**.|Сохраните и нарисуйте её на плане через **Изменить план**: площадь и расположение рассчитаются сами.|Чтобы исправить позже, используйте **Изменить** в таблице.</value>
   </data>
   <data name="ayuda.layout.circulacion.titulo" xml:space="preserve">
     <value>Проходимость, площадь и расположение</value>
@@ -2949,16 +2949,16 @@
     <value>Эти три значения каждой секции используются в показателях и моделировании. Если их нет, результаты будут неполными.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Проходимость**: оценочный % покупателей, проходящих через секцию, по наблюдению или подсчёту в магазине.|**Площадь**: м² секции; нужна для расчёта продаж на м². Сумма не должна превышать площадь магазина.|**Расположение**: зона плана. Её показывает **карта** ниже; вход находится внизу.</value>
+    <value>**Проходимость**: расчётный % покупателей, проходящих через секцию, по наблюдению или подсчёту.|**Площадь**: м² секции; при действующем плане — число клеток, умноженное на м² каждой.|**Расположение**: зона плана (перед, центр или дальняя часть); при действующем плане рассчитывается автоматически. **Карта** ниже показывает план.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
-    <value>Почему план не загружается?</value>
+    <value>Почему план не сохраняется?</value>
   </data>
   <data name="ayuda.layout.errores.cuerpo" xml:space="preserve">
-    <value>При подтверждении система проверяет файл и обязательные поля. Самые частые причины:</value>
+    <value>При сохранении система проверяет план и обязательные поля. Красные предупреждения в редакторе заранее показывают проблемы. Самые частые причины:</value>
   </data>
   <data name="ayuda.layout.errores.pasos" xml:space="preserve">
-    <value>**Неверный формат**: принимаются только PNG, JPG или PDF.|**Слишком большой файл**: максимум 5 МБ. Уменьшите изображение или сохраните PDF с меньшим качеством.|**Не заполнено поле**: название, дата, описание и файл обязательны.</value>
+    <value>**Нет входа**: отметьте хотя бы одну клетку инструментом **Вход**.|**К секции нет доступа**: она должна граничить с проходом, ведущим ко входу.|**Не хватает данных**: название, дата и описание обязательны.</value>
   </data>
   <data name="ayuda.principal.pantalla" xml:space="preserve">
     <value>Главное меню</value>
@@ -3511,5 +3511,104 @@
   </data>
   <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
     <value>Если появилась ошибка прав, сервер не настроен: учётной записи, под которой приложение подключается к SQL Server, нужна роль **sysadmin** (скрипт Configurar_IIS_SQL.sql из руководства по установке). Технические подробности остаются в **журнале**.</value>
+  </data>
+  <data name="layout.btnNuevo" xml:space="preserve">
+    <value>Новая планировка</value>
+  </data>
+  <data name="plano.tituloNuevo" xml:space="preserve">
+    <value>Новая планировка: нарисуйте план магазина</value>
+  </data>
+  <data name="plano.tituloEditar" xml:space="preserve">
+    <value>Редактирование плана</value>
+  </data>
+  <data name="plano.columnas" xml:space="preserve">
+    <value>Столбцы (от 6 до 20)</value>
+  </data>
+  <data name="plano.filas" xml:space="preserve">
+    <value>Строки (от 4 до 14)</value>
+  </data>
+  <data name="plano.metrosCelda" xml:space="preserve">
+    <value>м² на клетку</value>
+  </data>
+  <data name="plano.instrucciones" xml:space="preserve">
+    <value>Выберите инструмент и нажимайте на клетки или проведите, чтобы закрасить. С клавиатуры: стрелки для перемещения и Пробел для закрашивания. Внизу — передняя часть магазина.</value>
+  </data>
+  <data name="plano.herramientas" xml:space="preserve">
+    <value>Инструменты</value>
+  </data>
+  <data name="plano.grilla" xml:space="preserve">
+    <value>План магазина</value>
+  </data>
+  <data name="plano.resumen" xml:space="preserve">
+    <value>Сводка</value>
+  </data>
+  <data name="plano.btnGuardar" xml:space="preserve">
+    <value>Сохранить планировку</value>
+  </data>
+  <data name="plano.editar" xml:space="preserve">
+    <value>Изменить план</value>
+  </data>
+  <data name="plano.dibujado" xml:space="preserve">
+    <value>План нарисован в платформе</value>
+  </data>
+  <data name="plano.ayudaMapa" xml:space="preserve">
+    <value>Действующий план магазина. Цвет каждой секции показывает её расчётную проходимость.</value>
+  </data>
+  <data name="plano.notaSector" xml:space="preserve">
+    <value>Площадь и расположение рассчитываются по действующему плану: чтобы их изменить, отредактируйте план.</value>
+  </data>
+  <data name="plano.pasillo" xml:space="preserve">
+    <value>Проход</value>
+  </data>
+  <data name="plano.entrada" xml:space="preserve">
+    <value>Вход</value>
+  </data>
+  <data name="plano.cajas" xml:space="preserve">
+    <value>Кассы</value>
+  </data>
+  <data name="plano.borrar" xml:space="preserve">
+    <value>Стереть</value>
+  </data>
+  <data name="plano.vacia" xml:space="preserve">
+    <value>Не используется</value>
+  </data>
+  <data name="plano.fila" xml:space="preserve">
+    <value>Строка</value>
+  </data>
+  <data name="plano.columna" xml:space="preserve">
+    <value>столбец</value>
+  </data>
+  <data name="plano.superficieDibujada" xml:space="preserve">
+    <value>Нарисованная площадь: {0} м² ({1} клеток по {2} м²)</value>
+  </data>
+  <data name="plano.sinDibujar" xml:space="preserve">
+    <value>не нарисован</value>
+  </data>
+  <data name="plano.notaSinDibujar" xml:space="preserve">
+    <value>Не нарисованы на плане: {0}</value>
+  </data>
+  <data name="plano.avisoSinEntrada" xml:space="preserve">
+    <value>Не отмечен вход в магазин.</value>
+  </data>
+  <data name="plano.avisoSinAcceso" xml:space="preserve">
+    <value>От входа нельзя дойти до: {0}. Каждая секция должна граничить с проходом, связанным со входом.</value>
+  </data>
+  <data name="plano.errSectorInvalido" xml:space="preserve">
+    <value>На плане есть секция, которая не относится к этому магазину. Откройте редактор заново.</value>
+  </data>
+  <data name="plano.errFormato" xml:space="preserve">
+    <value>Не удалось прочитать план. Откройте редактор заново и повторите попытку.</value>
+  </data>
+  <data name="plano.msgGuardado" xml:space="preserve">
+    <value>Планировка сохранена.</value>
+  </data>
+  <data name="plano.avisoGuardadoSinDibujar" xml:space="preserve">
+    <value>Ещё не нарисованы: {0}.</value>
+  </data>
+  <data name="plano.msgSectorParaDibujar" xml:space="preserve">
+    <value>Чтобы разместить её, нарисуйте её на плане (Изменить план).</value>
+  </data>
+  <data name="plano.escala" xml:space="preserve">
+    <value>1 клетка = {0} м²</value>
   </data>
 </root>

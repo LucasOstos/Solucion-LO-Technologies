@@ -33,6 +33,14 @@ namespace BLL
         public void ModificarSector(SectorBE pSector)
         {
             ControlAcceso.Validar(EntidadEmpresa.Sector, pSector.CodigoSector);
+            // Si el sector está dibujado en el plano vigente, su superficie y su ubicación son las del plano
+            PlanoLocal plano = new PlanoBLL().ObtenerPlanoVigente(pSector.CodigoLocal);
+            MetricaSectorPlano metrica;
+            if (plano != null && GeometriaPlano.CalcularMetricas(plano).TryGetValue(pSector.CodigoSector, out metrica))
+            {
+                pSector.Superficie = metrica.Superficie;
+                pSector.Ubicacion = metrica.Ubicacion;
+            }
             sectorDAL.ModificarSector(pSector);
             digitos.ActualizarDigitoFila("Sector", pSector.CodigoSector);
             SucesoServicio.Instancia.RegistrarSuceso($"{Sesion.Instancia.Usuario.Nombre} {Sesion.Instancia.Usuario.Apellido}", "ABM de sectores del local", "Gestión locales", 2);

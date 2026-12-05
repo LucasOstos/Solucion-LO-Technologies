@@ -13,6 +13,7 @@
     <link rel="stylesheet" type="text/css" href="/Estilos/EstilosLayoutSectores.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/MapaLocal.css" />
     <script type="text/javascript" src="/JS/LayoutSectoresJS.js"></script>
+    <script type="text/javascript" src="/JS/PlanoEditorJS.js"></script>
 </head>
 <body>
     <form id="formLayoutSectores" runat="server">
@@ -37,8 +38,83 @@
                 <div id="panelLayout" class="panel-pestania">
                     <div class="acciones-tab">
                         <asp:Button ID="btnCargarLayout" runat="server" CssClass="boton-nuevo"
-                            Text="Cargar layout" Clave="layout.btnCargar" OnClick="btnCargarLayout_Click" CausesValidation="false" />
+                            Text="Nuevo layout" Clave="layout.btnNuevo" OnClick="btnCargarLayout_Click" CausesValidation="false" />
                     </div>
+
+                    <%-- Editor del plano: se abre con "Nuevo layout" o "Editar plano" --%>
+                    <asp:Panel ID="pnlEditorPlano" runat="server" CssClass="tarjeta" Visible="false" data-ayuda-tema="layout.cargar">
+                        <h2><asp:Literal ID="litTituloEditor" runat="server" /></h2>
+                        <asp:Label ID="lblErroresPlano" runat="server" CssClass="mensaje mensaje-error" Visible="false" EnableViewState="false" />
+                        <asp:HiddenField ID="hfCodigoLayoutEditor" runat="server" />
+                        <asp:HiddenField ID="hfPlano" runat="server" ClientIDMode="Static" />
+                        <div class="fila-formulario">
+                            <div class="grupo-campo">
+                                <asp:Label runat="server" Text="Nombre del layout *" AssociatedControlID="tbNombreLayout" Clave="layout.nombre" />
+                                <asp:TextBox ID="tbNombreLayout" runat="server" CssClass="modal-campo" MaxLength="50" placeholder="Ej: Layout Principal 2026" ClavePlaceholder="layout.ejNombre" />
+                                <asp:RequiredFieldValidator runat="server" ControlToValidate="tbNombreLayout" CssClass="campo-error"
+                                    ErrorMessage="Ingrese el nombre del layout" Clave="layout.errNombre" Display="Dynamic" ValidationGroup="vgPlano" />
+                            </div>
+                            <div class="grupo-campo">
+                                <asp:Label runat="server" Text="Fecha *" AssociatedControlID="tbFechaLayout" Clave="comun.fechaObligatoria" />
+                                <asp:TextBox ID="tbFechaLayout" runat="server" CssClass="modal-campo" TextMode="Date" />
+                                <asp:RequiredFieldValidator runat="server" ControlToValidate="tbFechaLayout" CssClass="campo-error"
+                                    ErrorMessage="Ingrese la fecha" Clave="comun.errFecha" Display="Dynamic" ValidationGroup="vgPlano" />
+                            </div>
+                            <div class="grupo-campo">
+                                <asp:Label runat="server" Text="Estado *" AssociatedControlID="ddlEstadoLayout" Clave="comun.estadoObligatorio" />
+                                <asp:DropDownList ID="ddlEstadoLayout" runat="server" CssClass="modal-campo">
+                                    <asp:ListItem Text="Activo" Value="Activo" Clave="comun.activo" />
+                                    <asp:ListItem Text="Inactivo" Value="Inactivo" Clave="comun.inactivo" />
+                                    <asp:ListItem Text="Borrador" Value="Borrador" Clave="valor.borrador" />
+                                </asp:DropDownList>
+                                <span class="texto-secundario" runat="server" Clave="layout.ayudaVigente">Activo = plano vigente del local: reemplaza al anterior y es el que usan los escenarios y el mapa.</span>
+                            </div>
+                        </div>
+                        <div class="grupo-campo">
+                            <asp:Label runat="server" Text="Descripción *" AssociatedControlID="tbDescripcionLayout" Clave="comun.descripcionObligatoria" />
+                            <asp:TextBox ID="tbDescripcionLayout" runat="server" CssClass="modal-campo" TextMode="MultiLine" Rows="2"
+                                placeholder="Descripción básica de la distribución del local..." ClavePlaceholder="layout.ejDescripcion" />
+                            <asp:RequiredFieldValidator runat="server" ControlToValidate="tbDescripcionLayout" CssClass="campo-error"
+                                ErrorMessage="Ingrese la descripción" Clave="comun.errDescripcion" Display="Dynamic" ValidationGroup="vgPlano" />
+                        </div>
+                        <div class="plano-tamanio">
+                            <div class="grupo-campo">
+                                <label for="tbColumnas" runat="server" Clave="plano.columnas">Columnas (6 a 20)</label>
+                                <input type="number" id="tbColumnas" class="modal-campo" min="6" max="20" step="1" />
+                            </div>
+                            <div class="grupo-campo">
+                                <label for="tbFilas" runat="server" Clave="plano.filas">Filas (4 a 14)</label>
+                                <input type="number" id="tbFilas" class="modal-campo" min="4" max="14" step="1" />
+                            </div>
+                            <div class="grupo-campo">
+                                <label for="tbMetrosCelda" runat="server" Clave="plano.metrosCelda">m² por celda</label>
+                                <input type="number" id="tbMetrosCelda" class="modal-campo" min="0.25" max="100" step="0.25" />
+                            </div>
+                        </div>
+                        <p class="texto-secundario" runat="server" Clave="plano.instrucciones">Elegí una herramienta y hacé clic en las celdas o arrastrá para pintar. Con el teclado: flechas para moverte y Espacio para pintar. Abajo está el frente del local.</p>
+                        <div id="planoEditor" runat="server" ClientIDMode="Static" class="plano-editor">
+                            <div>
+                                <p class="plano-paleta-titulo" runat="server" Clave="plano.herramientas">Herramientas</p>
+                                <div id="planoPaleta" class="plano-paleta" role="radiogroup" runat="server" ClientIDMode="Static" ClaveAria="plano.herramientas"></div>
+                            </div>
+                            <div>
+                                <div class="plano-orientacion">&#8593; <span runat="server" Clave="mapa.fondo">Fondo</span></div>
+                                <div id="planoGrilla" class="plano-grilla" role="grid" runat="server" ClientIDMode="Static" ClaveAria="plano.grilla"></div>
+                                <div class="plano-orientacion">&#8595; <span runat="server" Clave="mapa.frente">Frente (entrada)</span></div>
+                            </div>
+                            <div>
+                                <p class="plano-paleta-titulo" runat="server" Clave="plano.resumen">Resumen</p>
+                                <div id="planoResumen"></div>
+                                <div id="planoAvisos" aria-live="polite"></div>
+                            </div>
+                        </div>
+                        <div class="modal-botones">
+                            <asp:Button ID="btnCancelarPlano" runat="server" CssClass="modal-boton-cancelar"
+                                Text="Cancelar" Clave="comun.cancelar" OnClick="btnCancelarPlano_Click" CausesValidation="false" />
+                            <asp:Button ID="btnGuardarPlano" runat="server" CssClass="modal-boton-guardar"
+                                Text="Guardar layout" Clave="plano.btnGuardar" OnClick="btnGuardarPlano_Click" ValidationGroup="vgPlano" />
+                        </div>
+                    </asp:Panel>
                     <asp:Repeater ID="rptLayouts" runat="server" OnItemCommand="rptLayouts_ItemCommand">
                         <ItemTemplate>
                             <div class="ls-item">
@@ -51,11 +127,13 @@
                                             Text="Plano vigente" Clave="layout.vigente" />
                                     </div>
                                     <div class="texto-secundario"><%# Eval("Descripcion") %></div>
-                                    <div class="texto-secundario"><%# Eval("Fecha", "{0:yyyy-MM-dd}") %> &middot; <%# Eval("NombreArchivo") %> &middot; <%# Eval("TamanioArchivo") %></div>
+                                    <div class="texto-secundario"><%# Eval("Fecha", "{0:yyyy-MM-dd}") %> &middot; <%# DescribirLayout(Container.DataItem) %></div>
                                 </div>
                                 <div class="ls-item-acciones">
                                     <asp:LinkButton runat="server" CssClass="boton-icono" ToolTip="Ver detalle" ClaveTitle="layout.verDetalle"
                                         CommandName="VerDetalle" CommandArgument='<%# Eval("CodigoLayout") %>' Text="Ver detalle" Clave="layout.verDetalle" />
+                                    <asp:LinkButton runat="server" CssClass="boton-icono" ToolTip="Editar plano" ClaveTitle="plano.editar"
+                                        CommandName="EditarPlano" CommandArgument='<%# Eval("CodigoLayout") %>' Text="Editar plano" Clave="plano.editar" CausesValidation="false" />
                                     <asp:LinkButton runat="server" CssClass="boton-icono" ToolTip="Marcar como vigente" ClaveTitle="layout.marcarVigente"
                                         Visible='<%# Eval("Estado").ToString() != "Activo" %>' CommandName="MarcarVigente" CommandArgument='<%# Eval("CodigoLayout") %>'
                                         Text="Marcar como vigente" Clave="layout.marcarVigente" />
@@ -75,7 +153,7 @@
                     </div>
                     <asp:Panel ID="pnlMapaSectores" runat="server" CssClass="tarjeta" Visible="false">
                         <h2 runat="server" Clave="mapa.tituloCirculacion">Mapa del local: circulación estimada</h2>
-                        <p class="texto-secundario" runat="server" Clave="mapa.ayuda">Cada sector se ubica en una de las 9 zonas del plano según su ubicación. El frente (entrada) es la parte inferior de la imagen.</p>
+                        <p class="texto-secundario" runat="server" Clave="plano.ayudaMapa">Plano vigente del local. El color de cada sector indica su circulación estimada.</p>
                         <asp:Literal ID="litMapaSectores" runat="server" />
                     </asp:Panel>
                     <div class="tarjeta">
@@ -115,57 +193,6 @@
 
             </div>
         </div>
-
-        <asp:Panel ID="pnlModalLayout" runat="server" data-ayuda-tema="layout.cargar" ClientIDMode="Static" CssClass="modal-fondo" Style="display: none;">
-            <div class="modal-caja">
-                <div class="modal-encabezado">
-                    <h3 runat="server" Clave="layout.modalTitulo">Cargar Layout del Local</h3>
-                    <span class="modal-cerrar" onclick="cerrarModal('pnlModalLayout')">&times;</span>
-                </div>
-                <div class="grupo-campo">
-                    <asp:Label runat="server" Text="Nombre del layout *" AssociatedControlID="tbNombreLayout" Clave="layout.nombre" />
-                    <asp:TextBox ID="tbNombreLayout" runat="server" CssClass="modal-campo" placeholder="Ej: Layout Principal 2026" ClavePlaceholder="layout.ejNombre" />
-                    <asp:RequiredFieldValidator runat="server" ControlToValidate="tbNombreLayout" CssClass="campo-error"
-                        ErrorMessage="Ingrese el nombre del layout" Clave="layout.errNombre" Display="Dynamic" ValidationGroup="vgLayout" />
-                </div>
-                <div class="fila-formulario">
-                    <div class="grupo-campo">
-                        <asp:Label runat="server" Text="Fecha *" AssociatedControlID="tbFechaLayout" Clave="comun.fechaObligatoria" />
-                        <asp:TextBox ID="tbFechaLayout" runat="server" CssClass="modal-campo" TextMode="Date" />
-                        <asp:RequiredFieldValidator runat="server" ControlToValidate="tbFechaLayout" CssClass="campo-error"
-                            ErrorMessage="Ingrese la fecha" Clave="comun.errFecha" Display="Dynamic" ValidationGroup="vgLayout" />
-                    </div>
-                    <div class="grupo-campo">
-                        <asp:Label runat="server" Text="Estado *" AssociatedControlID="ddlEstadoLayout" Clave="comun.estadoObligatorio" />
-                        <asp:DropDownList ID="ddlEstadoLayout" runat="server" CssClass="modal-campo">
-                            <asp:ListItem Text="Activo" Value="Activo" Clave="comun.activo" />
-                            <asp:ListItem Text="Inactivo" Value="Inactivo" Clave="comun.inactivo" />
-                            <asp:ListItem Text="Borrador" Value="Borrador" Clave="valor.borrador" />
-                        </asp:DropDownList>
-                        <span class="texto-secundario" runat="server" Clave="layout.ayudaVigente">Activo = plano vigente del local: reemplaza al anterior y es el que usan los escenarios y el mapa.</span>
-                    </div>
-                </div>
-                <div class="grupo-campo">
-                    <asp:Label runat="server" Text="Descripción *" AssociatedControlID="tbDescripcionLayout" Clave="comun.descripcionObligatoria" />
-                    <asp:TextBox ID="tbDescripcionLayout" runat="server" CssClass="modal-campo" TextMode="MultiLine" Rows="3"
-                        placeholder="Descripción básica de la distribución del local..." ClavePlaceholder="layout.ejDescripcion" />
-                    <asp:RequiredFieldValidator runat="server" ControlToValidate="tbDescripcionLayout" CssClass="campo-error"
-                        ErrorMessage="Ingrese la descripción" Clave="comun.errDescripcion" Display="Dynamic" ValidationGroup="vgLayout" />
-                </div>
-                <div class="grupo-campo">
-                    <asp:Label runat="server" Text="Imagen o plano del local * (PNG, JPG, PDF — max. 5 MB)" AssociatedControlID="fuArchivoLayout" Clave="layout.archivo" />
-                    <asp:FileUpload ID="fuArchivoLayout" runat="server" CssClass="modal-campo" />
-                    <asp:RequiredFieldValidator runat="server" ControlToValidate="fuArchivoLayout" CssClass="campo-error"
-                        ErrorMessage="Adjunte un archivo" Clave="layout.errArchivo" Display="Dynamic" ValidationGroup="vgLayout" />
-                </div>
-                <div class="modal-botones">
-                    <asp:Button ID="btnCancelarLayout" runat="server" CssClass="modal-boton-cancelar"
-                        Text="Cancelar" Clave="comun.cancelar" OnClick="btnCancelarLayout_Click" CausesValidation="false" />
-                    <asp:Button ID="btnConfirmarLayout" runat="server" CssClass="modal-boton-guardar"
-                        Text="Confirmar carga" Clave="layout.btnConfirmar" OnClick="btnConfirmarLayout_Click" ValidationGroup="vgLayout" />
-                </div>
-            </div>
-        </asp:Panel>
 
         <asp:Panel ID="pnlModalSector" runat="server" data-ayuda-tema="layout.sectores" ClientIDMode="Static" CssClass="modal-fondo" Style="display: none;">
             <div class="modal-caja">
@@ -228,6 +255,8 @@
                         </asp:DropDownList>
                     </div>
                 </div>
+                <asp:Label ID="lblNotaPlano" runat="server" CssClass="texto-secundario" Visible="false" Clave="plano.notaSector"
+                    Text="La superficie y la ubicación se calculan del plano vigente: para cambiarlas, editá el plano." />
 
                 <div class="grupo-campo">
                     <asp:Label runat="server" Text="Descripción" AssociatedControlID="tbDescripcionSector" Clave="comun.descripcion" />

@@ -1920,7 +1920,7 @@
     <value>Mappa del punto vendita: vendite stimate</value>
   </data>
   <data name="mapa.ayuda" xml:space="preserve">
-    <value>Ogni reparto si trova in una delle 9 zone della planimetria secondo la sua posizione. Il fronte (ingresso) è la parte inferiore dell'immagine.</value>
+    <value>Il colore di ogni reparto indica il valore dell'indicatore scelto (dal rosso = minore al verde = maggiore). In basso c'è il fronte del punto vendita, dove si trova l'ingresso.</value>
   </data>
   <data name="mapa.ayudaComparacion" xml:space="preserve">
     <value>Le due mappe usano la stessa scala di colori, così si vede in quali zone lo scenario proposto migliora o peggiora.</value>
@@ -2913,16 +2913,16 @@
     <value>**Nome ripetuto**: l'azienda ha già un punto vendita con quel nome.|**Azienda inattiva**: non si possono registrare né modificare i suoi punti vendita.|**Superficie a 0**: deve essere maggiore di 0 (oppure lasciala vuota).|**Telefono non valido**: solo cifre e un + iniziale, da 6 a 15 cifre.</value>
   </data>
   <data name="ayuda.layout.cargar.titulo" xml:space="preserve">
-    <value>Caricare la pianta del punto vendita</value>
+    <value>Disegnare la planimetria del punto vendita</value>
   </data>
   <data name="ayuda.layout.cargar.cuerpo" xml:space="preserve">
-    <value>Il layout è la pianta del punto vendita: un'immagine o un PDF con la disposizione. Viene salvato con la sua data, così si vede come è cambiato il punto vendita nel tempo.</value>
+    <value>Il layout è la planimetria del punto vendita disegnata su una griglia: ogni cella fa parte di un reparto, una corsia, l'ingresso o le casse. Dalla planimetria il sistema calcola superficie, posizione e distanza dall'ingresso di ogni reparto.</value>
   </data>
   <data name="ayuda.layout.cargar.pasos" xml:space="preserve">
-    <value>Scegli il punto vendita in alto a destra.|Nella scheda **Layout del punto vendita**, fai clic su **Carica layout**.|Compila nome, data, stato e descrizione.|Allega il file: PNG, JPG o PDF fino a 5 MB.|Fai clic su **Conferma caricamento**.</value>
+    <value>Scegli il punto vendita in alto a destra.|In **Layout del punto vendita**, fai clic su **Nuovo layout**: parte da una copia della planimetria in uso.|Compila nome, data, stato e descrizione e regola colonne, righe e m² per cella.|Scegli uno strumento (un reparto, **Corsia**, **Ingresso**, **Casse** o **Cancella**) e colora con un clic o trascinando.|Controlla il **Riepilogo** e fai clic su **Salva layout**.</value>
   </data>
   <data name="ayuda.layout.cargar.consejo" xml:space="preserve">
-    <value>Scegli lo stato **Attivo** solo per la pianta oggi in vigore: sostituisce la precedente come pianta vigente.</value>
+    <value>Scegli lo stato **Attivo** solo per la planimetria in vigore oggi: sostituisce la precedente e superficie e posizione passano ai reparti.</value>
   </data>
   <data name="ayuda.layout.vigente.titulo" xml:space="preserve">
     <value>La pianta vigente</value>
@@ -2931,7 +2931,7 @@
     <value>Ogni punto vendita ha **una sola pianta vigente**. È quella che gli scenari usano come base e che appare nelle mappe.</value>
   </data>
   <data name="ayuda.layout.vigente.pasos" xml:space="preserve">
-    <value>Nell'elenco dei layout, quello vigente è indicato come **Planimetria in uso**.|**Vedi dettaglio** mostra l'immagine o il PDF della pianta.|**Imposta come attuale** rende vigente un'altra pianta.|Il cestino elimina una pianta; il sistema chiede conferma.</value>
+    <value>Nell'elenco, quello in uso è indicato come **Planimetria in uso**.|**Vedi dettaglio** mostra la planimetria con il colore di ogni reparto.|**Modifica planimetria** apre l'editor; per un layout precedente caricato come immagine, parte da una proposta costruita con i reparti.|**Imposta come attuale** rende in uso un'altra planimetria.|Il cestino elimina una planimetria; il sistema chiede conferma.</value>
   </data>
   <data name="ayuda.layout.sectores.titulo" xml:space="preserve">
     <value>Creare e modificare reparti</value>
@@ -2940,7 +2940,7 @@
     <value>I reparti sono le zone del punto vendita (ortofrutta, bevande, pulizia...). Indicatori, raccomandazioni e scenari lavorano per reparto.</value>
   </data>
   <data name="ayuda.layout.sectores.pasos" xml:space="preserve">
-    <value>Apri la scheda **Gestione reparti**.|Fai clic su **Nuovo reparto**.|Compila nome, tipo e **Posizione** (una delle 9 zone della pianta).|Inserisci la **Affluenza stimata (%)** e la **Superficie (m²)**.|Salva. Per correggerlo dopo, usa **Modifica** nella tabella.</value>
+    <value>Apri la scheda **Gestione reparti**.|Fai clic su **Nuovo reparto**.|Compila nome, tipo e **Affluenza stimata (%)**.|Salva e poi disegnalo nella planimetria con **Modifica planimetria**: superficie e posizione si calcolano da sole.|Per correggerlo in seguito, usa **Modifica** nella tabella.</value>
   </data>
   <data name="ayuda.layout.circulacion.titulo" xml:space="preserve">
     <value>Affluenza, superficie e posizione</value>
@@ -2949,16 +2949,16 @@
     <value>Questi tre dati di ogni reparto alimentano indicatori e simulazioni. Se mancano, i risultati sono incompleti.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Affluenza**: % stimata di clienti che passano dal reparto, per osservazione o conteggio nel punto vendita.|**Superficie**: m² del reparto; serve per le vendite al m². La somma non dovrebbe superare quella del punto vendita.|**Posizione**: zona della pianta. La **mappa** qui sotto la mostra; il fronte (ingresso) è in basso.</value>
+    <value>**Circolazione**: % stimata di clienti che passano dal reparto, per osservazione o conteggio.|**Superficie**: m² del reparto; con planimetria in uso è il numero di celle per i m² di ciascuna.|**Posizione**: zona della planimetria (fronte, centro o fondo); con planimetria in uso si calcola da sola. La **mappa** qui sotto mostra la planimetria.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
-    <value>Perché la pianta non viene caricata?</value>
+    <value>Perché la planimetria non si salva?</value>
   </data>
   <data name="ayuda.layout.errores.cuerpo" xml:space="preserve">
-    <value>Alla conferma, il sistema controlla il file e i campi obbligatori. Le cause più comuni sono:</value>
+    <value>Al salvataggio il sistema controlla la planimetria e i campi obbligatori. Gli avvisi in rosso dell'editor anticipano i problemi. Le cause più comuni sono:</value>
   </data>
   <data name="ayuda.layout.errores.pasos" xml:space="preserve">
-    <value>**Formato non valido**: sono accettati solo PNG, JPG o PDF.|**File troppo grande**: il massimo è 5 MB. Riduci l'immagine o esporta il PDF con qualità inferiore.|**Manca un dato**: nome, data, descrizione e file sono obbligatori.</value>
+    <value>**Manca l'ingresso**: segna almeno una cella con lo strumento **Ingresso**.|**Un reparto non è raggiungibile**: deve toccare una corsia che arrivi all'ingresso.|**Manca un dato**: nome, data e descrizione sono obbligatori.</value>
   </data>
   <data name="ayuda.principal.pantalla" xml:space="preserve">
     <value>Menu principale</value>
@@ -3511,5 +3511,104 @@
   </data>
   <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
     <value>Se compare un errore di permessi, il server non è configurato: l'utente con cui l'applicazione si collega a SQL Server deve avere il ruolo **sysadmin** (script Configurar_IIS_SQL.sql del manuale di installazione). Il dettaglio tecnico resta nel **registro**.</value>
+  </data>
+  <data name="layout.btnNuevo" xml:space="preserve">
+    <value>Nuovo layout</value>
+  </data>
+  <data name="plano.tituloNuevo" xml:space="preserve">
+    <value>Nuovo layout: disegna la planimetria del punto vendita</value>
+  </data>
+  <data name="plano.tituloEditar" xml:space="preserve">
+    <value>Modifica la planimetria del layout</value>
+  </data>
+  <data name="plano.columnas" xml:space="preserve">
+    <value>Colonne (da 6 a 20)</value>
+  </data>
+  <data name="plano.filas" xml:space="preserve">
+    <value>Righe (da 4 a 14)</value>
+  </data>
+  <data name="plano.metrosCelda" xml:space="preserve">
+    <value>m² per cella</value>
+  </data>
+  <data name="plano.instrucciones" xml:space="preserve">
+    <value>Scegli uno strumento e fai clic sulle celle o trascina per colorare. Da tastiera: frecce per spostarti e Spazio per colorare. In basso c'è il fronte del punto vendita.</value>
+  </data>
+  <data name="plano.herramientas" xml:space="preserve">
+    <value>Strumenti</value>
+  </data>
+  <data name="plano.grilla" xml:space="preserve">
+    <value>Planimetria del punto vendita</value>
+  </data>
+  <data name="plano.resumen" xml:space="preserve">
+    <value>Riepilogo</value>
+  </data>
+  <data name="plano.btnGuardar" xml:space="preserve">
+    <value>Salva layout</value>
+  </data>
+  <data name="plano.editar" xml:space="preserve">
+    <value>Modifica planimetria</value>
+  </data>
+  <data name="plano.dibujado" xml:space="preserve">
+    <value>Planimetria disegnata nella piattaforma</value>
+  </data>
+  <data name="plano.ayudaMapa" xml:space="preserve">
+    <value>Planimetria in uso del punto vendita. Il colore di ogni reparto indica la circolazione stimata.</value>
+  </data>
+  <data name="plano.notaSector" xml:space="preserve">
+    <value>Superficie e posizione si calcolano dalla planimetria in uso: per cambiarle, modifica la planimetria.</value>
+  </data>
+  <data name="plano.pasillo" xml:space="preserve">
+    <value>Corsia</value>
+  </data>
+  <data name="plano.entrada" xml:space="preserve">
+    <value>Ingresso</value>
+  </data>
+  <data name="plano.cajas" xml:space="preserve">
+    <value>Casse</value>
+  </data>
+  <data name="plano.borrar" xml:space="preserve">
+    <value>Cancella</value>
+  </data>
+  <data name="plano.vacia" xml:space="preserve">
+    <value>Non usata</value>
+  </data>
+  <data name="plano.fila" xml:space="preserve">
+    <value>Riga</value>
+  </data>
+  <data name="plano.columna" xml:space="preserve">
+    <value>colonna</value>
+  </data>
+  <data name="plano.superficieDibujada" xml:space="preserve">
+    <value>Superficie disegnata: {0} m² ({1} celle da {2} m²)</value>
+  </data>
+  <data name="plano.sinDibujar" xml:space="preserve">
+    <value>non disegnato</value>
+  </data>
+  <data name="plano.notaSinDibujar" xml:space="preserve">
+    <value>Non disegnati nella planimetria: {0}</value>
+  </data>
+  <data name="plano.avisoSinEntrada" xml:space="preserve">
+    <value>Manca l'ingresso del punto vendita.</value>
+  </data>
+  <data name="plano.avisoSinAcceso" xml:space="preserve">
+    <value>Dall'ingresso non si arriva a: {0}. Ogni reparto deve toccare una corsia collegata all'ingresso.</value>
+  </data>
+  <data name="plano.errSectorInvalido" xml:space="preserve">
+    <value>La planimetria ha un reparto che non appartiene a questo punto vendita. Riapri l'editor.</value>
+  </data>
+  <data name="plano.errFormato" xml:space="preserve">
+    <value>Impossibile leggere la planimetria. Riapri l'editor e riprova.</value>
+  </data>
+  <data name="plano.msgGuardado" xml:space="preserve">
+    <value>Layout salvato.</value>
+  </data>
+  <data name="plano.avisoGuardadoSinDibujar" xml:space="preserve">
+    <value>Non ancora disegnati: {0}.</value>
+  </data>
+  <data name="plano.msgSectorParaDibujar" xml:space="preserve">
+    <value>Per posizionarlo, disegnalo nella planimetria (Modifica planimetria).</value>
+  </data>
+  <data name="plano.escala" xml:space="preserve">
+    <value>1 cella = {0} m²</value>
   </data>
 </root>

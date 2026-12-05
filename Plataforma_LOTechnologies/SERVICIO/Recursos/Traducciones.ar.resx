@@ -1920,7 +1920,7 @@
     <value>خريطة المتجر: المبيعات المقدّرة</value>
   </data>
   <data name="mapa.ayuda" xml:space="preserve">
-    <value>يوضع كل قسم في إحدى مناطق المخطط التسع حسب موقعه. الواجهة (المدخل) هي أسفل الصورة.</value>
+    <value>يدل لون كل قسم على قيمة المؤشر المختار (من الأحمر = أقل إلى الأخضر = أعلى). الجزء السفلي هو واجهة المتجر حيث يوجد المدخل.</value>
   </data>
   <data name="mapa.ayudaComparacion" xml:space="preserve">
     <value>تستخدم الخريطتان مقياس الألوان نفسه لمعرفة المناطق التي يتحسن فيها السيناريو المقترح أو يتراجع.</value>
@@ -2913,16 +2913,16 @@
     <value>**اسم مكرر**: لدى الشركة متجر بالاسم نفسه.|**شركة غير نشطة**: لا يمكن تسجيل متاجرها أو تعديلها.|**مساحة تساوي 0**: يجب أن تكون أكبر من 0 (أو اتركها فارغة).|**هاتف غير صالح**: أرقام فقط مع + في البداية، من 6 إلى 15 رقمًا.</value>
   </data>
   <data name="ayuda.layout.cargar.titulo" xml:space="preserve">
-    <value>تحميل مخطط المتجر</value>
+    <value>رسم مخطط المتجر</value>
   </data>
   <data name="ayuda.layout.cargar.cuerpo" xml:space="preserve">
-    <value>المخطط هو خريطة المتجر: صورة أو ملف PDF يوضح التوزيع. يُحفظ مع تاريخه، فيمكن معرفة كيف تغيّر المتجر مع الوقت.</value>
+    <value>المخطط هو رسم للمتجر على شبكة: كل خلية جزء من قسم أو ممر أو المدخل أو صناديق الدفع. من المخطط يحسب النظام مساحة كل قسم وموقعه وبعده عن المدخل.</value>
   </data>
   <data name="ayuda.layout.cargar.pasos" xml:space="preserve">
-    <value>اختر المتجر في أعلى الشاشة.|في تبويب **مخطط المتجر**، انقر على **تحميل المخطط**.|املأ الاسم والتاريخ والحالة والوصف.|أرفق الملف: PNG أو JPG أو PDF حتى 5 ميغابايت.|انقر على **تأكيد التحميل**.</value>
+    <value>اختر المتجر في أعلى اليمين.|في **مخطط المتجر**، انقر على **مخطط جديد**: يبدأ بنسخة من المخطط الحالي.|أكمل الاسم والتاريخ والحالة والوصف، واضبط الأعمدة والصفوف والأمتار المربعة لكل خلية.|اختر أداة (قسمًا أو **ممر** أو **المدخل** أو **صناديق الدفع** أو **مسح**) ولوّن بالنقر أو السحب.|راجع **الملخص** وانقر على **حفظ المخطط**.</value>
   </data>
   <data name="ayuda.layout.cargar.consejo" xml:space="preserve">
-    <value>اختر الحالة **نشط** فقط للمخطط المعمول به حاليًا في المتجر: فهو يحلّ محل السابق بوصفه المخطط الساري.</value>
+    <value>اختر الحالة **نشط** فقط للمخطط المعمول به اليوم: يحل محل السابق وتنتقل مساحته ومواقعه إلى الأقسام.</value>
   </data>
   <data name="ayuda.layout.vigente.titulo" xml:space="preserve">
     <value>المخطط الساري</value>
@@ -2931,7 +2931,7 @@
     <value>لكل متجر **مخطط ساري واحد فقط**. تستخدمه السيناريوهات أساسًا، ويظهر في الخرائط.</value>
   </data>
   <data name="ayuda.layout.vigente.pasos" xml:space="preserve">
-    <value>في قائمة المخططات، يظهر الساري بعلامة **المخطط الحالي**.|يعرض **عرض التفاصيل** صورة المخطط أو ملف PDF.|يجعل **تعيين كحالي** مخططًا آخر ساريًا.|تحذف سلة المهملات المخطط، ويطلب النظام التأكيد.</value>
+    <value>في قائمة المخططات، يُعلَّم الحالي بعبارة **المخطط الحالي**.|**عرض التفاصيل** يعرض المخطط بلون كل قسم.|**تعديل المخطط** يفتح المحرر؛ وفي مخطط قديم مُحمَّل كصورة يبدأ باقتراح مبني على الأقسام.|**تعيين كحالي** يجعل مخططًا آخر هو الحالي.|سلة المهملات تحذف مخططًا؛ ويطلب النظام التأكيد.</value>
   </data>
   <data name="ayuda.layout.sectores.titulo" xml:space="preserve">
     <value>إنشاء الأقسام وتعديلها</value>
@@ -2940,7 +2940,7 @@
     <value>الأقسام هي مناطق المتجر (الخضار والفواكه، المشروبات، المنظفات...). تعمل المؤشرات والتوصيات والسيناريوهات حسب القسم.</value>
   </data>
   <data name="ayuda.layout.sectores.pasos" xml:space="preserve">
-    <value>افتح تبويب **إدارة الأقسام**.|انقر على **قسم جديد**.|املأ الاسم والنوع و**الموقع** (إحدى مناطق المخطط التسع).|أدخل **حركة المرور المقدّرة (%)** و**المساحة (م²)**.|احفظ. للتصحيح لاحقًا، استخدم **تعديل** في الجدول.</value>
+    <value>افتح تبويب **إدارة الأقسام**.|انقر على **قسم جديد**.|أكمل الاسم والنوع و**حركة المرور المقدّرة (%)**.|احفظ ثم ارسمه في المخطط عبر **تعديل المخطط**: تُحسب المساحة والموقع تلقائيًا.|لتصحيحه لاحقًا، استخدم **تعديل** في الجدول.</value>
   </data>
   <data name="ayuda.layout.circulacion.titulo" xml:space="preserve">
     <value>حركة المرور والمساحة والموقع</value>
@@ -2949,16 +2949,16 @@
     <value>تغذّي هذه البيانات الثلاث لكل قسم المؤشرات والمحاكاة. وإذا كانت ناقصة تكون النتائج غير مكتملة.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**حركة المرور**: النسبة المقدّرة للعملاء الذين يمرّون بالقسم، بالملاحظة أو العدّ في المتجر.|**المساحة**: م² القسم؛ تُستخدم لحساب المبيعات لكل م². يجب ألا يتجاوز المجموع مساحة المتجر.|**الموقع**: منطقة في المخطط. تعرضها **الخريطة** أدناه؛ والواجهة (المدخل) في الأسفل.</value>
+    <value>**حركة المرور**: النسبة التقديرية للعملاء المارين بالقسم، بالملاحظة أو العدّ في المتجر.|**المساحة**: م² القسم؛ ومع وجود مخطط حالي تساوي عدد الخلايا مضروبًا في مساحة كل خلية.|**الموقع**: منطقة المخطط (الواجهة أو الوسط أو الخلف)؛ ومع وجود مخطط حالي يُحسب تلقائيًا. تعرض **الخريطة** أدناه المخطط.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
-    <value>لماذا لا يُحمَّل المخطط؟</value>
+    <value>لماذا لا يُحفظ المخطط؟</value>
   </data>
   <data name="ayuda.layout.errores.cuerpo" xml:space="preserve">
-    <value>عند التأكيد يتحقق النظام من الملف والحقول الإلزامية. أكثر الأسباب شيوعًا هي:</value>
+    <value>عند الحفظ يفحص النظام المخطط والحقول الإلزامية. تنبّه الرسائل الحمراء في المحرر إلى المشكلات مسبقًا. أكثر الأسباب شيوعًا:</value>
   </data>
   <data name="ayuda.layout.errores.pasos" xml:space="preserve">
-    <value>**تنسيق غير صالح**: تُقبل ملفات PNG أو JPG أو PDF فقط.|**الملف كبير جدًا**: الحد الأقصى 5 ميغابايت. صغّر الصورة أو صدّر ملف PDF بجودة أقل.|**بيانات ناقصة**: الاسم والتاريخ والوصف والملف إلزامية.</value>
+    <value>**المدخل غير موجود**: حدّد خلية واحدة على الأقل بأداة **المدخل**.|**قسم لا يمكن الوصول إليه**: يجب أن يلامس ممرًا يصل إلى المدخل.|**بيانات ناقصة**: الاسم والتاريخ والوصف إلزامية.</value>
   </data>
   <data name="ayuda.principal.pantalla" xml:space="preserve">
     <value>القائمة الرئيسية</value>
@@ -3511,5 +3511,104 @@
   </data>
   <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
     <value>إذا ظهر خطأ في الصلاحيات فالخادم غير مُعدّ: الحساب الذي يتصل به التطبيق بـ SQL Server يحتاج إلى دور **sysadmin** (البرنامج النصي Configurar_IIS_SQL.sql في دليل التثبيت). تبقى التفاصيل التقنية في **سجل التدقيق**.</value>
+  </data>
+  <data name="layout.btnNuevo" xml:space="preserve">
+    <value>مخطط جديد</value>
+  </data>
+  <data name="plano.tituloNuevo" xml:space="preserve">
+    <value>مخطط جديد: ارسم مخطط المتجر</value>
+  </data>
+  <data name="plano.tituloEditar" xml:space="preserve">
+    <value>تعديل مخطط المتجر</value>
+  </data>
+  <data name="plano.columnas" xml:space="preserve">
+    <value>الأعمدة (من 6 إلى 20)</value>
+  </data>
+  <data name="plano.filas" xml:space="preserve">
+    <value>الصفوف (من 4 إلى 14)</value>
+  </data>
+  <data name="plano.metrosCelda" xml:space="preserve">
+    <value>م² لكل خلية</value>
+  </data>
+  <data name="plano.instrucciones" xml:space="preserve">
+    <value>اختر أداة وانقر على الخلايا أو اسحب للتلوين. باستخدام لوحة المفاتيح: الأسهم للتنقل والمسافة للتلوين. الجزء السفلي هو واجهة المتجر.</value>
+  </data>
+  <data name="plano.herramientas" xml:space="preserve">
+    <value>الأدوات</value>
+  </data>
+  <data name="plano.grilla" xml:space="preserve">
+    <value>مخطط المتجر</value>
+  </data>
+  <data name="plano.resumen" xml:space="preserve">
+    <value>الملخص</value>
+  </data>
+  <data name="plano.btnGuardar" xml:space="preserve">
+    <value>حفظ المخطط</value>
+  </data>
+  <data name="plano.editar" xml:space="preserve">
+    <value>تعديل المخطط</value>
+  </data>
+  <data name="plano.dibujado" xml:space="preserve">
+    <value>مخطط مرسوم في المنصة</value>
+  </data>
+  <data name="plano.ayudaMapa" xml:space="preserve">
+    <value>المخطط الحالي للمتجر. يدل لون كل قسم على حركة المرور التقديرية فيه.</value>
+  </data>
+  <data name="plano.notaSector" xml:space="preserve">
+    <value>تُحسب المساحة والموقع من المخطط الحالي: لتغييرهما، عدّل المخطط.</value>
+  </data>
+  <data name="plano.pasillo" xml:space="preserve">
+    <value>ممر</value>
+  </data>
+  <data name="plano.entrada" xml:space="preserve">
+    <value>المدخل</value>
+  </data>
+  <data name="plano.cajas" xml:space="preserve">
+    <value>صناديق الدفع</value>
+  </data>
+  <data name="plano.borrar" xml:space="preserve">
+    <value>مسح</value>
+  </data>
+  <data name="plano.vacia" xml:space="preserve">
+    <value>غير مستخدمة</value>
+  </data>
+  <data name="plano.fila" xml:space="preserve">
+    <value>الصف</value>
+  </data>
+  <data name="plano.columna" xml:space="preserve">
+    <value>العمود</value>
+  </data>
+  <data name="plano.superficieDibujada" xml:space="preserve">
+    <value>المساحة المرسومة: {0} م² ({1} خلية بمساحة {2} م²)</value>
+  </data>
+  <data name="plano.sinDibujar" xml:space="preserve">
+    <value>غير مرسوم</value>
+  </data>
+  <data name="plano.notaSinDibujar" xml:space="preserve">
+    <value>غير مرسومة في المخطط: {0}</value>
+  </data>
+  <data name="plano.avisoSinEntrada" xml:space="preserve">
+    <value>لم يتم تحديد مدخل المتجر بعد.</value>
+  </data>
+  <data name="plano.avisoSinAcceso" xml:space="preserve">
+    <value>لا يمكن الوصول من المدخل إلى: {0}. يجب أن يلامس كل قسم ممرًا متصلًا بالمدخل.</value>
+  </data>
+  <data name="plano.errSectorInvalido" xml:space="preserve">
+    <value>يحتوي المخطط على قسم لا ينتمي إلى هذا المتجر. افتح المحرر مرة أخرى.</value>
+  </data>
+  <data name="plano.errFormato" xml:space="preserve">
+    <value>تعذرت قراءة المخطط. افتح المحرر مرة أخرى وحاول من جديد.</value>
+  </data>
+  <data name="plano.msgGuardado" xml:space="preserve">
+    <value>تم حفظ المخطط.</value>
+  </data>
+  <data name="plano.avisoGuardadoSinDibujar" xml:space="preserve">
+    <value>لم تُرسم بعد: {0}.</value>
+  </data>
+  <data name="plano.msgSectorParaDibujar" xml:space="preserve">
+    <value>لتحديد موقعه، ارسمه في المخطط (تعديل المخطط).</value>
+  </data>
+  <data name="plano.escala" xml:space="preserve">
+    <value>1 خلية = {0} م²</value>
   </data>
 </root>

@@ -87,6 +87,20 @@ namespace DAL
                 return (int)CM.ExecuteScalar();
             }
         }
+        // Superficie y ubicación calculadas a partir del plano dibujado del local
+        public void ActualizarDatosDelPlano(int pCodigoSector, decimal pSuperficie, string pUbicacion)
+        {
+            string query = "UPDATE Sector SET Superficie = @Superficie, Ubicacion = @Ubicacion WHERE CodigoSector = @CodigoSector";
+            using (SqlConnection CO = acceso.NuevaConexion())
+            using (SqlCommand CM = new SqlCommand(query, CO))
+            {
+                CM.Parameters.AddWithValue("@Superficie", pSuperficie);
+                CM.Parameters.AddWithValue("@Ubicacion", pUbicacion);
+                CM.Parameters.AddWithValue("@CodigoSector", pCodigoSector);
+                CO.Open();
+                CM.ExecuteNonQuery();
+            }
+        }
         public void ModificarSector(SectorBE pSector)
         {
             string query = @"UPDATE Sector SET Nombre = @Nombre, Tipo = @Tipo, Ubicacion = @Ubicacion, Circulacion = @Circulacion, Descripcion = @Descripcion, Superficie = @Superficie WHERE CodigoSector = @CodigoSector";

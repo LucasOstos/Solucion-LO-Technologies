@@ -1920,7 +1920,7 @@
     <value>Mapa da loja: vendas estimadas</value>
   </data>
   <data name="mapa.ayuda" xml:space="preserve">
-    <value>Cada setor fica em uma das 9 zonas da planta conforme sua localização. A frente (entrada) é a parte inferior da imagem.</value>
+    <value>A cor de cada setor indica o valor do indicador escolhido (de vermelho = menor a verde = maior). Embaixo fica a frente da loja, onde está a entrada.</value>
   </data>
   <data name="mapa.ayudaComparacion" xml:space="preserve">
     <value>Os dois mapas usam a mesma escala de cores, assim dá para ver em quais zonas o cenário proposto melhora ou piora.</value>
@@ -2913,16 +2913,16 @@
     <value>**Nome repetido**: já existe uma loja com esse nome na empresa.|**Empresa inativa**: não é possível cadastrar nem alterar suas lojas.|**Área igual a 0**: deve ser maior que 0 (ou deixe vazia).|**Telefone inválido**: apenas números e um + no início, de 6 a 15 dígitos.</value>
   </data>
   <data name="ayuda.layout.cargar.titulo" xml:space="preserve">
-    <value>Carregar a planta da loja</value>
+    <value>Desenhar a planta da loja</value>
   </data>
   <data name="ayuda.layout.cargar.cuerpo" xml:space="preserve">
-    <value>O layout é a planta da loja: uma imagem ou um PDF com a distribuição. Fica salvo com sua data, assim é possível ver como a loja mudou ao longo do tempo.</value>
+    <value>O layout é a planta da loja desenhada em uma grade: cada célula é parte de um setor, um corredor, a entrada ou os caixas. Com a planta, o sistema calcula a área e a localização de cada setor e sua distância até a entrada.</value>
   </data>
   <data name="ayuda.layout.cargar.pasos" xml:space="preserve">
-    <value>Escolha a loja no canto superior direito.|Na aba **Layout da loja**, clique em **Carregar layout**.|Preencha nome, data, estado e descrição.|Anexe o arquivo: PNG, JPG ou PDF de até 5 MB.|Clique em **Confirmar envio**.</value>
+    <value>Escolha a loja no canto superior direito.|Em **Layout da loja**, clique em **Novo layout**: começa com uma cópia da planta vigente.|Preencha nome, data, situação e descrição e ajuste colunas, linhas e m² por célula.|Escolha uma ferramenta (um setor, **Corredor**, **Entrada**, **Caixas** ou **Apagar**) e pinte clicando ou arrastando.|Confira o **Resumo** e clique em **Salvar layout**.</value>
   </data>
   <data name="ayuda.layout.cargar.consejo" xml:space="preserve">
-    <value>Escolha o estado **Ativo** só para a planta que vale hoje na loja: ela substitui a anterior como planta vigente.</value>
+    <value>Escolha a situação **Ativo** só para a planta que vale hoje na loja: ela substitui a anterior e sua área e localização passam para os setores.</value>
   </data>
   <data name="ayuda.layout.vigente.titulo" xml:space="preserve">
     <value>A planta vigente</value>
@@ -2931,7 +2931,7 @@
     <value>Cada loja tem **uma única planta vigente**. É a que os cenários usam como base e a que aparece nos mapas.</value>
   </data>
   <data name="ayuda.layout.vigente.pasos" xml:space="preserve">
-    <value>Na lista de layouts, o vigente aparece como **Planta vigente**.|**Ver detalhes** mostra a imagem ou o PDF da planta.|**Marcar como vigente** torna outra planta vigente.|A lixeira exclui uma planta; o sistema pede confirmação.</value>
+    <value>Na lista de layouts, o vigente aparece como **Planta vigente**.|**Ver detalhes** mostra a planta com a cor de cada setor.|**Editar planta** abre o editor; em um layout antigo carregado como imagem, começa com uma proposta montada com os setores.|**Marcar como vigente** torna outra planta vigente.|A lixeira exclui uma planta; o sistema pede confirmação.</value>
   </data>
   <data name="ayuda.layout.sectores.titulo" xml:space="preserve">
     <value>Criar e editar setores</value>
@@ -2940,7 +2940,7 @@
     <value>Os setores são as zonas da loja (hortifrúti, bebidas, limpeza...). Os indicadores, as recomendações e os cenários trabalham por setor.</value>
   </data>
   <data name="ayuda.layout.sectores.pasos" xml:space="preserve">
-    <value>Abra a aba **Gestão de setores**.|Clique em **Novo setor**.|Preencha nome, tipo e **Localização** (uma das 9 zonas da planta).|Informe a **Circulação estimada (%)** e a **Área (m²)**.|Salve. Para corrigir depois, use **Editar** na tabela.</value>
+    <value>Abra a aba **Gestão de setores**.|Clique em **Novo setor**.|Preencha nome, tipo e a **Circulação estimada (%)**.|Salve e depois desenhe-o na planta com **Editar planta**: a área e a localização são calculadas sozinhas.|Para corrigir depois, use **Editar** na tabela.</value>
   </data>
   <data name="ayuda.layout.circulacion.titulo" xml:space="preserve">
     <value>Circulação, área e localização</value>
@@ -2949,16 +2949,16 @@
     <value>Esses três dados de cada setor alimentam os indicadores e as simulações. Se faltarem, os resultados ficam incompletos.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Circulação**: % estimado de clientes que passam pelo setor, por observação ou contagem na loja.|**Área**: m² do setor; usada nas vendas por m². A soma não deveria passar a da loja.|**Localização**: zona da planta. O **mapa** abaixo a mostra; a frente (entrada) é a parte inferior.</value>
+    <value>**Circulação**: % estimado de clientes que passam pelo setor, por observação ou contagem na loja.|**Área**: m² do setor; com planta vigente é a quantidade de células vezes os m² de cada uma.|**Localização**: zona da planta (frente, centro ou fundo); com planta vigente é calculada sozinha. O **mapa** abaixo mostra a planta.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
-    <value>Por que a planta não é carregada?</value>
+    <value>Por que a planta não é salva?</value>
   </data>
   <data name="ayuda.layout.errores.cuerpo" xml:space="preserve">
-    <value>Ao confirmar, o sistema verifica o arquivo e os campos obrigatórios. As causas mais comuns são:</value>
+    <value>Ao salvar, o sistema verifica a planta e os campos obrigatórios. Os avisos em vermelho do editor antecipam os problemas. As causas mais comuns são:</value>
   </data>
   <data name="ayuda.layout.errores.pasos" xml:space="preserve">
-    <value>**Formato inválido**: só são aceitos PNG, JPG ou PDF.|**Arquivo muito grande**: o máximo é 5 MB. Reduza a imagem ou exporte o PDF com menos qualidade.|**Falta um dado**: nome, data, descrição e arquivo são obrigatórios.</value>
+    <value>**Falta a entrada**: marque pelo menos uma célula com a ferramenta **Entrada**.|**Um setor não tem acesso**: ele precisa encostar em um corredor que chegue até a entrada.|**Falta um dado**: nome, data e descrição são obrigatórios.</value>
   </data>
   <data name="ayuda.principal.pantalla" xml:space="preserve">
     <value>Menu principal</value>
@@ -3511,5 +3511,104 @@
   </data>
   <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
     <value>Se aparecer um erro de permissões, o servidor não está configurado: o usuário com que a aplicação se conecta ao SQL Server precisa da função **sysadmin** (script Configurar_IIS_SQL.sql do manual de instalação). O detalhe técnico fica no **registro de eventos**.</value>
+  </data>
+  <data name="layout.btnNuevo" xml:space="preserve">
+    <value>Novo layout</value>
+  </data>
+  <data name="plano.tituloNuevo" xml:space="preserve">
+    <value>Novo layout: desenhe a planta da loja</value>
+  </data>
+  <data name="plano.tituloEditar" xml:space="preserve">
+    <value>Editar a planta do layout</value>
+  </data>
+  <data name="plano.columnas" xml:space="preserve">
+    <value>Colunas (6 a 20)</value>
+  </data>
+  <data name="plano.filas" xml:space="preserve">
+    <value>Linhas (4 a 14)</value>
+  </data>
+  <data name="plano.metrosCelda" xml:space="preserve">
+    <value>m² por célula</value>
+  </data>
+  <data name="plano.instrucciones" xml:space="preserve">
+    <value>Escolha uma ferramenta e clique nas células ou arraste para pintar. Pelo teclado: setas para mover e Espaço para pintar. Embaixo fica a frente da loja.</value>
+  </data>
+  <data name="plano.herramientas" xml:space="preserve">
+    <value>Ferramentas</value>
+  </data>
+  <data name="plano.grilla" xml:space="preserve">
+    <value>Planta da loja</value>
+  </data>
+  <data name="plano.resumen" xml:space="preserve">
+    <value>Resumo</value>
+  </data>
+  <data name="plano.btnGuardar" xml:space="preserve">
+    <value>Salvar layout</value>
+  </data>
+  <data name="plano.editar" xml:space="preserve">
+    <value>Editar planta</value>
+  </data>
+  <data name="plano.dibujado" xml:space="preserve">
+    <value>Planta desenhada na plataforma</value>
+  </data>
+  <data name="plano.ayudaMapa" xml:space="preserve">
+    <value>Planta vigente da loja. A cor de cada setor indica sua circulação estimada.</value>
+  </data>
+  <data name="plano.notaSector" xml:space="preserve">
+    <value>A área e a localização são calculadas a partir da planta vigente: para alterá-las, edite a planta.</value>
+  </data>
+  <data name="plano.pasillo" xml:space="preserve">
+    <value>Corredor</value>
+  </data>
+  <data name="plano.entrada" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="plano.cajas" xml:space="preserve">
+    <value>Caixas</value>
+  </data>
+  <data name="plano.borrar" xml:space="preserve">
+    <value>Apagar</value>
+  </data>
+  <data name="plano.vacia" xml:space="preserve">
+    <value>Sem uso</value>
+  </data>
+  <data name="plano.fila" xml:space="preserve">
+    <value>Linha</value>
+  </data>
+  <data name="plano.columna" xml:space="preserve">
+    <value>coluna</value>
+  </data>
+  <data name="plano.superficieDibujada" xml:space="preserve">
+    <value>Área desenhada: {0} m² ({1} células de {2} m²)</value>
+  </data>
+  <data name="plano.sinDibujar" xml:space="preserve">
+    <value>não desenhado</value>
+  </data>
+  <data name="plano.notaSinDibujar" xml:space="preserve">
+    <value>Não desenhados na planta: {0}</value>
+  </data>
+  <data name="plano.avisoSinEntrada" xml:space="preserve">
+    <value>Falta marcar a entrada da loja.</value>
+  </data>
+  <data name="plano.avisoSinAcceso" xml:space="preserve">
+    <value>Não se chega da entrada a: {0}. Cada setor precisa encostar em um corredor ligado à entrada.</value>
+  </data>
+  <data name="plano.errSectorInvalido" xml:space="preserve">
+    <value>A planta tem um setor que não pertence a esta loja. Abra o editor novamente.</value>
+  </data>
+  <data name="plano.errFormato" xml:space="preserve">
+    <value>Não foi possível ler a planta. Abra o editor novamente e tente de novo.</value>
+  </data>
+  <data name="plano.msgGuardado" xml:space="preserve">
+    <value>Layout salvo.</value>
+  </data>
+  <data name="plano.avisoGuardadoSinDibujar" xml:space="preserve">
+    <value>Ficaram sem desenhar: {0}.</value>
+  </data>
+  <data name="plano.msgSectorParaDibujar" xml:space="preserve">
+    <value>Para posicioná-lo, desenhe-o na planta (Editar planta).</value>
+  </data>
+  <data name="plano.escala" xml:space="preserve">
+    <value>1 célula = {0} m²</value>
   </data>
 </root>

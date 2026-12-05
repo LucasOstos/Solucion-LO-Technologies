@@ -1920,7 +1920,7 @@
     <value>Mapa del local: ventas estimadas</value>
   </data>
   <data name="mapa.ayuda" xml:space="preserve">
-    <value>Cada sector se ubica en una de las 9 zonas del plano según su ubicación. El frente (entrada) es la parte inferior de la imagen.</value>
+    <value>El color de cada sector indica el valor del indicador elegido (de rojo = menor a verde = mayor). Abajo está el frente del local, donde está la entrada.</value>
   </data>
   <data name="mapa.ayudaComparacion" xml:space="preserve">
     <value>Los dos mapas usan la misma escala de colores, así se puede ver en qué zonas mejora o empeora el escenario propuesto.</value>
@@ -2913,16 +2913,16 @@
     <value>**Nombre repetido**: ya hay un local con ese nombre en la empresa.|**Empresa inactiva**: no se pueden registrar ni modificar sus locales.|**Superficie en 0**: tiene que ser mayor que 0 (o dejala vacía).|**Teléfono inválido**: solo números y un + al principio, de 6 a 15 dígitos.</value>
   </data>
   <data name="ayuda.layout.cargar.titulo" xml:space="preserve">
-    <value>Cargar el plano del local</value>
+    <value>Dibujar el plano del local</value>
   </data>
   <data name="ayuda.layout.cargar.cuerpo" xml:space="preserve">
-    <value>El layout es el plano del local: una imagen o un PDF con la distribución. Queda guardado con su fecha, así se puede ver cómo cambió el local con el tiempo.</value>
+    <value>El layout es el plano del local dibujado en una grilla: cada celda es parte de un sector, un pasillo, la entrada o las cajas. Con el plano, el sistema calcula la superficie y la ubicación de cada sector y su distancia a la entrada.</value>
   </data>
   <data name="ayuda.layout.cargar.pasos" xml:space="preserve">
-    <value>Elegí el local arriba a la derecha.|En la pestaña **Layout del local**, hacé clic en **Cargar layout**.|Completá nombre, fecha, estado y descripción.|Adjuntá el archivo: PNG, JPG o PDF de hasta 5 MB.|Hacé clic en **Confirmar carga**.</value>
+    <value>Elegí el local arriba a la derecha.|En **Layout del local**, hacé clic en **Nuevo layout**: arranca con una copia del plano vigente.|Completá nombre, fecha, estado y descripción, y ajustá columnas, filas y m² por celda.|Elegí una herramienta (un sector, **Pasillo**, **Entrada**, **Cajas** o **Borrar**) y pintá con clic o arrastrando.|Revisá el **Resumen** y hacé clic en **Guardar layout**.</value>
   </data>
   <data name="ayuda.layout.cargar.consejo" xml:space="preserve">
-    <value>Elegí el estado **Activo** solo para el plano que hoy rige en el local: reemplaza al anterior como plano vigente.</value>
+    <value>Elegí el estado **Activo** solo para el plano que hoy rige en el local: reemplaza al anterior y su superficie y ubicación pasan a los sectores.</value>
   </data>
   <data name="ayuda.layout.vigente.titulo" xml:space="preserve">
     <value>El plano vigente</value>
@@ -2931,7 +2931,7 @@
     <value>Cada local tiene **un solo plano vigente**. Es el que usan los escenarios como base y el que aparece en los mapas.</value>
   </data>
   <data name="ayuda.layout.vigente.pasos" xml:space="preserve">
-    <value>En la lista de layouts, el vigente se marca como **Plano vigente**.|**Ver detalle** muestra la imagen o el PDF del plano.|**Marcar como vigente** pasa otro plano a vigente.|La papelera elimina un plano; el sistema pide confirmación.</value>
+    <value>En la lista de layouts, el vigente se marca como **Plano vigente**.|**Ver detalle** muestra el plano con el color de cada sector.|**Editar plano** abre el editor; en un layout anterior cargado como imagen, arranca con una propuesta armada con los sectores.|**Marcar como vigente** pasa otro plano a vigente.|La papelera elimina un plano; el sistema pide confirmación.</value>
   </data>
   <data name="ayuda.layout.sectores.titulo" xml:space="preserve">
     <value>Crear y editar sectores</value>
@@ -2940,7 +2940,7 @@
     <value>Los sectores son las zonas del local (frutería, bebidas, limpieza...). Los indicadores, las recomendaciones y los escenarios trabajan por sector.</value>
   </data>
   <data name="ayuda.layout.sectores.pasos" xml:space="preserve">
-    <value>Abrí la pestaña **Gestión de sectores**.|Hacé clic en **Nuevo sector**.|Completá nombre, tipo y **Ubicación** (una de las 9 zonas del plano).|Cargá la **Circulación estimada (%)** y la **Superficie (m²)**.|Guardá. Para corregirlo después, usá **Editar** en la tabla.</value>
+    <value>Abrí la pestaña **Gestión de sectores**.|Hacé clic en **Nuevo sector**.|Completá nombre, tipo y la **Circulación estimada (%)**.|Guardá y después dibujalo en el plano con **Editar plano**: la superficie y la ubicación se calculan solas.|Para corregirlo después, usá **Editar** en la tabla.</value>
   </data>
   <data name="ayuda.layout.circulacion.titulo" xml:space="preserve">
     <value>Circulación, superficie y ubicación</value>
@@ -2949,16 +2949,16 @@
     <value>Estos tres datos de cada sector alimentan los indicadores y las simulaciones. Si faltan, los resultados quedan incompletos.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Circulación**: % estimado de clientes que pasan por el sector, por observación o conteo en el local.|**Superficie**: m² del sector; se usa para las ventas por m². La suma no debería superar la del local.|**Ubicación**: zona del plano. El **mapa** de abajo la muestra; el frente (entrada) es la parte inferior.</value>
+    <value>**Circulación**: % estimado de clientes que pasan por el sector, por observación o conteo en el local.|**Superficie**: m² del sector; con plano vigente es la cantidad de celdas por los m² de cada una.|**Ubicación**: zona del plano (frente, centro o fondo); con plano vigente se calcula sola. El **mapa** de abajo muestra el plano.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
-    <value>¿Por qué no se carga el plano?</value>
+    <value>¿Por qué no se guarda el plano?</value>
   </data>
   <data name="ayuda.layout.errores.cuerpo" xml:space="preserve">
-    <value>Al confirmar, el sistema revisa el archivo y los campos obligatorios. Las causas más comunes son:</value>
+    <value>Al guardar, el sistema revisa el plano y los campos obligatorios. Los avisos en rojo del editor anticipan los problemas. Las causas más comunes son:</value>
   </data>
   <data name="ayuda.layout.errores.pasos" xml:space="preserve">
-    <value>**Formato no válido**: solo se aceptan PNG, JPG o PDF.|**Archivo muy grande**: el máximo es 5 MB. Reducí la imagen o exportá el PDF con menos calidad.|**Falta un dato**: nombre, fecha, descripción y archivo son obligatorios.</value>
+    <value>**Falta la entrada**: marcá al menos una celda con la herramienta **Entrada**.|**Un sector no tiene acceso**: tiene que tocar un pasillo que llegue hasta la entrada.|**Falta un dato**: nombre, fecha y descripción son obligatorios.</value>
   </data>
   <data name="ayuda.principal.pantalla" xml:space="preserve">
     <value>Menú principal</value>
@@ -3511,5 +3511,104 @@
   </data>
   <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
     <value>Si aparece un error de permisos, el servidor no está configurado: el usuario con el que la aplicación se conecta a SQL Server necesita el rol **sysadmin** (script Configurar_IIS_SQL.sql del manual de instalación). El detalle técnico queda en la **bitácora**.</value>
+  </data>
+  <data name="layout.btnNuevo" xml:space="preserve">
+    <value>Nuevo layout</value>
+  </data>
+  <data name="plano.tituloNuevo" xml:space="preserve">
+    <value>Nuevo layout: dibujá el plano del local</value>
+  </data>
+  <data name="plano.tituloEditar" xml:space="preserve">
+    <value>Editar el plano del layout</value>
+  </data>
+  <data name="plano.columnas" xml:space="preserve">
+    <value>Columnas (6 a 20)</value>
+  </data>
+  <data name="plano.filas" xml:space="preserve">
+    <value>Filas (4 a 14)</value>
+  </data>
+  <data name="plano.metrosCelda" xml:space="preserve">
+    <value>m² por celda</value>
+  </data>
+  <data name="plano.instrucciones" xml:space="preserve">
+    <value>Elegí una herramienta y hacé clic en las celdas o arrastrá para pintar. Con el teclado: flechas para moverte y Espacio para pintar. Abajo está el frente del local.</value>
+  </data>
+  <data name="plano.herramientas" xml:space="preserve">
+    <value>Herramientas</value>
+  </data>
+  <data name="plano.grilla" xml:space="preserve">
+    <value>Plano del local</value>
+  </data>
+  <data name="plano.resumen" xml:space="preserve">
+    <value>Resumen</value>
+  </data>
+  <data name="plano.btnGuardar" xml:space="preserve">
+    <value>Guardar layout</value>
+  </data>
+  <data name="plano.editar" xml:space="preserve">
+    <value>Editar plano</value>
+  </data>
+  <data name="plano.dibujado" xml:space="preserve">
+    <value>Plano dibujado en la plataforma</value>
+  </data>
+  <data name="plano.ayudaMapa" xml:space="preserve">
+    <value>Plano vigente del local. El color de cada sector indica su circulación estimada.</value>
+  </data>
+  <data name="plano.notaSector" xml:space="preserve">
+    <value>La superficie y la ubicación se calculan del plano vigente: para cambiarlas, editá el plano.</value>
+  </data>
+  <data name="plano.pasillo" xml:space="preserve">
+    <value>Pasillo</value>
+  </data>
+  <data name="plano.entrada" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="plano.cajas" xml:space="preserve">
+    <value>Cajas</value>
+  </data>
+  <data name="plano.borrar" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="plano.vacia" xml:space="preserve">
+    <value>Sin uso</value>
+  </data>
+  <data name="plano.fila" xml:space="preserve">
+    <value>Fila</value>
+  </data>
+  <data name="plano.columna" xml:space="preserve">
+    <value>columna</value>
+  </data>
+  <data name="plano.superficieDibujada" xml:space="preserve">
+    <value>Superficie dibujada: {0} m² ({1} celdas de {2} m²)</value>
+  </data>
+  <data name="plano.sinDibujar" xml:space="preserve">
+    <value>sin dibujar</value>
+  </data>
+  <data name="plano.notaSinDibujar" xml:space="preserve">
+    <value>Sin dibujar en el plano: {0}</value>
+  </data>
+  <data name="plano.avisoSinEntrada" xml:space="preserve">
+    <value>Falta marcar la entrada del local.</value>
+  </data>
+  <data name="plano.avisoSinAcceso" xml:space="preserve">
+    <value>No se llega desde la entrada a: {0}. Cada sector tiene que tocar un pasillo conectado con la entrada.</value>
+  </data>
+  <data name="plano.errSectorInvalido" xml:space="preserve">
+    <value>El plano tiene un sector que no pertenece a este local. Volvé a abrir el editor.</value>
+  </data>
+  <data name="plano.errFormato" xml:space="preserve">
+    <value>No se pudo leer el plano. Volvé a abrir el editor e intentá de nuevo.</value>
+  </data>
+  <data name="plano.msgGuardado" xml:space="preserve">
+    <value>Layout guardado.</value>
+  </data>
+  <data name="plano.avisoGuardadoSinDibujar" xml:space="preserve">
+    <value>Quedaron sin dibujar: {0}.</value>
+  </data>
+  <data name="plano.msgSectorParaDibujar" xml:space="preserve">
+    <value>Para ubicarlo, dibujalo en el plano (Editar plano).</value>
+  </data>
+  <data name="plano.escala" xml:space="preserve">
+    <value>1 celda = {0} m²</value>
   </data>
 </root>

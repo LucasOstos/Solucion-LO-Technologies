@@ -1920,7 +1920,7 @@
     <value>Filialkarte: geschätzter Umsatz</value>
   </data>
   <data name="mapa.ayuda" xml:space="preserve">
-    <value>Jeder Bereich liegt je nach Lage in einer der 9 Zonen des Grundrisses. Vorne (Eingang) ist der untere Bildrand.</value>
+    <value>Die Farbe jedes Bereichs zeigt den Wert des gewählten Indikators (von Rot = niedriger bis Grün = höher). Unten ist die Vorderseite der Filiale mit dem Eingang.</value>
   </data>
   <data name="mapa.ayudaComparacion" xml:space="preserve">
     <value>Beide Karten nutzen dieselbe Farbskala, so sieht man, in welchen Zonen sich das vorgeschlagene Szenario verbessert oder verschlechtert.</value>
@@ -2913,16 +2913,16 @@
     <value>**Doppelter Name**: Das Unternehmen hat bereits eine Filiale mit diesem Namen.|**Inaktives Unternehmen**: Seine Filialen können weder angelegt noch geändert werden.|**Fläche 0**: Sie muss größer als 0 sein (oder leer bleiben).|**Ungültige Telefonnummer**: nur Ziffern und ein + am Anfang, 6 bis 15 Ziffern.</value>
   </data>
   <data name="ayuda.layout.cargar.titulo" xml:space="preserve">
-    <value>Grundriss der Filiale hochladen</value>
+    <value>Den Grundriss der Filiale zeichnen</value>
   </data>
   <data name="ayuda.layout.cargar.cuerpo" xml:space="preserve">
-    <value>Der Grundriss ist ein Bild oder PDF mit der Aufteilung der Filiale. Er wird mit Datum gespeichert, sodass Sie sehen, wie sich die Filiale verändert hat.</value>
+    <value>Der Grundriss der Filiale wird auf einem Raster gezeichnet: Jedes Feld gehört zu einem Bereich, einem Gang, dem Eingang oder den Kassen. Daraus berechnet das System Fläche, Lage und Entfernung zum Eingang jedes Bereichs.</value>
   </data>
   <data name="ayuda.layout.cargar.pasos" xml:space="preserve">
-    <value>Wählen Sie oben rechts die Filiale.|Klicken Sie auf der Registerkarte **Grundriss der Filiale** auf **Grundriss hochladen**.|Füllen Sie Name, Datum, Status und Beschreibung aus.|Hängen Sie die Datei an: PNG, JPG oder PDF bis 5 MB.|Klicken Sie auf **Hochladen bestätigen**.</value>
+    <value>Wählen Sie oben rechts die Filiale.|Klicken Sie unter **Grundriss der Filiale** auf **Neuer Grundriss**: Er beginnt mit einer Kopie des aktuellen Grundrisses.|Füllen Sie Name, Datum, Status und Beschreibung aus und passen Sie Spalten, Zeilen und m² pro Feld an.|Wählen Sie ein Werkzeug (einen Bereich, **Gang**, **Eingang**, **Kassen** oder **Löschen**) und malen Sie per Klick oder Ziehen.|Prüfen Sie die **Übersicht** und klicken Sie auf **Grundriss speichern**.</value>
   </data>
   <data name="ayuda.layout.cargar.consejo" xml:space="preserve">
-    <value>Wählen Sie den Status **Aktiv** nur für den Grundriss, der derzeit gilt: Er ersetzt den bisherigen als gültigen Grundriss.</value>
+    <value>Wählen Sie **Aktiv** nur für den Grundriss, der heute gilt: Er ersetzt den bisherigen, und seine Flächen und Lagen werden in die Bereiche übernommen.</value>
   </data>
   <data name="ayuda.layout.vigente.titulo" xml:space="preserve">
     <value>Der gültige Grundriss</value>
@@ -2931,7 +2931,7 @@
     <value>Jede Filiale hat **genau einen gültigen Grundriss**. Er dient den Szenarien als Basis und erscheint in den Karten.</value>
   </data>
   <data name="ayuda.layout.vigente.pasos" xml:space="preserve">
-    <value>In der Liste ist der gültige Grundriss als **Aktueller Grundriss** markiert.|**Details ansehen** zeigt das Bild oder PDF des Grundrisses.|**Als aktuell festlegen** macht einen anderen Grundriss gültig.|Der Papierkorb löscht einen Grundriss; das System fragt nach einer Bestätigung.</value>
+    <value>In der Liste ist der aktuelle als **Aktueller Grundriss** markiert.|**Details ansehen** zeigt den Grundriss mit der Farbe jedes Bereichs.|**Grundriss bearbeiten** öffnet den Editor; bei einem älteren, als Bild hochgeladenen Grundriss beginnt er mit einem Vorschlag aus den Bereichen.|**Als aktuell festlegen** macht einen anderen Grundriss aktuell.|Der Papierkorb löscht einen Grundriss; das System fragt nach einer Bestätigung.</value>
   </data>
   <data name="ayuda.layout.sectores.titulo" xml:space="preserve">
     <value>Bereiche anlegen und bearbeiten</value>
@@ -2940,7 +2940,7 @@
     <value>Bereiche sind die Zonen der Filiale (Obst, Getränke, Reinigung ...). Kennzahlen, Empfehlungen und Szenarien arbeiten pro Bereich.</value>
   </data>
   <data name="ayuda.layout.sectores.pasos" xml:space="preserve">
-    <value>Öffnen Sie die Registerkarte **Bereichsverwaltung**.|Klicken Sie auf **Neuer Bereich**.|Füllen Sie Name, Typ und **Lage** aus (eine der 9 Zonen des Grundrisses).|Geben Sie **Geschätzte Kundenfrequenz (%)** und **Fläche (m²)** ein.|Speichern. Zum späteren Korrigieren **Bearbeiten** in der Tabelle verwenden.</value>
+    <value>Öffnen Sie den Reiter **Bereichsverwaltung**.|Klicken Sie auf **Neuer Bereich**.|Füllen Sie Name, Typ und **Geschätzte Kundenfrequenz (%)** aus.|Speichern Sie und zeichnen Sie ihn dann mit **Grundriss bearbeiten** ein: Fläche und Lage werden automatisch berechnet.|Zum späteren Korrigieren verwenden Sie **Bearbeiten** in der Tabelle.</value>
   </data>
   <data name="ayuda.layout.circulacion.titulo" xml:space="preserve">
     <value>Kundenfrequenz, Fläche und Lage</value>
@@ -2949,16 +2949,16 @@
     <value>Diese drei Werte jedes Bereichs fließen in Kennzahlen und Simulationen ein. Fehlen sie, sind die Ergebnisse unvollständig.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Kundenfrequenz**: geschätzter Anteil der Kunden in %, die den Bereich passieren, durch Beobachtung oder Zählung.|**Fläche**: m² des Bereichs; dient für die Verkäufe pro m². Die Summe sollte die der Filiale nicht übersteigen.|**Lage**: Zone des Grundrisses. Die **Karte** unten zeigt sie; vorne (Eingang) ist unten.</value>
+    <value>**Frequenz**: geschätzter Anteil der Kunden in %, die den Bereich passieren, durch Beobachtung oder Zählung.|**Fläche**: m² des Bereichs; mit aktuellem Grundriss ist es die Anzahl der Felder mal die m² pro Feld.|**Lage**: Zone des Grundrisses (vorne, Mitte oder hinten); mit aktuellem Grundriss wird sie automatisch berechnet. Die **Karte** unten zeigt den Grundriss.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
-    <value>Warum wird der Grundriss nicht hochgeladen?</value>
+    <value>Warum wird der Grundriss nicht gespeichert?</value>
   </data>
   <data name="ayuda.layout.errores.cuerpo" xml:space="preserve">
-    <value>Beim Bestätigen prüft das System die Datei und die Pflichtfelder. Die häufigsten Ursachen sind:</value>
+    <value>Beim Speichern prüft das System den Grundriss und die Pflichtfelder. Die roten Hinweise im Editor zeigen die Probleme vorab. Die häufigsten Ursachen sind:</value>
   </data>
   <data name="ayuda.layout.errores.pasos" xml:space="preserve">
-    <value>**Ungültiges Format**: Nur PNG, JPG oder PDF werden akzeptiert.|**Datei zu groß**: Maximal 5 MB. Verkleinern Sie das Bild oder exportieren Sie das PDF in geringerer Qualität.|**Fehlende Angabe**: Name, Datum, Beschreibung und Datei sind Pflicht.</value>
+    <value>**Eingang fehlt**: Markieren Sie mindestens ein Feld mit dem Werkzeug **Eingang**.|**Ein Bereich ist nicht erreichbar**: Er muss an einen Gang grenzen, der bis zum Eingang führt.|**Angabe fehlt**: Name, Datum und Beschreibung sind Pflichtfelder.</value>
   </data>
   <data name="ayuda.principal.pantalla" xml:space="preserve">
     <value>Hauptmenü</value>
@@ -3511,5 +3511,104 @@
   </data>
   <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
     <value>Erscheint ein Berechtigungsfehler, ist der Server nicht eingerichtet: Das Konto, mit dem sich die Anwendung bei SQL Server anmeldet, benötigt die Rolle **sysadmin** (Skript Configurar_IIS_SQL.sql im Installationshandbuch). Die technischen Details stehen im **Protokoll**.</value>
+  </data>
+  <data name="layout.btnNuevo" xml:space="preserve">
+    <value>Neuer Grundriss</value>
+  </data>
+  <data name="plano.tituloNuevo" xml:space="preserve">
+    <value>Neuer Grundriss: Zeichnen Sie den Grundriss der Filiale</value>
+  </data>
+  <data name="plano.tituloEditar" xml:space="preserve">
+    <value>Grundriss bearbeiten</value>
+  </data>
+  <data name="plano.columnas" xml:space="preserve">
+    <value>Spalten (6 bis 20)</value>
+  </data>
+  <data name="plano.filas" xml:space="preserve">
+    <value>Zeilen (4 bis 14)</value>
+  </data>
+  <data name="plano.metrosCelda" xml:space="preserve">
+    <value>m² pro Feld</value>
+  </data>
+  <data name="plano.instrucciones" xml:space="preserve">
+    <value>Wählen Sie ein Werkzeug und klicken Sie auf die Felder oder ziehen Sie zum Malen. Mit der Tastatur: Pfeiltasten zum Bewegen und Leertaste zum Malen. Unten ist die Vorderseite der Filiale.</value>
+  </data>
+  <data name="plano.herramientas" xml:space="preserve">
+    <value>Werkzeuge</value>
+  </data>
+  <data name="plano.grilla" xml:space="preserve">
+    <value>Grundriss der Filiale</value>
+  </data>
+  <data name="plano.resumen" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="plano.btnGuardar" xml:space="preserve">
+    <value>Grundriss speichern</value>
+  </data>
+  <data name="plano.editar" xml:space="preserve">
+    <value>Grundriss bearbeiten</value>
+  </data>
+  <data name="plano.dibujado" xml:space="preserve">
+    <value>In der Plattform gezeichneter Grundriss</value>
+  </data>
+  <data name="plano.ayudaMapa" xml:space="preserve">
+    <value>Aktueller Grundriss der Filiale. Die Farbe jedes Bereichs zeigt seine geschätzte Frequenz.</value>
+  </data>
+  <data name="plano.notaSector" xml:space="preserve">
+    <value>Fläche und Lage werden aus dem aktuellen Grundriss berechnet: Um sie zu ändern, bearbeiten Sie den Grundriss.</value>
+  </data>
+  <data name="plano.pasillo" xml:space="preserve">
+    <value>Gang</value>
+  </data>
+  <data name="plano.entrada" xml:space="preserve">
+    <value>Eingang</value>
+  </data>
+  <data name="plano.cajas" xml:space="preserve">
+    <value>Kassen</value>
+  </data>
+  <data name="plano.borrar" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="plano.vacia" xml:space="preserve">
+    <value>Ungenutzt</value>
+  </data>
+  <data name="plano.fila" xml:space="preserve">
+    <value>Zeile</value>
+  </data>
+  <data name="plano.columna" xml:space="preserve">
+    <value>Spalte</value>
+  </data>
+  <data name="plano.superficieDibujada" xml:space="preserve">
+    <value>Gezeichnete Fläche: {0} m² ({1} Felder à {2} m²)</value>
+  </data>
+  <data name="plano.sinDibujar" xml:space="preserve">
+    <value>nicht gezeichnet</value>
+  </data>
+  <data name="plano.notaSinDibujar" xml:space="preserve">
+    <value>Nicht im Grundriss gezeichnet: {0}</value>
+  </data>
+  <data name="plano.avisoSinEntrada" xml:space="preserve">
+    <value>Der Eingang der Filiale ist noch nicht markiert.</value>
+  </data>
+  <data name="plano.avisoSinAcceso" xml:space="preserve">
+    <value>Diese Bereiche sind vom Eingang aus nicht erreichbar: {0}. Jeder Bereich muss an einen Gang grenzen, der mit dem Eingang verbunden ist.</value>
+  </data>
+  <data name="plano.errSectorInvalido" xml:space="preserve">
+    <value>Der Grundriss enthält einen Bereich, der nicht zu dieser Filiale gehört. Öffnen Sie den Editor erneut.</value>
+  </data>
+  <data name="plano.errFormato" xml:space="preserve">
+    <value>Der Grundriss konnte nicht gelesen werden. Öffnen Sie den Editor erneut und versuchen Sie es noch einmal.</value>
+  </data>
+  <data name="plano.msgGuardado" xml:space="preserve">
+    <value>Grundriss gespeichert.</value>
+  </data>
+  <data name="plano.avisoGuardadoSinDibujar" xml:space="preserve">
+    <value>Noch nicht gezeichnet: {0}.</value>
+  </data>
+  <data name="plano.msgSectorParaDibujar" xml:space="preserve">
+    <value>Um ihn zu platzieren, zeichnen Sie ihn in den Grundriss (Grundriss bearbeiten).</value>
+  </data>
+  <data name="plano.escala" xml:space="preserve">
+    <value>1 Feld = {0} m²</value>
   </data>
 </root>

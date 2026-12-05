@@ -1920,7 +1920,7 @@
     <value>Store map: estimated sales</value>
   </data>
   <data name="mapa.ayuda" xml:space="preserve">
-    <value>Each section is placed in one of the 9 zones of the floor plan according to its location. The front (entrance) is the bottom of the image.</value>
+    <value>Each section's color shows the value of the selected indicator (from red = lower to green = higher). The bottom is the front of the store, where the entrance is.</value>
   </data>
   <data name="mapa.ayudaComparacion" xml:space="preserve">
     <value>Both maps use the same color scale, so you can see in which zones the proposed scenario improves or worsens.</value>
@@ -2913,16 +2913,16 @@
     <value>**Repeated name**: the company already has a store with that name.|**Inactive company**: its stores cannot be registered or changed.|**Area of 0**: it must be greater than 0 (or leave it empty).|**Invalid phone**: only digits and a leading +, from 6 to 15 digits.</value>
   </data>
   <data name="ayuda.layout.cargar.titulo" xml:space="preserve">
-    <value>Uploading the store plan</value>
+    <value>Drawing the store's floor plan</value>
   </data>
   <data name="ayuda.layout.cargar.cuerpo" xml:space="preserve">
-    <value>The layout is the store plan: an image or PDF with the floor layout. It is saved with its date, so you can see how the store changed over time.</value>
+    <value>The layout is the store's floor plan drawn on a grid: each cell is part of a section, an aisle, the entrance or the checkouts. From the floor plan, the system calculates each section's area, location and distance to the entrance.</value>
   </data>
   <data name="ayuda.layout.cargar.pasos" xml:space="preserve">
-    <value>Choose the store at the top right.|On the **Store layout** tab, click **Upload layout**.|Fill in the name, date, status and description.|Attach the file: PNG, JPG or PDF up to 5 MB.|Click **Confirm upload**.</value>
+    <value>Choose the store at the top right.|In **Store layout**, click **New layout**: it starts with a copy of the current floor plan.|Fill in name, date, status and description, and adjust columns, rows and m² per cell.|Choose a tool (a section, **Aisle**, **Entrance**, **Checkouts** or **Erase**) and paint by clicking or dragging.|Check the **Summary** and click **Save layout**.</value>
   </data>
   <data name="ayuda.layout.cargar.consejo" xml:space="preserve">
-    <value>Choose the **Active** status only for the plan currently in force in the store: it replaces the previous one as the current plan.</value>
+    <value>Choose **Active** only for the floor plan the store uses today: it replaces the previous one and its areas and locations are copied to the sections.</value>
   </data>
   <data name="ayuda.layout.vigente.titulo" xml:space="preserve">
     <value>The current plan</value>
@@ -2931,7 +2931,7 @@
     <value>Each store has **only one current plan**. It is the one scenarios use as a base and the one shown on the maps.</value>
   </data>
   <data name="ayuda.layout.vigente.pasos" xml:space="preserve">
-    <value>In the list of layouts, the current one is marked **Current floor plan**.|**View details** shows the plan's image or PDF.|**Set as current** makes another plan the current one.|The trash can deletes a plan; the system asks for confirmation.</value>
+    <value>In the list of layouts, the current one is marked **Current floor plan**.|**View details** shows the floor plan with each section's color.|**Edit floor plan** opens the editor; for an older layout uploaded as an image, it starts with a proposal based on the sections.|**Set as current** makes another floor plan the current one.|The trash can deletes a floor plan; the system asks for confirmation.</value>
   </data>
   <data name="ayuda.layout.sectores.titulo" xml:space="preserve">
     <value>Creating and editing sections</value>
@@ -2940,7 +2940,7 @@
     <value>Sections are the areas of the store (produce, drinks, cleaning...). Indicators, recommendations and scenarios work by section.</value>
   </data>
   <data name="ayuda.layout.sectores.pasos" xml:space="preserve">
-    <value>Open the **Section management** tab.|Click **New section**.|Fill in the name, type and **Location** (one of the 9 zones of the plan).|Enter the **Estimated foot traffic (%)** and the **Area (m²)**.|Save. To correct it later, use **Edit** in the table.</value>
+    <value>Open the **Section management** tab.|Click **New section**.|Fill in name, type and **Estimated foot traffic (%)**.|Save it and then draw it on the floor plan with **Edit floor plan**: area and location are calculated automatically.|To correct it later, use **Edit** in the table.</value>
   </data>
   <data name="ayuda.layout.circulacion.titulo" xml:space="preserve">
     <value>Traffic, area and location</value>
@@ -2949,16 +2949,16 @@
     <value>These three values of each section feed the indicators and simulations. If they are missing, the results are incomplete.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Traffic**: estimated % of customers who pass through the section, by observation or counting in the store.|**Area**: m² of the section; used for sales per m². The total should not exceed the store's.|**Location**: zone of the plan. The **map** below shows it; the front (entrance) is the bottom.</value>
+    <value>**Traffic**: estimated % of customers who pass through the section, by observation or counting in the store.|**Area**: the section's m²; with a current floor plan it is the number of cells times the m² of each one.|**Location**: area of the floor plan (front, center or back); with a current floor plan it is calculated automatically. The **map** below shows the floor plan.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
-    <value>Why won't the plan upload?</value>
+    <value>Why isn't the floor plan saved?</value>
   </data>
   <data name="ayuda.layout.errores.cuerpo" xml:space="preserve">
-    <value>When you confirm, the system checks the file and the required fields. The most common causes are:</value>
+    <value>When saving, the system checks the floor plan and the required fields. The red notices in the editor show the problems in advance. The most common causes are:</value>
   </data>
   <data name="ayuda.layout.errores.pasos" xml:space="preserve">
-    <value>**Invalid format**: only PNG, JPG or PDF are accepted.|**File too large**: the maximum is 5 MB. Shrink the image or export the PDF at lower quality.|**Missing data**: name, date, description and file are required.</value>
+    <value>**The entrance is missing**: mark at least one cell with the **Entrance** tool.|**A section has no access**: it must touch an aisle that reaches the entrance.|**Missing data**: name, date and description are required.</value>
   </data>
   <data name="ayuda.principal.pantalla" xml:space="preserve">
     <value>Main menu</value>
@@ -3511,5 +3511,104 @@
   </data>
   <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
     <value>If a permission error appears, the server is not configured: the account the application uses to connect to SQL Server needs the **sysadmin** role (script Configurar_IIS_SQL.sql in the installation manual). The technical details are kept in the **log**.</value>
+  </data>
+  <data name="layout.btnNuevo" xml:space="preserve">
+    <value>New layout</value>
+  </data>
+  <data name="plano.tituloNuevo" xml:space="preserve">
+    <value>New layout: draw the store's floor plan</value>
+  </data>
+  <data name="plano.tituloEditar" xml:space="preserve">
+    <value>Edit the layout's floor plan</value>
+  </data>
+  <data name="plano.columnas" xml:space="preserve">
+    <value>Columns (6 to 20)</value>
+  </data>
+  <data name="plano.filas" xml:space="preserve">
+    <value>Rows (4 to 14)</value>
+  </data>
+  <data name="plano.metrosCelda" xml:space="preserve">
+    <value>m² per cell</value>
+  </data>
+  <data name="plano.instrucciones" xml:space="preserve">
+    <value>Choose a tool and click the cells or drag to paint. With the keyboard: arrow keys to move and Space to paint. The bottom is the front of the store.</value>
+  </data>
+  <data name="plano.herramientas" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="plano.grilla" xml:space="preserve">
+    <value>Store floor plan</value>
+  </data>
+  <data name="plano.resumen" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="plano.btnGuardar" xml:space="preserve">
+    <value>Save layout</value>
+  </data>
+  <data name="plano.editar" xml:space="preserve">
+    <value>Edit floor plan</value>
+  </data>
+  <data name="plano.dibujado" xml:space="preserve">
+    <value>Floor plan drawn in the platform</value>
+  </data>
+  <data name="plano.ayudaMapa" xml:space="preserve">
+    <value>The store's current floor plan. Each section's color shows its estimated traffic.</value>
+  </data>
+  <data name="plano.notaSector" xml:space="preserve">
+    <value>Area and location are calculated from the current floor plan: to change them, edit the floor plan.</value>
+  </data>
+  <data name="plano.pasillo" xml:space="preserve">
+    <value>Aisle</value>
+  </data>
+  <data name="plano.entrada" xml:space="preserve">
+    <value>Entrance</value>
+  </data>
+  <data name="plano.cajas" xml:space="preserve">
+    <value>Checkouts</value>
+  </data>
+  <data name="plano.borrar" xml:space="preserve">
+    <value>Erase</value>
+  </data>
+  <data name="plano.vacia" xml:space="preserve">
+    <value>Unused</value>
+  </data>
+  <data name="plano.fila" xml:space="preserve">
+    <value>Row</value>
+  </data>
+  <data name="plano.columna" xml:space="preserve">
+    <value>column</value>
+  </data>
+  <data name="plano.superficieDibujada" xml:space="preserve">
+    <value>Drawn area: {0} m² ({1} cells of {2} m²)</value>
+  </data>
+  <data name="plano.sinDibujar" xml:space="preserve">
+    <value>not drawn</value>
+  </data>
+  <data name="plano.notaSinDibujar" xml:space="preserve">
+    <value>Not drawn on the floor plan: {0}</value>
+  </data>
+  <data name="plano.avisoSinEntrada" xml:space="preserve">
+    <value>The store entrance is not marked yet.</value>
+  </data>
+  <data name="plano.avisoSinAcceso" xml:space="preserve">
+    <value>These sections can't be reached from the entrance: {0}. Each section must touch an aisle connected to the entrance.</value>
+  </data>
+  <data name="plano.errSectorInvalido" xml:space="preserve">
+    <value>The floor plan has a section that doesn't belong to this store. Open the editor again.</value>
+  </data>
+  <data name="plano.errFormato" xml:space="preserve">
+    <value>The floor plan could not be read. Open the editor again and retry.</value>
+  </data>
+  <data name="plano.msgGuardado" xml:space="preserve">
+    <value>Layout saved.</value>
+  </data>
+  <data name="plano.avisoGuardadoSinDibujar" xml:space="preserve">
+    <value>Not drawn yet: {0}.</value>
+  </data>
+  <data name="plano.msgSectorParaDibujar" xml:space="preserve">
+    <value>To place it, draw it on the floor plan (Edit floor plan).</value>
+  </data>
+  <data name="plano.escala" xml:space="preserve">
+    <value>1 cell = {0} m²</value>
   </data>
 </root>

@@ -53,3 +53,151 @@
     border-radius: 8px;
     margin: 10px 0;
 }
+/* ===== Editor del plano ===== */
+.plano-editor {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 250px;
+    gap: 16px;
+    align-items: start;
+    margin-top: 12px;
+}
+
+@media (max-width: 1100px) {
+    .plano-editor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.plano-paleta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.plano-paleta-titulo {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.plano-herramienta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid #dfe3ea;
+    border-radius: 8px;
+    background-color: #ffffff;
+    cursor: pointer;
+    text-align: start;
+    font: inherit;
+    font-size: 13px;
+    color: #17223a;
+}
+
+.plano-herramienta:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.plano-herramienta-activa {
+    border-color: #17223a;
+    box-shadow: inset 0 0 0 2px #17223a;
+    font-weight: 600;
+}
+
+.plano-muestra {
+    display: inline-block;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid rgba(23, 34, 58, 0.25);
+}
+
+.plano-vacia {
+    background-color: #eef1f5;
+}
+
+.plano-grilla {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    padding: 2px;
+    box-sizing: border-box;
+    background-color: #d3d9e3;
+    border-radius: 8px;
+    touch-action: none;           /* arrastrar con el dedo pinta en vez de mover la página */
+    user-select: none;
+}
+
+.plano-celda-editor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 3px;
+    cursor: crosshair;
+    font-size: 10px;
+    color: #17223a;
+}
+
+.plano-celda-editor:focus {
+    outline: 3px solid #2563eb;
+    outline-offset: -2px;
+    position: relative;
+    z-index: 1;
+}
+
+.plano-celda-editor.plano-entrada {
+    color: #ffffff;
+}
+
+.plano-orientacion {
+    margin: 4px 0;
+    font-size: 12px;
+    color: #5b6578;
+    text-align: center;
+}
+
+.plano-tamanio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.plano-tamanio .grupo-campo {
+    max-width: 170px;
+}
+
+.plano-resumen-total {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.plano-resumen-lista {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 13px;
+}
+
+.plano-resumen-lista li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.plano-aviso {
+    margin: 4px 0;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background-color: #fdecea;
+    color: #8a1f17;
+    font-size: 13px;
+}

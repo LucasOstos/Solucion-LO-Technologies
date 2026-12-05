@@ -1920,7 +1920,7 @@
     <value>店舗マップ：推定売上</value>
   </data>
   <data name="mapa.ayuda" xml:space="preserve">
-    <value>各売り場は位置に応じて平面図の9つのゾーンのいずれかに配置されます。手前（入口）は画像の下側です。</value>
+    <value>各売り場の色は選択した指標の値を示します（赤 = 低い〜緑 = 高い）。下側が入口のある店舗の手前です。</value>
   </data>
   <data name="mapa.ayudaComparacion" xml:space="preserve">
     <value>2つのマップは同じ色の尺度を使うため、提案シナリオがどのゾーンで改善・悪化するかがわかります。</value>
@@ -2913,16 +2913,16 @@
     <value>**名前の重複**：同じ企業に同名の店舗が既にあります。|**企業が無効**：その企業の店舗は登録も変更もできません。|**面積が0**：0より大きい値にするか、空欄にします。|**電話番号が無効**：数字と先頭の+のみ、6〜15桁です。</value>
   </data>
   <data name="ayuda.layout.cargar.titulo" xml:space="preserve">
-    <value>店舗の平面図を登録する</value>
+    <value>店舗の平面図を描く</value>
   </data>
   <data name="ayuda.layout.cargar.cuerpo" xml:space="preserve">
-    <value>レイアウトは店舗の平面図で、配置を示す画像またはPDFです。日付とともに保存されるため、店舗の変化を時系列で確認できます。</value>
+    <value>レイアウトはマス目に描いた店舗の平面図です。各マスは売り場、通路、入口、レジのいずれかです。平面図から、各売り場の面積・位置・入口からの距離を計算します。</value>
   </data>
   <data name="ayuda.layout.cargar.pasos" xml:space="preserve">
-    <value>右上で店舗を選びます。|**店舗のレイアウト**タブで**レイアウトをアップロード**をクリックします。|名前、日付、状態、説明を入力します。|ファイルを添付します（PNG・JPG・PDF、最大5MB）。|**アップロードを確定**をクリックします。</value>
+    <value>右上で店舗を選びます。|**店舗のレイアウト**で**新しいレイアウト**をクリックします。現行平面図のコピーから始まります。|名前・日付・状態・説明を入力し、列・行・1マスあたりのm²を調整します。|ツール（売り場、**通路**、**入口**、**レジ**、**消去**）を選び、クリックまたはドラッグで塗ります。|**概要**を確認し、**レイアウトを保存**をクリックします。</value>
   </data>
   <data name="ayuda.layout.cargar.consejo" xml:space="preserve">
-    <value>状態**有効**は、現在店舗で使われている平面図にだけ選んでください。前の平面図に代わって有効な平面図になります。</value>
+    <value>**有効**は現在の店舗で使う平面図だけに選んでください。以前のものと置き換わり、その面積と位置が売り場に反映されます。</value>
   </data>
   <data name="ayuda.layout.vigente.titulo" xml:space="preserve">
     <value>有効な平面図</value>
@@ -2931,7 +2931,7 @@
     <value>各店舗の**有効な平面図は1つだけ**です。シナリオの基準として使われ、マップにも表示されます。</value>
   </data>
   <data name="ayuda.layout.vigente.pasos" xml:space="preserve">
-    <value>レイアウト一覧では、有効なものに**現行の平面図**と表示されます。|**詳細を見る**で平面図の画像またはPDFを表示します。|**現行に設定**で別の平面図を有効にします。|ごみ箱で平面図を削除します。確認メッセージが表示されます。</value>
+    <value>一覧では、現行のものに**現行の平面図**と表示されます。|**詳細を見る**で、売り場ごとの色付きの平面図を表示します。|**平面図を編集**でエディターを開きます。画像で登録した以前のレイアウトでは、売り場をもとにした案から始まります。|**現行に設定**で別の平面図を現行にします。|ごみ箱で平面図を削除します（確認があります）。</value>
   </data>
   <data name="ayuda.layout.sectores.titulo" xml:space="preserve">
     <value>売り場を作成・編集する</value>
@@ -2940,7 +2940,7 @@
     <value>売り場は店舗内のゾーン（青果、飲料、日用品など）です。指標・推奨事項・シナリオは売り場単位で動きます。</value>
   </data>
   <data name="ayuda.layout.sectores.pasos" xml:space="preserve">
-    <value>**売り場の管理**タブを開きます。|**新規売り場**をクリックします。|名前、種類、**位置**（平面図の9つのゾーンのいずれか）を入力します。|**推定回遊率 (%)**と**面積（m²）**を入力します。|保存します。後で修正するときは、表の**編集**を使います。</value>
+    <value>**売り場の管理**タブを開きます。|**新規売り場**をクリックします。|名前・種類・**推定回遊率 (%)**を入力します。|保存したら、**平面図を編集**で平面図に描きます。面積と位置は自動で計算されます。|あとで修正するには、表の**編集**を使います。</value>
   </data>
   <data name="ayuda.layout.circulacion.titulo" xml:space="preserve">
     <value>通行量・面積・位置</value>
@@ -2949,16 +2949,16 @@
     <value>各売り場のこの3つのデータが、指標とシミュレーションの元になります。不足していると結果が不完全になります。</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**通行量**：その売り場を通る客の推定割合（%）。店内での観察やカウントで求めます。|**面積**：売り場のm²。1m²あたり売上に使います。合計が店舗の面積を超えないようにします。|**位置**：平面図のゾーン。下の**マップ**に表示され、前方（入口）は下側です。</value>
+    <value>**通行量**：売り場を通る客の推定割合（%）。店舗での観察や計数で求めます。|**面積**：売り場のm²。現行平面図があれば、マス数×1マスのm²です。|**位置**：平面図のゾーン（手前・中央・奥）。現行平面図があれば自動で計算されます。下の**マップ**に平面図が表示されます。</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
-    <value>平面図を登録できないのはなぜですか？</value>
+    <value>平面図が保存されないのはなぜ？</value>
   </data>
   <data name="ayuda.layout.errores.cuerpo" xml:space="preserve">
-    <value>確定すると、システムがファイルと必須項目をチェックします。よくある原因は次のとおりです。</value>
+    <value>保存時に、平面図と必須項目がチェックされます。エディターの赤いお知らせで問題を事前に確認できます。よくある原因：</value>
   </data>
   <data name="ayuda.layout.errores.pasos" xml:space="preserve">
-    <value>**形式が無効**：PNG・JPG・PDFのみ使用できます。|**ファイルが大きすぎる**：上限は5MBです。画像を縮小するか、PDFを低画質で書き出します。|**未入力の項目がある**：名前・日付・説明・ファイルは必須です。</value>
+    <value>**入口がない**：**入口**ツールで少なくとも1マス指定してください。|**行けない売り場がある**：入口までつながる通路に接している必要があります。|**未入力の項目がある**：名前・日付・説明は必須です。</value>
   </data>
   <data name="ayuda.principal.pantalla" xml:space="preserve">
     <value>メインメニュー</value>
@@ -3511,5 +3511,104 @@
   </data>
   <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
     <value>権限エラーが出た場合はサーバーの設定が済んでいません。アプリケーションがSQL Serverに接続するアカウントに**sysadmin**ロールが必要です（インストール手順書のConfigurar_IIS_SQL.sqlスクリプト）。技術的な詳細は**監査ログ**に残ります。</value>
+  </data>
+  <data name="layout.btnNuevo" xml:space="preserve">
+    <value>新しいレイアウト</value>
+  </data>
+  <data name="plano.tituloNuevo" xml:space="preserve">
+    <value>新しいレイアウト：店舗の平面図を描きます</value>
+  </data>
+  <data name="plano.tituloEditar" xml:space="preserve">
+    <value>レイアウトの平面図を編集</value>
+  </data>
+  <data name="plano.columnas" xml:space="preserve">
+    <value>列（6〜20）</value>
+  </data>
+  <data name="plano.filas" xml:space="preserve">
+    <value>行（4〜14）</value>
+  </data>
+  <data name="plano.metrosCelda" xml:space="preserve">
+    <value>1マスあたりのm²</value>
+  </data>
+  <data name="plano.instrucciones" xml:space="preserve">
+    <value>ツールを選び、マスをクリックするかドラッグして塗ります。キーボードでは矢印キーで移動し、スペースキーで塗ります。下側が店舗の手前です。</value>
+  </data>
+  <data name="plano.herramientas" xml:space="preserve">
+    <value>ツール</value>
+  </data>
+  <data name="plano.grilla" xml:space="preserve">
+    <value>店舗の平面図</value>
+  </data>
+  <data name="plano.resumen" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="plano.btnGuardar" xml:space="preserve">
+    <value>レイアウトを保存</value>
+  </data>
+  <data name="plano.editar" xml:space="preserve">
+    <value>平面図を編集</value>
+  </data>
+  <data name="plano.dibujado" xml:space="preserve">
+    <value>プラットフォームで描いた平面図</value>
+  </data>
+  <data name="plano.ayudaMapa" xml:space="preserve">
+    <value>店舗の現行平面図です。各売り場の色は推定通行量を示します。</value>
+  </data>
+  <data name="plano.notaSector" xml:space="preserve">
+    <value>面積と位置は現行平面図から計算されます。変更するには平面図を編集してください。</value>
+  </data>
+  <data name="plano.pasillo" xml:space="preserve">
+    <value>通路</value>
+  </data>
+  <data name="plano.entrada" xml:space="preserve">
+    <value>入口</value>
+  </data>
+  <data name="plano.cajas" xml:space="preserve">
+    <value>レジ</value>
+  </data>
+  <data name="plano.borrar" xml:space="preserve">
+    <value>消去</value>
+  </data>
+  <data name="plano.vacia" xml:space="preserve">
+    <value>未使用</value>
+  </data>
+  <data name="plano.fila" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="plano.columna" xml:space="preserve">
+    <value>列</value>
+  </data>
+  <data name="plano.superficieDibujada" xml:space="preserve">
+    <value>描いた面積：{0} m²（{2} m²のマス {1} 個）</value>
+  </data>
+  <data name="plano.sinDibujar" xml:space="preserve">
+    <value>未配置</value>
+  </data>
+  <data name="plano.notaSinDibujar" xml:space="preserve">
+    <value>平面図に未配置：{0}</value>
+  </data>
+  <data name="plano.avisoSinEntrada" xml:space="preserve">
+    <value>店舗の入口がまだ指定されていません。</value>
+  </data>
+  <data name="plano.avisoSinAcceso" xml:space="preserve">
+    <value>入口から行けない売り場があります：{0}。各売り場は入口につながる通路に接している必要があります。</value>
+  </data>
+  <data name="plano.errSectorInvalido" xml:space="preserve">
+    <value>平面図にこの店舗に属さない売り場があります。エディターを開き直してください。</value>
+  </data>
+  <data name="plano.errFormato" xml:space="preserve">
+    <value>平面図を読み込めませんでした。エディターを開き直して、もう一度お試しください。</value>
+  </data>
+  <data name="plano.msgGuardado" xml:space="preserve">
+    <value>レイアウトを保存しました。</value>
+  </data>
+  <data name="plano.avisoGuardadoSinDibujar" xml:space="preserve">
+    <value>未配置の売り場：{0}。</value>
+  </data>
+  <data name="plano.msgSectorParaDibujar" xml:space="preserve">
+    <value>配置するには、平面図に描いてください（平面図を編集）。</value>
+  </data>
+  <data name="plano.escala" xml:space="preserve">
+    <value>1マス = {0} m²</value>
   </data>
 </root>

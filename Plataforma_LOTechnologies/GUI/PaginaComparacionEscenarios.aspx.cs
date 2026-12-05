@@ -113,8 +113,15 @@ public partial class PaginaComparacionEscenarios : PaginaSegura
         litLayoutB.Text = HttpUtility.HtmlEncode(ObtenerLayoutBase(pEscenarioB)?.Nombre ?? Traducir("escenarios.sinLayout"));
         litTituloMapaA.Text = HttpUtility.HtmlEncode(NombreEscenario(pEscenarioA));
         litTituloMapaB.Text = HttpUtility.HtmlEncode(NombreEscenario(pEscenarioB));
-        litMapaA.Text = MapaLocal.Generar(MapaLocal.ObtenerUrlImagen(layoutA, ResolveUrl), layoutA?.Nombre, ArmarDatosMapa(sectores, pProyectadosA, pCambiosA), Traducir, minimo, maximo);
-        litMapaB.Text = MapaLocal.Generar(MapaLocal.ObtenerUrlImagen(layoutB, ResolveUrl), layoutB?.Nombre, ArmarDatosMapa(sectores, pProyectadosB, pCambiosB), Traducir, minimo, maximo);
+        litMapaA.Text = GenerarMapa(layoutA, ArmarDatosMapa(sectores, pProyectadosA, pCambiosA), minimo, maximo);
+        litMapaB.Text = GenerarMapa(layoutB, ArmarDatosMapa(sectores, pProyectadosB, pCambiosB), minimo, maximo);
+    }
+    // Plano dibujado del layout si existe; si no, la grilla de 3 x 3 sobre su imagen
+    private string GenerarMapa(LayoutBE pLayout, List<SectorMapa> pDatos, decimal pMinimo, decimal pMaximo)
+    {
+        PlanoLocal plano = pLayout == null ? null : new PlanoBLL().ObtenerPlano(pLayout.CodigoLayout);
+        if (plano != null) return MapaLocal.GenerarPlano(plano, pDatos, Traducir, pMinimo, pMaximo);
+        return MapaLocal.Generar(MapaLocal.ObtenerUrlImagen(pLayout, ResolveUrl), pLayout?.Nombre, pDatos, Traducir, pMinimo, pMaximo);
     }
     private LayoutBE ObtenerLayoutBase(EscenarioBE pEscenario)
     {
@@ -133,7 +140,7 @@ public partial class PaginaComparacionEscenarios : PaginaSegura
             string accion;
             string ubicacion = s.Ubicacion;
             if (acciones.TryGetValue(s.CodigoSector, out accion)) ubicacion = MoverFila(s.Ubicacion, accion);
-            return new SectorMapa { Nombre = s.Nombre, Ubicacion = ubicacion, Valor = ventas, ValorTexto = MapaLocal.FormatearMoneda(ventas) };
+            return new SectorMapa { CodigoSector = s.CodigoSector, Nombre = s.Nombre, Ubicacion = ubicacion, Valor = ventas, ValorTexto = MapaLocal.FormatearMoneda(ventas) };
         }).ToList();
     }
     // "Centro - Izquierda" + "Mover al frente" -> "Frente - Izquierda"

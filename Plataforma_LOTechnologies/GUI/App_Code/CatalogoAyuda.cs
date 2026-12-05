@@ -31,11 +31,11 @@ public static class CatalogoAyuda
         },
         {
             "layout", Pantalla("layout", "principal.layout.titulo", "PaginaLayoutSectores.aspx", PermisoNombres.GestionarLayoutSectores, new[] { "locales", "productos", "escenarios" },
-                new TemaAyuda("layout.cargar", "&#8679;", "#fuArchivoLayout|#btnCargarLayout", true, "layout.vigente", "layout.errores"),
+                new TemaAyuda("layout.cargar", "&#8679;", "#planoGrilla|#btnCargarLayout", true, "layout.vigente", "layout.errores"),
                 new TemaAyuda("layout.vigente", "&#9873;", "#panelLayout|#tabLayout", false, "layout.cargar"),
                 new TemaAyuda("layout.sectores", "+", "#tbNombreSector|#btnNuevoSector|#tabSectores", false, "layout.circulacion"),
                 new TemaAyuda("layout.circulacion", "&#8644;", "#tbCirculacionSector|#pnlMapaSectores|#tabSectores", false, "layout.sectores"),
-                new TemaAyuda("layout.errores", "!", "#fuArchivoLayout|#lblMensaje|#btnCargarLayout", false, "layout.cargar"))
+                new TemaAyuda("layout.errores", "!", "#planoAvisos|#lblErroresPlano|#btnCargarLayout", false, "layout.cargar"))
         },
         {
             "productos", Pantalla("productos", "principal.productos.titulo", "PaginaProductos.aspx", PermisoNombres.GestionarProductos, new[] { "layout", "stock" },

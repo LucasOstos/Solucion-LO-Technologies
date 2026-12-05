@@ -30,6 +30,8 @@ namespace SERVICIO.Logica
             { "Local", "CodigoLocal"},
             { "Sector", "CodigoSector" },
             { "Layout", "CodigoLayout"},
+            { "LayoutGrilla", "CodigoLayout" },
+            { "LayoutCelda", "CodigoCelda" },
             { "Categoria", "CodigoCategoria" },
             { "Producto", "CodigoProducto" },
             { "ProductoUbicacion", "CodigoUbicacion" },

@@ -59,6 +59,7 @@
     <Compile Include="LayoutDAL.cs" />
     <Compile Include="LocalDAL.cs" />
     <Compile Include="PermisoDAL.cs" />
+    <Compile Include="PlanoDAL.cs" />
     <Compile Include="ProductoDAL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RecomendacionDAL.cs" />

@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -22,12 +24,13 @@ public partial class PaginaLayoutSectores : PaginaSegura
     private LocalBLL localBLL = new LocalBLL();
     private LayoutBLL layoutBLL = new LayoutBLL();
     private SectorBLL sectorBLL = new SectorBLL();
+    private PlanoBLL planoBLL = new PlanoBLL();
+    private HashSet<int> layoutsConPlano = new HashSet<int>();
     private int CodigoLocalActual
     {
         get { return (int)(ViewState["CodigoLocalActual"] ?? 0); }
         set { ViewState["CodigoLocalActual"] = value; }
     }
-    private static readonly string[] extensionesValidas = { ".png", ".jpg", ".jpeg", ".pdf" };
     protected void Page_Load(object sender, EventArgs e)
     {
         if (!IsPostBack)
@@ -41,6 +44,11 @@ public partial class PaginaLayoutSectores : PaginaSegura
             CodigoLocalActual = string.IsNullOrEmpty(ddlLocal.SelectedValue) ? 0 : int.Parse(ddlLocal.SelectedValue);
             CargarLayouts();
             CargarSectores();
+        }
+        else if (pnlEditorPlano.Visible)
+        {
+            // La paleta del editor (sectores, colores y textos) viaja en atributos que no se guardan entre postbacks
+            ConfigurarEditor();
         }
     }
 
@@ -56,7 +64,8 @@ public partial class PaginaLayoutSectores : PaginaSegura
     }
     private void CargarLayouts()
     {
-        List<LayoutBE> layouts = layoutBLL.ObtenerLayoutsPorLocal(CodigoLocalActual);
+        List<LayoutBE> layouts = CodigoLocalActual == 0 ? new List<LayoutBE>() : layoutBLL.ObtenerLayoutsPorLocal(CodigoLocalActual);
+        layoutsConPlano = CodigoLocalActual == 0 ? new HashSet<int>() : planoBLL.ObtenerLayoutsConPlano(CodigoLocalActual);
         if (layouts.Count == 0)
         {
             rptLayouts.Visible = false;
@@ -70,15 +79,17 @@ public partial class PaginaLayoutSectores : PaginaSegura
             rptLayouts.DataBind();
         }
     }
-    private string FormatearTamanio(int bytes)
+    // "Plano dibujado" para los layouts nuevos; nombre y tamaño del archivo para los cargados como imagen o PDF
+    protected string DescribirLayout(object pDato)
     {
-        double kb = bytes / 1024.0;
-        if (kb < 1024) return $"{kb:0} KB";
-        return $"{kb / 1024:0.0} MB";
+        LayoutBE layout = pDato as LayoutBE;
+        if (layout == null) return "";
+        if (layoutsConPlano.Contains(layout.CodigoLayout)) return HttpUtility.HtmlEncode(Traducir("plano.dibujado"));
+        return HttpUtility.HtmlEncode(layout.NombreArchivo + " · " + layout.TamanioArchivo);
     }
     private void CargarSectores()
     {
-        List<SectorListado> sectores = sectorBLL.ObtenerSectoresPorLocal(CodigoLocalActual);
+        List<SectorListado> sectores = CodigoLocalActual == 0 ? new List<SectorListado>() : sectorBLL.ObtenerSectoresPorLocal(CodigoLocalActual);
         MostrarMapaSectores(sectores);
         if (sectores.Count == 0)
         {
@@ -112,118 +123,185 @@ public partial class PaginaLayoutSectores : PaginaSegura
     private void MostrarDetalleLayout(int codigoLayout)
     {
         LayoutBE layout = layoutBLL.ObtenerLayoutPorCodigo(codigoLayout);
-        litNombreDetalle.Text = layout.Nombre;
+        litNombreDetalle.Text = HttpUtility.HtmlEncode(layout.Nombre);
         litFechaDetalle.Text = layout.Fecha.ToString("dd/MM/yyyy");
         litEstadoDetalle.Text = TraducirValor(layout.Estado);
-        litDescripcionDetalle.Text = layout.Descripcion;
+        litDescripcionDetalle.Text = HttpUtility.HtmlEncode(layout.Descripcion);
         phPreview.Controls.Clear();
-        string ruta = $"~/Subidas/Layouts/{layout.NombreArchivo}";
-
-        if (layout.NombreArchivo.ToLower().EndsWith(".pdf"))
+        PlanoLocal plano = planoBLL.ObtenerPlano(codigoLayout);
+        if (plano != null)
         {
-            phPreview.Controls.Add(new LiteralControl(
-                $"<a href='{ResolveUrl(ruta)}' target='_blank'>{HttpUtility.HtmlEncode(Traducir("layout.abrirPdf"))}</a>"));
+            // Plano dibujado: cada sector con su color
+            phPreview.Controls.Add(new LiteralControl(MapaLocal.GenerarPlano(plano, DatosSectoresSinValor(), Traducir, pColorPorSector: true)));
         }
-        else
+        else if (!string.IsNullOrEmpty(layout.NombreArchivo))
         {
-            phPreview.Controls.Add(new Image
+            // Layout anterior cargado como archivo
+            string ruta = $"~/Subidas/Layouts/{layout.NombreArchivo}";
+            if (layout.NombreArchivo.ToLower().EndsWith(".pdf"))
             {
-                ImageUrl = ResolveUrl(ruta),
-                CssClass = "et-preview-imagen"
-            });
+                phPreview.Controls.Add(new LiteralControl(
+                    $"<a href='{ResolveUrl(ruta)}' target='_blank'>{HttpUtility.HtmlEncode(Traducir("layout.abrirPdf"))}</a>"));
+            }
+            else
+            {
+                phPreview.Controls.Add(new Image { ImageUrl = ResolveUrl(ruta), CssClass = "et-preview-imagen", AlternateText = layout.Nombre });
+            }
         }
         pnlDetalleLayout.Style["display"] = "flex";
     }
-    // Mapa del local con la circulación estimada de cada sector sobre el plano vigente
+    private List<SectorMapa> DatosSectoresSinValor()
+    {
+        return sectorBLL.ObtenerSectoresPorLocal(CodigoLocalActual).Select(s => new SectorMapa { CodigoSector = s.CodigoSector, Nombre = s.Nombre, Ubicacion = s.Ubicacion }).ToList();
+    }
+    // Mapa del local con la circulación estimada de cada sector: sobre el plano dibujado si existe, si no sobre la imagen
     private void MostrarMapaSectores(List<SectorListado> sectores)
     {
         pnlMapaSectores.Visible = sectores.Count > 0;
         if (sectores.Count == 0) return;
-        LayoutBE vigente = layoutBLL.ObtenerLayoutVigente(CodigoLocalActual);
         List<SectorMapa> datos = sectores.Select(s => new SectorMapa
         {
+            CodigoSector = s.CodigoSector,
             Nombre = s.Nombre,
             Ubicacion = s.Ubicacion,
             Valor = s.Circulacion,
             ValorTexto = MapaLocal.FormatearPorcentaje(s.Circulacion)
         }).ToList();
+        PlanoLocal plano = planoBLL.ObtenerPlanoVigente(CodigoLocalActual);
+        if (plano != null)
+        {
+            litMapaSectores.Text = MapaLocal.GenerarPlano(plano, datos, Traducir);
+            return;
+        }
+        LayoutBE vigente = layoutBLL.ObtenerLayoutVigente(CodigoLocalActual);
         litMapaSectores.Text = MapaLocal.Generar(MapaLocal.ObtenerUrlImagen(vigente, ResolveUrl), vigente?.Nombre, datos, Traducir);
     }
     #endregion
-    protected void ddlLocal_SelectedIndexChanged(object sender, EventArgs e)
+
+    #region Editor del plano
+    private void AbrirEditor(LayoutBE pLayout, PlanoLocal pPlano)
     {
-        CodigoLocalActual = int.Parse(ddlLocal.SelectedValue);
-        CargarLayouts();
-        CargarSectores();
+        bool esNuevo = pLayout == null;
+        hfCodigoLayoutEditor.Value = esNuevo ? "0" : pLayout.CodigoLayout.ToString();
+        litTituloEditor.Text = HttpUtility.HtmlEncode(Traducir(esNuevo ? "plano.tituloNuevo" : "plano.tituloEditar"));
+        tbNombreLayout.Text = esNuevo ? "" : pLayout.Nombre;
+        tbFechaLayout.Text = (esNuevo ? DateTime.Today : pLayout.Fecha).ToString("yyyy-MM-dd");
+        string estado = esNuevo ? LayoutBLL.ESTADO_VIGENTE : pLayout.Estado;
+        if (ddlEstadoLayout.Items.FindByValue(estado) != null) ddlEstadoLayout.SelectedValue = estado;
+        tbDescripcionLayout.Text = esNuevo ? "" : pLayout.Descripcion;
+        hfPlano.Value = GeometriaPlano.Serializar(pPlano);
+        pnlEditorPlano.Visible = true;
+        ConfigurarEditor();
+    }
+    // Sectores activos (con su color) y textos traducidos para el editor en JavaScript
+    private void ConfigurarEditor()
+    {
+        List<SectorListado> sectores = sectorBLL.ObtenerSectoresPorLocal(CodigoLocalActual).Where(s => s.Estado).ToList();
+        Dictionary<int, string> colores = MapaLocal.ColoresPorSector(sectorBLL.ObtenerSectoresPorLocal(CodigoLocalActual).Select(s => s.CodigoSector));
+        var json = new StringBuilder("[");
+        for (int i = 0; i < sectores.Count; i++)
+        {
+            if (i > 0) json.Append(",");
+            json.Append("{\"c\":").Append(sectores[i].CodigoSector)
+                .Append(",\"n\":").Append(HttpUtility.JavaScriptStringEncode(sectores[i].Nombre, true))
+                .Append(",\"col\":\"").Append(colores[sectores[i].CodigoSector]).Append("\"}");
+        }
+        json.Append("]");
+        planoEditor.Attributes["data-sectores"] = json.ToString();
+
+        string[] claves = { "pasillo", "entrada", "cajas", "borrar", "vacia", "fila", "columna", "superficieDibujada", "sinDibujar", "avisoSinEntrada", "avisoSinAcceso" };
+        planoEditor.Attributes["data-textos"] = "{" + string.Join(",", claves.Select(c =>
+            HttpUtility.JavaScriptStringEncode(c, true) + ":" + HttpUtility.JavaScriptStringEncode(Traducir("plano." + c), true))) + "}";
+    }
+    private void CerrarEditor()
+    {
+        pnlEditorPlano.Visible = false;
+        hfPlano.Value = "";
     }
     protected void btnCargarLayout_Click(object sender, EventArgs e)
     {
-        tbNombreLayout.Text = "";
-        tbFechaLayout.Text = "";
-        ddlEstadoLayout.SelectedIndex = 0;
-        tbDescripcionLayout.Text = "";
-        pnlModalLayout.Style["display"] = "flex";
+        if (CodigoLocalActual == 0) return;
+        AbrirEditor(null, planoBLL.CrearPlanoInicial(CodigoLocalActual));
     }
-    protected void btnCancelarLayout_Click(object sender, EventArgs e)
+    protected void btnCancelarPlano_Click(object sender, EventArgs e)
     {
-        pnlModalLayout.Style["display"] = "none";
+        CerrarEditor();
     }
-    protected void btnConfirmarLayout_Click(object sender, EventArgs e)
+    protected void btnGuardarPlano_Click(object sender, EventArgs e)
     {
-        if (!Page.IsValid)
+        if (!Page.IsValid) return;
+        PlanoLocal plano = GeometriaPlano.Leer(hfPlano.Value);
+        if (plano == null)
         {
-            pnlModalLayout.Style["display"] = "flex";
+            MostrarErroresPlano(new List<string> { Traducir("plano.errFormato") });
             return;
         }
-        if (!fuArchivoLayout.HasFile)
+        List<SectorListado> sectores = sectorBLL.ObtenerSectoresPorLocal(CodigoLocalActual);
+        List<ExcepcionTraducible> errores = planoBLL.Validar(plano, sectores);
+        if (errores.Count > 0)
         {
-            MostrarMensaje(Traducir("layout.errSinArchivo"), esExito: false);
-            pnlModalLayout.Style["display"] = "flex";
+            MostrarErroresPlano(errores.Select(TraducirError).ToList());
             return;
         }
-        string extension = Path.GetExtension(fuArchivoLayout.FileName).ToLower();
-        if (!extensionesValidas.Contains(extension))
+        DateTime fecha;
+        if (!DateTime.TryParse(tbFechaLayout.Text, out fecha))
         {
-            MostrarMensaje(Traducir("layout.errFormato"), esExito: false);
-            pnlModalLayout.Style["display"] = "flex";
-            return;
-        }
-        int tamanioBytes = fuArchivoLayout.PostedFile.ContentLength;
-        if (tamanioBytes > 5 * 1024 * 1024) //5MB MAXIMO
-        {
-            MostrarMensaje(Traducir("layout.errTamanio"), esExito: false);
-            pnlModalLayout.Style["display"] = "flex";
-            return;
-        }
-        string nombreArchivoGuardado = Guid.NewGuid().ToString() + extension;
-        string carpetaDestino = Server.MapPath("~/Subidas/Layouts/");
-        if (!Directory.Exists(carpetaDestino))
-        {
-            Directory.CreateDirectory(carpetaDestino);
-        }
-        fuArchivoLayout.SaveAs(Path.Combine(carpetaDestino, nombreArchivoGuardado));
-        DateTime fechaLayout;
-        if (!DateTime.TryParse(tbFechaLayout.Text, out fechaLayout))
-        {
-            MostrarMensaje(Traducir("comun.completeDatos"), esExito: false);
-            pnlModalLayout.Style["display"] = "flex";
+            MostrarErroresPlano(new List<string> { Traducir("comun.completeDatos") });
             return;
         }
         var layout = new LayoutBE
         {
+            CodigoLayout = int.Parse(hfCodigoLayoutEditor.Value),
             CodigoLocal = CodigoLocalActual,
             Nombre = tbNombreLayout.Text.Trim(),
             Descripcion = tbDescripcionLayout.Text.Trim(),
-            NombreArchivo = nombreArchivoGuardado,
-            TamanioArchivo = FormatearTamanio(tamanioBytes),
-            Fecha = fechaLayout,
+            Fecha = fecha,
             Estado = ddlEstadoLayout.SelectedValue
         };
-        layoutBLL.CrearLayout(layout);
-        pnlModalLayout.Style["display"] = "none";
-        MostrarMensaje(Traducir("layout.msgRegistrado"), esExito: true);
+        try
+        {
+            planoBLL.GuardarLayoutConPlano(layout, plano);
+        }
+        catch (ExcepcionTraducible error)
+        {
+            MostrarErroresPlano(new List<string> { TraducirError(error) });
+            return;
+        }
+        CerrarEditor();
+        List<string> sinDibujar = planoBLL.SectoresSinDibujar(plano, sectores);
+        string mensaje = Traducir("plano.msgGuardado");
+        if (sinDibujar.Count > 0) mensaje += " " + Traducir("plano.avisoGuardadoSinDibujar", string.Join(", ", sinDibujar));
+        MostrarMensaje(mensaje, esExito: true);
         CargarLayouts();
         CargarSectores();
+    }
+    // Los errores se muestran arriba del editor, que queda abierto con lo dibujado
+    private void MostrarErroresPlano(List<string> pErrores)
+    {
+        lblErroresPlano.Text = string.Join("<br />", pErrores.Select(m => HttpUtility.HtmlEncode(m)));
+        lblErroresPlano.Visible = true;
+        ConfigurarEditor();
+    }
+    #endregion
+
+    protected void ddlLocal_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        CodigoLocalActual = int.Parse(ddlLocal.SelectedValue);
+        CerrarEditor();
+        CargarLayouts();
+        CargarSectores();
+    }
+    private bool TienePlanoVigente()
+    {
+        return CodigoLocalActual != 0 && planoBLL.ObtenerPlanoVigente(CodigoLocalActual) != null;
+    }
+    // Con plano vigente, la superficie y la ubicación salen del plano: no se cargan a mano
+    private void ConfigurarCamposDelPlano()
+    {
+        bool tienePlano = TienePlanoVigente();
+        tbSuperficieSector.Enabled = !tienePlano;
+        ddlUbicacionSector.Enabled = !tienePlano;
+        lblNotaPlano.Visible = tienePlano;
     }
     protected void btnNuevoSector_Click(object sender, EventArgs e)
     {
@@ -237,6 +315,7 @@ public partial class PaginaLayoutSectores : PaginaSegura
         ddlTipoSector.SelectedIndex = 0;
         ddlUbicacionSector.SelectedIndex = 0;
         tbDescripcionSector.Text = "";
+        ConfigurarCamposDelPlano();
         pnlModalSector.Style["display"] = "flex";
     }
     protected void btnCancelarSector_Click(object sender, EventArgs e)
@@ -250,14 +329,24 @@ public partial class PaginaLayoutSectores : PaginaSegura
             pnlModalSector.Style["display"] = "flex";
             return;
         }
+        bool esEdicion = hfEsEdicionSector.Value == "true";
         decimal? circulacion = LeerDecimal(tbCirculacionSector.Text);
         decimal? superficie = LeerDecimal(tbSuperficieSector.Text);
-        bool esEdicion = hfEsEdicionSector.Value == "true";
-        SectorBE sector = new SectorBE(esEdicion ? int.Parse(hfCodigoSector.Value) : 0, CodigoLocalActual, tbNombreSector.Text.Trim(), ddlTipoSector.SelectedValue, ddlUbicacionSector.SelectedValue, circulacion, tbDescripcionSector.Text.Trim(), true, superficie);
+        string ubicacion = ddlUbicacionSector.SelectedValue;
+        if (TienePlanoVigente())
+        {
+            // Se conservan los valores guardados: si el sector está dibujado, el plano los vuelve a calcular
+            SectorBE actual = esEdicion ? sectorBLL.ObtenerSectorPorCodigo(int.Parse(hfCodigoSector.Value)) : null;
+            superficie = actual?.Superficie;
+            ubicacion = actual?.Ubicacion ?? "";
+        }
+        SectorBE sector = new SectorBE(esEdicion ? int.Parse(hfCodigoSector.Value) : 0, CodigoLocalActual, tbNombreSector.Text.Trim(), ddlTipoSector.SelectedValue, ubicacion, circulacion, tbDescripcionSector.Text.Trim(), true, superficie);
         if (esEdicion) { sectorBLL.ModificarSector(sector); }
         else { sectorBLL.CrearSector(sector); }
         pnlModalSector.Style["display"] = "none";
-        MostrarMensaje(Traducir(esEdicion ? "layout.msgSectorModificado" : "layout.msgSectorCreado"), esExito: true);
+        string mensaje = Traducir(esEdicion ? "layout.msgSectorModificado" : "layout.msgSectorCreado");
+        if (!esEdicion && TienePlanoVigente()) mensaje += " " + Traducir("plano.msgSectorParaDibujar");
+        MostrarMensaje(mensaje, esExito: true);
         CargarSectores();
     }
     protected void rptLayouts_ItemCommand(object source, RepeaterCommandEventArgs e)
@@ -267,16 +356,26 @@ public partial class PaginaLayoutSectores : PaginaSegura
         {
             case "VerDetalle":
                 MostrarDetalleLayout(codigoLayout);
+                CargarLayouts();
+                break;
+            case "EditarPlano":
+                LayoutBE layout = layoutBLL.ObtenerLayoutPorCodigo(codigoLayout);
+                // Un layout viejo (imagen) todavía no tiene plano: se arranca con la propuesta armada con los sectores
+                PlanoLocal plano = planoBLL.ObtenerPlano(codigoLayout) ?? planoBLL.CrearPlanoSugerido(CodigoLocalActual);
+                AbrirEditor(layout, plano);
+                CargarLayouts();
                 break;
             case "MarcarVigente":
                 layoutBLL.MarcarVigente(codigoLayout);
                 MostrarMensaje(Traducir("layout.msgVigente"), esExito: true);
+                CerrarEditor();
                 CargarLayouts();
                 CargarSectores();
                 break;
             case "EliminarLayout":
                 layoutBLL.EliminarLayout(codigoLayout);
                 MostrarMensaje(Traducir("layout.msgEliminado"), esExito: true);
+                CerrarEditor();
                 CargarLayouts();
                 CargarSectores();
                 break;
@@ -298,6 +397,7 @@ public partial class PaginaLayoutSectores : PaginaSegura
             tbCirculacionSector.Text = MostrarDecimal(sector.Circulacion);
             tbSuperficieSector.Text = MostrarDecimal(sector.Superficie);
             tbDescripcionSector.Text = sector.Descripcion;
+            ConfigurarCamposDelPlano();
             pnlModalSector.Style["display"] = "flex";
         }
     }

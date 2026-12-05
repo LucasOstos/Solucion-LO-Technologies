@@ -70,6 +70,21 @@ namespace DAL
                 return (int)CM.ExecuteScalar();
             }
         }
+        public void ModificarLayout(LayoutBE pLayout)
+        {
+            string query = "UPDATE Layout SET Nombre = @Nombre, Descripcion = @Descripcion, Fecha = @Fecha, Estado = @Estado WHERE CodigoLayout = @CodigoLayout";
+            using (SqlConnection CO = acceso.NuevaConexion())
+            using (SqlCommand CM = new SqlCommand(query, CO))
+            {
+                CM.Parameters.AddWithValue("@Nombre", CifradoCampos.Cifrar(pLayout.Nombre));
+                CM.Parameters.AddWithValue("@Descripcion", CifradoCampos.Cifrar(pLayout.Descripcion));
+                CM.Parameters.AddWithValue("@Fecha", pLayout.Fecha);
+                CM.Parameters.AddWithValue("@Estado", pLayout.Estado);
+                CM.Parameters.AddWithValue("@CodigoLayout", pLayout.CodigoLayout);
+                CO.Open();
+                CM.ExecuteNonQuery();
+            }
+        }
         public LayoutBE ObtenerLayoutVigente(int pCodigoLocal)
         {
             string query = @"SELECT TOP 1 CodigoLayout FROM Layout WHERE CodigoLocal = @CodigoLocal AND Estado = 'Activo' ORDER BY Fecha DESC, CodigoLayout DESC";

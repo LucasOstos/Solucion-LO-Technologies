@@ -1920,7 +1920,7 @@
     <value>Mağaza haritası: tahmini satışlar</value>
   </data>
   <data name="mapa.ayuda" xml:space="preserve">
-    <value>Her reyon konumuna göre planın 9 bölgesinden birine yerleşir. Ön taraf (giriş) görüntünün alt kısmıdır.</value>
+    <value>Her reyonun rengi seçilen göstergenin değerini gösterir (kırmızı = düşük, yeşil = yüksek). Alt kısım, girişin bulunduğu mağaza önüdür.</value>
   </data>
   <data name="mapa.ayudaComparacion" xml:space="preserve">
     <value>İki harita aynı renk ölçeğini kullanır; önerilen senaryonun hangi bölgelerde iyileştiği veya kötüleştiği görülür.</value>
@@ -2913,16 +2913,16 @@
     <value>**Tekrarlanan ad**: şirkette bu adla bir mağaza zaten var.|**Pasif şirket**: mağazaları kaydedilemez veya değiştirilemez.|**Alan 0**: 0'dan büyük olmalıdır (veya boş bırakın).|**Geçersiz telefon**: yalnızca rakamlar ve başta +, 6 ile 15 hane arası.</value>
   </data>
   <data name="ayuda.layout.cargar.titulo" xml:space="preserve">
-    <value>Mağaza planını yükleme</value>
+    <value>Mağaza planını çizme</value>
   </data>
   <data name="ayuda.layout.cargar.cuerpo" xml:space="preserve">
-    <value>Yerleşim, mağazanın planıdır: düzeni gösteren bir görüntü veya PDF. Tarihiyle kaydedilir; böylece mağazanın zaman içinde nasıl değiştiği görülebilir.</value>
+    <value>Yerleşim, mağaza planının bir ızgara üzerinde çizilmiş hâlidir: her hücre bir reyonun, koridorun, girişin ya da kasaların parçasıdır. Plandan her reyonun alanı, konumu ve girişe uzaklığı hesaplanır.</value>
   </data>
   <data name="ayuda.layout.cargar.pasos" xml:space="preserve">
-    <value>Sağ üstten mağazayı seçin.|**Mağaza yerleşimi** sekmesinde **Yerleşim yükle** düğmesine tıklayın.|Ad, tarih, durum ve açıklamayı doldurun.|Dosyayı ekleyin: en fazla 5 MB PNG, JPG veya PDF.|**Yüklemeyi onayla** düğmesine tıklayın.</value>
+    <value>Sağ üstten mağazayı seçin.|**Mağaza yerleşimi** bölümünde **Yeni yerleşim**'e tıklayın: geçerli planın bir kopyasıyla başlar.|Ad, tarih, durum ve açıklamayı doldurun; sütunları, satırları ve hücre başına m²'yi ayarlayın.|Bir araç seçin (bir reyon, **Koridor**, **Giriş**, **Kasalar** veya **Sil**) ve tıklayarak ya da sürükleyerek boyayın.|**Özet**'i kontrol edip **Yerleşimi kaydet**'e tıklayın.</value>
   </data>
   <data name="ayuda.layout.cargar.consejo" xml:space="preserve">
-    <value>**Aktif** durumunu yalnızca mağazada şu an geçerli olan plan için seçin: önceki planın yerine geçerli plan olur.</value>
+    <value>**Aktif** durumunu yalnızca bugün geçerli plan için seçin: öncekinin yerini alır ve alan ile konumları reyonlara aktarılır.</value>
   </data>
   <data name="ayuda.layout.vigente.titulo" xml:space="preserve">
     <value>Geçerli plan</value>
@@ -2931,7 +2931,7 @@
     <value>Her mağazanın **yalnızca bir geçerli planı** vardır. Senaryolar onu temel alır ve haritalarda o gösterilir.</value>
   </data>
   <data name="ayuda.layout.vigente.pasos" xml:space="preserve">
-    <value>Yerleşim listesinde geçerli olan **Geçerli plan** olarak işaretlenir.|**Ayrıntıyı gör** planın görüntüsünü veya PDF'ini gösterir.|**Geçerli yap** başka bir planı geçerli yapar.|Çöp kutusu planı siler; sistem onay ister.</value>
+    <value>Yerleşim listesinde geçerli olan **Geçerli plan** olarak işaretlenir.|**Ayrıntıyı gör** planı her reyonun rengiyle gösterir.|**Planı düzenle** düzenleyiciyi açar; resim olarak yüklenmiş eski bir yerleşimde, reyonlardan oluşturulan bir öneriyle başlar.|**Geçerli yap** başka bir planı geçerli yapar.|Çöp kutusu bir planı siler; sistem onay ister.</value>
   </data>
   <data name="ayuda.layout.sectores.titulo" xml:space="preserve">
     <value>Reyon oluşturma ve düzenleme</value>
@@ -2940,7 +2940,7 @@
     <value>Reyonlar mağazanın bölgeleridir (manav, içecek, temizlik...). Göstergeler, öneriler ve senaryolar reyon bazında çalışır.</value>
   </data>
   <data name="ayuda.layout.sectores.pasos" xml:space="preserve">
-    <value>**Reyon yönetimi** sekmesini açın.|**Yeni reyon** düğmesine tıklayın.|Ad, tür ve **Konum** (planın 9 bölgesinden biri) alanlarını doldurun.|**Tahmini ziyaretçi trafiği (%)** ve **Alan (m²)** değerlerini girin.|Kaydedin. Sonradan düzeltmek için tablodaki **Düzenle** seçeneğini kullanın.</value>
+    <value>**Reyon yönetimi** sekmesini açın.|**Yeni reyon**'a tıklayın.|Ad, tür ve **Tahmini ziyaretçi trafiği (%)** alanlarını doldurun.|Kaydedin, ardından **Planı düzenle** ile planda çizin: alan ve konum kendiliğinden hesaplanır.|Sonradan düzeltmek için tablodaki **Düzenle**'yi kullanın.</value>
   </data>
   <data name="ayuda.layout.circulacion.titulo" xml:space="preserve">
     <value>Trafik, alan ve konum</value>
@@ -2949,16 +2949,16 @@
     <value>Her reyonun bu üç verisi göstergeleri ve simülasyonları besler. Eksik olurlarsa sonuçlar eksik kalır.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Trafik**: reyondan geçen müşterilerin tahmini yüzdesi; mağazada gözlem veya sayımla belirlenir.|**Alan**: reyonun m²'si; m² başına satış için kullanılır. Toplam, mağazanınkini aşmamalıdır.|**Konum**: planın bölgesi. Aşağıdaki **harita** gösterir; ön taraf (giriş) alttadır.</value>
+    <value>**Trafik**: reyondan geçen müşterilerin tahmini yüzdesi; gözlem veya sayımla belirlenir.|**Alan**: reyonun m²'si; geçerli plan varsa hücre sayısı çarpı hücre başına m²'dir.|**Konum**: planın bölgesi (ön, orta veya arka); geçerli plan varsa kendiliğinden hesaplanır. Aşağıdaki **harita** planı gösterir.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
-    <value>Plan neden yüklenmiyor?</value>
+    <value>Plan neden kaydedilmiyor?</value>
   </data>
   <data name="ayuda.layout.errores.cuerpo" xml:space="preserve">
-    <value>Onayladığınızda sistem dosyayı ve zorunlu alanları kontrol eder. En yaygın nedenler şunlardır:</value>
+    <value>Kaydederken sistem planı ve zorunlu alanları kontrol eder. Düzenleyicideki kırmızı uyarılar sorunları önceden gösterir. En yaygın nedenler:</value>
   </data>
   <data name="ayuda.layout.errores.pasos" xml:space="preserve">
-    <value>**Geçersiz biçim**: yalnızca PNG, JPG veya PDF kabul edilir.|**Dosya çok büyük**: en fazla 5 MB. Görüntüyü küçültün veya PDF'i daha düşük kalitede dışa aktarın.|**Eksik veri**: ad, tarih, açıklama ve dosya zorunludur.</value>
+    <value>**Giriş yok**: **Giriş** aracıyla en az bir hücre işaretleyin.|**Bir reyona ulaşılamıyor**: girişe uzanan bir koridora değmelidir.|**Eksik bilgi**: ad, tarih ve açıklama zorunludur.</value>
   </data>
   <data name="ayuda.principal.pantalla" xml:space="preserve">
     <value>Ana menü</value>
@@ -3511,5 +3511,104 @@
   </data>
   <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
     <value>İzin hatası çıkarsa sunucu yapılandırılmamıştır: uygulamanın SQL Server'a bağlandığı hesabın **sysadmin** rolüne ihtiyacı vardır (kurulum kılavuzundaki Configurar_IIS_SQL.sql betiği). Teknik ayrıntı **denetim kaydında** kalır.</value>
+  </data>
+  <data name="layout.btnNuevo" xml:space="preserve">
+    <value>Yeni yerleşim</value>
+  </data>
+  <data name="plano.tituloNuevo" xml:space="preserve">
+    <value>Yeni yerleşim: mağazanın planını çizin</value>
+  </data>
+  <data name="plano.tituloEditar" xml:space="preserve">
+    <value>Yerleşim planını düzenle</value>
+  </data>
+  <data name="plano.columnas" xml:space="preserve">
+    <value>Sütunlar (6–20)</value>
+  </data>
+  <data name="plano.filas" xml:space="preserve">
+    <value>Satırlar (4–14)</value>
+  </data>
+  <data name="plano.metrosCelda" xml:space="preserve">
+    <value>Hücre başına m²</value>
+  </data>
+  <data name="plano.instrucciones" xml:space="preserve">
+    <value>Bir araç seçin ve boyamak için hücrelere tıklayın ya da sürükleyin. Klavyeyle: hareket için ok tuşları, boyamak için Boşluk. Alt kısım mağazanın önüdür.</value>
+  </data>
+  <data name="plano.herramientas" xml:space="preserve">
+    <value>Araçlar</value>
+  </data>
+  <data name="plano.grilla" xml:space="preserve">
+    <value>Mağaza planı</value>
+  </data>
+  <data name="plano.resumen" xml:space="preserve">
+    <value>Özet</value>
+  </data>
+  <data name="plano.btnGuardar" xml:space="preserve">
+    <value>Yerleşimi kaydet</value>
+  </data>
+  <data name="plano.editar" xml:space="preserve">
+    <value>Planı düzenle</value>
+  </data>
+  <data name="plano.dibujado" xml:space="preserve">
+    <value>Platformda çizilmiş plan</value>
+  </data>
+  <data name="plano.ayudaMapa" xml:space="preserve">
+    <value>Mağazanın geçerli planı. Her reyonun rengi tahmini trafiğini gösterir.</value>
+  </data>
+  <data name="plano.notaSector" xml:space="preserve">
+    <value>Alan ve konum geçerli plandan hesaplanır: değiştirmek için planı düzenleyin.</value>
+  </data>
+  <data name="plano.pasillo" xml:space="preserve">
+    <value>Koridor</value>
+  </data>
+  <data name="plano.entrada" xml:space="preserve">
+    <value>Giriş</value>
+  </data>
+  <data name="plano.cajas" xml:space="preserve">
+    <value>Kasalar</value>
+  </data>
+  <data name="plano.borrar" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="plano.vacia" xml:space="preserve">
+    <value>Kullanılmıyor</value>
+  </data>
+  <data name="plano.fila" xml:space="preserve">
+    <value>Satır</value>
+  </data>
+  <data name="plano.columna" xml:space="preserve">
+    <value>sütun</value>
+  </data>
+  <data name="plano.superficieDibujada" xml:space="preserve">
+    <value>Çizilen alan: {0} m² ({2} m²'lik {1} hücre)</value>
+  </data>
+  <data name="plano.sinDibujar" xml:space="preserve">
+    <value>çizilmedi</value>
+  </data>
+  <data name="plano.notaSinDibujar" xml:space="preserve">
+    <value>Planda çizilmeyenler: {0}</value>
+  </data>
+  <data name="plano.avisoSinEntrada" xml:space="preserve">
+    <value>Mağaza girişi henüz işaretlenmedi.</value>
+  </data>
+  <data name="plano.avisoSinAcceso" xml:space="preserve">
+    <value>Girişten ulaşılamayan reyonlar: {0}. Her reyon girişe bağlı bir koridora değmelidir.</value>
+  </data>
+  <data name="plano.errSectorInvalido" xml:space="preserve">
+    <value>Planda bu mağazaya ait olmayan bir reyon var. Düzenleyiciyi yeniden açın.</value>
+  </data>
+  <data name="plano.errFormato" xml:space="preserve">
+    <value>Plan okunamadı. Düzenleyiciyi yeniden açıp tekrar deneyin.</value>
+  </data>
+  <data name="plano.msgGuardado" xml:space="preserve">
+    <value>Yerleşim kaydedildi.</value>
+  </data>
+  <data name="plano.avisoGuardadoSinDibujar" xml:space="preserve">
+    <value>Henüz çizilmeyenler: {0}.</value>
+  </data>
+  <data name="plano.msgSectorParaDibujar" xml:space="preserve">
+    <value>Yerleştirmek için planda çizin (Planı düzenle).</value>
+  </data>
+  <data name="plano.escala" xml:space="preserve">
+    <value>1 hücre = {0} m²</value>
   </data>
 </root>

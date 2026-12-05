@@ -169,14 +169,18 @@ public partial class PaginaIndicadores : PaginaSegura
             bool esMoneda = indicador == "ventas" || indicador == "ventasM2";
             datos.Add(new SectorMapa
             {
+                CodigoSector = sector.CodigoSector,
                 Nombre = sector.Nombre,
                 Ubicacion = sector.Ubicacion,
                 Valor = valor,
                 ValorTexto = indicador == "indice" ? valor?.ToString("0") : esMoneda ? MapaLocal.FormatearMoneda(valor) : MapaLocal.FormatearPorcentaje(valor)
             });
         }
+        // Plano dibujado del local si existe; si no, la grilla de 3 x 3 sobre la imagen del layout vigente
+        PlanoLocal plano = new PlanoBLL().ObtenerPlanoVigente(CodigoLocalActual);
         LayoutBE vigente = layoutBLL.ObtenerLayoutVigente(CodigoLocalActual);
-        litMapa.Text = MapaLocal.Generar(MapaLocal.ObtenerUrlImagen(vigente, ResolveUrl), vigente?.Nombre, datos, Traducir);
+        litMapa.Text = plano != null ? MapaLocal.GenerarPlano(plano, datos, Traducir)
+                                     : MapaLocal.Generar(MapaLocal.ObtenerUrlImagen(vigente, ResolveUrl), vigente?.Nombre, datos, Traducir);
         pnlMapa.Visible = datos.Count > 0;
     }
     private static decimal? ValorIndicador(IndicadorSectorListado pInd, string pIndicador)

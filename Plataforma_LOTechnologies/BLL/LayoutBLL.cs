@@ -49,6 +49,9 @@ namespace BLL
             List<int> modificados = layoutDAL.DesactivarOtros(layout.CodigoLocal, pCodigoLayout);
             modificados.Add(pCodigoLayout);
             digitos.ActualizarDigitoFilas("Layout", modificados.Cast<object>());
+            // Si el layout tiene plano dibujado, la superficie y la ubicación de los sectores pasan a ser las de ese plano
+            PlanoLocal plano = new PlanoDAL().ObtenerPlano(pCodigoLayout);
+            if (plano != null) new PlanoBLL().AplicarASectores(plano);
             SucesoServicio.Instancia.RegistrarSuceso($"{Sesion.Instancia.Usuario.Nombre} {Sesion.Instancia.Usuario.Apellido}", "Cargar layout de local", "Gestión locales", 2);
         }
         public void EliminarLayout(int pCodigoLayout)
@@ -56,6 +59,7 @@ namespace BLL
             ControlAcceso.Validar(EntidadEmpresa.Layout, pCodigoLayout);
             List<int> escenarios = escenarioDAL.QuitarLayoutBase(pCodigoLayout);
             if (escenarios.Count > 0) digitos.ActualizarDigitoFilas("Escenario", escenarios.Cast<object>());
+            new PlanoBLL().EliminarPlano(pCodigoLayout);
             layoutDAL.EliminarLayout(pCodigoLayout);
             digitos.ActualizarDigitoTabla("Layout");
             SucesoServicio.Instancia.RegistrarSuceso($"{Sesion.Instancia.Usuario.Nombre} {Sesion.Instancia.Usuario.Apellido}", "Eliminar layout de local", "Gestión locales", 2);

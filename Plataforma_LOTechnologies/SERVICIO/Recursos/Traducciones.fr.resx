@@ -1920,7 +1920,7 @@
     <value>Carte du magasin : ventes estimées</value>
   </data>
   <data name="mapa.ayuda" xml:space="preserve">
-    <value>Chaque rayon est placé dans l'une des 9 zones du plan selon son emplacement. L'avant (entrée) est le bas de l'image.</value>
+    <value>La couleur de chaque rayon indique la valeur de l'indicateur choisi (du rouge = plus bas au vert = plus haut). Le bas correspond à l'avant du magasin, où se trouve l'entrée.</value>
   </data>
   <data name="mapa.ayudaComparacion" xml:space="preserve">
     <value>Les deux cartes utilisent la même échelle de couleurs pour voir dans quelles zones le scénario proposé s'améliore ou se dégrade.</value>
@@ -2913,16 +2913,16 @@
     <value>**Nom en double** : l'entreprise a déjà un magasin portant ce nom.|**Entreprise inactive** : ses magasins ne peuvent être ni enregistrés ni modifiés.|**Surface à 0** : elle doit être supérieure à 0 (ou laissez-la vide).|**Téléphone invalide** : uniquement des chiffres et un + au début, de 6 à 15 chiffres.</value>
   </data>
   <data name="ayuda.layout.cargar.titulo" xml:space="preserve">
-    <value>Charger le plan du magasin</value>
+    <value>Dessiner le plan du magasin</value>
   </data>
   <data name="ayuda.layout.cargar.cuerpo" xml:space="preserve">
-    <value>Le plan est une image ou un PDF de l'agencement du magasin. Il est enregistré avec sa date, ce qui permet de voir comment le magasin a évolué.</value>
+    <value>Le plan du magasin est dessiné sur une grille : chaque case fait partie d'un rayon, d'une allée, de l'entrée ou des caisses. À partir du plan, le système calcule la surface et l'emplacement de chaque rayon et sa distance à l'entrée.</value>
   </data>
   <data name="ayuda.layout.cargar.pasos" xml:space="preserve">
-    <value>Choisissez le magasin en haut à droite.|Dans l'onglet **Plan du magasin**, cliquez sur **Charger un plan**.|Renseignez le nom, la date, le statut et la description.|Joignez le fichier : PNG, JPG ou PDF jusqu'à 5 Mo.|Cliquez sur **Confirmer le chargement**.</value>
+    <value>Choisissez le magasin en haut à droite.|Dans **Plan du magasin**, cliquez sur **Nouveau plan** : il part d'une copie du plan en vigueur.|Renseignez nom, date, statut et description, et ajustez colonnes, lignes et m² par case.|Choisissez un outil (un rayon, **Allée**, **Entrée**, **Caisses** ou **Effacer**) et peignez en cliquant ou en faisant glisser.|Vérifiez le **Résumé** et cliquez sur **Enregistrer le plan**.</value>
   </data>
   <data name="ayuda.layout.cargar.consejo" xml:space="preserve">
-    <value>Choisissez le statut **Actif** uniquement pour le plan actuellement en vigueur : il remplace le précédent comme plan en vigueur.</value>
+    <value>Choisissez le statut **Actif** uniquement pour le plan qui s'applique aujourd'hui : il remplace le précédent et ses surfaces et emplacements passent aux rayons.</value>
   </data>
   <data name="ayuda.layout.vigente.titulo" xml:space="preserve">
     <value>Le plan en vigueur</value>
@@ -2931,7 +2931,7 @@
     <value>Chaque magasin a **un seul plan en vigueur**. C'est celui que les scénarios utilisent comme base et qui apparaît sur les cartes.</value>
   </data>
   <data name="ayuda.layout.vigente.pasos" xml:space="preserve">
-    <value>Dans la liste des plans, celui en vigueur est marqué **Plan en vigueur**.|**Voir le détail** affiche l'image ou le PDF du plan.|**Définir comme actuel** rend un autre plan en vigueur.|La corbeille supprime un plan ; le système demande confirmation.</value>
+    <value>Dans la liste, le plan actuel est indiqué **Plan en vigueur**.|**Voir le détail** affiche le plan avec la couleur de chaque rayon.|**Modifier le plan** ouvre l'éditeur ; pour un ancien plan chargé en image, il part d'une proposition construite avec les rayons.|**Définir comme actuel** rend un autre plan actuel.|La corbeille supprime un plan ; le système demande une confirmation.</value>
   </data>
   <data name="ayuda.layout.sectores.titulo" xml:space="preserve">
     <value>Créer et modifier des rayons</value>
@@ -2940,7 +2940,7 @@
     <value>Les rayons sont les zones du magasin (fruits et légumes, boissons, entretien...). Les indicateurs, les recommandations et les scénarios fonctionnent par rayon.</value>
   </data>
   <data name="ayuda.layout.sectores.pasos" xml:space="preserve">
-    <value>Ouvrez l'onglet **Gestion des rayons**.|Cliquez sur **Nouveau rayon**.|Renseignez le nom, le type et l'**Emplacement** (l'une des 9 zones du plan).|Saisissez la **Fréquentation estimée (%)** et la **Surface (m²)**.|Enregistrez. Pour corriger plus tard, utilisez **Modifier** dans le tableau.</value>
+    <value>Ouvrez l'onglet **Gestion des rayons**.|Cliquez sur **Nouveau rayon**.|Renseignez nom, type et **Fréquentation estimée (%)**.|Enregistrez-le, puis dessinez-le sur le plan avec **Modifier le plan** : surface et emplacement sont calculés automatiquement.|Pour le corriger ensuite, utilisez **Modifier** dans le tableau.</value>
   </data>
   <data name="ayuda.layout.circulacion.titulo" xml:space="preserve">
     <value>Fréquentation, surface et emplacement</value>
@@ -2949,16 +2949,16 @@
     <value>Ces trois données de chaque rayon alimentent les indicateurs et les simulations. Si elles manquent, les résultats sont incomplets.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Fréquentation** : % estimé de clients qui passent par le rayon, par observation ou comptage en magasin.|**Surface** : m² du rayon ; sert aux ventes au m². Le total ne devrait pas dépasser celle du magasin.|**Emplacement** : zone du plan. La **carte** ci-dessous l'affiche ; l'avant (entrée) est en bas.</value>
+    <value>**Fréquentation** : % estimé de clients qui passent par le rayon, par observation ou comptage.|**Surface** : m² du rayon ; avec un plan en vigueur, c'est le nombre de cases multiplié par les m² de chacune.|**Emplacement** : zone du plan (avant, centre ou fond) ; avec un plan en vigueur, il est calculé automatiquement. La **carte** ci-dessous montre le plan.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
-    <value>Pourquoi le plan ne se charge pas ?</value>
+    <value>Pourquoi le plan n'est-il pas enregistré ?</value>
   </data>
   <data name="ayuda.layout.errores.cuerpo" xml:space="preserve">
-    <value>À la confirmation, le système vérifie le fichier et les champs obligatoires. Les causes les plus fréquentes sont :</value>
+    <value>À l'enregistrement, le système vérifie le plan et les champs obligatoires. Les avertissements en rouge de l'éditeur signalent les problèmes à l'avance. Les causes les plus fréquentes sont :</value>
   </data>
   <data name="ayuda.layout.errores.pasos" xml:space="preserve">
-    <value>**Format non valide** : seuls PNG, JPG ou PDF sont acceptés.|**Fichier trop volumineux** : le maximum est de 5 Mo. Réduisez l'image ou exportez le PDF en qualité inférieure.|**Donnée manquante** : nom, date, description et fichier sont obligatoires.</value>
+    <value>**L'entrée manque** : marquez au moins une case avec l'outil **Entrée**.|**Un rayon n'est pas accessible** : il doit toucher une allée qui mène à l'entrée.|**Donnée manquante** : nom, date et description sont obligatoires.</value>
   </data>
   <data name="ayuda.principal.pantalla" xml:space="preserve">
     <value>Menu principal</value>
@@ -3511,5 +3511,104 @@
   </data>
   <data name="ayuda.backup.restaurar.consejo" xml:space="preserve">
     <value>En cas d'erreur d'autorisation, le serveur n'est pas configuré : le compte avec lequel l'application se connecte à SQL Server a besoin du rôle **sysadmin** (script Configurar_IIS_SQL.sql du manuel d'installation). Le détail technique reste dans le **journal**.</value>
+  </data>
+  <data name="layout.btnNuevo" xml:space="preserve">
+    <value>Nouveau plan</value>
+  </data>
+  <data name="plano.tituloNuevo" xml:space="preserve">
+    <value>Nouveau plan : dessinez le plan du magasin</value>
+  </data>
+  <data name="plano.tituloEditar" xml:space="preserve">
+    <value>Modifier le plan</value>
+  </data>
+  <data name="plano.columnas" xml:space="preserve">
+    <value>Colonnes (6 à 20)</value>
+  </data>
+  <data name="plano.filas" xml:space="preserve">
+    <value>Lignes (4 à 14)</value>
+  </data>
+  <data name="plano.metrosCelda" xml:space="preserve">
+    <value>m² par case</value>
+  </data>
+  <data name="plano.instrucciones" xml:space="preserve">
+    <value>Choisissez un outil et cliquez sur les cases ou faites glisser pour peindre. Au clavier : flèches pour se déplacer et Espace pour peindre. Le bas correspond à l'avant du magasin.</value>
+  </data>
+  <data name="plano.herramientas" xml:space="preserve">
+    <value>Outils</value>
+  </data>
+  <data name="plano.grilla" xml:space="preserve">
+    <value>Plan du magasin</value>
+  </data>
+  <data name="plano.resumen" xml:space="preserve">
+    <value>Résumé</value>
+  </data>
+  <data name="plano.btnGuardar" xml:space="preserve">
+    <value>Enregistrer le plan</value>
+  </data>
+  <data name="plano.editar" xml:space="preserve">
+    <value>Modifier le plan</value>
+  </data>
+  <data name="plano.dibujado" xml:space="preserve">
+    <value>Plan dessiné dans la plateforme</value>
+  </data>
+  <data name="plano.ayudaMapa" xml:space="preserve">
+    <value>Plan en vigueur du magasin. La couleur de chaque rayon indique sa fréquentation estimée.</value>
+  </data>
+  <data name="plano.notaSector" xml:space="preserve">
+    <value>La surface et l'emplacement sont calculés à partir du plan en vigueur : pour les modifier, modifiez le plan.</value>
+  </data>
+  <data name="plano.pasillo" xml:space="preserve">
+    <value>Allée</value>
+  </data>
+  <data name="plano.entrada" xml:space="preserve">
+    <value>Entrée</value>
+  </data>
+  <data name="plano.cajas" xml:space="preserve">
+    <value>Caisses</value>
+  </data>
+  <data name="plano.borrar" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="plano.vacia" xml:space="preserve">
+    <value>Inutilisée</value>
+  </data>
+  <data name="plano.fila" xml:space="preserve">
+    <value>Ligne</value>
+  </data>
+  <data name="plano.columna" xml:space="preserve">
+    <value>colonne</value>
+  </data>
+  <data name="plano.superficieDibujada" xml:space="preserve">
+    <value>Surface dessinée : {0} m² ({1} cases de {2} m²)</value>
+  </data>
+  <data name="plano.sinDibujar" xml:space="preserve">
+    <value>non dessiné</value>
+  </data>
+  <data name="plano.notaSinDibujar" xml:space="preserve">
+    <value>Non dessinés sur le plan : {0}</value>
+  </data>
+  <data name="plano.avisoSinEntrada" xml:space="preserve">
+    <value>L'entrée du magasin n'est pas encore indiquée.</value>
+  </data>
+  <data name="plano.avisoSinAcceso" xml:space="preserve">
+    <value>Ces rayons ne sont pas accessibles depuis l'entrée : {0}. Chaque rayon doit toucher une allée reliée à l'entrée.</value>
+  </data>
+  <data name="plano.errSectorInvalido" xml:space="preserve">
+    <value>Le plan contient un rayon qui n'appartient pas à ce magasin. Rouvrez l'éditeur.</value>
+  </data>
+  <data name="plano.errFormato" xml:space="preserve">
+    <value>Impossible de lire le plan. Rouvrez l'éditeur et réessayez.</value>
+  </data>
+  <data name="plano.msgGuardado" xml:space="preserve">
+    <value>Plan enregistré.</value>
+  </data>
+  <data name="plano.avisoGuardadoSinDibujar" xml:space="preserve">
+    <value>Pas encore dessinés : {0}.</value>
+  </data>
+  <data name="plano.msgSectorParaDibujar" xml:space="preserve">
+    <value>Pour le placer, dessinez-le sur le plan (Modifier le plan).</value>
+  </data>
+  <data name="plano.escala" xml:space="preserve">
+    <value>1 case = {0} m²</value>
   </data>
 </root>
