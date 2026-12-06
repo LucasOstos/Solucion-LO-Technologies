@@ -135,7 +135,15 @@ public class ConstructorReportePdf : IConstructorReporte
     private void AgregarPlano()
     {
         if (string.IsNullOrEmpty(datos.NombrePlano)) return;
-        if (!string.IsNullOrEmpty(datos.RutaPlano) && File.Exists(datos.RutaPlano))
+        if (datos.Plano != null)
+        {
+            PdfPTable plano = TablaPlano(datos.Plano, 300, 150);
+            plano.HorizontalAlignment = Element.ALIGN_CENTER;
+            plano.SpacingBefore = 12;
+            documento.Add(plano);
+            documento.Add(LeyendaPlano(datos.Plano, Element.ALIGN_CENTER));
+        }
+        else if (!string.IsNullOrEmpty(datos.RutaPlano) && File.Exists(datos.RutaPlano))
         {
             try
             {
@@ -303,7 +311,29 @@ public class ConstructorReportePdf : IConstructorReporte
         }
         caja.AddCell(celda);
         documento.Add(caja);
+        AgregarPlanosComparacion(comp);
         Nota(T("pdf.notaSimulacion"));
+    }
+    // Los dos planos uno al lado del otro (base a la izquierda, propuesto a la derecha), como en la pantalla de comparación
+    private void AgregarPlanosComparacion(DatosComparacionReporte pComp)
+    {
+        if (pComp.PlanoPropuesto == null) return;
+        var lados = new List<Tuple<string, PlanoReporte>>();
+        if (pComp.PlanoBase != null) lados.Add(Tuple.Create(pComp.NombreBase, pComp.PlanoBase));
+        lados.Add(Tuple.Create(pComp.NombrePropuesto, pComp.PlanoPropuesto));
+        var contenedor = new PdfPTable(2) { WidthPercentage = 100, SpacingBefore = 10, KeepTogether = true };
+        foreach (var lado in lados)
+        {
+            var celda = new PdfPCell { Border = Rectangle.NO_BORDER, Padding = 4 };
+            celda.AddElement(new Paragraph(lado.Item1, Fuente(8.5f, true, TEXTO)) { Alignment = Element.ALIGN_CENTER, SpacingAfter = 4 });
+            PdfPTable plano = TablaPlano(lado.Item2, 240, 140);
+            plano.HorizontalAlignment = Element.ALIGN_CENTER;
+            celda.AddElement(plano);
+            contenedor.AddCell(celda);
+        }
+        if (lados.Count == 1) contenedor.AddCell(new PdfPCell { Border = Rectangle.NO_BORDER });
+        documento.Add(contenedor);
+        documento.Add(LeyendaPlano(pComp.PlanoPropuesto, Element.ALIGN_CENTER));
     }
     public void AgregarOportunidades()
     {
@@ -635,6 +665,78 @@ public class ConstructorReportePdf : IConstructorReporte
         string clave = ValoresTraducibles.ObtenerClave(pValor);
         return clave == null ? (pValor ?? "") : T(clave);
     }
+    #region Plano del local (tabla de celdas de colores)
+    private static readonly BaseColor COLOR_PASILLO = BaseColor.WHITE;
+    private static readonly BaseColor COLOR_ENTRADA = new BaseColor(0x2a, 0x9d, 0x8f);
+    private static readonly BaseColor COLOR_CAJAS = new BaseColor(0xc4, 0xca, 0xd4);
+    private static readonly BaseColor COLOR_VACIA = new BaseColor(0xee, 0xf1, 0xf5);
+    // Cada celda del plano es una celda de la tabla, cuadrada, del tamaño que entra en pAncho x pAlto.
+    // Los sectores llevan su color y las dos primeras letras del nombre en la primera celda; abajo queda el frente.
+    private PdfPTable TablaPlano(PlanoReporte pPlano, float pAncho, float pAlto)
+    {
+        PlanoLocal plano = pPlano.Plano;
+        float lado = Math.Min(pAncho / plano.Columnas, pAlto / plano.Filas);
+        var tabla = new PdfPTable(plano.Columnas) { TotalWidth = lado * plano.Columnas, LockedWidth = true };
+        var rotulados = new HashSet<int>();
+        Font fuente = Fuente(Math.Max(4.5f, Math.Min(7f, lado * 0.42f)), true, TEXTO);
+        for (int f = 0; f < plano.Filas; f++)
+        {
+            for (int c = 0; c < plano.Columnas; c++)
+            {
+                CeldaPlano celda = plano.ObtenerCelda(f, c);
+                string texto = "";
+                BaseColor fondo = COLOR_VACIA;
+                if (celda != null)
+                {
+                    switch (celda.Tipo)
+                    {
+                        case CeldaPlano.TIPO_PASILLO: fondo = COLOR_PASILLO; break;
+                        case CeldaPlano.TIPO_ENTRADA: fondo = COLOR_ENTRADA; break;
+                        case CeldaPlano.TIPO_CAJAS: fondo = COLOR_CAJAS; break;
+                        case CeldaPlano.TIPO_SECTOR:
+                            string color;
+                            int codigo = celda.CodigoSector ?? 0;
+                            fondo = pPlano.Colores.TryGetValue(codigo, out color) ? ColorHex(color) : COLOR_VACIA;
+                            string nombre;
+                            if (rotulados.Add(codigo) && pPlano.Nombres.TryGetValue(codigo, out nombre)) texto = nombre.Length > 2 ? nombre.Substring(0, 2) : nombre;
+                            break;
+                    }
+                }
+                var celdaPdf = new PdfPCell(new Phrase(texto, fuente))
+                {
+                    FixedHeight = lado,
+                    BackgroundColor = fondo,
+                    BorderColor = BORDE_TARJETA,
+                    BorderWidth = 0.3f,
+                    Padding = 0,
+                    HorizontalAlignment = Element.ALIGN_CENTER,
+                    VerticalAlignment = Element.ALIGN_MIDDLE
+                };
+                tabla.AddCell(celdaPdf);
+            }
+        }
+        return tabla;
+    }
+    // Referencias: "Fondo arriba · Frente abajo" y cada sector dibujado con sus letras y su nombre
+    private Paragraph LeyendaPlano(PlanoReporte pPlano, int pAlineacion)
+    {
+        var sectores = pPlano.Plano.Celdas.Where(c => c.Tipo == CeldaPlano.TIPO_SECTOR && c.CodigoSector != null)
+                                          .Select(c => c.CodigoSector.Value).Distinct().OrderBy(c => c)
+                                          .Where(c => pPlano.Nombres.ContainsKey(c))
+                                          .Select(c => (pPlano.Nombres[c].Length > 2 ? pPlano.Nombres[c].Substring(0, 2) : pPlano.Nombres[c]) + " = " + pPlano.Nombres[c]);
+        string texto = "\u2191 " + T("mapa.fondo") + "   \u2193 " + T("mapa.frente") + "   ·   "
+                     + T("plano.entrada") + " / " + T("plano.cajas") + " / " + T("plano.pasillo") + "   ·   " + string.Join("  ", sectores);
+        var leyenda = new Paragraph(texto, Fuente(7f, false, GRIS)) { Alignment = pAlineacion, SpacingBefore = 4 };
+        leyenda.SetLeading(0, 1.3f);
+        return leyenda;
+    }
+    private static BaseColor ColorHex(string pHex)
+    {
+        string hex = (pHex ?? "").TrimStart('#');
+        if (hex.Length != 6) return COLOR_VACIA;
+        return new BaseColor(Convert.ToInt32(hex.Substring(0, 2), 16), Convert.ToInt32(hex.Substring(2, 2), 16), Convert.ToInt32(hex.Substring(4, 2), 16));
+    }
+    #endregion
     private Font Fuente(float pTamanio, bool pNegrita, BaseColor pColor)
     {
         BaseFont baseFuente = pNegrita ? fuentes.Negrita : fuentes.Normal;

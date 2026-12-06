@@ -2775,10 +2775,10 @@
     <value>يجرّب السيناريو تغييرًا في المتجر **قبل** تنفيذه فعليًا. ويقدّر النظام كيف ستتغير المبيعات والمؤشر.</value>
   </data>
   <data name="ayuda.escenarios.crear.pasos" xml:space="preserve">
-    <value>اختر **المتجر** في أعلى الشاشة.|انقر على **+ سيناريو جديد**.|اكتب **اسمًا** غير مكرر في المتجر، وإن أردت وصفًا والهدف.|في **التغييرات المقترحة على الأقسام**، اختر إجراءً لقسم واحد على الأقل.|انقر على **إنشاء سيناريو**. يُحفظ بحالة **مسودة**.</value>
+    <value>اختر **المتجر** في أعلى الشاشة.|انقر على **+ سيناريو جديد**.|اكتب **اسمًا** غير مكرر في المتجر، وإن أردت وصفًا والهدف.|إذا كان للمتجر **مخطط مرسوم**، فعدّل نسخة المخطط الساري: انقل الأقسام أو كبّرها أو صغّرها؛ تظهر على اليمين التغييرات التي يكتشفها النظام. إذا لم يكن له مخطط، فاختر في **التغييرات المقترحة على الأقسام** إجراءً لقسم واحد على الأقل.|انقر على **إنشاء سيناريو**. يُحفظ بحالة **مسودة**.</value>
   </data>
   <data name="ayuda.escenarios.crear.consejo" xml:space="preserve">
-    <value>من توصية في **المؤشرات** أو في **تحليل المنتجات**، يفتح زر "إنشاء سيناريو" هذا النموذج مع اختيار القسم والإجراء مسبقًا.</value>
+    <value>من توصية في **المؤشرات** أو في **تحليل المنتجات**، يفتح زر "إنشاء سيناريو" هذا النموذج مع الاسم معبأً والإجراء المقترح. مع المخطط، يلغي زر **العودة إلى المخطط الساري** كل ما رسمته.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.titulo" xml:space="preserve">
     <value>قراءة الوضع الحالي والتغيرات</value>
@@ -2826,7 +2826,7 @@
     <value>تشير الرسالة الحمراء داخل النموذج إلى ما يجب تصحيحه. أكثر الأسباب شيوعًا هي:</value>
   </data>
   <data name="ayuda.escenarios.errores.pasos" xml:space="preserve">
-    <value>**الاسم مفقود**: إنه إلزامي.|**يوجد سيناريو بالاسم نفسه** في المتجر: اختر اسمًا آخر.|**لم تختر أي تغيير**: السيناريو دون تغييرات يطابق الوضع الحالي.|**لا يوجد مخطط ساري للمتجر**: يُنشأ السيناريو مع ذلك، لكن دون مخطط أساسي.</value>
+    <value>**الاسم مفقود**: إنه إلزامي.|**يوجد سيناريو بالاسم نفسه** في المتجر: اختر اسمًا آخر.|**لم تختر أي تغيير**: السيناريو دون تغييرات يطابق الوضع الحالي.|**لا يوجد مخطط ساري للمتجر**: يُنشأ السيناريو مع ذلك، لكن دون مخطط أساسي.|**المخطط المقترح لا يغيّر شيئًا**: انقل قسمًا واحدًا على الأقل أو كبّره أو صغّره، أو حدّد إعادة توزيع للمنتجات المميزة.|**حذفت قسمًا من المخطط**: لا يمكن للسيناريو حذف الأقسام؛ ارسمه من جديد.</value>
   </data>
   <data name="ayuda.principal.modulos.titulo" xml:space="preserve">
     <value>كيف تُنظَّم القائمة</value>
@@ -3610,5 +3610,53 @@
   </data>
   <data name="plano.escala" xml:space="preserve">
     <value>1 خلية = {0} م²</value>
+  </data>
+  <data name="plano.cambiosTitulo" xml:space="preserve">
+    <value>التغييرات مقارنة بالمخطط الساري</value>
+  </data>
+  <data name="plano.sinCambiosPlano" xml:space="preserve">
+    <value>لا توجد تغييرات بعد: انقل قسمًا أو كبّره أو صغّره.</value>
+  </data>
+  <data name="plano.celdaCambiada" xml:space="preserve">
+    <value>معدّلة</value>
+  </data>
+  <data name="plano.restablecer" xml:space="preserve">
+    <value>العودة إلى المخطط الساري</value>
+  </data>
+  <data name="plano.avisoSectorQuitado" xml:space="preserve">
+    <value>هذه الأقسام لم تعد في المخطط: {0}. يمكن للسيناريو نقل الأقسام أو تكبيرها أو تصغيرها، لكن لا يمكنه حذفها.</value>
+  </data>
+  <data name="escenarios.dibujarCambios" xml:space="preserve">
+    <value>ارسم التغييرات على المخطط الساري</value>
+  </data>
+  <data name="escenarios.instruccionesPlano" xml:space="preserve">
+    <value>تبدأ من نسخة من المخطط الساري (الأصل لا يتغير). لنقل قسم، لوّنه في المكان الجديد ولوّن المكان السابق بأداة الممر أو المسح. يكتشف النظام التغييرات: أقرب إلى المدخل = النقل إلى الأمام، أبعد = النقل إلى الخلف، خلايا أكثر = توسيع المساحة، خلايا أقل = تقليص المساحة.</value>
+  </data>
+  <data name="escenarios.otrosCambios" xml:space="preserve">
+    <value>تغييرات أخرى (لا تُرسم على المخطط)</value>
+  </data>
+  <data name="escenarios.reubicarEn" xml:space="preserve">
+    <value>إعادة توزيع المنتجات المميزة في:</value>
+  </data>
+  <data name="escenarios.sugerenciaRecomendacion" xml:space="preserve">
+    <value>تقترح التوصية: {0}. نفّذ هذا التغيير على المخطط.</value>
+  </data>
+  <data name="escenarios.errSinPlano" xml:space="preserve">
+    <value>لا يوجد مخطط مرسوم ساري للمتجر.</value>
+  </data>
+  <data name="escenarios.errSectorQuitado" xml:space="preserve">
+    <value>المخطط المقترح يحذف أقسامًا موجودة في المخطط الساري: {0}. يمكن للسيناريو نقل الأقسام أو تكبيرها أو تصغيرها، لكن لا يمكنه حذفها.</value>
+  </data>
+  <data name="escenarios.errPlanoSinCambios" xml:space="preserve">
+    <value>المخطط المقترح لا يغيّر مساحة أي قسم ولا بعده عن المدخل. انقل قسمًا واحدًا على الأقل أو كبّره أو صغّره، أو حدّد إعادة توزيع للمنتجات المميزة.</value>
+  </data>
+  <data name="escenarios.planoPropuesto" xml:space="preserve">
+    <value>المخطط المقترح</value>
+  </data>
+  <data name="plano.errSinEntrada" xml:space="preserve">
+    <value>لم يتم تحديد مدخل المتجر بعد.</value>
+  </data>
+  <data name="plano.errSinAcceso" xml:space="preserve">
+    <value>لا يمكن الوصول من المدخل إلى: {0}. يجب أن يلامس كل قسم ممرًا متصلًا بالمدخل.</value>
   </data>
 </root>

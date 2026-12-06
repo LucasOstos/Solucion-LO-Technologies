@@ -32,6 +32,7 @@ public class DatosReporte
     public int AlertasStock { get; set; } // productos con stock crítico o bajo
     public string NombrePlano { get; set; }
     public string RutaPlano { get; set; } // ruta física de la imagen (null = sin imagen)
+    public PlanoReporte Plano { get; set; } // plano dibujado del layout vigente (null = layout viejo con imagen o sin layout)
     public List<IndicadorSectorListado> Indicadores { get; set; }
     public List<VentaMensual> Evolucion { get; set; }
     public List<FilaRecomendacion> Recomendaciones { get; set; }
@@ -40,6 +41,13 @@ public class DatosReporte
     public List<StockListado> Stock { get; set; }
     public List<VentaListado> Historial { get; set; }
     public List<ProductoListado> Productos { get; set; }
+}
+// Plano listo para dibujar en el PDF: las celdas, el nombre y el color de cada sector
+public class PlanoReporte
+{
+    public PlanoLocal Plano { get; set; }
+    public Dictionary<int, string> Nombres { get; set; } = new Dictionary<int, string>();
+    public Dictionary<int, string> Colores { get; set; } = new Dictionary<int, string>(); // "#rrggbb"
 }
 public class FilaRecomendacion
 {
@@ -68,6 +76,8 @@ public class DatosComparacionReporte
     public List<IndicadorSectorListado> Base { get; set; }
     public List<IndicadorSectorListado> Propuesto { get; set; }
     public List<string> CambiosPropuesto { get; set; }
+    public PlanoReporte PlanoBase { get; set; }      // null = sin plano dibujado
+    public PlanoReporte PlanoPropuesto { get; set; }
     public string ConclusionTitulo { get; set; }
     public string ConclusionDetalle { get; set; }
 }

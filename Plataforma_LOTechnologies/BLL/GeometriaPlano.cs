@@ -91,6 +91,40 @@ namespace BLL
         }
         #endregion
 
+        #region Comparar el plano propuesto de un escenario con el vigente
+        public const string ACCION_MOVER_FRENTE = "Mover al frente";
+        public const string ACCION_MOVER_FONDO = "Mover al fondo";
+        public const string ACCION_AMPLIAR = "Ampliar superficie";
+        public const string ACCION_REDUCIR = "Reducir superficie";
+
+        // Cambios de cada sector entre los dos planos:
+        //   más celdas = Ampliar superficie, menos celdas = Reducir superficie,
+        //   más cerca de la entrada (menos pasos) = Mover al frente, más lejos = Mover al fondo.
+        // Un sector puede tener dos cambios (por ejemplo, moverse y agrandarse). Los sectores que estaban en el vigente
+        // y no aparecen en el propuesto se devuelven en pQuitados.
+        public static List<KeyValuePair<int, string>> CompararPlanos(PlanoLocal pVigente, PlanoLocal pPropuesto, out List<int> pQuitados)
+        {
+            Dictionary<int, MetricaSectorPlano> antes = CalcularMetricas(pVigente);
+            Dictionary<int, MetricaSectorPlano> despues = CalcularMetricas(pPropuesto);
+            pQuitados = antes.Keys.Where(c => !despues.ContainsKey(c)).OrderBy(c => c).ToList();
+            var cambios = new List<KeyValuePair<int, string>>();
+            foreach (MetricaSectorPlano nuevo in despues.Values.OrderBy(m => m.CodigoSector))
+            {
+                MetricaSectorPlano anterior;
+                antes.TryGetValue(nuevo.CodigoSector, out anterior);
+                int celdasAntes = anterior?.CantidadCeldas ?? 0;
+                if (nuevo.CantidadCeldas > celdasAntes) cambios.Add(new KeyValuePair<int, string>(nuevo.CodigoSector, ACCION_AMPLIAR));
+                else if (nuevo.CantidadCeldas < celdasAntes) cambios.Add(new KeyValuePair<int, string>(nuevo.CodigoSector, ACCION_REDUCIR));
+                if (anterior?.PasosDesdeEntrada != null && nuevo.PasosDesdeEntrada != null)
+                {
+                    if (nuevo.PasosDesdeEntrada < anterior.PasosDesdeEntrada) cambios.Add(new KeyValuePair<int, string>(nuevo.CodigoSector, ACCION_MOVER_FRENTE));
+                    else if (nuevo.PasosDesdeEntrada > anterior.PasosDesdeEntrada) cambios.Add(new KeyValuePair<int, string>(nuevo.CodigoSector, ACCION_MOVER_FONDO));
+                }
+            }
+            return cambios;
+        }
+        #endregion
+
         #region Plano sugerido
         // Grilla de 12 x 8 armada con la zona de 3 x 3 de cada sector ("Frente - Izquierda", etc.):
         //   columnas 0-2 izquierda, 3 pasillo, 4-7 centro, 8 pasillo, 9-11 derecha

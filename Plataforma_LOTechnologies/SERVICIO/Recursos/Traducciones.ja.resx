@@ -2775,10 +2775,10 @@
     <value>シナリオでは、店舗の変更を実際に行う**前に**試せます。システムが売上と指数の変化を見積もります。</value>
   </data>
   <data name="ayuda.escenarios.crear.pasos" xml:space="preserve">
-    <value>画面上部で**店舗**を選びます。|**+ 新規シナリオ**をクリックします。|店舗内で重複しない**名前**を入力し、必要に応じて説明と目的を入力します。|**売り場の変更案**で、少なくとも1つの売り場にアクションを選びます。|**シナリオを作成**をクリックします。状態は**下書き**になります。</value>
+    <value>画面上部で**店舗**を選びます。|**+ 新規シナリオ**をクリックします。|店舗内で重複しない**名前**を入力し、必要に応じて説明と目的を入力します。|店舗に**描画済みの平面図**がある場合は、現在の平面図のコピーを変更します（売り場の移動・拡大・縮小）。システムが判定した変更が右側に表示されます。平面図がない場合は、**売り場の変更案**で少なくとも1つの売り場にアクションを選びます。|**シナリオを作成**をクリックします。状態は**下書き**になります。</value>
   </data>
   <data name="ayuda.escenarios.crear.consejo" xml:space="preserve">
-    <value>**指標**または**商品分析**の推奨事項から「シナリオを作成」を押すと、売り場とアクションが選択済みの状態でこのフォームが開きます。</value>
+    <value>**指標**または**商品分析**の推奨事項から「シナリオを作成」を押すと、名前と提案されたアクションが入った状態でこのフォームが開きます。平面図がある場合、**現在の平面図に戻す**で描いた内容をすべて元に戻せます。</value>
   </data>
   <data name="ayuda.escenarios.variaciones.titulo" xml:space="preserve">
     <value>現状と変化の読み方</value>
@@ -2826,7 +2826,7 @@
     <value>フォーム内の赤いメッセージに、修正が必要な点が表示されます。よくある原因は次のとおりです。</value>
   </data>
   <data name="ayuda.escenarios.errores.pasos" xml:space="preserve">
-    <value>**名前が未入力**：名前は必須です。|**同じ名前のシナリオが既に存在する**：店舗内で別の名前を選んでください。|**変更が選択されていない**：変更のないシナリオは現状と同じになります。|**店舗に有効なレイアウトがない**：シナリオは作成されますが、基準レイアウトなしになります。</value>
+    <value>**名前が未入力**：名前は必須です。|**同じ名前のシナリオが既に存在する**：店舗内で別の名前を選んでください。|**変更が選択されていない**：変更のないシナリオは現状と同じになります。|**店舗に有効なレイアウトがない**：シナリオは作成されますが、基準レイアウトなしになります。|**提案の平面図に変更がない**：少なくとも1つの売り場を移動・拡大・縮小するか、注目商品の再配置を選んでください。|**売り場を平面図から消した**：シナリオでは売り場を削除できません。もう一度描いてください。</value>
   </data>
   <data name="ayuda.principal.modulos.titulo" xml:space="preserve">
     <value>メニューの構成</value>
@@ -3610,5 +3610,53 @@
   </data>
   <data name="plano.escala" xml:space="preserve">
     <value>1マス = {0} m²</value>
+  </data>
+  <data name="plano.cambiosTitulo" xml:space="preserve">
+    <value>現在の平面図からの変更</value>
+  </data>
+  <data name="plano.sinCambiosPlano" xml:space="preserve">
+    <value>まだ変更はありません。売り場を移動・拡大・縮小してください。</value>
+  </data>
+  <data name="plano.celdaCambiada" xml:space="preserve">
+    <value>変更あり</value>
+  </data>
+  <data name="plano.restablecer" xml:space="preserve">
+    <value>現在の平面図に戻す</value>
+  </data>
+  <data name="plano.avisoSectorQuitado" xml:space="preserve">
+    <value>次の売り場が平面図からなくなっています：{0}。シナリオでは売り場の移動・拡大・縮小はできますが、削除はできません。</value>
+  </data>
+  <data name="escenarios.dibujarCambios" xml:space="preserve">
+    <value>現在の平面図に変更を描きます</value>
+  </data>
+  <data name="escenarios.instruccionesPlano" xml:space="preserve">
+    <value>現在の平面図のコピーから始めます（元の平面図は変わりません）。売り場を移動するには、新しい場所を塗り、元の場所を通路または消去で塗ります。システムが変更を判定します：入口に近づく＝手前へ移動、遠ざかる＝奥へ移動、マスが増える＝面積を拡大、マスが減る＝面積を縮小。</value>
+  </data>
+  <data name="escenarios.otrosCambios" xml:space="preserve">
+    <value>その他の変更（平面図には描きません）</value>
+  </data>
+  <data name="escenarios.reubicarEn" xml:space="preserve">
+    <value>注目商品を再配置する売り場：</value>
+  </data>
+  <data name="escenarios.sugerenciaRecomendacion" xml:space="preserve">
+    <value>推奨事項の提案：{0}。この変更を平面図で行ってください。</value>
+  </data>
+  <data name="escenarios.errSinPlano" xml:space="preserve">
+    <value>店舗に有効な描画済みの平面図がありません。</value>
+  </data>
+  <data name="escenarios.errSectorQuitado" xml:space="preserve">
+    <value>提案の平面図では、現在の平面図にある売り場がなくなっています：{0}。シナリオでは売り場の移動・拡大・縮小はできますが、削除はできません。</value>
+  </data>
+  <data name="escenarios.errPlanoSinCambios" xml:space="preserve">
+    <value>提案の平面図では、どの売り場の面積も入口からの距離も変わっていません。少なくとも1つの売り場を移動・拡大・縮小するか、注目商品の再配置を選んでください。</value>
+  </data>
+  <data name="escenarios.planoPropuesto" xml:space="preserve">
+    <value>提案の平面図</value>
+  </data>
+  <data name="plano.errSinEntrada" xml:space="preserve">
+    <value>店舗の入口がまだ指定されていません。</value>
+  </data>
+  <data name="plano.errSinAcceso" xml:space="preserve">
+    <value>入口から行けない売り場があります：{0}。各売り場は入口につながる通路に接している必要があります。</value>
   </data>
 </root>

@@ -2775,10 +2775,10 @@
     <value>A scenario tests a change to the store **before** making it for real. The system estimates how sales and the index would change.</value>
   </data>
   <data name="ayuda.escenarios.crear.pasos" xml:space="preserve">
-    <value>Choose the **store** at the top of the screen.|Click **+ New scenario**.|Enter a **name** not used in the store and, optionally, a description and the goal.|Under **Proposed section changes**, choose an action for at least one section.|Click **Create scenario**. It is saved as **Draft**.</value>
+    <value>Choose the **store** at the top of the screen.|Click **+ New scenario**.|Enter a **name** not used in the store and, optionally, a description and the goal.|If the store has a **drawn floor plan**, change the copy of the current plan: move, enlarge or shrink sections; the changes the system detects appear on the right. If it has no plan, under **Proposed section changes** choose an action for at least one section.|Click **Create scenario**. It is saved as **Draft**.</value>
   </data>
   <data name="ayuda.escenarios.crear.consejo" xml:space="preserve">
-    <value>From a recommendation in **Indicators** or in **Product analysis**, the "Create scenario" button opens this form with the section and action already chosen.</value>
+    <value>From a recommendation in **Indicators** or in **Product analysis**, the "Create scenario" button opens this form with the name filled in and the suggested action. With a floor plan, **Back to the current floor plan** undoes everything you drew.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.titulo" xml:space="preserve">
     <value>Reading the current situation and the changes</value>
@@ -2826,7 +2826,7 @@
     <value>The red message inside the form tells you what to fix. The most common causes are:</value>
   </data>
   <data name="ayuda.escenarios.errores.pasos" xml:space="preserve">
-    <value>**The name is missing**: it is required.|**A scenario with that name already exists** in the store: choose another one.|**You did not choose any change**: a scenario without changes would equal the current situation.|**The store has no current layout**: the scenario is still created, but without a base layout.</value>
+    <value>**The name is missing**: it is required.|**A scenario with that name already exists** in the store: choose another one.|**You did not choose any change**: a scenario without changes would equal the current situation.|**The store has no current layout**: the scenario is still created, but without a base layout.|**The proposed plan changes nothing**: move, enlarge or shrink at least one section, or tick a featured-products relocation.|**You removed a section from the plan**: a scenario cannot remove sections; draw it again.</value>
   </data>
   <data name="ayuda.principal.modulos.titulo" xml:space="preserve">
     <value>How the menu is organized</value>
@@ -3610,5 +3610,53 @@
   </data>
   <data name="plano.escala" xml:space="preserve">
     <value>1 cell = {0} m²</value>
+  </data>
+  <data name="plano.cambiosTitulo" xml:space="preserve">
+    <value>Changes from the current floor plan</value>
+  </data>
+  <data name="plano.sinCambiosPlano" xml:space="preserve">
+    <value>No changes yet: move, enlarge or shrink a section.</value>
+  </data>
+  <data name="plano.celdaCambiada" xml:space="preserve">
+    <value>changed</value>
+  </data>
+  <data name="plano.restablecer" xml:space="preserve">
+    <value>Back to the current floor plan</value>
+  </data>
+  <data name="plano.avisoSectorQuitado" xml:space="preserve">
+    <value>These sections are no longer on the plan: {0}. A scenario can move, enlarge or shrink sections, but not remove them.</value>
+  </data>
+  <data name="escenarios.dibujarCambios" xml:space="preserve">
+    <value>Draw the changes on the current floor plan</value>
+  </data>
+  <data name="escenarios.instruccionesPlano" xml:space="preserve">
+    <value>You start from a copy of the current floor plan (the original does not change). To move a section, paint it in the new place and paint the old place with Aisle or Erase. The system detects the changes: closer to the entrance = move to the front, farther = move to the back, more cells = enlarge area, fewer cells = reduce area.</value>
+  </data>
+  <data name="escenarios.otrosCambios" xml:space="preserve">
+    <value>Other changes (not drawn on the plan)</value>
+  </data>
+  <data name="escenarios.reubicarEn" xml:space="preserve">
+    <value>Relocate featured products in:</value>
+  </data>
+  <data name="escenarios.sugerenciaRecomendacion" xml:space="preserve">
+    <value>The recommendation suggests: {0}. Make that change on the plan.</value>
+  </data>
+  <data name="escenarios.errSinPlano" xml:space="preserve">
+    <value>The store has no current drawn floor plan.</value>
+  </data>
+  <data name="escenarios.errSectorQuitado" xml:space="preserve">
+    <value>The proposed plan removes sections that are on the current plan: {0}. A scenario can move, enlarge or shrink sections, but not remove them.</value>
+  </data>
+  <data name="escenarios.errPlanoSinCambios" xml:space="preserve">
+    <value>The proposed plan does not change the area or the distance to the entrance of any section. Move, enlarge or shrink at least one section, or tick a featured-products relocation.</value>
+  </data>
+  <data name="escenarios.planoPropuesto" xml:space="preserve">
+    <value>Proposed floor plan</value>
+  </data>
+  <data name="plano.errSinEntrada" xml:space="preserve">
+    <value>The store entrance is not marked yet.</value>
+  </data>
+  <data name="plano.errSinAcceso" xml:space="preserve">
+    <value>These sections can't be reached from the entrance: {0}. Each section must touch an aisle connected to the entrance.</value>
   </data>
 </root>

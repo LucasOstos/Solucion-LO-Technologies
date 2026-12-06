@@ -14,28 +14,38 @@ namespace DAL
         // null = el layout no tiene plano dibujado (por ejemplo, un layout viejo cargado como imagen)
         public PlanoLocal ObtenerPlano(int pCodigoLayout)
         {
-            PlanoLocal plano = null;
+            PlanoLocal plano = LeerPlano("LayoutGrilla", "LayoutCelda", "CodigoLayout", pCodigoLayout);
+            if (plano != null) plano.CodigoLayout = pCodigoLayout;
+            return plano;
+        }
+        // Plano propuesto de un escenario (null = escenario creado sin plano, con la lista de acciones)
+        public PlanoLocal ObtenerPlanoEscenario(int pCodigoEscenario)
+        {
+            return LeerPlano("EscenarioGrilla", "EscenarioCelda", "CodigoEscenario", pCodigoEscenario);
+        }
+        private PlanoLocal LeerPlano(string pTablaGrilla, string pTablaCelda, string pColumnaClave, int pCodigo)
+        {
+            PlanoLocal plano;
             using (SqlConnection CO = acceso.NuevaConexion())
             {
                 CO.Open();
-                using (SqlCommand CM = new SqlCommand("SELECT CodigoLayout, Columnas, Filas, MetrosPorCelda FROM LayoutGrilla WHERE CodigoLayout = @CodigoLayout", CO))
+                using (SqlCommand CM = new SqlCommand($"SELECT Columnas, Filas, MetrosPorCelda FROM {pTablaGrilla} WHERE {pColumnaClave} = @Codigo", CO))
                 {
-                    CM.Parameters.AddWithValue("@CodigoLayout", pCodigoLayout);
+                    CM.Parameters.AddWithValue("@Codigo", pCodigo);
                     using (SqlDataReader DR = CM.ExecuteReader())
                     {
                         if (!DR.Read()) return null;
                         plano = new PlanoLocal
                         {
-                            CodigoLayout = Convert.ToInt32(DR["CodigoLayout"]),
                             Columnas = Convert.ToInt32(DR["Columnas"]),
                             Filas = Convert.ToInt32(DR["Filas"]),
                             MetrosPorCelda = Convert.ToDecimal(DR["MetrosPorCelda"])
                         };
                     }
                 }
-                using (SqlCommand CM = new SqlCommand("SELECT Fila, Columna, Tipo, CodigoSector FROM LayoutCelda WHERE CodigoLayout = @CodigoLayout ORDER BY Fila, Columna", CO))
+                using (SqlCommand CM = new SqlCommand($"SELECT Fila, Columna, Tipo, CodigoSector FROM {pTablaCelda} WHERE {pColumnaClave} = @Codigo ORDER BY Fila, Columna", CO))
                 {
-                    CM.Parameters.AddWithValue("@CodigoLayout", pCodigoLayout);
+                    CM.Parameters.AddWithValue("@Codigo", pCodigo);
                     using (SqlDataReader DR = CM.ExecuteReader())
                     {
                         while (DR.Read())
@@ -52,6 +62,34 @@ namespace DAL
                 }
             }
             return plano;
+        }
+        // Inserta el plano de un escenario dentro de una transacción abierta (la del alta del escenario). Devuelve los códigos de las celdas.
+        internal static List<int> InsertarPlanoEscenario(int pCodigoEscenario, PlanoLocal pPlano, SqlConnection CO, SqlTransaction TR)
+        {
+            using (SqlCommand CM = new SqlCommand("INSERT INTO EscenarioGrilla (CodigoEscenario, Columnas, Filas, MetrosPorCelda) VALUES (@Codigo, @Columnas, @Filas, @MetrosPorCelda)", CO, TR))
+            {
+                CM.Parameters.AddWithValue("@Codigo", pCodigoEscenario);
+                CM.Parameters.AddWithValue("@Columnas", pPlano.Columnas);
+                CM.Parameters.AddWithValue("@Filas", pPlano.Filas);
+                CM.Parameters.AddWithValue("@MetrosPorCelda", pPlano.MetrosPorCelda);
+                CM.ExecuteNonQuery();
+            }
+            var codigos = new List<int>();
+            string query = @"INSERT INTO EscenarioCelda (CodigoEscenario, Fila, Columna, Tipo, CodigoSector) OUTPUT INSERTED.CodigoCelda
+                             VALUES (@Codigo, @Fila, @Columna, @Tipo, @CodigoSector)";
+            foreach (CeldaPlano celda in pPlano.Celdas)
+            {
+                using (SqlCommand CM = new SqlCommand(query, CO, TR))
+                {
+                    CM.Parameters.AddWithValue("@Codigo", pCodigoEscenario);
+                    CM.Parameters.AddWithValue("@Fila", celda.Fila);
+                    CM.Parameters.AddWithValue("@Columna", celda.Columna);
+                    CM.Parameters.AddWithValue("@Tipo", celda.Tipo);
+                    CM.Parameters.AddWithValue("@CodigoSector", (object)celda.CodigoSector ?? DBNull.Value);
+                    codigos.Add((int)CM.ExecuteScalar());
+                }
+            }
+            return codigos;
         }
 
         // Layouts del local que tienen plano dibujado

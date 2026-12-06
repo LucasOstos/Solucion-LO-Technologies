@@ -99,7 +99,7 @@ public partial class PaginaComparacionEscenarios : PaginaSegura
         return m2 > 0 ? conSuperficie.Sum(p => p.Ventas) / m2 : (decimal?)null;
     }
     private void MostrarMapas(EscenarioBE pEscenarioA, EscenarioBE pEscenarioB, List<IndicadorSectorListado> pProyectadosA, List<IndicadorSectorListado> pProyectadosB,
-                              List<EscenarioCambio> pCambiosA, List<EscenarioCambio> pCambiosB)
+                              List<EscenarioCambio> pCambiosA, List<EscenarioCambio> pCambiosB, PlanoLocal pPlanoA, PlanoLocal pPlanoB)
     {
         List<SectorListado> sectores = sectorBLL.ObtenerSectoresPorLocal(CodigoLocalActual);
         List<decimal> todas = pProyectadosA.Concat(pProyectadosB).Select(p => p.Ventas).ToList();
@@ -113,13 +113,13 @@ public partial class PaginaComparacionEscenarios : PaginaSegura
         litLayoutB.Text = HttpUtility.HtmlEncode(ObtenerLayoutBase(pEscenarioB)?.Nombre ?? Traducir("escenarios.sinLayout"));
         litTituloMapaA.Text = HttpUtility.HtmlEncode(NombreEscenario(pEscenarioA));
         litTituloMapaB.Text = HttpUtility.HtmlEncode(NombreEscenario(pEscenarioB));
-        litMapaA.Text = GenerarMapa(layoutA, ArmarDatosMapa(sectores, pProyectadosA, pCambiosA), minimo, maximo);
-        litMapaB.Text = GenerarMapa(layoutB, ArmarDatosMapa(sectores, pProyectadosB, pCambiosB), minimo, maximo);
+        litMapaA.Text = GenerarMapa(pPlanoA, layoutA, ArmarDatosMapa(sectores, pProyectadosA, pCambiosA), minimo, maximo);
+        litMapaB.Text = GenerarMapa(pPlanoB, layoutB, ArmarDatosMapa(sectores, pProyectadosB, pCambiosB), minimo, maximo);
     }
-    // Plano dibujado del layout si existe; si no, la grilla de 3 x 3 sobre su imagen
-    private string GenerarMapa(LayoutBE pLayout, List<SectorMapa> pDatos, decimal pMinimo, decimal pMaximo)
+    // Plano propuesto del escenario si fue dibujado; si no, el plano del layout base; si tampoco hay, la grilla de 3 x 3 sobre su imagen
+    private string GenerarMapa(PlanoLocal pPlanoEscenario, LayoutBE pLayout, List<SectorMapa> pDatos, decimal pMinimo, decimal pMaximo)
     {
-        PlanoLocal plano = pLayout == null ? null : new PlanoBLL().ObtenerPlano(pLayout.CodigoLayout);
+        PlanoLocal plano = pPlanoEscenario ?? (pLayout == null ? null : new PlanoBLL().ObtenerPlano(pLayout.CodigoLayout));
         if (plano != null) return MapaLocal.GenerarPlano(plano, pDatos, Traducir, pMinimo, pMaximo);
         return MapaLocal.Generar(MapaLocal.ObtenerUrlImagen(pLayout, ResolveUrl), pLayout?.Nombre, pDatos, Traducir, pMinimo, pMaximo);
     }
@@ -212,15 +212,18 @@ public partial class PaginaComparacionEscenarios : PaginaSegura
             MostrarMensaje(Traducir("comparacion.errFaltanDatos"), esExito: false);
             return;
         }
-        List<IndicadorSectorListado> proyectadosA = indicadorBLL.ProyectarIndicadores(indicadoresReales, cambiosA);
-        List<IndicadorSectorListado> proyectadosB = indicadorBLL.ProyectarIndicadores(indicadoresReales, cambiosB);
+        // Escenario dibujado: su plano propuesto (null = situación actual o escenario creado con la lista de acciones)
+        PlanoLocal planoA = escenarioA == null ? null : escenarioBLL.ObtenerPlanoEscenario(codigoEscenarioA);
+        PlanoLocal planoB = escenarioB == null ? null : escenarioBLL.ObtenerPlanoEscenario(codigoEscenarioB);
+        List<IndicadorSectorListado> proyectadosA = indicadorBLL.ProyectarIndicadores(indicadoresReales, cambiosA, planoA);
+        List<IndicadorSectorListado> proyectadosB = indicadorBLL.ProyectarIndicadores(indicadoresReales, cambiosB, planoB);
         rptIndicadoresA.DataSource = ArmarResumenProyectado(proyectadosA);
         rptIndicadoresA.DataBind();
         rptIndicadoresB.DataSource = ArmarResumenProyectado(proyectadosB);
         rptIndicadoresB.DataBind();
         rptDiferencias.DataSource = ArmarDiferenciasPorSector(proyectadosA, proyectadosB);
         rptDiferencias.DataBind();
-        MostrarMapas(escenarioA, escenarioB, proyectadosA, proyectadosB, cambiosA, cambiosB);
+        MostrarMapas(escenarioA, escenarioB, proyectadosA, proyectadosB, cambiosA, cambiosB, planoA, planoB);
         ArmarConclusion(NombreEscenario(escenarioA), NombreEscenario(escenarioB), proyectadosA, proyectadosB);
         ViewState["CodigoEscenarioA"] = codigoEscenarioA;
         ViewState["CodigoEscenarioB"] = codigoEscenarioB;

@@ -2775,10 +2775,10 @@
     <value>Um cenário testa uma mudança na loja **antes** de fazê-la de verdade. O sistema estima como mudariam as vendas e o índice.</value>
   </data>
   <data name="ayuda.escenarios.crear.pasos" xml:space="preserve">
-    <value>Escolha a **loja** no topo da tela.|Clique em **+ Novo cenário**.|Digite um **nome** que não se repita na loja e, se quiser, uma descrição e o objetivo.|Em **Mudanças propostas nos setores**, escolha uma ação para pelo menos um setor.|Clique em **Criar cenário**. Ele fica no estado **Rascunho**.</value>
+    <value>Escolha a **loja** no topo da tela.|Clique em **+ Novo cenário**.|Digite um **nome** que não se repita na loja e, se quiser, uma descrição e o objetivo.|Se a loja tem **planta desenhada**, altere a cópia da planta vigente: mova, aumente ou reduza setores; à direita aparecem as mudanças que o sistema detecta. Se não tem planta, em **Mudanças propostas nos setores** escolha uma ação para pelo menos um setor.|Clique em **Criar cenário**. Ele fica no estado **Rascunho**.</value>
   </data>
   <data name="ayuda.escenarios.crear.consejo" xml:space="preserve">
-    <value>A partir de uma recomendação de **Indicadores** ou da **Análise de produtos**, o botão "Criar cenário" abre este formulário com o setor e a ação já escolhidos.</value>
+    <value>A partir de uma recomendação de **Indicadores** ou da **Análise de produtos**, o botão "Criar cenário" abre este formulário com o nome preenchido e a ação sugerida. Com planta, **Voltar à planta vigente** desfaz tudo o que foi desenhado.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.titulo" xml:space="preserve">
     <value>Ler a situação atual e as variações</value>
@@ -2826,7 +2826,7 @@
     <value>A mensagem em vermelho dentro do formulário indica o que corrigir. As causas mais comuns são:</value>
   </data>
   <data name="ayuda.escenarios.errores.pasos" xml:space="preserve">
-    <value>**Falta o nome**: é obrigatório.|**Já existe um cenário com esse nome** na loja: escolha outro.|**Você não escolheu nenhuma mudança**: um cenário sem mudanças seria igual à situação atual.|**A loja não tem layout vigente**: o cenário é criado mesmo assim, mas sem layout base.</value>
+    <value>**Falta o nome**: é obrigatório.|**Já existe um cenário com esse nome** na loja: escolha outro.|**Você não escolheu nenhuma mudança**: um cenário sem mudanças seria igual à situação atual.|**A loja não tem layout vigente**: o cenário é criado mesmo assim, mas sem layout base.|**A planta proposta não muda nada**: mova, aumente ou reduza pelo menos um setor, ou marque uma realocação de produtos em destaque.|**Você removeu um setor da planta**: um cenário não pode remover setores; desenhe-o de novo.</value>
   </data>
   <data name="ayuda.principal.modulos.titulo" xml:space="preserve">
     <value>Como o menu está organizado</value>
@@ -3610,5 +3610,53 @@
   </data>
   <data name="plano.escala" xml:space="preserve">
     <value>1 célula = {0} m²</value>
+  </data>
+  <data name="plano.cambiosTitulo" xml:space="preserve">
+    <value>Mudanças em relação à planta vigente</value>
+  </data>
+  <data name="plano.sinCambiosPlano" xml:space="preserve">
+    <value>Ainda não há mudanças: mova, aumente ou reduza algum setor.</value>
+  </data>
+  <data name="plano.celdaCambiada" xml:space="preserve">
+    <value>alterada</value>
+  </data>
+  <data name="plano.restablecer" xml:space="preserve">
+    <value>Voltar à planta vigente</value>
+  </data>
+  <data name="plano.avisoSectorQuitado" xml:space="preserve">
+    <value>Estes setores não estão mais na planta: {0}. Um cenário pode mover, aumentar ou reduzir setores, mas não removê-los.</value>
+  </data>
+  <data name="escenarios.dibujarCambios" xml:space="preserve">
+    <value>Desenhe as mudanças sobre a planta vigente</value>
+  </data>
+  <data name="escenarios.instruccionesPlano" xml:space="preserve">
+    <value>Você parte de uma cópia da planta vigente (a original não muda). Para mover um setor, pinte-o no novo lugar e pinte o lugar anterior com Corredor ou Apagar. O sistema detecta as mudanças: mais perto da entrada = mover para a frente, mais longe = mover para o fundo, mais células = ampliar área, menos células = reduzir área.</value>
+  </data>
+  <data name="escenarios.otrosCambios" xml:space="preserve">
+    <value>Outras mudanças (não se desenham na planta)</value>
+  </data>
+  <data name="escenarios.reubicarEn" xml:space="preserve">
+    <value>Realocar produtos em destaque em:</value>
+  </data>
+  <data name="escenarios.sugerenciaRecomendacion" xml:space="preserve">
+    <value>A recomendação sugere: {0}. Faça essa mudança na planta.</value>
+  </data>
+  <data name="escenarios.errSinPlano" xml:space="preserve">
+    <value>A loja não tem uma planta desenhada vigente.</value>
+  </data>
+  <data name="escenarios.errSectorQuitado" xml:space="preserve">
+    <value>A planta proposta remove setores que estão na planta vigente: {0}. Um cenário pode mover, aumentar ou reduzir setores, mas não removê-los.</value>
+  </data>
+  <data name="escenarios.errPlanoSinCambios" xml:space="preserve">
+    <value>A planta proposta não muda a área nem a distância até a entrada de nenhum setor. Mova, aumente ou reduza pelo menos um setor, ou marque uma realocação de produtos em destaque.</value>
+  </data>
+  <data name="escenarios.planoPropuesto" xml:space="preserve">
+    <value>Planta proposta</value>
+  </data>
+  <data name="plano.errSinEntrada" xml:space="preserve">
+    <value>Falta marcar a entrada da loja.</value>
+  </data>
+  <data name="plano.errSinAcceso" xml:space="preserve">
+    <value>Não se chega da entrada a: {0}. Cada setor precisa encostar em um corredor ligado à entrada.</value>
   </data>
 </root>

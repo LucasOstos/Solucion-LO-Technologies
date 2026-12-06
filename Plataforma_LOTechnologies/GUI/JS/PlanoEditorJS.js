@@ -2,12 +2,14 @@
 // El plano es una grilla de columnas x filas; cada celda puede ser un sector, pasillo, entrada, cajas o quedar vacía.
 // Se pinta con clic o arrastrando (mouse, lápiz o dedo) y también con el teclado: flechas para moverse y Espacio o Enter para pintar.
 // Todo el plano se guarda como texto en el campo oculto hfPlano, que el servidor valida al guardar.
+// Modo escenario (atributo data-vigente del editor con el plano vigente): el tamaño queda fijo, las celdas cambiadas se marcan
+// y el resumen muestra los cambios que se van a guardar (mover al frente / al fondo, ampliar / reducir).
 (function () {
     'use strict';
 
     var MIN_COLUMNAS = 6, MAX_COLUMNAS = 20, MIN_FILAS = 4, MAX_FILAS = 14, MIN_METROS = 0.25, MAX_METROS = 100;
     var estado = { columnas: 12, filas: 8, metros: 4, celdas: [], herramienta: 'P', pintando: false, foco: 0 };
-    var sectores = [], porCodigo = {}, textos = {};
+    var sectores = [], porCodigo = {}, textos = {}, base = null, vigenteTexto = '';
     var grilla, paleta, resumen, avisos, campoOculto, tbColumnas, tbFilas, tbMetros;
 
     function texto(clave) {
@@ -30,6 +32,10 @@
     // ---------- Lectura y escritura del plano (campo oculto) ----------
     function leer(valor) {
         var partes = (valor || '').split('|');
+        if (base && (partes.length !== 4 || partes[3].split(',').length !== base.length)) {
+            // En un escenario el plano propuesto parte siempre del vigente, con el mismo tamaño
+            partes = vigenteTexto.split('|');
+        }
         if (partes.length === 4) {
             estado.columnas = limitar(parseInt(partes[0], 10), MIN_COLUMNAS, MAX_COLUMNAS, 12);
             estado.filas = limitar(parseInt(partes[1], 10), MIN_FILAS, MAX_FILAS, 8);
@@ -119,6 +125,7 @@
         var celda = grilla.children[i];
         if (!celda) return;
         var codigo = estado.celdas[i];
+        var cambiada = base !== null && base[i] !== codigo;
         var fila = Math.floor(i / estado.columnas) + 1, columna = (i % estado.columnas) + 1;
         celda.className = 'plano-celda-editor';
         celda.style.backgroundColor = '';
@@ -132,7 +139,9 @@
             celda.textContent = porCodigo[codigo].n.substring(0, 2);
         }
         else celda.classList.add('plano-vacia');
-        var descripcion = texto('fila') + ' ' + fila + ', ' + texto('columna') + ' ' + columna + ': ' + descripcionCelda(codigo);
+        if (cambiada) celda.classList.add('plano-celda-cambiada');
+        var descripcion = texto('fila') + ' ' + fila + ', ' + texto('columna') + ' ' + columna + ': ' + descripcionCelda(codigo)
+            + (cambiada ? ' (' + texto('celdaCambiada') + ')' : '');
         celda.setAttribute('aria-label', descripcion);
         celda.title = descripcion;
     }
@@ -155,6 +164,7 @@
         grilla.children[nuevo].focus();
     }
     function cambiarTamanio() {
+        if (base) return;
         var columnas = limitar(parseInt(tbColumnas.value, 10), MIN_COLUMNAS, MAX_COLUMNAS, estado.columnas);
         var filas = limitar(parseInt(tbFilas.value, 10), MIN_FILAS, MAX_FILAS, estado.filas);
         tbColumnas.value = columnas;
@@ -181,11 +191,13 @@
     }
 
     // ---------- Resumen y avisos (se recalculan con cada cambio) ----------
-    function sectoresSinAcceso() {
-        var total = estado.celdas.length, pasos = [], cola = [], i;
+    // Por cada sector dibujado: cantidad de celdas y pasos desde la entrada más cercana (null = sin acceso).
+    // Es el mismo cálculo que hace el servidor (GeometriaPlano.CalcularMetricas).
+    function metricas(celdas) {
+        var total = celdas.length, pasos = [], cola = [], i, resultado = {};
         for (i = 0; i < total; i++) {
             pasos.push(-1);
-            if (estado.celdas[i] === 'E') { pasos[i] = 0; cola.push(i); }
+            if (celdas[i] === 'E') { pasos[i] = 0; cola.push(i); }
         }
         function vecinos(k) {
             var f = Math.floor(k / estado.columnas), c = k % estado.columnas, lista = [];
@@ -198,18 +210,61 @@
         while (cola.length > 0) {
             var actual = cola.shift();
             vecinos(actual).forEach(function (v) {
-                var codigo = estado.celdas[v];
+                var codigo = celdas[v];
                 if (pasos[v] === -1 && (codigo === 'P' || codigo === 'E')) { pasos[v] = pasos[actual] + 1; cola.push(v); }
             });
         }
-        var conAcceso = {}, dibujados = {};
         for (i = 0; i < total; i++) {
-            var codigo = estado.celdas[i];
-            if (!porCodigo[codigo]) continue;
-            dibujados[codigo] = true;
-            vecinos(i).forEach(function (v) { if (pasos[v] >= 0) conAcceso[codigo] = true; });
+            var codigo = celdas[i];
+            if (codigo.charAt(0) !== 'S') continue;
+            var m = resultado[codigo] || (resultado[codigo] = { celdas: 0, pasos: null });
+            m.celdas++;
+            vecinos(i).forEach(function (v) {
+                if (pasos[v] >= 0 && (m.pasos === null || pasos[v] + 1 < m.pasos)) m.pasos = pasos[v] + 1;
+            });
         }
-        return Object.keys(dibujados).filter(function (k) { return !conAcceso[k]; }).map(function (k) { return porCodigo[k].n; });
+        return resultado;
+    }
+    function sectoresSinAcceso() {
+        var actuales = metricas(estado.celdas);
+        return Object.keys(actuales).filter(function (k) { return porCodigo[k] && actuales[k].pasos === null; }).map(function (k) { return porCodigo[k].n; });
+    }
+    // Cambios contra el plano vigente, con el mismo criterio que GeometriaPlano.CompararPlanos
+    function cambiosContraBase() {
+        var antes = metricas(base), despues = metricas(estado.celdas), cambios = [], quitados = [];
+        Object.keys(antes).forEach(function (k) { if (!despues[k] && porCodigo[k]) quitados.push(porCodigo[k].n); });
+        sectores.forEach(function (s) {
+            var k = 'S' + s.c, a = antes[k], d = despues[k];
+            if (!d) return;
+            var celdasAntes = a ? a.celdas : 0;
+            if (d.celdas > celdasAntes) cambios.push(s.n + ': ' + texto('ampliar'));
+            else if (d.celdas < celdasAntes) cambios.push(s.n + ': ' + texto('reducir'));
+            if (a && a.pasos !== null && d.pasos !== null) {
+                if (d.pasos < a.pasos) cambios.push(s.n + ': ' + texto('moverFrente'));
+                else if (d.pasos > a.pasos) cambios.push(s.n + ': ' + texto('moverFondo'));
+            }
+        });
+        return { cambios: cambios, quitados: quitados };
+    }
+    function mostrarCambios() {
+        var resultado = cambiosContraBase();
+        resumen.appendChild(crear('p', 'plano-resumen-total', texto('cambiosTitulo')));
+        if (resultado.cambios.length === 0) {
+            resumen.appendChild(crear('p', 'texto-secundario', texto('sinCambiosPlano')));
+        } else {
+            var lista = crear('ul', 'plano-cambios-lista');
+            resultado.cambios.forEach(function (c) { lista.appendChild(crear('li', null, c)); });
+            resumen.appendChild(lista);
+        }
+        var restablecer = crear('button', 'boton-secundario plano-restablecer', texto('restablecer'));
+        restablecer.type = 'button';
+        restablecer.addEventListener('click', function () {
+            estado.celdas = base.slice();
+            dibujar();
+            guardar();
+        });
+        resumen.appendChild(restablecer);
+        return resultado.quitados;
     }
     function actualizarResumen() {
         var conteo = {}, ocupadas = 0, entradas = 0;
@@ -234,8 +289,10 @@
             lista.appendChild(item);
         });
         resumen.appendChild(lista);
+        var quitados = base ? mostrarCambios() : [];
 
         var mensajes = [];
+        if (quitados.length > 0) mensajes.push(texto('avisoSectorQuitado').replace('{0}', quitados.join(', ')));
         if (entradas === 0) mensajes.push(texto('avisoSinEntrada'));
         var sinAcceso = sectoresSinAcceso();
         if (sinAcceso.length > 0) mensajes.push(texto('avisoSinAcceso').replace('{0}', sinAcceso.join(', ')));
@@ -272,9 +329,9 @@
             }
             e.preventDefault();
         });
-        tbColumnas.addEventListener('change', cambiarTamanio);
-        tbFilas.addEventListener('change', cambiarTamanio);
-        tbMetros.addEventListener('change', cambiarMetros);
+        if (tbColumnas) tbColumnas.addEventListener('change', cambiarTamanio);
+        if (tbFilas) tbFilas.addEventListener('change', cambiarTamanio);
+        if (tbMetros) tbMetros.addEventListener('change', cambiarMetros);
     }
 
     function iniciar() {
@@ -296,10 +353,16 @@
             textos = {};
         }
         sectores.forEach(function (s) { porCodigo['S' + s.c] = s; });
+        vigenteTexto = editor.getAttribute('data-vigente') || '';
+        if (vigenteTexto) {
+            var partesBase = vigenteTexto.split('|');
+            if (partesBase.length === 4) base = partesBase[3].split(',');
+        }
         leer(campoOculto.value);
-        tbColumnas.value = estado.columnas;
-        tbFilas.value = estado.filas;
-        tbMetros.value = estado.metros;
+        if (base && base.length !== estado.celdas.length) base = null;
+        if (tbColumnas) tbColumnas.value = estado.columnas;
+        if (tbFilas) tbFilas.value = estado.filas;
+        if (tbMetros) tbMetros.value = estado.metros;
         armarPaleta();
         dibujar();
         conectarEventos();

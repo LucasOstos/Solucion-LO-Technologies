@@ -12,7 +12,10 @@
     <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/EstilosEscenarios.css" />
+    <link rel="stylesheet" type="text/css" href="/Estilos/MapaLocal.css" />
+    <link rel="stylesheet" type="text/css" href="/Estilos/PlanoEditor.css" />
     <script type="text/javascript" src="/JS/EscenariosJS.js"></script>
+    <script type="text/javascript" src="/JS/PlanoEditorJS.js"></script>
 </head>
 <body>
     <form id="formEscenarios" runat="server">
@@ -139,7 +142,7 @@
         </div>
 
         <asp:Panel ID="pnlModalEscenario" runat="server" ClientIDMode="Static" CssClass="modal-fondo" Style="display: none;" data-ayuda-tema="escenarios.crear">
-            <div class="modal-caja">
+            <asp:Panel ID="pnlCajaEscenario" runat="server" CssClass="modal-caja">
                 <div class="modal-encabezado">
                     <h3 runat="server" Clave="escenarios.modalNuevo">Nuevo Escenario</h3>
                     <span class="modal-cerrar" onclick="cerrarModal('pnlModalEscenario')">&times;</span>
@@ -162,8 +165,37 @@
                     <asp:TextBox ID="tbObjetivoEscenario" runat="server" CssClass="modal-campo"
                         placeholder="Ej: Aumentar la circulación en el sector Electrónica" ClavePlaceholder="escenarios.ejObjetivo" />
                 </div>
-                <div class="grupo-campo esc-cambios-sectores">
-                    <p class="texto-secundario"><asp:Literal ID="litLayoutBaseNuevo" runat="server" /></p>
+                <p class="texto-secundario"><asp:Literal ID="litLayoutBaseNuevo" runat="server" /></p>
+                <%-- Local con plano dibujado: el escenario se dibuja sobre una copia del plano vigente --%>
+                <asp:Panel ID="pnlCambiosPlano" runat="server" Visible="false" CssClass="grupo-campo">
+                    <label runat="server" Clave="escenarios.dibujarCambios">Dibujá los cambios sobre el plano vigente</label>
+                    <p class="texto-secundario" runat="server" Clave="escenarios.instruccionesPlano">Partís de una copia del plano vigente.</p>
+                    <asp:Label ID="lblSugerencia" runat="server" CssClass="mensaje esc-sugerencia" Visible="false" />
+                    <asp:Label ID="lblErroresPlano" runat="server" CssClass="mensaje mensaje-error" Visible="false" EnableViewState="false" role="alert" />
+                    <asp:HiddenField ID="hfPlano" runat="server" ClientIDMode="Static" />
+                    <div id="planoEditor" runat="server" ClientIDMode="Static" class="plano-editor">
+                        <div>
+                            <p class="plano-paleta-titulo" runat="server" Clave="plano.herramientas">Herramientas</p>
+                            <div id="planoPaleta" class="plano-paleta" role="radiogroup" runat="server" ClientIDMode="Static" ClaveAria="plano.herramientas"></div>
+                        </div>
+                        <div>
+                            <div class="plano-orientacion">&#8593; <span runat="server" Clave="mapa.fondo">Fondo</span></div>
+                            <div id="planoGrilla" class="plano-grilla" role="grid" runat="server" ClientIDMode="Static" ClaveAria="plano.grilla"></div>
+                            <div class="plano-orientacion">&#8595; <span runat="server" Clave="mapa.frente">Frente (entrada)</span></div>
+                        </div>
+                        <div>
+                            <p class="plano-paleta-titulo" runat="server" Clave="plano.resumen">Resumen</p>
+                            <div id="planoResumen"></div>
+                            <div id="planoAvisos" aria-live="polite"></div>
+                        </div>
+                    </div>
+                    <fieldset class="esc-otros-cambios">
+                        <legend runat="server" Clave="escenarios.otrosCambios">Otros cambios (no se dibujan en el plano)</legend>
+                        <span class="texto-secundario" runat="server" Clave="escenarios.reubicarEn">Reubicar productos destacados en:</span>
+                        <asp:CheckBoxList ID="cblReubicar" runat="server" RepeatLayout="Flow" RepeatDirection="Horizontal" CssClass="esc-reubicar" />
+                    </fieldset>
+                </asp:Panel>
+                <asp:Panel ID="pnlCambiosLista" runat="server" CssClass="grupo-campo esc-cambios-sectores">
                     <label runat="server" Clave="escenarios.cambiosPropuestosSectores">Cambios propuestos de sectores</label>
                     <%-- Se puebla dinámicamente desde los Sectores reales del
                          local seleccionado (tabla Sector), no hardcodeado. --%>
@@ -183,7 +215,7 @@
                             </div>
                         </ItemTemplate>
                     </asp:Repeater>
-                </div>
+                </asp:Panel>
 
                 <div class="modal-botones">
                     <asp:Button ID="btnCancelarEscenario" runat="server" CssClass="modal-boton-cancelar"
@@ -191,10 +223,10 @@
                     <asp:Button ID="btnGuardarEscenario" runat="server" CssClass="modal-boton-guardar"
                         Text="Crear Escenario" Clave="escenarios.btnCrear" OnClick="btnGuardarEscenario_Click" ValidationGroup="vgEscenario" />
                 </div>
-            </div>
+            </asp:Panel>
         </asp:Panel>
         <asp:Panel ID="pnlDetalleEscenario" runat="server" ClientIDMode="Static" CssClass="modal-fondo" Style="display: none;" data-ayuda-tema="escenarios.estado">
-            <div class="modal-caja">
+            <div class="modal-caja modal-ancho">
                 <div class="modal-encabezado">
                     <h3>
                         <asp:Literal ID="litNombreDetalleEscenario" runat="server" /></h3>
@@ -220,6 +252,10 @@
                     <asp:Literal ID="litObjetivoDetalleEscenario" runat="server" /></p>
                 <p><strong runat="server" Clave="escenarios.layoutBase">Layout base:</strong>
                     <asp:Literal ID="litLayoutDetalleEscenario" runat="server" /></p>
+                <asp:Panel ID="pnlPlanoDetalle" runat="server" Visible="false" CssClass="grupo-campo">
+                    <label runat="server" Clave="escenarios.planoPropuesto">Plano propuesto</label>
+                    <asp:Literal ID="litPlanoDetalle" runat="server" />
+                </asp:Panel>
 
                 <div class="grupo-campo">
                     <label runat="server" Clave="escenarios.cambiosPropuestos">Cambios propuestos</label>

@@ -2775,10 +2775,10 @@
     <value>Un escenario prueba un cambio en el local **antes** de hacerlo de verdad. El sistema estima cómo cambiarían las ventas y el índice.</value>
   </data>
   <data name="ayuda.escenarios.crear.pasos" xml:space="preserve">
-    <value>Elegí el **local** arriba de la pantalla.|Hacé clic en **+ Nuevo escenario**.|Escribí un **nombre** que no se repita en el local y, si querés, una descripción y el objetivo.|En **Cambios propuestos de sectores**, elegí una acción para al menos un sector.|Hacé clic en **Crear escenario**. Queda en estado **Borrador**.</value>
+    <value>Elegí el **local** arriba de la pantalla.|Hacé clic en **+ Nuevo escenario**.|Escribí un **nombre** que no se repita en el local y, si querés, una descripción y el objetivo.|Si el local tiene **plano dibujado**, cambiá la copia del plano vigente: mové, agrandá o achicá sectores; a la derecha se ven los cambios que detecta el sistema. Si no tiene plano, en **Cambios propuestos de sectores** elegí una acción para al menos un sector.|Hacé clic en **Crear escenario**. Queda en estado **Borrador**.</value>
   </data>
   <data name="ayuda.escenarios.crear.consejo" xml:space="preserve">
-    <value>Desde una recomendación de **Indicadores** o del **Análisis de productos**, el botón "Crear escenario" abre este formulario con el sector y la acción ya elegidos.</value>
+    <value>Desde una recomendación de **Indicadores** o del **Análisis de productos**, el botón "Crear escenario" abre este formulario con el nombre cargado y la acción sugerida. Con plano, **Volver al plano vigente** deshace todo lo dibujado.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.titulo" xml:space="preserve">
     <value>Leer la situación actual y las variaciones</value>
@@ -2826,7 +2826,7 @@
     <value>El mensaje en rojo dentro del formulario indica qué falta corregir. Las causas más comunes son:</value>
   </data>
   <data name="ayuda.escenarios.errores.pasos" xml:space="preserve">
-    <value>**Falta el nombre**: es obligatorio.|**Ya existe un escenario con ese nombre** en el local: elegí otro.|**No elegiste ningún cambio**: un escenario sin cambios sería igual a la situación actual.|**El local no tiene layout vigente**: el escenario se crea igual, pero sin layout base.</value>
+    <value>**Falta el nombre**: es obligatorio.|**Ya existe un escenario con ese nombre** en el local: elegí otro.|**No elegiste ningún cambio**: un escenario sin cambios sería igual a la situación actual.|**El local no tiene layout vigente**: el escenario se crea igual, pero sin layout base.|**El plano propuesto no cambia nada**: mové, agrandá o achicá al menos un sector, o marcá una reubicación de productos destacados.|**Quitaste un sector del plano**: un escenario no puede quitar sectores; volvé a dibujarlo.</value>
   </data>
   <data name="ayuda.principal.modulos.titulo" xml:space="preserve">
     <value>Cómo está organizado el menú</value>
@@ -3610,5 +3610,53 @@
   </data>
   <data name="plano.escala" xml:space="preserve">
     <value>1 celda = {0} m²</value>
+  </data>
+  <data name="plano.cambiosTitulo" xml:space="preserve">
+    <value>Cambios respecto al plano vigente</value>
+  </data>
+  <data name="plano.sinCambiosPlano" xml:space="preserve">
+    <value>Todavía no hay cambios: mové, agrandá o achicá algún sector.</value>
+  </data>
+  <data name="plano.celdaCambiada" xml:space="preserve">
+    <value>cambiada</value>
+  </data>
+  <data name="plano.restablecer" xml:space="preserve">
+    <value>Volver al plano vigente</value>
+  </data>
+  <data name="plano.avisoSectorQuitado" xml:space="preserve">
+    <value>Estos sectores ya no están en el plano: {0}. Un escenario puede mover, agrandar o achicar sectores, pero no quitarlos.</value>
+  </data>
+  <data name="escenarios.dibujarCambios" xml:space="preserve">
+    <value>Dibujá los cambios sobre el plano vigente</value>
+  </data>
+  <data name="escenarios.instruccionesPlano" xml:space="preserve">
+    <value>Partís de una copia del plano vigente (el original no cambia). Para mover un sector, pintalo en el lugar nuevo y pintá con Pasillo o Borrar el lugar anterior. El sistema detecta los cambios: más cerca de la entrada = mover al frente, más lejos = mover al fondo, más celdas = ampliar superficie, menos celdas = reducir superficie.</value>
+  </data>
+  <data name="escenarios.otrosCambios" xml:space="preserve">
+    <value>Otros cambios (no se dibujan en el plano)</value>
+  </data>
+  <data name="escenarios.reubicarEn" xml:space="preserve">
+    <value>Reubicar productos destacados en:</value>
+  </data>
+  <data name="escenarios.sugerenciaRecomendacion" xml:space="preserve">
+    <value>La recomendación sugiere: {0}. Hacé ese cambio en el plano.</value>
+  </data>
+  <data name="escenarios.errSinPlano" xml:space="preserve">
+    <value>El local no tiene un plano dibujado vigente.</value>
+  </data>
+  <data name="escenarios.errSectorQuitado" xml:space="preserve">
+    <value>El plano propuesto quita sectores que están en el plano vigente: {0}. Un escenario puede mover, agrandar o achicar sectores, pero no quitarlos.</value>
+  </data>
+  <data name="escenarios.errPlanoSinCambios" xml:space="preserve">
+    <value>El plano propuesto no cambia la superficie ni la distancia a la entrada de ningún sector. Mové, agrandá o achicá al menos un sector, o marcá una reubicación de productos destacados.</value>
+  </data>
+  <data name="escenarios.planoPropuesto" xml:space="preserve">
+    <value>Plano propuesto</value>
+  </data>
+  <data name="plano.errSinEntrada" xml:space="preserve">
+    <value>Falta marcar la entrada del local.</value>
+  </data>
+  <data name="plano.errSinAcceso" xml:space="preserve">
+    <value>No se llega desde la entrada a: {0}. Cada sector tiene que tocar un pasillo conectado con la entrada.</value>
   </data>
 </root>

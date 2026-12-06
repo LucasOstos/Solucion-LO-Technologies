@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -23,6 +24,7 @@ public partial class PaginaEscenarios : PaginaSegura
     private EscenarioBLL escenarioBLL = new EscenarioBLL();
     private IndicadorBLL indicadorBLL = new IndicadorBLL();
     private LayoutBLL layoutBLL = new LayoutBLL();
+    private PlanoBLL planoBLL = new PlanoBLL();
     private int CodigoLocalActual
     {
         get { return string.IsNullOrEmpty(ddlLocal.SelectedValue) ? 0 : int.Parse(ddlLocal.SelectedValue); }
@@ -50,6 +52,21 @@ public partial class PaginaEscenarios : PaginaSegura
         SectorListado sector = sectorBLL.ObtenerSectoresPorLocal(CodigoLocalActual).FirstOrDefault(s => s.CodigoSector == codigoSector);
         if (sector == null) return;
         AbrirNuevoEscenario();
+        if (pnlCambiosPlano.Visible)
+        {
+            // Con plano: la acción no se elige de una lista; se muestra como sugerencia para dibujarla
+            // (salvo "Reubicar productos destacados", que no cambia el plano y se marca directamente)
+            ListItem reubicar = cblReubicar.Items.FindByValue(codigoSector.ToString());
+            if (accion == EscenarioBLL.ACCION_REUBICAR && reubicar != null) reubicar.Selected = true;
+            else
+            {
+                lblSugerencia.Text = HttpUtility.HtmlEncode(Traducir("escenarios.sugerenciaRecomendacion", sector.Nombre + ": " + TraducirValor(accion)));
+                lblSugerencia.Visible = true;
+            }
+            tbNombreEscenario.Text = $"{TraducirValor(accion)} - {sector.Nombre}";
+            tbDescripcionEscenario.Text = Traducir("escenarios.desdeRecomendacion");
+            return;
+        }
         bool aplicado = false;
         foreach (RepeaterItem item in rptCambiosPorSector.Items)
         {
@@ -131,7 +148,8 @@ public partial class PaginaEscenarios : PaginaSegura
         int indiceActual = (int)Math.Round(reales.Average(r => r.IndiceGlobal), 0);
         foreach (EscenarioListado escenario in pEscenarios)
         {
-            List<IndicadorSectorListado> proyectados = indicadorBLL.ProyectarIndicadores(reales, escenarioBLL.ObtenerCambiosPorEscenario(escenario.CodigoEscenario));
+            List<IndicadorSectorListado> proyectados = indicadorBLL.ProyectarIndicadores(reales, escenarioBLL.ObtenerCambiosPorEscenario(escenario.CodigoEscenario),
+                                                                                         escenarioBLL.ObtenerPlanoEscenario(escenario.CodigoEscenario));
             escenario.VentasEstimadas = proyectados.Sum(p => p.Ventas);
             escenario.CirculacionEstimada = Math.Round(proyectados.Average(p => p.Circulacion), 1);
             escenario.IndiceGlobalEstimado = (int)Math.Round(proyectados.Average(p => p.IndiceGlobal), 0);
@@ -175,6 +193,14 @@ public partial class PaginaEscenarios : PaginaSegura
         litObjetivoDetalleEscenario.Text = string.IsNullOrEmpty(escenario.Objetivo) ? "-" : HttpUtility.HtmlEncode(escenario.Objetivo);
         LayoutBE layoutBase = escenario.CodigoLayout == null ? null : layoutBLL.ObtenerLayoutPorCodigo(escenario.CodigoLayout.Value);
         litLayoutDetalleEscenario.Text = HttpUtility.HtmlEncode(layoutBase?.Nombre ?? Traducir("escenarios.sinLayout"));
+        PlanoLocal plano = escenarioBLL.ObtenerPlanoEscenario(codigoEscenario);
+        pnlPlanoDetalle.Visible = plano != null;
+        if (plano != null)
+        {
+            List<SectorMapa> datos = sectorBLL.ObtenerSectoresPorLocal(escenario.CodigoLocal)
+                .Select(s => new SectorMapa { CodigoSector = s.CodigoSector, Nombre = s.Nombre, Ubicacion = s.Ubicacion }).ToList();
+            litPlanoDetalle.Text = MapaLocal.GenerarPlano(plano, datos, Traducir, pColorPorSector: true);
+        }
         if (cambios.Count == 0)
         {
             rptDetalleCambios.Visible = false;
@@ -217,7 +243,12 @@ public partial class PaginaEscenarios : PaginaSegura
     }
     #endregion
 
-    protected void ddlLocal_SelectedIndexChanged(object sender, EventArgs e) { CargarEscenarios(); }
+    protected void ddlLocal_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        pnlCambiosPlano.Visible = false;
+        hfPlano.Value = "";
+        CargarEscenarios();
+    }
     protected void btnNuevoEscenario_Click(object sender, EventArgs e)
     {
         if (CodigoLocalActual == 0)
@@ -237,9 +268,90 @@ public partial class PaginaEscenarios : PaginaSegura
         rptCambiosPorSector.DataBind();
         LayoutBE vigente = layoutBLL.ObtenerLayoutVigente(CodigoLocalActual);
         litLayoutBaseNuevo.Text = HttpUtility.HtmlEncode(vigente == null ? Traducir("escenarios.sinLayoutVigente") : Traducir("escenarios.layoutBaseNuevo", vigente.Nombre));
+        // Si el layout vigente tiene plano dibujado, el escenario se dibuja sobre una copia; si no, se eligen acciones de la lista
+        PlanoLocal planoVigente = planoBLL.ObtenerPlanoVigente(CodigoLocalActual);
+        bool conPlano = planoVigente != null;
+        pnlCambiosPlano.Visible = conPlano;
+        pnlCambiosLista.Visible = !conPlano;
+        pnlCajaEscenario.CssClass = conPlano ? "modal-caja modal-plano" : "modal-caja";
+        lblSugerencia.Visible = false;
+        if (conPlano)
+        {
+            hfPlano.Value = GeometriaPlano.Serializar(planoVigente);
+            ConfigurarEditor(planoVigente, sectores);
+            cblReubicar.Items.Clear();
+            foreach (SectorListado sector in sectores.Where(s => s.Estado))
+                cblReubicar.Items.Add(new ListItem(sector.Nombre, sector.CodigoSector.ToString()));
+        }
         pnlModalEscenario.Style["display"] = "flex";
     }
-    protected void btnCancelarEscenario_Click(object sender, EventArgs e) { pnlModalEscenario.Style["display"] = "none"; }
+    // Mismo editor que Layout y sectores, en modo escenario: tamaño fijo y comparación contra el plano vigente (data-vigente)
+    private void ConfigurarEditor(PlanoLocal pPlanoVigente, List<SectorListado> pSectores)
+    {
+        HashSet<int> enElPlano = new HashSet<int>(pPlanoVigente.Celdas.Where(c => c.CodigoSector != null).Select(c => c.CodigoSector.Value));
+        List<SectorListado> sectores = pSectores.Where(s => s.Estado || enElPlano.Contains(s.CodigoSector)).ToList();
+        Dictionary<int, string> colores = MapaLocal.ColoresPorSector(pSectores.Select(s => s.CodigoSector));
+        var json = new StringBuilder("[");
+        for (int i = 0; i < sectores.Count; i++)
+        {
+            if (i > 0) json.Append(",");
+            json.Append("{\"c\":").Append(sectores[i].CodigoSector)
+                .Append(",\"n\":").Append(HttpUtility.JavaScriptStringEncode(sectores[i].Nombre, true))
+                .Append(",\"col\":\"").Append(colores[sectores[i].CodigoSector]).Append("\"}");
+        }
+        json.Append("]");
+        planoEditor.Attributes["data-sectores"] = json.ToString();
+        planoEditor.Attributes["data-vigente"] = GeometriaPlano.Serializar(pPlanoVigente);
+        var textos = new Dictionary<string, string>();
+        foreach (string clave in new[] { "pasillo", "entrada", "cajas", "borrar", "vacia", "fila", "columna", "superficieDibujada", "sinDibujar",
+                                         "avisoSinEntrada", "avisoSinAcceso", "cambiosTitulo", "sinCambiosPlano", "celdaCambiada", "restablecer", "avisoSectorQuitado" })
+            textos[clave] = Traducir("plano." + clave);
+        textos["moverFrente"] = TraducirValor(GeometriaPlano.ACCION_MOVER_FRENTE);
+        textos["moverFondo"] = TraducirValor(GeometriaPlano.ACCION_MOVER_FONDO);
+        textos["ampliar"] = TraducirValor(GeometriaPlano.ACCION_AMPLIAR);
+        textos["reducir"] = TraducirValor(GeometriaPlano.ACCION_REDUCIR);
+        planoEditor.Attributes["data-textos"] = "{" + string.Join(",", textos.Select(t =>
+            HttpUtility.JavaScriptStringEncode(t.Key, true) + ":" + HttpUtility.JavaScriptStringEncode(t.Value, true))) + "}";
+    }
+    private void MostrarErroresPlano(List<string> pErrores)
+    {
+        lblErroresPlano.Text = string.Join("<br />", pErrores.Select(HttpUtility.HtmlEncode));
+        lblErroresPlano.Visible = true;
+        pnlModalEscenario.Style["display"] = "flex";
+    }
+    // Escenario dibujado: el plano propuesto y los sectores marcados para reubicar productos destacados
+    private bool GuardarEscenarioConPlano(EscenarioBE pEscenario)
+    {
+        PlanoLocal plano = GeometriaPlano.Leer(hfPlano.Value);
+        if (plano == null)
+        {
+            MostrarErroresPlano(new List<string> { Traducir("plano.errFormato") });
+            return false;
+        }
+        List<ExcepcionTraducible> errores = planoBLL.Validar(plano, sectorBLL.ObtenerSectoresPorLocal(CodigoLocalActual));
+        if (errores.Count > 0)
+        {
+            MostrarErroresPlano(errores.Select(TraducirError).ToList());
+            return false;
+        }
+        List<int> reubicar = cblReubicar.Items.Cast<ListItem>().Where(i => i.Selected).Select(i => int.Parse(i.Value)).ToList();
+        try
+        {
+            escenarioBLL.CrearEscenarioConPlano(pEscenario, plano, reubicar);
+        }
+        catch (ExcepcionTraducible error)
+        {
+            MostrarErroresPlano(new List<string> { TraducirError(error) });
+            return false;
+        }
+        return true;
+    }
+    protected void btnCancelarEscenario_Click(object sender, EventArgs e)
+    {
+        pnlModalEscenario.Style["display"] = "none";
+        pnlCambiosPlano.Visible = false;
+        hfPlano.Value = "";
+    }
     protected void btnGuardarEscenario_Click(object sender, EventArgs e)
     {
         if (!Page.IsValid)
@@ -248,6 +360,12 @@ public partial class PaginaEscenarios : PaginaSegura
             return;
         }
         EscenarioBE escenario = new EscenarioBE(CodigoLocalActual, tbNombreEscenario.Text.Trim(), tbDescripcionEscenario.Text.Trim(), tbObjetivoEscenario.Text.Trim(), DateTime.Now, "Borrador");
+        if (pnlCambiosPlano.Visible)
+        {
+            if (!GuardarEscenarioConPlano(escenario)) return;
+            CerrarModalNuevo();
+            return;
+        }
         Dictionary<string, string> nombresSector = sectorBLL.ObtenerSectoresPorLocal(CodigoLocalActual).ToDictionary(s => s.CodigoSector.ToString(), s => s.Nombre);
         var cambios = new List<EscenarioCambio>();
         foreach (RepeaterItem item in rptCambiosPorSector.Items)
@@ -279,7 +397,13 @@ public partial class PaginaEscenarios : PaginaSegura
             pnlModalEscenario.Style["display"] = "flex";
             return;
         }
+        CerrarModalNuevo();
+    }
+    private void CerrarModalNuevo()
+    {
         pnlModalEscenario.Style["display"] = "none";
+        pnlCambiosPlano.Visible = false; // el editor no se vuelve a dibujar oculto en los próximos postbacks
+        hfPlano.Value = "";
         MostrarMensaje(Traducir("escenarios.msgCreado"), esExito: true);
         CargarEscenarios();
     }

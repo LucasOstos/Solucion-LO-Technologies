@@ -30,6 +30,7 @@ namespace BE
         public int ComparacionesBorradas { get; set; }
         public int IndicadoresBorrados { get; set; }
         public int RecomendacionesBorradas { get; set; }
+        public bool PlanoBorrado { get; set; }
     }
     public class SupuestoSimulacion
     {

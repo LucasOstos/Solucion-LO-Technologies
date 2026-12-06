@@ -98,6 +98,13 @@ namespace DAL
         // Escenario y cambios en una transacción, se guarda todo o nada
         public int AgregarEscenarioConCambios(EscenarioBE pEscenario, List<EscenarioCambio> pCambios)
         {
+            List<int> celdas;
+            return AgregarEscenarioConCambios(pEscenario, pCambios, null, out celdas);
+        }
+        // Con pPlano (escenario dibujado sobre el plano), el plano propuesto se guarda en la misma transacción
+        public int AgregarEscenarioConCambios(EscenarioBE pEscenario, List<EscenarioCambio> pCambios, PlanoLocal pPlano, out List<int> pCeldas)
+        {
+            pCeldas = new List<int>();
             string queryEscenario = @"INSERT INTO Escenario (CodigoLocal, Nombre, Descripcion, Objetivo, FechaCreacion, Estado, CodigoLayout)
                                       VALUES (@CodigoLocal, @Nombre, @Descripcion, @Objetivo, @FechaCreacion, @Estado, @CodigoLayout); SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
@@ -134,6 +141,7 @@ namespace DAL
                             }
                             cambio.CodigoEscenario = codigoNuevo;
                         }
+                        if (pPlano != null) pCeldas = PlanoDAL.InsertarPlanoEscenario(codigoNuevo, pPlano, CO, TR);
                         TR.Commit();
                         return codigoNuevo;
                     }
@@ -234,6 +242,8 @@ namespace DAL
                 "DELETE FROM Indicador WHERE CodigoEscenario = @Codigo",
                 "DELETE FROM Recomendacion WHERE CodigoEscenario = @Codigo",
                 "DELETE FROM EscenarioCambio WHERE CodigoEscenario = @Codigo",
+                "DELETE FROM EscenarioCelda WHERE CodigoEscenario = @Codigo",
+                "DELETE FROM EscenarioGrilla WHERE CodigoEscenario = @Codigo",
                 "DELETE FROM Escenario WHERE CodigoEscenario = @Codigo"
             };
             using (SqlConnection CO = acceso.NuevaConexion())
@@ -270,6 +280,7 @@ namespace DAL
                         resultado.ComparacionesBorradas = cantidades[0];
                         resultado.IndicadoresBorrados = cantidades[1];
                         resultado.RecomendacionesBorradas = cantidades[2];
+                        resultado.PlanoBorrado = cantidades[5] > 0;
                         resultado.ReportesModificados = resultado.ReportesModificados.Distinct().ToList();
                         return resultado;
                     }

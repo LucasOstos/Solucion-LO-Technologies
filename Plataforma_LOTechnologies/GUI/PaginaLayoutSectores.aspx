@@ -11,6 +11,7 @@
     <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/EstilosLayoutSectores.css" />
+    <link rel="stylesheet" type="text/css" href="/Estilos/PlanoEditor.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/MapaLocal.css" />
     <script type="text/javascript" src="/JS/LayoutSectoresJS.js"></script>
     <script type="text/javascript" src="/JS/PlanoEditorJS.js"></script>

@@ -216,21 +216,28 @@ namespace BLL
                 DeltaSuperficie = c.Value.DeltaSuperficie
             }).ToList();
         }
-        public List<IndicadorSectorListado> ProyectarIndicadores(List<IndicadorSectorListado> pIndicadoresReales, List<EscenarioCambio> pCambios)
+        // pPlanoEscenario: plano propuesto de un escenario dibujado. Si está, la superficie de cada sector dibujado sale del plano
+        // (celdas x m²) en lugar del porcentaje fijo de "Ampliar/Reducir superficie".
+        public List<IndicadorSectorListado> ProyectarIndicadores(List<IndicadorSectorListado> pIndicadoresReales, List<EscenarioCambio> pCambios, PlanoLocal pPlanoEscenario = null)
         {
-            var accionesPorCodigo = new Dictionary<int, string>();
-            var accionesPorNombre = new Dictionary<string, string>();
+            Dictionary<int, MetricaSectorPlano> metricasPlano = pPlanoEscenario == null ? new Dictionary<int, MetricaSectorPlano>() : GeometriaPlano.CalcularMetricas(pPlanoEscenario);
+            // Un sector puede tener más de una acción (en un escenario dibujado: moverse y agrandarse); se aplican todas
+            var accionesPorCodigo = new Dictionary<int, List<string>>();
+            var accionesPorNombre = new Dictionary<string, List<string>>();
             foreach (var cambio in pCambios)
             {
                 if (cambio.CodigoSector != null && !string.IsNullOrEmpty(cambio.Accion))
                 {
-                    accionesPorCodigo[cambio.CodigoSector.Value] = cambio.Accion;
+                    if (!accionesPorCodigo.ContainsKey(cambio.CodigoSector.Value)) accionesPorCodigo[cambio.CodigoSector.Value] = new List<string>();
+                    accionesPorCodigo[cambio.CodigoSector.Value].Add(cambio.Accion);
                     continue;
                 }
                 int pos = cambio.Descripcion == null ? -1 : cambio.Descripcion.IndexOf(": ");
                 if (pos > 0)
                 {
-                    accionesPorNombre[cambio.Descripcion.Substring(0, pos)] = cambio.Descripcion.Substring(pos + 2);
+                    string nombre = cambio.Descripcion.Substring(0, pos);
+                    if (!accionesPorNombre.ContainsKey(nombre)) accionesPorNombre[nombre] = new List<string>();
+                    accionesPorNombre[nombre].Add(cambio.Descripcion.Substring(pos + 2));
                 }
             }
             // El índice proyectado se mide contra los MEJORES valores reales, así dos escenarios comparten la misma escala
@@ -242,15 +249,18 @@ namespace BLL
                 decimal ventasProyectadas = real.Ventas;
                 decimal circulacionProyectada = real.Circulacion;
                 decimal? superficieProyectada = real.Superficie;
-                string accion;
-                CoeficienteCambio coef;
-                bool tieneAccion = accionesPorCodigo.TryGetValue(real.CodigoSector, out accion) || accionesPorNombre.TryGetValue(real.Sector, out accion);
-                if (tieneAccion && COEFICIENTES.TryGetValue(accion, out coef))
+                List<string> acciones;
+                if (!accionesPorCodigo.TryGetValue(real.CodigoSector, out acciones) && !accionesPorNombre.TryGetValue(real.Sector, out acciones)) acciones = new List<string>();
+                foreach (string accion in acciones)
                 {
-                    ventasProyectadas = real.Ventas * (1 + coef.DeltaVentas / 100);
-                    circulacionProyectada = Math.Max(0, Math.Min(100, real.Circulacion * (1 + coef.DeltaCirculacion / 100)));
-                    if (real.Superficie != null) superficieProyectada = Math.Round(real.Superficie.Value * (1 + coef.DeltaSuperficie / 100), 2);
+                    CoeficienteCambio coef;
+                    if (!COEFICIENTES.TryGetValue(accion, out coef)) continue;
+                    ventasProyectadas = ventasProyectadas * (1 + coef.DeltaVentas / 100);
+                    circulacionProyectada = Math.Max(0, Math.Min(100, circulacionProyectada * (1 + coef.DeltaCirculacion / 100)));
+                    if (superficieProyectada != null) superficieProyectada = Math.Round(superficieProyectada.Value * (1 + coef.DeltaSuperficie / 100), 2);
                 }
+                MetricaSectorPlano metrica;
+                if (metricasPlano.TryGetValue(real.CodigoSector, out metrica)) superficieProyectada = metrica.Superficie;
                 decimal? ventasM2Proyectadas = DAL.IndicadorDAL.CalcularVentasPorM2(ventasProyectadas, superficieProyectada);
                 int indiceGlobalProyectado = CalcularIndice(circulacionProyectada, real.Rotacion, ventasM2Proyectadas, maximaRotacion, maximasVentasM2);
                 proyectados.Add(new IndicadorSectorListado

@@ -39,6 +39,8 @@ namespace SERVICIO.Logica
             { "Importacion", "CodigoImportacion" },
             { "Stock", "CodigoStock" },
             { "Escenario", "CodigoEscenario" },
+            { "EscenarioGrilla", "CodigoEscenario" },
+            { "EscenarioCelda", "CodigoCelda" },
             { "Comparacion", "CodigoComparacion" },
             { "Indicador", "CodigoIndicador" },
             { "Recomendacion", "CodigoRecomendacion" },

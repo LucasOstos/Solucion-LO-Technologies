@@ -57,12 +57,12 @@ public static class CatalogoAyuda
         {
             "escenarios", Pantalla("escenarios", "principal.escenarios.titulo", "PaginaEscenarios.aspx", PermisoNombres.GestionarEscenarios, new[] { "comparacion", "indicadores" },
                 new TemaAyuda("escenarios.queEs", "&#9432;", null, false, "escenarios.crear", "escenarios.supuestos"),
-                new TemaAyuda("escenarios.crear", "+", ".esc-cambios-sectores|#btnNuevoEscenario", true, "escenarios.supuestos", "escenarios.errores"),
+                new TemaAyuda("escenarios.crear", "+", "#planoGrilla|.esc-cambios-sectores|#btnNuevoEscenario", true, "escenarios.supuestos", "escenarios.errores"),
                 new TemaAyuda("escenarios.variaciones", "&#9636;", "#pnlSituacionActual|.esc-stats", false, "escenarios.queEs"),
                 new TemaAyuda("escenarios.estado", "&#9873;", ".esc-estado-detalle|.esc-tarjeta-botones", true, "escenarios.eliminar"),
                 new TemaAyuda("escenarios.supuestos", "&#8721;", ".esc-supuestos", false, "escenarios.variaciones"),
                 new TemaAyuda("escenarios.eliminar", "&#10005;", ".esc-tarjeta-acciones", false, "escenarios.estado"),
-                new TemaAyuda("escenarios.errores", "!", "#lblMensajeModal|#tbNombreEscenario|#lblMensaje|#btnNuevoEscenario", false, "escenarios.crear"))
+                new TemaAyuda("escenarios.errores", "!", "#planoAvisos|#lblErroresPlano|#lblMensajeModal|#tbNombreEscenario|#lblMensaje|#btnNuevoEscenario", false, "escenarios.crear"))
         },
         {
             "comparacion", Pantalla("comparacion", "principal.comparacion.titulo", "PaginaComparacionEscenarios.aspx", PermisoNombres.CompararEscenarios, new[] { "escenarios", "reportes" },

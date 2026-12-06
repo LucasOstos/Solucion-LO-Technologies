@@ -2775,10 +2775,10 @@
     <value>Ein Szenario testet eine Änderung in der Filiale, **bevor** sie wirklich umgesetzt wird. Das System schätzt, wie sich Verkäufe und Index ändern würden.</value>
   </data>
   <data name="ayuda.escenarios.crear.pasos" xml:space="preserve">
-    <value>Oben auf der Seite die **Filiale** wählen.|Auf **+ Neues Szenario** klicken.|Einen **Namen** eingeben, der in der Filiale noch nicht vorkommt, und optional Beschreibung und Ziel.|Unter **Vorgeschlagene Bereichsänderungen** für mindestens einen Bereich eine Aktion wählen.|Auf **Szenario anlegen** klicken. Es wird als **Entwurf** gespeichert.</value>
+    <value>Oben auf der Seite die **Filiale** wählen.|Auf **+ Neues Szenario** klicken.|Einen **Namen** eingeben, der in der Filiale noch nicht vorkommt, und optional Beschreibung und Ziel.|Hat die Filiale einen **gezeichneten Grundriss**, ändern Sie die Kopie des gültigen Grundrisses: Bereiche verschieben, vergrößern oder verkleinern; rechts erscheinen die vom System erkannten Änderungen. Ohne Grundriss unter **Vorgeschlagene Bereichsänderungen** für mindestens einen Bereich eine Aktion wählen.|Auf **Szenario anlegen** klicken. Es wird als **Entwurf** gespeichert.</value>
   </data>
   <data name="ayuda.escenarios.crear.consejo" xml:space="preserve">
-    <value>Aus einer Empfehlung unter **Kennzahlen** oder **Produktanalyse** öffnet die Schaltfläche „Szenario anlegen“ dieses Formular mit bereits gewähltem Bereich und Aktion.</value>
+    <value>Aus einer Empfehlung unter **Kennzahlen** oder **Produktanalyse** öffnet die Schaltfläche „Szenario anlegen“ dieses Formular mit ausgefülltem Namen und der vorgeschlagenen Aktion. Mit Grundriss macht **Zurück zum gültigen Grundriss** alles Gezeichnete rückgängig.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.titulo" xml:space="preserve">
     <value>Aktuelle Situation und Abweichungen lesen</value>
@@ -2826,7 +2826,7 @@
     <value>Die rote Meldung im Formular zeigt, was korrigiert werden muss. Die häufigsten Ursachen sind:</value>
   </data>
   <data name="ayuda.escenarios.errores.pasos" xml:space="preserve">
-    <value>**Der Name fehlt**: Er ist Pflicht.|**Es gibt bereits ein Szenario mit diesem Namen** in der Filiale: Wählen Sie einen anderen.|**Sie haben keine Änderung gewählt**: Ein Szenario ohne Änderungen entspräche der aktuellen Situation.|**Die Filiale hat kein gültiges Layout**: Das Szenario wird trotzdem angelegt, aber ohne Basislayout.</value>
+    <value>**Der Name fehlt**: Er ist Pflicht.|**Es gibt bereits ein Szenario mit diesem Namen** in der Filiale: Wählen Sie einen anderen.|**Sie haben keine Änderung gewählt**: Ein Szenario ohne Änderungen entspräche der aktuellen Situation.|**Die Filiale hat kein gültiges Layout**: Das Szenario wird trotzdem angelegt, aber ohne Basislayout.|**Der vorgeschlagene Grundriss ändert nichts**: Verschieben, vergrößern oder verkleinern Sie mindestens einen Bereich oder markieren Sie eine Umplatzierung hervorgehobener Produkte.|**Sie haben einen Bereich entfernt**: Ein Szenario kann keine Bereiche entfernen; zeichnen Sie ihn wieder ein.</value>
   </data>
   <data name="ayuda.principal.modulos.titulo" xml:space="preserve">
     <value>Aufbau des Menüs</value>
@@ -3610,5 +3610,53 @@
   </data>
   <data name="plano.escala" xml:space="preserve">
     <value>1 Feld = {0} m²</value>
+  </data>
+  <data name="plano.cambiosTitulo" xml:space="preserve">
+    <value>Änderungen gegenüber dem gültigen Grundriss</value>
+  </data>
+  <data name="plano.sinCambiosPlano" xml:space="preserve">
+    <value>Noch keine Änderungen: Verschieben, vergrößern oder verkleinern Sie einen Bereich.</value>
+  </data>
+  <data name="plano.celdaCambiada" xml:space="preserve">
+    <value>geändert</value>
+  </data>
+  <data name="plano.restablecer" xml:space="preserve">
+    <value>Zurück zum gültigen Grundriss</value>
+  </data>
+  <data name="plano.avisoSectorQuitado" xml:space="preserve">
+    <value>Diese Bereiche sind nicht mehr im Grundriss: {0}. Ein Szenario kann Bereiche verschieben, vergrößern oder verkleinern, aber nicht entfernen.</value>
+  </data>
+  <data name="escenarios.dibujarCambios" xml:space="preserve">
+    <value>Zeichnen Sie die Änderungen auf dem gültigen Grundriss</value>
+  </data>
+  <data name="escenarios.instruccionesPlano" xml:space="preserve">
+    <value>Sie beginnen mit einer Kopie des gültigen Grundrisses (das Original bleibt unverändert). Um einen Bereich zu verschieben, malen Sie ihn an der neuen Stelle und übermalen die alte Stelle mit Gang oder Löschen. Das System erkennt die Änderungen: näher am Eingang = nach vorne verlegen, weiter weg = nach hinten verlegen, mehr Felder = Fläche vergrößern, weniger Felder = Fläche verkleinern.</value>
+  </data>
+  <data name="escenarios.otrosCambios" xml:space="preserve">
+    <value>Weitere Änderungen (nicht im Grundriss gezeichnet)</value>
+  </data>
+  <data name="escenarios.reubicarEn" xml:space="preserve">
+    <value>Hervorgehobene Produkte umplatzieren in:</value>
+  </data>
+  <data name="escenarios.sugerenciaRecomendacion" xml:space="preserve">
+    <value>Die Empfehlung schlägt vor: {0}. Nehmen Sie diese Änderung im Grundriss vor.</value>
+  </data>
+  <data name="escenarios.errSinPlano" xml:space="preserve">
+    <value>Die Filiale hat keinen gültigen gezeichneten Grundriss.</value>
+  </data>
+  <data name="escenarios.errSectorQuitado" xml:space="preserve">
+    <value>Der vorgeschlagene Grundriss entfernt Bereiche, die im gültigen Grundriss sind: {0}. Ein Szenario kann Bereiche verschieben, vergrößern oder verkleinern, aber nicht entfernen.</value>
+  </data>
+  <data name="escenarios.errPlanoSinCambios" xml:space="preserve">
+    <value>Der vorgeschlagene Grundriss ändert weder Fläche noch Entfernung zum Eingang eines Bereichs. Verschieben, vergrößern oder verkleinern Sie mindestens einen Bereich oder markieren Sie eine Umplatzierung hervorgehobener Produkte.</value>
+  </data>
+  <data name="escenarios.planoPropuesto" xml:space="preserve">
+    <value>Vorgeschlagener Grundriss</value>
+  </data>
+  <data name="plano.errSinEntrada" xml:space="preserve">
+    <value>Der Eingang der Filiale ist noch nicht markiert.</value>
+  </data>
+  <data name="plano.errSinAcceso" xml:space="preserve">
+    <value>Diese Bereiche sind vom Eingang aus nicht erreichbar: {0}. Jeder Bereich muss an einen Gang grenzen, der mit dem Eingang verbunden ist.</value>
   </data>
 </root>

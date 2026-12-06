@@ -2775,10 +2775,10 @@
     <value>Un scénario teste un changement dans le magasin **avant** de le faire réellement. Le système estime l'évolution des ventes et de l'indice.</value>
   </data>
   <data name="ayuda.escenarios.crear.pasos" xml:space="preserve">
-    <value>Choisissez le **magasin** en haut de l'écran.|Cliquez sur **+ Nouveau scénario**.|Saisissez un **nom** qui n'existe pas déjà dans le magasin et, si vous le souhaitez, une description et l'objectif.|Dans **Modifications proposées des rayons**, choisissez une action pour au moins un rayon.|Cliquez sur **Créer le scénario**. Il est enregistré avec le statut **Brouillon**.</value>
+    <value>Choisissez le **magasin** en haut de l'écran.|Cliquez sur **+ Nouveau scénario**.|Saisissez un **nom** qui n'existe pas déjà dans le magasin et, si vous le souhaitez, une description et l'objectif.|Si le magasin a un **plan dessiné**, modifiez la copie du plan en vigueur : déplacez, agrandissez ou réduisez des rayons ; les changements détectés par le système s'affichent à droite. S'il n'a pas de plan, dans **Modifications proposées des rayons**, choisissez une action pour au moins un rayon.|Cliquez sur **Créer le scénario**. Il est enregistré avec le statut **Brouillon**.</value>
   </data>
   <data name="ayuda.escenarios.crear.consejo" xml:space="preserve">
-    <value>Depuis une recommandation des **Indicateurs** ou de l'**Analyse des produits**, le bouton « Créer un scénario » ouvre ce formulaire avec le rayon et l'action déjà choisis.</value>
+    <value>Depuis une recommandation des **Indicateurs** ou de l'**Analyse des produits**, le bouton « Créer un scénario » ouvre ce formulaire avec le nom rempli et l'action suggérée. Avec un plan, **Revenir au plan en vigueur** annule tout ce qui a été dessiné.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.titulo" xml:space="preserve">
     <value>Lire la situation actuelle et les variations</value>
@@ -2826,7 +2826,7 @@
     <value>Le message en rouge dans le formulaire indique ce qu'il faut corriger. Les causes les plus fréquentes sont :</value>
   </data>
   <data name="ayuda.escenarios.errores.pasos" xml:space="preserve">
-    <value>**Le nom est manquant** : il est obligatoire.|**Un scénario portant ce nom existe déjà** dans le magasin : choisissez-en un autre.|**Vous n'avez choisi aucun changement** : un scénario sans changement serait identique à la situation actuelle.|**Le magasin n'a pas de plan en vigueur** : le scénario est quand même créé, mais sans plan de base.</value>
+    <value>**Le nom est manquant** : il est obligatoire.|**Un scénario portant ce nom existe déjà** dans le magasin : choisissez-en un autre.|**Vous n'avez choisi aucun changement** : un scénario sans changement serait identique à la situation actuelle.|**Le magasin n'a pas de plan en vigueur** : le scénario est quand même créé, mais sans plan de base.|**Le plan proposé ne change rien** : déplacez, agrandissez ou réduisez au moins un rayon, ou cochez un déplacement des produits phares.|**Vous avez supprimé un rayon du plan** : un scénario ne peut pas supprimer de rayons ; redessinez-le.</value>
   </data>
   <data name="ayuda.principal.modulos.titulo" xml:space="preserve">
     <value>Organisation du menu</value>
@@ -3610,5 +3610,53 @@
   </data>
   <data name="plano.escala" xml:space="preserve">
     <value>1 case = {0} m²</value>
+  </data>
+  <data name="plano.cambiosTitulo" xml:space="preserve">
+    <value>Changements par rapport au plan en vigueur</value>
+  </data>
+  <data name="plano.sinCambiosPlano" xml:space="preserve">
+    <value>Aucun changement pour l'instant : déplacez, agrandissez ou réduisez un rayon.</value>
+  </data>
+  <data name="plano.celdaCambiada" xml:space="preserve">
+    <value>modifiée</value>
+  </data>
+  <data name="plano.restablecer" xml:space="preserve">
+    <value>Revenir au plan en vigueur</value>
+  </data>
+  <data name="plano.avisoSectorQuitado" xml:space="preserve">
+    <value>Ces rayons ne sont plus sur le plan : {0}. Un scénario peut déplacer, agrandir ou réduire des rayons, mais pas les supprimer.</value>
+  </data>
+  <data name="escenarios.dibujarCambios" xml:space="preserve">
+    <value>Dessinez les changements sur le plan en vigueur</value>
+  </data>
+  <data name="escenarios.instruccionesPlano" xml:space="preserve">
+    <value>Vous partez d'une copie du plan en vigueur (l'original ne change pas). Pour déplacer un rayon, peignez-le au nouvel endroit et peignez l'ancien avec Allée ou Effacer. Le système détecte les changements : plus près de l'entrée = déplacer vers l'avant, plus loin = déplacer vers le fond, plus de cases = agrandir la surface, moins de cases = réduire la surface.</value>
+  </data>
+  <data name="escenarios.otrosCambios" xml:space="preserve">
+    <value>Autres changements (non dessinés sur le plan)</value>
+  </data>
+  <data name="escenarios.reubicarEn" xml:space="preserve">
+    <value>Déplacer les produits phares dans :</value>
+  </data>
+  <data name="escenarios.sugerenciaRecomendacion" xml:space="preserve">
+    <value>La recommandation suggère : {0}. Faites ce changement sur le plan.</value>
+  </data>
+  <data name="escenarios.errSinPlano" xml:space="preserve">
+    <value>Le magasin n'a pas de plan dessiné en vigueur.</value>
+  </data>
+  <data name="escenarios.errSectorQuitado" xml:space="preserve">
+    <value>Le plan proposé supprime des rayons présents dans le plan en vigueur : {0}. Un scénario peut déplacer, agrandir ou réduire des rayons, mais pas les supprimer.</value>
+  </data>
+  <data name="escenarios.errPlanoSinCambios" xml:space="preserve">
+    <value>Le plan proposé ne change ni la surface ni la distance à l'entrée d'aucun rayon. Déplacez, agrandissez ou réduisez au moins un rayon, ou cochez un déplacement des produits phares.</value>
+  </data>
+  <data name="escenarios.planoPropuesto" xml:space="preserve">
+    <value>Plan proposé</value>
+  </data>
+  <data name="plano.errSinEntrada" xml:space="preserve">
+    <value>L'entrée du magasin n'est pas encore indiquée.</value>
+  </data>
+  <data name="plano.errSinAcceso" xml:space="preserve">
+    <value>Ces rayons ne sont pas accessibles depuis l'entrée : {0}. Chaque rayon doit toucher une allée reliée à l'entrée.</value>
   </data>
 </root>

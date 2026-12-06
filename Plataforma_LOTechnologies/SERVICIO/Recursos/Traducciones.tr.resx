@@ -2775,10 +2775,10 @@
     <value>Senaryo, mağazadaki bir değişikliği gerçekten yapmadan **önce** dener. Sistem satışların ve endeksin nasıl değişeceğini tahmin eder.</value>
   </data>
   <data name="ayuda.escenarios.crear.pasos" xml:space="preserve">
-    <value>Ekranın üstünden **mağazayı** seçin.|**+ Yeni senaryo** düğmesine tıklayın.|Mağazada tekrarlanmayan bir **ad** ve isterseniz bir açıklama ile hedef girin.|**Önerilen reyon değişiklikleri** bölümünde en az bir reyon için bir eylem seçin.|**Senaryo oluştur** düğmesine tıklayın. **Taslak** durumunda kaydedilir.</value>
+    <value>Ekranın üstünden **mağazayı** seçin.|**+ Yeni senaryo** düğmesine tıklayın.|Mağazada tekrarlanmayan bir **ad** ve isterseniz bir açıklama ile hedef girin.|Mağazanın **çizilmiş bir planı** varsa geçerli planın kopyasını değiştirin: reyonları taşıyın, büyütün veya küçültün; sistemin algıladığı değişiklikler sağda görünür. Plan yoksa **Önerilen reyon değişiklikleri** bölümünde en az bir reyon için bir eylem seçin.|**Senaryo oluştur** düğmesine tıklayın. **Taslak** durumunda kaydedilir.</value>
   </data>
   <data name="ayuda.escenarios.crear.consejo" xml:space="preserve">
-    <value>**Göstergeler** veya **Ürün analizi** bölümündeki bir öneriden "Senaryo oluştur" düğmesi bu formu reyon ve eylem seçili olarak açar.</value>
+    <value>**Göstergeler** veya **Ürün analizi** bölümündeki bir öneriden "Senaryo oluştur" düğmesi bu formu adı doldurulmuş ve önerilen eylemle açar. Plan varsa **Geçerli plana dön** çizdiğiniz her şeyi geri alır.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.titulo" xml:space="preserve">
     <value>Mevcut durumu ve değişimleri okuma</value>
@@ -2826,7 +2826,7 @@
     <value>Formdaki kırmızı mesaj neyin düzeltilmesi gerektiğini gösterir. En yaygın nedenler şunlardır:</value>
   </data>
   <data name="ayuda.escenarios.errores.pasos" xml:space="preserve">
-    <value>**Ad eksik**: zorunludur.|**Mağazada bu adla bir senaryo zaten var**: başka bir ad seçin.|**Hiçbir değişiklik seçmediniz**: değişiklik içermeyen bir senaryo mevcut durumla aynı olur.|**Mağazanın geçerli bir yerleşim planı yok**: senaryo yine oluşturulur, ancak temel yerleşim olmadan.</value>
+    <value>**Ad eksik**: zorunludur.|**Mağazada bu adla bir senaryo zaten var**: başka bir ad seçin.|**Hiçbir değişiklik seçmediniz**: değişiklik içermeyen bir senaryo mevcut durumla aynı olur.|**Mağazanın geçerli bir yerleşim planı yok**: senaryo yine oluşturulur, ancak temel yerleşim olmadan.|**Önerilen plan hiçbir şeyi değiştirmiyor**: en az bir reyonu taşıyın, büyütün veya küçültün ya da öne çıkan ürünlerin yeniden yerleştirilmesini işaretleyin.|**Plandan bir reyon kaldırdınız**: bir senaryo reyon kaldıramaz; yeniden çizin.</value>
   </data>
   <data name="ayuda.principal.modulos.titulo" xml:space="preserve">
     <value>Menü nasıl düzenlenmiştir</value>
@@ -3610,5 +3610,53 @@
   </data>
   <data name="plano.escala" xml:space="preserve">
     <value>1 hücre = {0} m²</value>
+  </data>
+  <data name="plano.cambiosTitulo" xml:space="preserve">
+    <value>Geçerli plana göre değişiklikler</value>
+  </data>
+  <data name="plano.sinCambiosPlano" xml:space="preserve">
+    <value>Henüz değişiklik yok: bir reyonu taşıyın, büyütün veya küçültün.</value>
+  </data>
+  <data name="plano.celdaCambiada" xml:space="preserve">
+    <value>değişti</value>
+  </data>
+  <data name="plano.restablecer" xml:space="preserve">
+    <value>Geçerli plana dön</value>
+  </data>
+  <data name="plano.avisoSectorQuitado" xml:space="preserve">
+    <value>Bu reyonlar artık planda yok: {0}. Bir senaryo reyonları taşıyabilir, büyütebilir veya küçültebilir ama kaldıramaz.</value>
+  </data>
+  <data name="escenarios.dibujarCambios" xml:space="preserve">
+    <value>Değişiklikleri geçerli plan üzerinde çizin</value>
+  </data>
+  <data name="escenarios.instruccionesPlano" xml:space="preserve">
+    <value>Geçerli planın bir kopyasından başlarsınız (asıl plan değişmez). Bir reyonu taşımak için yeni yeri boyayın, eski yeri Koridor veya Sil ile boyayın. Sistem değişiklikleri kendisi belirler: girişe daha yakın = öne taşı, daha uzak = arkaya taşı, daha çok hücre = alanı büyüt, daha az hücre = alanı küçült.</value>
+  </data>
+  <data name="escenarios.otrosCambios" xml:space="preserve">
+    <value>Diğer değişiklikler (planda çizilmez)</value>
+  </data>
+  <data name="escenarios.reubicarEn" xml:space="preserve">
+    <value>Öne çıkan ürünleri yeniden yerleştir:</value>
+  </data>
+  <data name="escenarios.sugerenciaRecomendacion" xml:space="preserve">
+    <value>Öneri: {0}. Bu değişikliği planda yapın.</value>
+  </data>
+  <data name="escenarios.errSinPlano" xml:space="preserve">
+    <value>Mağazanın geçerli çizilmiş bir planı yok.</value>
+  </data>
+  <data name="escenarios.errSectorQuitado" xml:space="preserve">
+    <value>Önerilen plan, geçerli planda bulunan reyonları kaldırıyor: {0}. Bir senaryo reyonları taşıyabilir, büyütebilir veya küçültebilir ama kaldıramaz.</value>
+  </data>
+  <data name="escenarios.errPlanoSinCambios" xml:space="preserve">
+    <value>Önerilen plan hiçbir reyonun alanını veya girişe uzaklığını değiştirmiyor. En az bir reyonu taşıyın, büyütün veya küçültün ya da öne çıkan ürünlerin yeniden yerleştirilmesini işaretleyin.</value>
+  </data>
+  <data name="escenarios.planoPropuesto" xml:space="preserve">
+    <value>Önerilen plan</value>
+  </data>
+  <data name="plano.errSinEntrada" xml:space="preserve">
+    <value>Mağaza girişi henüz işaretlenmedi.</value>
+  </data>
+  <data name="plano.errSinAcceso" xml:space="preserve">
+    <value>Girişten ulaşılamayan reyonlar: {0}. Her reyon girişe bağlı bir koridora değmelidir.</value>
   </data>
 </root>

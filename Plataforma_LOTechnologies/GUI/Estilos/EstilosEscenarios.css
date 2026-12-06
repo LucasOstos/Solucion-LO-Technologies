@@ -177,3 +177,35 @@
         margin: 10px 0;
         font-size: 13px;
     }
+
+/* Escenario dibujado sobre el plano */
+.esc-sugerencia {
+    background-color: #eef4ff;
+    border-color: #c7d8ff;
+    color: #1e3a8a;
+}
+
+.esc-otros-cambios {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #dfe3ea;
+    border-radius: 8px;
+}
+
+.esc-otros-cambios legend {
+    padding: 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.esc-reubicar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.esc-reubicar label {
+    margin-inline-start: 4px;
+}

@@ -40,6 +40,8 @@ public partial class PaginaReportes : PaginaSegura
     private ProductoBLL productoBLL = new ProductoBLL();
     private ReporteBLL reporteBLL = new ReporteBLL();
     private LayoutBLL layoutBLL = new LayoutBLL();
+    private PlanoBLL planoBLL = new PlanoBLL();
+    private SectorBLL sectorBLL = new SectorBLL();
     private int CodigoLocalActual
     {
         get { return string.IsNullOrEmpty(ddlLocal.SelectedValue) ? 0 : int.Parse(ddlLocal.SelectedValue); }
@@ -240,6 +242,7 @@ public partial class PaginaReportes : PaginaSegura
             if (vigente != null)
             {
                 datos.NombrePlano = vigente.Nombre;
+                datos.Plano = ArmarPlanoReporte(planoBLL.ObtenerPlano(vigente.CodigoLayout));
                 if (MapaLocal.ObtenerUrlImagen(vigente, ResolveUrl) != null) datos.RutaPlano = Server.MapPath("~/Subidas/Layouts/" + vigente.NombreArchivo);
             }
         }
@@ -275,15 +278,20 @@ public partial class PaginaReportes : PaginaSegura
         List<EscenarioCambio> cambiosBase = escenarioBase == null ? new List<EscenarioCambio>() : escenarioBLL.ObtenerCambiosPorEscenario(codigoBase);
         List<EscenarioCambio> cambiosPropuesto = escenarioBLL.ObtenerCambiosPorEscenario(codigoPropuesto);
         int? layoutBase = escenarioBase == null ? layoutBLL.ObtenerLayoutVigente(CodigoLocalActual)?.CodigoLayout : escenarioBase.CodigoLayout;
+        // Plano de cada lado: el propuesto del escenario si fue dibujado; si no, el del layout base
+        PlanoLocal planoEscenarioBase = escenarioBase == null ? null : escenarioBLL.ObtenerPlanoEscenario(codigoBase);
+        PlanoLocal planoEscenarioPropuesto = escenarioBLL.ObtenerPlanoEscenario(codigoPropuesto);
         var comparacion = new DatosComparacionReporte
         {
             NombreBase = escenarioBase == null ? T("escenarios.situacionActual") : escenarioBase.Nombre,
             NombrePropuesto = escenarioPropuesto.Nombre,
             LayoutBase = NombreLayout(layoutBase),
             LayoutPropuesto = NombreLayout(escenarioPropuesto.CodigoLayout),
-            Base = indicadorBLL.ProyectarIndicadores(pIndicadores, cambiosBase),
-            Propuesto = indicadorBLL.ProyectarIndicadores(pIndicadores, cambiosPropuesto),
-            CambiosPropuesto = cambiosPropuesto.Select(DescribirCambio).Where(c => c != "").ToList()
+            Base = indicadorBLL.ProyectarIndicadores(pIndicadores, cambiosBase, planoEscenarioBase),
+            Propuesto = indicadorBLL.ProyectarIndicadores(pIndicadores, cambiosPropuesto, planoEscenarioPropuesto),
+            CambiosPropuesto = cambiosPropuesto.Select(DescribirCambio).Where(c => c != "").ToList(),
+            PlanoBase = ArmarPlanoReporte(planoEscenarioBase ?? (layoutBase == null ? null : planoBLL.ObtenerPlano(layoutBase.Value))),
+            PlanoPropuesto = ArmarPlanoReporte(planoEscenarioPropuesto ?? (escenarioPropuesto.CodigoLayout == null ? null : planoBLL.ObtenerPlano(escenarioPropuesto.CodigoLayout.Value)))
         };
         ArmarConclusion(comparacion);
         return comparacion;
@@ -353,6 +361,18 @@ public partial class PaginaReportes : PaginaSegura
             case "Baja": return T("analisis.prioridadBaja");
             default: return "";
         }
+    }
+    // Nombres y colores de los sectores del local (los mismos colores que en pantalla)
+    private PlanoReporte ArmarPlanoReporte(PlanoLocal pPlano)
+    {
+        if (pPlano == null) return null;
+        List<SectorListado> sectores = sectorBLL.ObtenerSectoresPorLocal(CodigoLocalActual);
+        return new PlanoReporte
+        {
+            Plano = pPlano,
+            Nombres = sectores.ToDictionary(s => s.CodigoSector, s => s.Nombre),
+            Colores = MapaLocal.ColoresPorSector(sectores.Select(s => s.CodigoSector))
+        };
     }
     private string NombreLayout(int? pCodigoLayout)
     {

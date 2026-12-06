@@ -2775,10 +2775,10 @@
     <value>Uno scenario prova una modifica nel punto vendita **prima** di farla davvero. Il sistema stima come cambierebbero le vendite e l'indice.</value>
   </data>
   <data name="ayuda.escenarios.crear.pasos" xml:space="preserve">
-    <value>Scegli il **punto vendita** in alto nella schermata.|Fai clic su **+ Nuovo scenario**.|Inserisci un **nome** non ancora usato nel punto vendita e, se vuoi, una descrizione e l'obiettivo.|In **Modifiche proposte ai reparti**, scegli un'azione per almeno un reparto.|Fai clic su **Crea scenario**. Viene salvato come **Bozza**.</value>
+    <value>Scegli il **punto vendita** in alto nella schermata.|Fai clic su **+ Nuovo scenario**.|Inserisci un **nome** non ancora usato nel punto vendita e, se vuoi, una descrizione e l'obiettivo.|Se il punto vendita ha una **planimetria disegnata**, modifica la copia di quella in vigore: sposta, amplia o riduci i reparti; a destra compaiono le modifiche rilevate dal sistema. Se non ha planimetria, in **Modifiche proposte ai reparti** scegli un'azione per almeno un reparto.|Fai clic su **Crea scenario**. Viene salvato come **Bozza**.</value>
   </data>
   <data name="ayuda.escenarios.crear.consejo" xml:space="preserve">
-    <value>Da una raccomandazione di **Indicatori** o dell'**Analisi dei prodotti**, il pulsante "Crea scenario" apre questo modulo con il reparto e l'azione già scelti.</value>
+    <value>Da una raccomandazione di **Indicatori** o dell'**Analisi dei prodotti**, il pulsante "Crea scenario" apre questo modulo con il nome compilato e l'azione suggerita. Con la planimetria, **Torna alla planimetria in vigore** annulla tutto ciò che hai disegnato.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.titulo" xml:space="preserve">
     <value>Leggere la situazione attuale e le variazioni</value>
@@ -2826,7 +2826,7 @@
     <value>Il messaggio in rosso nel modulo indica cosa correggere. Le cause più comuni sono:</value>
   </data>
   <data name="ayuda.escenarios.errores.pasos" xml:space="preserve">
-    <value>**Manca il nome**: è obbligatorio.|**Esiste già uno scenario con quel nome** nel punto vendita: scegline un altro.|**Non hai scelto nessuna modifica**: uno scenario senza modifiche sarebbe uguale alla situazione attuale.|**Il punto vendita non ha un layout in vigore**: lo scenario viene creato comunque, ma senza layout di base.</value>
+    <value>**Manca il nome**: è obbligatorio.|**Esiste già uno scenario con quel nome** nel punto vendita: scegline un altro.|**Non hai scelto nessuna modifica**: uno scenario senza modifiche sarebbe uguale alla situazione attuale.|**Il punto vendita non ha un layout in vigore**: lo scenario viene creato comunque, ma senza layout di base.|**La planimetria proposta non cambia nulla**: sposta, amplia o riduci almeno un reparto, oppure seleziona una ricollocazione dei prodotti in evidenza.|**Hai eliminato un reparto dalla planimetria**: uno scenario non può eliminare reparti; ridisegnalo.</value>
   </data>
   <data name="ayuda.principal.modulos.titulo" xml:space="preserve">
     <value>Come è organizzato il menu</value>
@@ -3610,5 +3610,53 @@
   </data>
   <data name="plano.escala" xml:space="preserve">
     <value>1 cella = {0} m²</value>
+  </data>
+  <data name="plano.cambiosTitulo" xml:space="preserve">
+    <value>Modifiche rispetto alla planimetria in vigore</value>
+  </data>
+  <data name="plano.sinCambiosPlano" xml:space="preserve">
+    <value>Ancora nessuna modifica: sposta, amplia o riduci un reparto.</value>
+  </data>
+  <data name="plano.celdaCambiada" xml:space="preserve">
+    <value>modificata</value>
+  </data>
+  <data name="plano.restablecer" xml:space="preserve">
+    <value>Torna alla planimetria in vigore</value>
+  </data>
+  <data name="plano.avisoSectorQuitado" xml:space="preserve">
+    <value>Questi reparti non sono più nella planimetria: {0}. Uno scenario può spostare, ampliare o ridurre i reparti, ma non eliminarli.</value>
+  </data>
+  <data name="escenarios.dibujarCambios" xml:space="preserve">
+    <value>Disegna le modifiche sulla planimetria in vigore</value>
+  </data>
+  <data name="escenarios.instruccionesPlano" xml:space="preserve">
+    <value>Parti da una copia della planimetria in vigore (l'originale non cambia). Per spostare un reparto, coloralo nel nuovo punto e colora il punto precedente con Corsia o Cancella. Il sistema rileva le modifiche: più vicino all'ingresso = spostare in avanti, più lontano = spostare in fondo, più celle = ampliare la superficie, meno celle = ridurre la superficie.</value>
+  </data>
+  <data name="escenarios.otrosCambios" xml:space="preserve">
+    <value>Altre modifiche (non si disegnano nella planimetria)</value>
+  </data>
+  <data name="escenarios.reubicarEn" xml:space="preserve">
+    <value>Ricollocare i prodotti in evidenza in:</value>
+  </data>
+  <data name="escenarios.sugerenciaRecomendacion" xml:space="preserve">
+    <value>La raccomandazione suggerisce: {0}. Fai questa modifica nella planimetria.</value>
+  </data>
+  <data name="escenarios.errSinPlano" xml:space="preserve">
+    <value>Il punto vendita non ha una planimetria disegnata in vigore.</value>
+  </data>
+  <data name="escenarios.errSectorQuitado" xml:space="preserve">
+    <value>La planimetria proposta elimina reparti presenti in quella in vigore: {0}. Uno scenario può spostare, ampliare o ridurre i reparti, ma non eliminarli.</value>
+  </data>
+  <data name="escenarios.errPlanoSinCambios" xml:space="preserve">
+    <value>La planimetria proposta non cambia la superficie né la distanza dall'ingresso di nessun reparto. Sposta, amplia o riduci almeno un reparto, oppure seleziona una ricollocazione dei prodotti in evidenza.</value>
+  </data>
+  <data name="escenarios.planoPropuesto" xml:space="preserve">
+    <value>Planimetria proposta</value>
+  </data>
+  <data name="plano.errSinEntrada" xml:space="preserve">
+    <value>Manca l'ingresso del punto vendita.</value>
+  </data>
+  <data name="plano.errSinAcceso" xml:space="preserve">
+    <value>Dall'ingresso non si arriva a: {0}. Ogni reparto deve toccare una corsia collegata all'ingresso.</value>
   </data>
 </root>
