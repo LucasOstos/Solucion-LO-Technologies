@@ -55,6 +55,7 @@
     <Compile Include="ExportacionDAL.cs" />
     <Compile Include="IdiomaDAL.cs" />
     <Compile Include="ImportacionDAL.cs" />
+    <Compile Include="IntegracionDAL.cs" />
     <Compile Include="IndicadorDAL.cs" />
     <Compile Include="LayoutDAL.cs" />
     <Compile Include="LocalDAL.cs" />

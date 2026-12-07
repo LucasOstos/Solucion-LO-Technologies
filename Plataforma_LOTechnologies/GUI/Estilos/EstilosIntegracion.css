@@ -1,0 +1,203 @@
+/* Pantalla Integración */
+.int-tarjeta {
+    margin-bottom: 20px;
+}
+
+.int-tarjeta h2 {
+    margin-top: 0;
+}
+
+/* Base de los botones (boton-primario / boton-secundario / boton-peligro solo dan los colores) */
+.int-boton {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.int-boton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.int-mono {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+}
+
+.int-etiqueta {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.int-clave-estado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.int-clave-nueva {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid #f3d38a;
+    border-radius: 8px;
+    background-color: #fff8e6;
+    color: #6b4e00;
+}
+
+.int-clave-nueva p {
+    margin: 0 0 8px;
+    font-size: 13px;
+}
+
+.int-copiar {
+    display: flex;
+    gap: 8px;
+}
+
+.int-copiar .modal-campo {
+    flex: 1;
+}
+
+.int-que-enviar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 6px 0 14px;
+    padding: 10px 12px;
+    border: 1px solid #dfe3ea;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.int-que-enviar legend {
+    padding: 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.int-que-enviar label {
+    margin-inline-start: 6px;
+}
+
+.int-botones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.int-enviando {
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.int-vivo {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: #e8f7ee;
+    color: #146c43;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.int-vivo::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-inline-end: 8px;
+    border-radius: 50%;
+    background-color: #1f9d55;
+    animation: int-latido 1.2s ease-in-out infinite;
+}
+
+@keyframes int-latido {
+    50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .int-vivo::before {
+        animation: none;
+    }
+}
+
+.int-resultados {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.int-resultados h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.int-resumen {
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.int-envio {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.int-envio-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.int-envio-datos {
+    margin: 6px 0;
+    font-size: 13px;
+    color: #374151;
+}
+
+.int-errores,
+.int-errores-lote ul {
+    margin: 4px 0;
+    padding-inline-start: 18px;
+    font-size: 13px;
+    color: #b42318;
+}
+
+.int-envio details {
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.int-envio summary,
+.int-errores-lote summary {
+    cursor: pointer;
+    color: #1d4ed8;
+}
+
+.int-xml {
+    max-height: 320px;
+    overflow: auto;
+    margin: 6px 0 0;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #0f172a;
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre;
+    direction: ltr;
+    text-align: left;
+}

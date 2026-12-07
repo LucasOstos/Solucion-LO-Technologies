@@ -28,7 +28,13 @@ namespace BLL
             ControlAcceso.Validar(EntidadEmpresa.Local, pSector.CodigoLocal);
             int codigoSectorNuevo = sectorDAL.AgregarSector(pSector);
             digitos.ActualizarDigitoFila("Sector", codigoSectorNuevo);
+            RecalcularCirculacionSiHayConteos(pSector.CodigoLocal);
             SucesoServicio.Instancia.RegistrarSuceso($"{Sesion.Instancia.Usuario.Nombre} {Sesion.Instancia.Usuario.Apellido}", "ABM de sectores del local", "Gestión locales", 2);
+        }
+        // Si el local recibe conteos de personas, la circulación escrita a mano se reemplaza por la calculada
+        private void RecalcularCirculacionSiHayConteos(int pCodigoLocal)
+        {
+            if (new IntegracionDAL().TieneConteos(pCodigoLocal)) new CirculacionBLL().Recalcular(pCodigoLocal);
         }
         public void ModificarSector(SectorBE pSector)
         {
@@ -43,6 +49,7 @@ namespace BLL
             }
             sectorDAL.ModificarSector(pSector);
             digitos.ActualizarDigitoFila("Sector", pSector.CodigoSector);
+            RecalcularCirculacionSiHayConteos(pSector.CodigoLocal);
             SucesoServicio.Instancia.RegistrarSuceso($"{Sesion.Instancia.Usuario.Nombre} {Sesion.Instancia.Usuario.Apellido}", "ABM de sectores del local", "Gestión locales", 2);
         }
     }

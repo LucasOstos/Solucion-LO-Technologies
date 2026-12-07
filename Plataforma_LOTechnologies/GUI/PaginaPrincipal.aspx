@@ -77,6 +77,10 @@
                             <span class="principal-modulo-titulo" runat="server" Clave="principal.stockVentas.titulo">Stock y ventas</span>
                             <span class="principal-modulo-desc" runat="server" Clave="principal.stockVentas.desc">Carga de datos operativos</span>
                         </asp:HyperLink>
+                        <asp:HyperLink ID="lnkIntegracion" runat="server" NavigateUrl="~/PaginaIntegracion.aspx" CssClass="principal-modulo" Permiso="Gestionar integración">
+                            <span class="principal-modulo-titulo" runat="server" Clave="principal.integracion.titulo">Integración</span>
+                            <span class="principal-modulo-desc" runat="server" Clave="principal.integracion.desc">Datos del sistema de punto de venta</span>
+                        </asp:HyperLink>
                     </div>
                 </div>
 

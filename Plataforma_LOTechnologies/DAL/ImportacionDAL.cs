@@ -155,14 +155,68 @@ namespace DAL
                 CM.Parameters.AddWithValue("@Usuario", pImportacion.Usuario);
                 CM.Parameters.AddWithValue("@CantidadFilas", pImportacion.CantidadFilas);
                 CM.Parameters.AddWithValue("@Estado", pImportacion.Estado);
-                return (int)CM.ExecuteScalar();
+                int codigo = (int)CM.ExecuteScalar();
+                if (pImportacion.MetodoIntegracion != null) InsertarLoteIntegracion(pConexion, pTransaccion, codigo, pImportacion);
+                return codigo;
+            }
+        }
+        // Lote recibido por el web service: método, filas rechazadas y sus errores
+        private static void InsertarLoteIntegracion(SqlConnection pConexion, SqlTransaction pTransaccion, int pCodigoImportacion, ImportacionBE pImportacion)
+        {
+            string query = @"INSERT INTO IntegracionLote (CodigoImportacion, Metodo, Rechazados, Errores) VALUES (@CodigoImportacion, @Metodo, @Rechazados, @Errores)";
+            using (SqlCommand CM = new SqlCommand(query, pConexion, pTransaccion))
+            {
+                CM.Parameters.AddWithValue("@CodigoImportacion", pCodigoImportacion);
+                CM.Parameters.AddWithValue("@Metodo", pImportacion.MetodoIntegracion);
+                CM.Parameters.AddWithValue("@Rechazados", pImportacion.Rechazados);
+                CM.Parameters.AddWithValue("@Errores", (object)pImportacion.ErroresIntegracion ?? DBNull.Value);
+                CM.ExecuteNonQuery();
+            }
+        }
+        //Registra la importación y los conteos de personas en una sola transacción
+        public int RegistrarConteos(ImportacionBE pImportacion, List<ConteoBE> pConteos, List<int> pCodigosConteo)
+        {
+            string query = @"INSERT INTO ConteoCirculacion (CodigoLocal, CodigoSector, FechaHora, Personas, CodigoImportacion)
+                             OUTPUT INSERTED.CodigoConteo VALUES (@CodigoLocal, @CodigoSector, @FechaHora, @Personas, @CodigoImportacion)";
+            using (SqlConnection CO = acceso.NuevaConexion())
+            {
+                CO.Open();
+                using (SqlTransaction TR = CO.BeginTransaction())
+                {
+                    try
+                    {
+                        int codigoImportacion = InsertarImportacion(CO, TR, pImportacion);
+                        foreach (ConteoBE conteo in pConteos)
+                        {
+                            using (SqlCommand CM = new SqlCommand(query, CO, TR))
+                            {
+                                CM.Parameters.AddWithValue("@CodigoLocal", conteo.CodigoLocal);
+                                CM.Parameters.AddWithValue("@CodigoSector", (object)conteo.CodigoSector ?? DBNull.Value);
+                                CM.Parameters.AddWithValue("@FechaHora", conteo.FechaHora);
+                                CM.Parameters.AddWithValue("@Personas", conteo.Personas);
+                                CM.Parameters.AddWithValue("@CodigoImportacion", codigoImportacion);
+                                pCodigosConteo.Add((int)CM.ExecuteScalar());
+                            }
+                        }
+                        TR.Commit();
+                        return codigoImportacion;
+                    }
+                    catch
+                    {
+                        TR.Rollback();
+                        pCodigosConteo.Clear();
+                        throw;
+                    }
+                }
             }
         }
         public List<ImportacionBE> ObtenerImportacionesPorLocal(int pCodigoLocal, int pCantidad)
         {
             var importaciones = new List<ImportacionBE>();
-            string query = @"SELECT TOP (@Cantidad) CodigoImportacion, CodigoLocal, Tipo, NombreArchivo, Fecha, Usuario, CantidadFilas, Estado
-                             FROM Importacion WHERE CodigoLocal = @CodigoLocal ORDER BY Fecha DESC, CodigoImportacion DESC";
+            string query = @"SELECT TOP (@Cantidad) i.CodigoImportacion, i.CodigoLocal, i.Tipo, i.NombreArchivo, i.Fecha, i.Usuario, i.CantidadFilas, i.Estado,
+                             il.Metodo, il.Rechazados, il.Errores
+                             FROM Importacion i LEFT JOIN IntegracionLote il ON il.CodigoImportacion = i.CodigoImportacion
+                             WHERE i.CodigoLocal = @CodigoLocal ORDER BY i.Fecha DESC, i.CodigoImportacion DESC";
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
@@ -178,8 +232,10 @@ namespace DAL
         }
         public ImportacionBE ObtenerImportacionPorCodigo(int pCodigoImportacion)
         {
-            string query = @"SELECT CodigoImportacion, CodigoLocal, Tipo, NombreArchivo, Fecha, Usuario, CantidadFilas, Estado
-                             FROM Importacion WHERE CodigoImportacion = @CodigoImportacion";
+            string query = @"SELECT i.CodigoImportacion, i.CodigoLocal, i.Tipo, i.NombreArchivo, i.Fecha, i.Usuario, i.CantidadFilas, i.Estado,
+                             il.Metodo, il.Rechazados, il.Errores
+                             FROM Importacion i LEFT JOIN IntegracionLote il ON il.CodigoImportacion = i.CodigoImportacion
+                             WHERE i.CodigoImportacion = @CodigoImportacion";
             using (SqlConnection CO = acceso.NuevaConexion())
             using (SqlCommand CM = new SqlCommand(query, CO))
             {
@@ -191,7 +247,7 @@ namespace DAL
                 }
             }
         }
-        //Borra las ventas que entraron con la importacion. Devuelve cuantas ventas se borraron.
+        //Borra las ventas o los conteos que entraron con la importacion. Devuelve cuantos registros se borraron.
         public int DeshacerImportacion(int pCodigoImportacion)
         {
             using (SqlConnection CO = acceso.NuevaConexion())
@@ -201,11 +257,14 @@ namespace DAL
                 {
                     try
                     {
-                        int borradas;
-                        using (SqlCommand CM = new SqlCommand("DELETE FROM Venta WHERE CodigoImportacion = @CodigoImportacion", CO, TR))
+                        int borradas = 0;
+                        foreach (string tabla in new[] { "Venta", "ConteoCirculacion" })
                         {
-                            CM.Parameters.AddWithValue("@CodigoImportacion", pCodigoImportacion);
-                            borradas = CM.ExecuteNonQuery();
+                            using (SqlCommand CM = new SqlCommand($"DELETE FROM {tabla} WHERE CodigoImportacion = @CodigoImportacion", CO, TR))
+                            {
+                                CM.Parameters.AddWithValue("@CodigoImportacion", pCodigoImportacion);
+                                borradas += CM.ExecuteNonQuery();
+                            }
                         }
                         using (SqlCommand CM = new SqlCommand("UPDATE Importacion SET Estado = @Estado WHERE CodigoImportacion = @CodigoImportacion", CO, TR))
                         {
@@ -235,7 +294,10 @@ namespace DAL
                 Fecha = Convert.ToDateTime(DR["Fecha"]),
                 Usuario = DR["Usuario"].ToString(),
                 CantidadFilas = int.Parse(DR["CantidadFilas"].ToString()),
-                Estado = DR["Estado"].ToString()
+                Estado = DR["Estado"].ToString(),
+                MetodoIntegracion = DR["Metodo"] == DBNull.Value ? null : DR["Metodo"].ToString(),
+                Rechazados = DR["Rechazados"] == DBNull.Value ? 0 : Convert.ToInt32(DR["Rechazados"]),
+                ErroresIntegracion = DR["Errores"] == DBNull.Value ? null : DR["Errores"].ToString()
             };
         }
     }

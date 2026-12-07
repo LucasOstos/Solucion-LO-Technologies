@@ -43,6 +43,7 @@
   <ItemGroup>
     <Compile Include="AnalisisProductoBLL.cs" />
     <Compile Include="CategoriaBLL.cs" />
+    <Compile Include="CirculacionBLL.cs" />
     <Compile Include="ComparacionBLL.cs" />
     <Compile Include="ControlAcceso.cs" />
     <Compile Include="EmpresaBLL.cs" />
@@ -51,6 +52,7 @@
     <Compile Include="GeometriaPlano.cs" />
     <Compile Include="IdiomaBLL.cs" />
     <Compile Include="ImportacionBLL.cs" />
+    <Compile Include="IntegracionBLL.cs" />
     <Compile Include="IndicadorBLL.cs" />
     <Compile Include="LayoutBLL.cs" />
     <Compile Include="LocalBLL.cs" />
@@ -61,6 +63,7 @@
     <Compile Include="RecomendacionBLL.cs" />
     <Compile Include="ReporteBLL.cs" />
     <Compile Include="SectorBLL.cs" />
+    <Compile Include="SimuladorPosBLL.cs" />
     <Compile Include="StockBLL.cs" />
     <Compile Include="UsuarioBLL.cs" />
     <Compile Include="VentaBLL.cs" />

@@ -160,6 +160,11 @@
 
 .plano-restablecer {
     margin: 4px 0 8px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 /* Modal con el editor adentro (Escenarios) */

@@ -50,6 +50,12 @@ public static class ValoresTraducibles
         // Estado de una importación de archivo
         { "Aplicada", "valor.aplicada" },
         { "Deshecha", "valor.deshecha" },
+        // Integración con el sistema de punto de venta: tipo y origen de un lote, estado de la respuesta del web service
+        { "Conteo", "valor.conteo" },
+        { "Integración", "valor.integracion" },
+        { "Aceptado", "valor.aceptado" },
+        { "Parcial", "valor.parcial" },
+        { "Rechazado", "valor.rechazado" },
         // Estados de escenario
         { "Base", "valor.base" },
         { "En revisión", "valor.enRevision" },

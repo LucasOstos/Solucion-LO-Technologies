@@ -24,6 +24,8 @@
         </xs:element>
       </xs:sequence>
       <xs:attribute name="local" type="xs:string" use="optional"/>
+      <!-- Código del local en LO Technologies: obligatorio en los envíos por la integración (IntegracionWS); en la importación de archivos no se usa -->
+      <xs:attribute name="codigoLocal" type="xs:positiveInteger" use="optional"/>
       <xs:attribute name="generado" type="xs:dateTime" use="optional"/>
     </xs:complexType>
   </xs:element>

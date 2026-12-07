@@ -258,6 +258,8 @@
                 </div>
                 <asp:Label ID="lblNotaPlano" runat="server" CssClass="texto-secundario" Visible="false" Clave="plano.notaSector"
                     Text="La superficie y la ubicación se calculan del plano vigente: para cambiarlas, editá el plano." />
+                <asp:Label ID="lblNotaConteos" runat="server" CssClass="texto-secundario" style="display: block;" Visible="false" Clave="integracion.notaSector"
+                    Text="La circulación se calcula con los conteos de personas que llegan por la integración." />
 
                 <div class="grupo-campo">
                     <asp:Label runat="server" Text="Descripción" AssociatedControlID="tbDescripcionSector" Clave="comun.descripcion" />

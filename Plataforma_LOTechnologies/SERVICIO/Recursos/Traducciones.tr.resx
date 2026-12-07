@@ -2949,7 +2949,7 @@
     <value>Her reyonun bu üç verisi göstergeleri ve simülasyonları besler. Eksik olurlarsa sonuçlar eksik kalır.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Trafik**: reyondan geçen müşterilerin tahmini yüzdesi; gözlem veya sayımla belirlenir.|**Alan**: reyonun m²'si; geçerli plan varsa hücre sayısı çarpı hücre başına m²'dir.|**Konum**: planın bölgesi (ön, orta veya arka); geçerli plan varsa kendiliğinden hesaplanır. Aşağıdaki **harita** planı gösterir.</value>
+    <value>**Dolaşım**: reyondan geçen müşterilerin yüzdesi. Mağaza **entegrasyon** ile kişi sayımları alıyorsa kendiliğinden hesaplanır; almıyorsa gözleme göre elle girilir.|**Alan**: reyonun m²'si; geçerli plan varsa hücre sayısı çarpı hücre başına m²'dir.|**Konum**: planın bölgesi (ön, orta veya arka); geçerli plan varsa kendiliğinden hesaplanır. Aşağıdaki **harita** planı gösterir.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
     <value>Plan neden kaydedilmiyor?</value>
@@ -3658,5 +3658,281 @@
   </data>
   <data name="plano.errSinAcceso" xml:space="preserve">
     <value>Girişten ulaşılamayan reyonlar: {0}. Her reyon girişe bağlı bir koridora değmelidir.</value>
+  </data>
+  <data name="principal.integracion.titulo" xml:space="preserve">
+    <value>Entegrasyon</value>
+  </data>
+  <data name="principal.integracion.desc" xml:space="preserve">
+    <value>Satış noktası sisteminden veriler</value>
+  </data>
+  <data name="integracion.titulo" xml:space="preserve">
+    <value>Entegrasyon - LO Technologies</value>
+  </data>
+  <data name="integracion.subtitulo" xml:space="preserve">
+    <value>Mağazanın satış noktası sisteminden gelen veriler</value>
+  </data>
+  <data name="integracion.conexion" xml:space="preserve">
+    <value>Bağlantı</value>
+  </data>
+  <data name="integracion.conexionAyuda" xml:space="preserve">
+    <value>Müşterinin satış noktası sisteminde yapılandırılan budur: web servisinin adresi ve şirketin anahtarı.</value>
+  </data>
+  <data name="integracion.direccion" xml:space="preserve">
+    <value>Web servisi adresi</value>
+  </data>
+  <data name="integracion.verWsdl" xml:space="preserve">
+    <value>Servis tanımını görüntüle (WSDL)</value>
+  </data>
+  <data name="integracion.claveEmpresa" xml:space="preserve">
+    <value>Şirketin entegrasyon anahtarı</value>
+  </data>
+  <data name="integracion.btnGenerar" xml:space="preserve">
+    <value>Anahtar oluştur</value>
+  </data>
+  <data name="integracion.btnRegenerar" xml:space="preserve">
+    <value>Anahtarı yenile</value>
+  </data>
+  <data name="integracion.confirmarRegenerar" xml:space="preserve">
+    <value>Yeni bir anahtar oluşturulacak ve mevcut anahtar çalışmayı bırakacak: satış noktası sistemi yenisiyle yapılandırılmalı. Devam edilsin mi?</value>
+  </data>
+  <data name="integracion.claveNuevaAviso" xml:space="preserve">
+    <value>Anahtarı şimdi kopyalayın: güvenlik için şifreli saklanır ve bir daha gösterilmez.</value>
+  </data>
+  <data name="integracion.copiar" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="integracion.copiada" xml:space="preserve">
+    <value>Kopyalandı!</value>
+  </data>
+  <data name="integracion.claveGenerada" xml:space="preserve">
+    <value>{0} tarihinde oluşturuldu</value>
+  </data>
+  <data name="integracion.claveNoGenerada" xml:space="preserve">
+    <value>Henüz oluşturulmadı</value>
+  </data>
+  <data name="integracion.sinLocal" xml:space="preserve">
+    <value>Bir mağaza seçin</value>
+  </data>
+  <data name="integracion.msgClaveGenerada" xml:space="preserve">
+    <value>Entegrasyon anahtarı oluşturuldu. Simülatöre de girildi.</value>
+  </data>
+  <data name="integracion.simulador" xml:space="preserve">
+    <value>Simüle satış noktası sistemi</value>
+  </data>
+  <data name="integracion.simuladorAyuda" xml:space="preserve">
+    <value>Mağaza sisteminin yapacağı gibi fişler, stok ve kişi sayımları üretir ve bunları şirket anahtarıyla gerçekten web servisine gönderir.</value>
+  </data>
+  <data name="integracion.claveSimulador" xml:space="preserve">
+    <value>Entegrasyon anahtarı *</value>
+  </data>
+  <data name="integracion.ticketsDia" xml:space="preserve">
+    <value>Günlük fiş sayısı</value>
+  </data>
+  <data name="integracion.desde" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="integracion.hasta" xml:space="preserve">
+    <value>Bitiş</value>
+  </data>
+  <data name="integracion.queEnviar" xml:space="preserve">
+    <value>Ne gönderilecek</value>
+  </data>
+  <data name="integracion.enviarVentas" xml:space="preserve">
+    <value>Satışlar (fişler)</value>
+  </data>
+  <data name="integracion.enviarStock" xml:space="preserve">
+    <value>Kapanış stoku</value>
+  </data>
+  <data name="integracion.enviarConteos" xml:space="preserve">
+    <value>Kişi sayımları</value>
+  </data>
+  <data name="integracion.btnEnviar" xml:space="preserve">
+    <value>Dönemi gönder</value>
+  </data>
+  <data name="integracion.btnIniciarVivo" xml:space="preserve">
+    <value>Canlı başlat</value>
+  </data>
+  <data name="integracion.btnDetenerVivo" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="integracion.enviando" xml:space="preserve">
+    <value>Gönderiliyor…</value>
+  </data>
+  <data name="integracion.ultimoEnvio" xml:space="preserve">
+    <value>Son gönderim</value>
+  </data>
+  <data name="integracion.resumenSimulacion" xml:space="preserve">
+    <value>Simülatör {0} fiş üretti ({1}).</value>
+  </data>
+  <data name="integracion.sinStockParaEnviar" xml:space="preserve">
+    <value>Stok gönderilmedi: mağazanın ürünleri için stok kaydı yok.</value>
+  </data>
+  <data name="integracion.sinDatosTramo" xml:space="preserve">
+    <value>Bu aralıkta veri yok</value>
+  </data>
+  <data name="integracion.errRespuesta" xml:space="preserve">
+    <value>Web servisi geçerli bir yanıt döndürmedi (HTTP kodu {0}).</value>
+  </data>
+  <data name="integracion.datosEnvio" xml:space="preserve">
+    <value>{0} kayıt gönderildi · parti {1} · {2} kabul · {3} ret · {4} ms</value>
+  </data>
+  <data name="integracion.verXmlEnviado" xml:space="preserve">
+    <value>Gönderilen XML'i görüntüle</value>
+  </data>
+  <data name="integracion.verRespuesta" xml:space="preserve">
+    <value>Web servisi yanıtını görüntüle</value>
+  </data>
+  <data name="integracion.lineasMas" xml:space="preserve">
+    <value>… ({0} satır daha)</value>
+  </data>
+  <data name="integracion.estadoVivo" xml:space="preserve">
+    <value>Canlı: {0} gönderim · sonuncusu {1}</value>
+  </data>
+  <data name="integracion.errSinClaveSimulador" xml:space="preserve">
+    <value>Şirketin entegrasyon anahtarını girin (veya yukarıda bir tane oluşturun).</value>
+  </data>
+  <data name="integracion.errConexion" xml:space="preserve">
+    <value>Web servisine bağlanılamadı: {0}</value>
+  </data>
+  <data name="integracion.lotes" xml:space="preserve">
+    <value>Alınan partiler</value>
+  </data>
+  <data name="integracion.lotesAyuda" xml:space="preserve">
+    <value>Mağazaya giren her şey: entegrasyonla veya dosyayla. "Geri al" o partinin satışlarını veya sayımlarını siler.</value>
+  </data>
+  <data name="integracion.colOrigen" xml:space="preserve">
+    <value>Kaynak</value>
+  </data>
+  <data name="integracion.colAceptados" xml:space="preserve">
+    <value>Kabul</value>
+  </data>
+  <data name="integracion.colRechazados" xml:space="preserve">
+    <value>Ret</value>
+  </data>
+  <data name="integracion.confirmarDeshacer" xml:space="preserve">
+    <value>Bu parti geri alınsın mı? Satışları veya sayımları silinecek.</value>
+  </data>
+  <data name="integracion.sinLotes" xml:space="preserve">
+    <value>Bu mağazaya henüz veri gelmedi.</value>
+  </data>
+  <data name="integracion.msgDeshecho" xml:space="preserve">
+    <value>Parti geri alındı: {0} kayıt silindi.</value>
+  </data>
+  <data name="integracion.notaSector" xml:space="preserve">
+    <value>Dolaşım, entegrasyonla gelen kişi sayımlarından hesaplanır.</value>
+  </data>
+  <data name="integracion.errClave" xml:space="preserve">
+    <value>Entegrasyon anahtarı geçerli değil.</value>
+  </data>
+  <data name="integracion.errSinLocal" xml:space="preserve">
+    <value>XML kök öğesinde codigoLocal özniteliği eksik.</value>
+  </data>
+  <data name="integracion.errLocalAjeno" xml:space="preserve">
+    <value>{0} numaralı mağaza yok veya anahtarın şirketine ait değil.</value>
+  </data>
+  <data name="integracion.errSectorNoExiste" xml:space="preserve">
+    <value>{0} reyonu mağazada yok.</value>
+  </data>
+  <data name="integracion.errFechaHora" xml:space="preserve">
+    <value>Geçersiz tarih ve saat: "{0}". Biçim: YYYY-MM-DDThh:mm:ss.</value>
+  </data>
+  <data name="integracion.errFechaFutura" xml:space="preserve">
+    <value>{0} tarih ve saati gelecekte.</value>
+  </data>
+  <data name="simulador.errSinProductos" xml:space="preserve">
+    <value>Mağazada satış simülasyonu için fiyatı olan aktif ürün yok.</value>
+  </data>
+  <data name="simulador.errSinSectores" xml:space="preserve">
+    <value>Mağazada kişi sayımı simülasyonu için aktif reyon yok.</value>
+  </data>
+  <data name="simulador.errNadaQueEnviar" xml:space="preserve">
+    <value>Göndermek için en az bir veri türü seçin.</value>
+  </data>
+  <data name="simulador.errTickets" xml:space="preserve">
+    <value>Günlük fiş sayısı 1 ile {0} arasında olmalı.</value>
+  </data>
+  <data name="simulador.errPeriodo" xml:space="preserve">
+    <value>Başlangıç tarihi bitiş tarihinden sonra olamaz.</value>
+  </data>
+  <data name="simulador.errFuturo" xml:space="preserve">
+    <value>Dönem gelecekteki bir tarihte bitemez.</value>
+  </data>
+  <data name="simulador.errDias" xml:space="preserve">
+    <value>Dönem en fazla {0} gün olabilir.</value>
+  </data>
+  <data name="valor.conteo" xml:space="preserve">
+    <value>Sayım</value>
+  </data>
+  <data name="valor.integracion" xml:space="preserve">
+    <value>Entegrasyon</value>
+  </data>
+  <data name="valor.aceptado" xml:space="preserve">
+    <value>Kabul edildi</value>
+  </data>
+  <data name="valor.parcial" xml:space="preserve">
+    <value>Kısmi</value>
+  </data>
+  <data name="valor.rechazado" xml:space="preserve">
+    <value>Reddedildi</value>
+  </data>
+  <data name="ayuda.integracion.queEs.titulo" xml:space="preserve">
+    <value>Entegrasyon nedir?</value>
+  </data>
+  <data name="ayuda.integracion.queEs.cuerpo" xml:space="preserve">
+    <value>Gerçek bir mağazada **satış noktası sistemi** dosya yüklemeden verilerini bir **web servisi** (IntegracionWS) üzerinden kendiliğinden LO Technologies'e gönderir. Projede bu sistem bu ekranda simüle edilir ama gönderim gerçektir: müşterinin sisteminin yapacağı gibi XML'i oluşturur ve web servisini çağırır.</value>
+  </data>
+  <data name="ayuda.integracion.queEs.pasos" xml:space="preserve">
+    <value>**Bağlantı**: web servisinin adresi ve şirketin anahtarı.|**Simüle satış noktası sistemi**: satış, stok ve kişi sayımı üretir ve gönderir.|**Alınan partiler**: gelenler; kabul edilen, reddedilen ve geri alma seçeneği.</value>
+  </data>
+  <data name="ayuda.integracion.clave.titulo" xml:space="preserve">
+    <value>Entegrasyon anahtarını oluşturma</value>
+  </data>
+  <data name="ayuda.integracion.clave.cuerpo" xml:space="preserve">
+    <value>Anahtar her gönderimde şirketi tanımlar: geçerli bir anahtar olmadan web servisi veri kabul etmez. Parolalar gibi şifreli (yalnızca özeti) saklanır.</value>
+  </data>
+  <data name="ayuda.integracion.clave.pasos" xml:space="preserve">
+    <value>Ekranın üstünden şirketin bir mağazasını seçin.|**Bağlantı** bölümünde **Anahtar oluştur**'a tıklayın.|**Kopyala** ile kopyalayın ve web servisi adresiyle birlikte satış noktası sistemine girin. Simülatöre de girilir.</value>
+  </data>
+  <data name="ayuda.integracion.clave.consejo" xml:space="preserve">
+    <value>Anahtar yalnızca bir kez gösterilir. Kaybolursa veya sızarsa **Anahtarı yenile**'yi kullanın: eskisi hemen çalışmayı bırakır.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.titulo" xml:space="preserve">
+    <value>Simülatörle veri gönderme</value>
+  </data>
+  <data name="ayuda.integracion.simulador.cuerpo" xml:space="preserve">
+    <value>Simülatör mağazanın faaliyetini üretir: öğlen ve akşam yoğunlaşan saatlik fişler, popülerliğine ve reyonunun yoğunluğuna göre ürünler, kapanış stoku ve girişten ve her reyondan geçen kişiler.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.pasos" xml:space="preserve">
+    <value>**Entegrasyon anahtarının** girili olduğunu kontrol edin (oluşturunca kendiliğinden dolar).|Dönemi (**Başlangıç** / **Bitiş**, en fazla 31 gün), **günlük fiş sayısını** ve **ne gönderileceğini** seçin.|**Dönemi gönder**'e tıklayın. Her tür için durumu (**Kabul edildi**, **Kısmi** veya **Reddedildi**), partiyi, kabul ve ret sayılarını ve hataları görürsünüz.|Gerçek alışverişi görmek için **Gönderilen XML'i görüntüle** ve **Web servisi yanıtını görüntüle**'yi açın.|**Canlı başlat**, siz **Durdur**'a tıklayana kadar her 10 saniyede son 10 dakikada olanları gönderir.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.consejo" xml:space="preserve">
+    <value>Demo için: **Göstergeler**'i başka bir sekmede açın, bir dönem gönderin ve sayfayı yenileyin: satışlar ve dolaşım değişmiş olur. Aynı şeyi iki kez gönderdiyseniz partilerden birini geri alın.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.titulo" xml:space="preserve">
+    <value>Sayımlardan hesaplanan dolaşım</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.cuerpo" xml:space="preserve">
+    <value>Sensörler mağazaya girenleri ve her reyondan geçenleri sayar. Bu sayımlarla her reyonun dolaşımı artık elle girilmez, kendiliğinden hesaplanır: **reyondan geçen kişi ÷ mağazaya giren kişi × 100**, son 30 günün sayımlarıyla.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.pasos" xml:space="preserve">
+    <value>Simülatörde **Kişi sayımları**'nı işaretleyip bir dönem gönderin.|**Yerleşim ve reyonlar**'da her reyonun dolaşımı hesaplanan değeri gösterir ve alan kilitlenir.|Tüm sayım partileri geri alınırsa dolaşım yeniden elle girilir.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.titulo" xml:space="preserve">
+    <value>Alınan partiler ve geri alma</value>
+  </data>
+  <data name="ayuda.integracion.lotes.cuerpo" xml:space="preserve">
+    <value>Kabul edilen her gönderim, içe aktarılan bir dosya gibi mağazanın bir partisi olarak kaydedilir. **Kaynak** sütunu entegrasyonla mı yoksa CSV, Excel veya XML dosyasıyla mı geldiğini gösterir.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.pasos" xml:space="preserve">
+    <value>**Kabul**: kaydedilen kayıtlar. **Ret**: hatalı kayıtlar; nedenlerini görmek için sayıya tıklayın.|**Geri al** o partinin satışlarını veya sayımlarını siler (örneğin aynı dönem iki kez gönderildiyse).|Stok geri alınmaz: her gönderim her ürünün önceki stokunun yerine geçer.</value>
+  </data>
+  <data name="ayuda.integracion.errores.titulo" xml:space="preserve">
+    <value>Gönderim neden reddedildi?</value>
+  </data>
+  <data name="ayuda.integracion.errores.cuerpo" xml:space="preserve">
+    <value>Web servisi doğru kayıtları kaydeder, hatalı olanları reddeder (durum **Kısmi**). Hiçbiri doğru değilse veya anahtar ya da XML hatalıysa gönderimin tamamı reddedilir.</value>
+  </data>
+  <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
+    <value>**Entegrasyon anahtarı geçerli değil**: yenilendi veya yanlış kopyalandı; yeniden kopyalayın veya yenisini oluşturun.|**XML şemaya uymuyor**: mesaj satırı belirtir; biçimler Esquemas klasöründedir (Ventas.xsd, Stock.xsd, Conteos.xsd).|**Mağaza anahtarın şirketine ait değil**: codigoLocal özniteliği o şirketin bir mağazası olmalı.|**Ürün veya reyon yok**: kod şirkette veya mağazada yok.|**Web servisine bağlanılamadı**: sitenin çalıştığını ve Bağlantı'daki adresi kontrol edin.</value>
   </data>
 </root>

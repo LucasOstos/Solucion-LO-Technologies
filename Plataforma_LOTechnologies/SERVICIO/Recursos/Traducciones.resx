@@ -2949,7 +2949,7 @@
     <value>Estos tres datos de cada sector alimentan los indicadores y las simulaciones. Si faltan, los resultados quedan incompletos.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Circulación**: % estimado de clientes que pasan por el sector, por observación o conteo en el local.|**Superficie**: m² del sector; con plano vigente es la cantidad de celdas por los m² de cada una.|**Ubicación**: zona del plano (frente, centro o fondo); con plano vigente se calcula sola. El **mapa** de abajo muestra el plano.</value>
+    <value>**Circulación**: % de clientes que pasan por el sector. Si el local recibe conteos de personas por la **integración**, se calcula sola; si no, se carga a mano por observación.|**Superficie**: m² del sector; con plano vigente es la cantidad de celdas por los m² de cada una.|**Ubicación**: zona del plano (frente, centro o fondo); con plano vigente se calcula sola. El **mapa** de abajo muestra el plano.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
     <value>¿Por qué no se guarda el plano?</value>
@@ -3658,5 +3658,281 @@
   </data>
   <data name="plano.errSinAcceso" xml:space="preserve">
     <value>No se llega desde la entrada a: {0}. Cada sector tiene que tocar un pasillo conectado con la entrada.</value>
+  </data>
+  <data name="principal.integracion.titulo" xml:space="preserve">
+    <value>Integración</value>
+  </data>
+  <data name="principal.integracion.desc" xml:space="preserve">
+    <value>Datos del sistema de punto de venta</value>
+  </data>
+  <data name="integracion.titulo" xml:space="preserve">
+    <value>Integración - LO Technologies</value>
+  </data>
+  <data name="integracion.subtitulo" xml:space="preserve">
+    <value>Datos que llegan del sistema de punto de venta del local</value>
+  </data>
+  <data name="integracion.conexion" xml:space="preserve">
+    <value>Conexión</value>
+  </data>
+  <data name="integracion.conexionAyuda" xml:space="preserve">
+    <value>Esto es lo que se configura en el sistema de punto de venta del cliente: la dirección del web service y la clave de la empresa.</value>
+  </data>
+  <data name="integracion.direccion" xml:space="preserve">
+    <value>Dirección del web service</value>
+  </data>
+  <data name="integracion.verWsdl" xml:space="preserve">
+    <value>Ver la descripción del servicio (WSDL)</value>
+  </data>
+  <data name="integracion.claveEmpresa" xml:space="preserve">
+    <value>Clave de integración de la empresa</value>
+  </data>
+  <data name="integracion.btnGenerar" xml:space="preserve">
+    <value>Generar clave</value>
+  </data>
+  <data name="integracion.btnRegenerar" xml:space="preserve">
+    <value>Regenerar clave</value>
+  </data>
+  <data name="integracion.confirmarRegenerar" xml:space="preserve">
+    <value>Se va a generar una clave nueva y la actual dejará de funcionar: el sistema de punto de venta tendrá que configurarse con la nueva. ¿Continuar?</value>
+  </data>
+  <data name="integracion.claveNuevaAviso" xml:space="preserve">
+    <value>Copiá la clave ahora: por seguridad se guarda cifrada y no se vuelve a mostrar.</value>
+  </data>
+  <data name="integracion.copiar" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="integracion.copiada" xml:space="preserve">
+    <value>¡Copiada!</value>
+  </data>
+  <data name="integracion.claveGenerada" xml:space="preserve">
+    <value>Generada el {0}</value>
+  </data>
+  <data name="integracion.claveNoGenerada" xml:space="preserve">
+    <value>Todavía no se generó</value>
+  </data>
+  <data name="integracion.sinLocal" xml:space="preserve">
+    <value>Elegí un local</value>
+  </data>
+  <data name="integracion.msgClaveGenerada" xml:space="preserve">
+    <value>Clave de integración generada. Ya quedó cargada en el simulador.</value>
+  </data>
+  <data name="integracion.simulador" xml:space="preserve">
+    <value>Sistema de punto de venta simulado</value>
+  </data>
+  <data name="integracion.simuladorAyuda" xml:space="preserve">
+    <value>Genera tickets, stock y conteos de personas como lo haría el sistema del local y los envía de verdad al web service, con la clave de la empresa.</value>
+  </data>
+  <data name="integracion.claveSimulador" xml:space="preserve">
+    <value>Clave de integración *</value>
+  </data>
+  <data name="integracion.ticketsDia" xml:space="preserve">
+    <value>Tickets por día</value>
+  </data>
+  <data name="integracion.desde" xml:space="preserve">
+    <value>Desde</value>
+  </data>
+  <data name="integracion.hasta" xml:space="preserve">
+    <value>Hasta</value>
+  </data>
+  <data name="integracion.queEnviar" xml:space="preserve">
+    <value>Qué enviar</value>
+  </data>
+  <data name="integracion.enviarVentas" xml:space="preserve">
+    <value>Ventas (tickets)</value>
+  </data>
+  <data name="integracion.enviarStock" xml:space="preserve">
+    <value>Stock al cierre</value>
+  </data>
+  <data name="integracion.enviarConteos" xml:space="preserve">
+    <value>Conteos de personas</value>
+  </data>
+  <data name="integracion.btnEnviar" xml:space="preserve">
+    <value>Enviar período</value>
+  </data>
+  <data name="integracion.btnIniciarVivo" xml:space="preserve">
+    <value>Iniciar en vivo</value>
+  </data>
+  <data name="integracion.btnDetenerVivo" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="integracion.enviando" xml:space="preserve">
+    <value>Enviando…</value>
+  </data>
+  <data name="integracion.ultimoEnvio" xml:space="preserve">
+    <value>Último envío</value>
+  </data>
+  <data name="integracion.resumenSimulacion" xml:space="preserve">
+    <value>El simulador generó {0} tickets ({1}).</value>
+  </data>
+  <data name="integracion.sinStockParaEnviar" xml:space="preserve">
+    <value>No se envió stock: el local no tiene stock cargado para sus productos.</value>
+  </data>
+  <data name="integracion.sinDatosTramo" xml:space="preserve">
+    <value>Sin datos en este tramo</value>
+  </data>
+  <data name="integracion.errRespuesta" xml:space="preserve">
+    <value>El web service no devolvió una respuesta válida (código HTTP {0}).</value>
+  </data>
+  <data name="integracion.datosEnvio" xml:space="preserve">
+    <value>{0} registros enviados · lote {1} · {2} aceptados · {3} rechazados · {4} ms</value>
+  </data>
+  <data name="integracion.verXmlEnviado" xml:space="preserve">
+    <value>Ver el XML enviado</value>
+  </data>
+  <data name="integracion.verRespuesta" xml:space="preserve">
+    <value>Ver la respuesta del web service</value>
+  </data>
+  <data name="integracion.lineasMas" xml:space="preserve">
+    <value>… ({0} líneas más)</value>
+  </data>
+  <data name="integracion.estadoVivo" xml:space="preserve">
+    <value>En vivo: {0} envíos · último a las {1}</value>
+  </data>
+  <data name="integracion.errSinClaveSimulador" xml:space="preserve">
+    <value>Escribí la clave de integración de la empresa (o generá una arriba).</value>
+  </data>
+  <data name="integracion.errConexion" xml:space="preserve">
+    <value>No se pudo conectar con el web service: {0}</value>
+  </data>
+  <data name="integracion.lotes" xml:space="preserve">
+    <value>Lotes recibidos</value>
+  </data>
+  <data name="integracion.lotesAyuda" xml:space="preserve">
+    <value>Todo lo que entró al local: por la integración o por archivo. "Deshacer" borra las ventas o los conteos de ese lote.</value>
+  </data>
+  <data name="integracion.colOrigen" xml:space="preserve">
+    <value>Origen</value>
+  </data>
+  <data name="integracion.colAceptados" xml:space="preserve">
+    <value>Aceptados</value>
+  </data>
+  <data name="integracion.colRechazados" xml:space="preserve">
+    <value>Rechazados</value>
+  </data>
+  <data name="integracion.confirmarDeshacer" xml:space="preserve">
+    <value>¿Deshacer este lote? Se borran sus ventas o conteos.</value>
+  </data>
+  <data name="integracion.sinLotes" xml:space="preserve">
+    <value>Todavía no llegaron datos a este local.</value>
+  </data>
+  <data name="integracion.msgDeshecho" xml:space="preserve">
+    <value>Lote deshecho: se borraron {0} registros.</value>
+  </data>
+  <data name="integracion.notaSector" xml:space="preserve">
+    <value>La circulación se calcula con los conteos de personas que llegan por la integración.</value>
+  </data>
+  <data name="integracion.errClave" xml:space="preserve">
+    <value>La clave de integración no es válida.</value>
+  </data>
+  <data name="integracion.errSinLocal" xml:space="preserve">
+    <value>Falta el atributo codigoLocal en el elemento raíz del XML.</value>
+  </data>
+  <data name="integracion.errLocalAjeno" xml:space="preserve">
+    <value>El local {0} no existe o no es de la empresa de la clave.</value>
+  </data>
+  <data name="integracion.errSectorNoExiste" xml:space="preserve">
+    <value>El sector {0} no existe en el local.</value>
+  </data>
+  <data name="integracion.errFechaHora" xml:space="preserve">
+    <value>Fecha y hora inválida: "{0}". Formato: AAAA-MM-DDThh:mm:ss.</value>
+  </data>
+  <data name="integracion.errFechaFutura" xml:space="preserve">
+    <value>La fecha y hora {0} es futura.</value>
+  </data>
+  <data name="simulador.errSinProductos" xml:space="preserve">
+    <value>El local no tiene productos activos con precio para simular ventas.</value>
+  </data>
+  <data name="simulador.errSinSectores" xml:space="preserve">
+    <value>El local no tiene sectores activos para simular conteos de personas.</value>
+  </data>
+  <data name="simulador.errNadaQueEnviar" xml:space="preserve">
+    <value>Elegí al menos un tipo de dato para enviar.</value>
+  </data>
+  <data name="simulador.errTickets" xml:space="preserve">
+    <value>Los tickets por día tienen que estar entre 1 y {0}.</value>
+  </data>
+  <data name="simulador.errPeriodo" xml:space="preserve">
+    <value>La fecha desde no puede ser posterior a la fecha hasta.</value>
+  </data>
+  <data name="simulador.errFuturo" xml:space="preserve">
+    <value>El período no puede terminar en una fecha futura.</value>
+  </data>
+  <data name="simulador.errDias" xml:space="preserve">
+    <value>El período puede tener como máximo {0} días.</value>
+  </data>
+  <data name="valor.conteo" xml:space="preserve">
+    <value>Conteo</value>
+  </data>
+  <data name="valor.integracion" xml:space="preserve">
+    <value>Integración</value>
+  </data>
+  <data name="valor.aceptado" xml:space="preserve">
+    <value>Aceptado</value>
+  </data>
+  <data name="valor.parcial" xml:space="preserve">
+    <value>Parcial</value>
+  </data>
+  <data name="valor.rechazado" xml:space="preserve">
+    <value>Rechazado</value>
+  </data>
+  <data name="ayuda.integracion.queEs.titulo" xml:space="preserve">
+    <value>¿Qué es la integración?</value>
+  </data>
+  <data name="ayuda.integracion.queEs.cuerpo" xml:space="preserve">
+    <value>En un local real, el **sistema de punto de venta** manda solo sus datos a LO Technologies por un **web service** (IntegracionWS), sin cargar archivos. En el proyecto ese sistema se simula en esta pantalla, pero el envío es real: arma el XML y llama al web service igual que lo haría el sistema del cliente.</value>
+  </data>
+  <data name="ayuda.integracion.queEs.pasos" xml:space="preserve">
+    <value>**Conexión**: la dirección del web service y la clave de la empresa.|**Sistema de punto de venta simulado**: genera y envía ventas, stock y conteos de personas.|**Lotes recibidos**: lo que llegó, con lo aceptado, lo rechazado y la opción de deshacer.</value>
+  </data>
+  <data name="ayuda.integracion.clave.titulo" xml:space="preserve">
+    <value>Generar la clave de integración</value>
+  </data>
+  <data name="ayuda.integracion.clave.cuerpo" xml:space="preserve">
+    <value>La clave identifica a la empresa en cada envío: sin una clave válida, el web service no acepta datos. Se guarda cifrada (solo su hash), como las contraseñas.</value>
+  </data>
+  <data name="ayuda.integracion.clave.pasos" xml:space="preserve">
+    <value>Elegí un local de la empresa arriba de la pantalla.|En **Conexión**, hacé clic en **Generar clave**.|Copiala con **Copiar** y configurala en el sistema de punto de venta junto con la dirección del web service. También queda cargada en el simulador.</value>
+  </data>
+  <data name="ayuda.integracion.clave.consejo" xml:space="preserve">
+    <value>La clave se muestra una sola vez. Si se pierde o se filtra, usá **Regenerar clave**: la anterior deja de funcionar en el momento.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.titulo" xml:space="preserve">
+    <value>Enviar datos con el simulador</value>
+  </data>
+  <data name="ayuda.integracion.simulador.cuerpo" xml:space="preserve">
+    <value>El simulador inventa la actividad del local: tickets por hora con picos al mediodía y a la tarde, productos según su popularidad y el tránsito de su sector, el stock al cierre y las personas que pasan por la entrada y por cada sector.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.pasos" xml:space="preserve">
+    <value>Revisá que esté la **clave de integración** (se completa sola al generarla).|Elegí el período (**Desde** / **Hasta**, hasta 31 días), los **tickets por día** y **qué enviar**.|Hacé clic en **Enviar período**. Por cada tipo ves el estado (**Aceptado**, **Parcial** o **Rechazado**), el lote, los aceptados, los rechazados y los errores.|Abrí **Ver el XML enviado** y **Ver la respuesta del web service** para ver el intercambio real.|**Iniciar en vivo** envía cada 10 segundos lo que pasó en los últimos 10 minutos, hasta que hagas clic en **Detener**.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.consejo" xml:space="preserve">
+    <value>Para la demo: abrí **Indicadores** en otra pestaña, enviá un período y actualizala: las ventas y la circulación ya cambiaron. Si enviaste dos veces lo mismo, deshacé uno de los lotes.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.titulo" xml:space="preserve">
+    <value>Circulación calculada con los conteos</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.cuerpo" xml:space="preserve">
+    <value>Los sensores cuentan las personas que entran al local y las que pasan por cada sector. Con esos conteos, la circulación de cada sector deja de cargarse a mano y se calcula sola: **personas que pasaron por el sector ÷ personas que entraron al local × 100**, con los últimos 30 días de conteos.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.pasos" xml:space="preserve">
+    <value>Marcá **Conteos de personas** en el simulador y enviá un período.|En **Layout y sectores**, la circulación de cada sector ya tiene el valor calculado y el campo queda bloqueado.|Si se deshacen todos los lotes de conteos, la circulación vuelve a cargarse a mano.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.titulo" xml:space="preserve">
+    <value>Lotes recibidos y deshacer</value>
+  </data>
+  <data name="ayuda.integracion.lotes.cuerpo" xml:space="preserve">
+    <value>Cada envío aceptado queda como un lote del local, igual que un archivo importado. La columna **Origen** dice si vino por la integración o en un archivo CSV, Excel o XML.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.pasos" xml:space="preserve">
+    <value>**Aceptados**: registros guardados. **Rechazados**: registros con error; hacé clic en el número para ver los motivos.|**Deshacer** borra las ventas o los conteos de ese lote (por ejemplo, si se envió dos veces el mismo período).|El stock no se deshace: cada envío reemplaza el stock anterior de cada producto.</value>
+  </data>
+  <data name="ayuda.integracion.errores.titulo" xml:space="preserve">
+    <value>¿Por qué se rechazó un envío?</value>
+  </data>
+  <data name="ayuda.integracion.errores.cuerpo" xml:space="preserve">
+    <value>El web service guarda los registros correctos y rechaza los que tienen errores (estado **Parcial**). Si no hay ninguno correcto, o falla la clave o el XML, se rechaza todo el envío.</value>
+  </data>
+  <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
+    <value>**La clave de integración no es válida**: se regeneró o se copió mal; volvé a copiarla o generá una nueva.|**El XML no respeta el esquema**: el mensaje indica la línea; los formatos están en Esquemas (Ventas.xsd, Stock.xsd, Conteos.xsd).|**El local no es de la empresa de la clave**: el atributo codigoLocal tiene que ser un local de esa empresa.|**Producto o sector inexistente**: el código no existe en la empresa o en el local.|**No se pudo conectar con el web service**: revisá que el sitio esté funcionando y la dirección de Conexión.</value>
   </data>
 </root>

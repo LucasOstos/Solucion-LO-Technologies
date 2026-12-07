@@ -2949,7 +2949,7 @@
     <value>Эти три значения каждой секции используются в показателях и моделировании. Если их нет, результаты будут неполными.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Проходимость**: расчётный % покупателей, проходящих через секцию, по наблюдению или подсчёту.|**Площадь**: м² секции; при действующем плане — число клеток, умноженное на м² каждой.|**Расположение**: зона плана (перед, центр или дальняя часть); при действующем плане рассчитывается автоматически. **Карта** ниже показывает план.</value>
+    <value>**Проходимость**: % покупателей, проходящих через секцию. Если магазин получает подсчёты посетителей через **интеграцию**, она считается сама; иначе вводится вручную по наблюдениям.|**Площадь**: м² секции; при действующем плане — число клеток, умноженное на м² каждой.|**Расположение**: зона плана (перед, центр или дальняя часть); при действующем плане рассчитывается автоматически. **Карта** ниже показывает план.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
     <value>Почему план не сохраняется?</value>
@@ -3658,5 +3658,281 @@
   </data>
   <data name="plano.errSinAcceso" xml:space="preserve">
     <value>От входа нельзя дойти до: {0}. Каждая секция должна граничить с проходом, связанным со входом.</value>
+  </data>
+  <data name="principal.integracion.titulo" xml:space="preserve">
+    <value>Интеграция</value>
+  </data>
+  <data name="principal.integracion.desc" xml:space="preserve">
+    <value>Данные из кассовой системы</value>
+  </data>
+  <data name="integracion.titulo" xml:space="preserve">
+    <value>Интеграция - LO Technologies</value>
+  </data>
+  <data name="integracion.subtitulo" xml:space="preserve">
+    <value>Данные, поступающие из кассовой системы магазина</value>
+  </data>
+  <data name="integracion.conexion" xml:space="preserve">
+    <value>Подключение</value>
+  </data>
+  <data name="integracion.conexionAyuda" xml:space="preserve">
+    <value>Это настраивается в кассовой системе клиента: адрес веб-сервиса и ключ компании.</value>
+  </data>
+  <data name="integracion.direccion" xml:space="preserve">
+    <value>Адрес веб-сервиса</value>
+  </data>
+  <data name="integracion.verWsdl" xml:space="preserve">
+    <value>Описание сервиса (WSDL)</value>
+  </data>
+  <data name="integracion.claveEmpresa" xml:space="preserve">
+    <value>Ключ интеграции компании</value>
+  </data>
+  <data name="integracion.btnGenerar" xml:space="preserve">
+    <value>Создать ключ</value>
+  </data>
+  <data name="integracion.btnRegenerar" xml:space="preserve">
+    <value>Создать новый ключ</value>
+  </data>
+  <data name="integracion.confirmarRegenerar" xml:space="preserve">
+    <value>Будет создан новый ключ, а текущий перестанет работать: кассовую систему придётся настроить на новый. Продолжить?</value>
+  </data>
+  <data name="integracion.claveNuevaAviso" xml:space="preserve">
+    <value>Скопируйте ключ сейчас: в целях безопасности он хранится в зашифрованном виде и больше не будет показан.</value>
+  </data>
+  <data name="integracion.copiar" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="integracion.copiada" xml:space="preserve">
+    <value>Скопировано!</value>
+  </data>
+  <data name="integracion.claveGenerada" xml:space="preserve">
+    <value>Создан {0}</value>
+  </data>
+  <data name="integracion.claveNoGenerada" xml:space="preserve">
+    <value>Ещё не создан</value>
+  </data>
+  <data name="integracion.sinLocal" xml:space="preserve">
+    <value>Выберите магазин</value>
+  </data>
+  <data name="integracion.msgClaveGenerada" xml:space="preserve">
+    <value>Ключ интеграции создан. Он уже подставлен в симулятор.</value>
+  </data>
+  <data name="integracion.simulador" xml:space="preserve">
+    <value>Симулятор кассовой системы</value>
+  </data>
+  <data name="integracion.simuladorAyuda" xml:space="preserve">
+    <value>Создаёт чеки, остатки и подсчёты посетителей так же, как система магазина, и действительно отправляет их на веб-сервис с ключом компании.</value>
+  </data>
+  <data name="integracion.claveSimulador" xml:space="preserve">
+    <value>Ключ интеграции *</value>
+  </data>
+  <data name="integracion.ticketsDia" xml:space="preserve">
+    <value>Чеков в день</value>
+  </data>
+  <data name="integracion.desde" xml:space="preserve">
+    <value>С</value>
+  </data>
+  <data name="integracion.hasta" xml:space="preserve">
+    <value>По</value>
+  </data>
+  <data name="integracion.queEnviar" xml:space="preserve">
+    <value>Что отправить</value>
+  </data>
+  <data name="integracion.enviarVentas" xml:space="preserve">
+    <value>Продажи (чеки)</value>
+  </data>
+  <data name="integracion.enviarStock" xml:space="preserve">
+    <value>Остатки на закрытие</value>
+  </data>
+  <data name="integracion.enviarConteos" xml:space="preserve">
+    <value>Подсчёт посетителей</value>
+  </data>
+  <data name="integracion.btnEnviar" xml:space="preserve">
+    <value>Отправить период</value>
+  </data>
+  <data name="integracion.btnIniciarVivo" xml:space="preserve">
+    <value>Запустить в реальном времени</value>
+  </data>
+  <data name="integracion.btnDetenerVivo" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="integracion.enviando" xml:space="preserve">
+    <value>Отправка…</value>
+  </data>
+  <data name="integracion.ultimoEnvio" xml:space="preserve">
+    <value>Последняя отправка</value>
+  </data>
+  <data name="integracion.resumenSimulacion" xml:space="preserve">
+    <value>Симулятор создал чеков: {0} ({1}).</value>
+  </data>
+  <data name="integracion.sinStockParaEnviar" xml:space="preserve">
+    <value>Остатки не отправлены: у магазина нет загруженных остатков по товарам.</value>
+  </data>
+  <data name="integracion.sinDatosTramo" xml:space="preserve">
+    <value>Нет данных за этот интервал</value>
+  </data>
+  <data name="integracion.errRespuesta" xml:space="preserve">
+    <value>Веб-сервис не вернул корректный ответ (код HTTP {0}).</value>
+  </data>
+  <data name="integracion.datosEnvio" xml:space="preserve">
+    <value>Отправлено записей: {0} · пакет {1} · принято {2} · отклонено {3} · {4} мс</value>
+  </data>
+  <data name="integracion.verXmlEnviado" xml:space="preserve">
+    <value>Показать отправленный XML</value>
+  </data>
+  <data name="integracion.verRespuesta" xml:space="preserve">
+    <value>Показать ответ веб-сервиса</value>
+  </data>
+  <data name="integracion.lineasMas" xml:space="preserve">
+    <value>… (ещё строк: {0})</value>
+  </data>
+  <data name="integracion.estadoVivo" xml:space="preserve">
+    <value>В реальном времени: отправок {0} · последняя в {1}</value>
+  </data>
+  <data name="integracion.errSinClaveSimulador" xml:space="preserve">
+    <value>Введите ключ интеграции компании (или создайте его выше).</value>
+  </data>
+  <data name="integracion.errConexion" xml:space="preserve">
+    <value>Не удалось подключиться к веб-сервису: {0}</value>
+  </data>
+  <data name="integracion.lotes" xml:space="preserve">
+    <value>Полученные пакеты</value>
+  </data>
+  <data name="integracion.lotesAyuda" xml:space="preserve">
+    <value>Всё, что поступило в магазин: через интеграцию или из файла. «Отменить» удаляет продажи или подсчёты этого пакета.</value>
+  </data>
+  <data name="integracion.colOrigen" xml:space="preserve">
+    <value>Источник</value>
+  </data>
+  <data name="integracion.colAceptados" xml:space="preserve">
+    <value>Принято</value>
+  </data>
+  <data name="integracion.colRechazados" xml:space="preserve">
+    <value>Отклонено</value>
+  </data>
+  <data name="integracion.confirmarDeshacer" xml:space="preserve">
+    <value>Отменить этот пакет? Его продажи или подсчёты будут удалены.</value>
+  </data>
+  <data name="integracion.sinLotes" xml:space="preserve">
+    <value>В этот магазин ещё не поступали данные.</value>
+  </data>
+  <data name="integracion.msgDeshecho" xml:space="preserve">
+    <value>Пакет отменён: удалено записей: {0}.</value>
+  </data>
+  <data name="integracion.notaSector" xml:space="preserve">
+    <value>Проходимость рассчитывается по подсчётам посетителей, поступающим через интеграцию.</value>
+  </data>
+  <data name="integracion.errClave" xml:space="preserve">
+    <value>Ключ интеграции недействителен.</value>
+  </data>
+  <data name="integracion.errSinLocal" xml:space="preserve">
+    <value>В корневом элементе XML нет атрибута codigoLocal.</value>
+  </data>
+  <data name="integracion.errLocalAjeno" xml:space="preserve">
+    <value>Магазин {0} не существует или не принадлежит компании ключа.</value>
+  </data>
+  <data name="integracion.errSectorNoExiste" xml:space="preserve">
+    <value>Секции {0} нет в магазине.</value>
+  </data>
+  <data name="integracion.errFechaHora" xml:space="preserve">
+    <value>Неверные дата и время: «{0}». Формат: ГГГГ-ММ-ДДTчч:мм:сс.</value>
+  </data>
+  <data name="integracion.errFechaFutura" xml:space="preserve">
+    <value>Дата и время {0} ещё не наступили.</value>
+  </data>
+  <data name="simulador.errSinProductos" xml:space="preserve">
+    <value>В магазине нет активных товаров с ценой для симуляции продаж.</value>
+  </data>
+  <data name="simulador.errSinSectores" xml:space="preserve">
+    <value>В магазине нет активных секций для симуляции подсчёта посетителей.</value>
+  </data>
+  <data name="simulador.errNadaQueEnviar" xml:space="preserve">
+    <value>Выберите хотя бы один тип данных для отправки.</value>
+  </data>
+  <data name="simulador.errTickets" xml:space="preserve">
+    <value>Чеков в день должно быть от 1 до {0}.</value>
+  </data>
+  <data name="simulador.errPeriodo" xml:space="preserve">
+    <value>Дата начала не может быть позже даты окончания.</value>
+  </data>
+  <data name="simulador.errFuturo" xml:space="preserve">
+    <value>Период не может заканчиваться будущей датой.</value>
+  </data>
+  <data name="simulador.errDias" xml:space="preserve">
+    <value>Период может быть не длиннее {0} дней.</value>
+  </data>
+  <data name="valor.conteo" xml:space="preserve">
+    <value>Подсчёт</value>
+  </data>
+  <data name="valor.integracion" xml:space="preserve">
+    <value>Интеграция</value>
+  </data>
+  <data name="valor.aceptado" xml:space="preserve">
+    <value>Принято</value>
+  </data>
+  <data name="valor.parcial" xml:space="preserve">
+    <value>Частично</value>
+  </data>
+  <data name="valor.rechazado" xml:space="preserve">
+    <value>Отклонено</value>
+  </data>
+  <data name="ayuda.integracion.queEs.titulo" xml:space="preserve">
+    <value>Что такое интеграция?</value>
+  </data>
+  <data name="ayuda.integracion.queEs.cuerpo" xml:space="preserve">
+    <value>В реальном магазине **кассовая система** сама отправляет данные в LO Technologies через **веб-сервис** (IntegracionWS), без загрузки файлов. В проекте эта система имитируется на этом экране, но отправка настоящая: формируется XML и вызывается веб-сервис так же, как это сделала бы система клиента.</value>
+  </data>
+  <data name="ayuda.integracion.queEs.pasos" xml:space="preserve">
+    <value>**Подключение**: адрес веб-сервиса и ключ компании.|**Симулятор кассовой системы**: создаёт и отправляет продажи, остатки и подсчёты посетителей.|**Полученные пакеты**: что пришло, что принято, что отклонено, и возможность отмены.</value>
+  </data>
+  <data name="ayuda.integracion.clave.titulo" xml:space="preserve">
+    <value>Создать ключ интеграции</value>
+  </data>
+  <data name="ayuda.integracion.clave.cuerpo" xml:space="preserve">
+    <value>Ключ определяет компанию при каждой отправке: без действительного ключа веб-сервис не принимает данные. Он хранится в зашифрованном виде (только хеш), как пароли.</value>
+  </data>
+  <data name="ayuda.integracion.clave.pasos" xml:space="preserve">
+    <value>Выберите магазин компании вверху экрана.|В разделе **Подключение** нажмите **Создать ключ**.|Скопируйте его кнопкой **Копировать** и настройте в кассовой системе вместе с адресом веб-сервиса. Он также подставляется в симулятор.</value>
+  </data>
+  <data name="ayuda.integracion.clave.consejo" xml:space="preserve">
+    <value>Ключ показывается только один раз. Если он утерян или раскрыт, используйте **Создать новый ключ**: старый сразу перестаёт работать.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.titulo" xml:space="preserve">
+    <value>Отправить данные симулятором</value>
+  </data>
+  <data name="ayuda.integracion.simulador.cuerpo" xml:space="preserve">
+    <value>Симулятор придумывает работу магазина: чеки по часам с пиками в обед и вечером, товары по популярности и проходимости их секции, остатки на закрытие и людей у входа и в каждой секции.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.pasos" xml:space="preserve">
+    <value>Проверьте, что **ключ интеграции** указан (он подставляется при создании).|Выберите период (**С** / **По**, до 31 дня), **чеков в день** и **что отправить**.|Нажмите **Отправить период**. Для каждого типа видно состояние (**Принято**, **Частично** или **Отклонено**), пакет, принятые, отклонённые записи и ошибки.|Откройте **Показать отправленный XML** и **Показать ответ веб-сервиса**, чтобы увидеть реальный обмен.|**Запустить в реальном времени** отправляет каждые 10 секунд то, что произошло за последние 10 минут, пока вы не нажмёте **Остановить**.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.consejo" xml:space="preserve">
+    <value>Для демонстрации: откройте **Показатели** в другой вкладке, отправьте период и обновите её — продажи и проходимость уже изменились. Если отправили одно и то же дважды, отмените один из пакетов.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.titulo" xml:space="preserve">
+    <value>Проходимость по подсчётам</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.cuerpo" xml:space="preserve">
+    <value>Датчики считают людей, вошедших в магазин, и тех, кто прошёл через каждую секцию. С этими подсчётами проходимость секции больше не вводится вручную, а считается сама: **люди, прошедшие через секцию ÷ люди, вошедшие в магазин × 100**, по подсчётам за последние 30 дней.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.pasos" xml:space="preserve">
+    <value>Отметьте **Подсчёт посетителей** в симуляторе и отправьте период.|В разделе **Планировка и секции** у каждой секции уже стоит рассчитанная проходимость, а поле заблокировано.|Если отменить все пакеты подсчётов, проходимость снова вводится вручную.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.titulo" xml:space="preserve">
+    <value>Полученные пакеты и отмена</value>
+  </data>
+  <data name="ayuda.integracion.lotes.cuerpo" xml:space="preserve">
+    <value>Каждая принятая отправка сохраняется как пакет магазина, как и импортированный файл. Столбец **Источник** показывает, пришла ли она через интеграцию или из файла CSV, Excel или XML.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.pasos" xml:space="preserve">
+    <value>**Принято**: сохранённые записи. **Отклонено**: записи с ошибками; нажмите на число, чтобы увидеть причины.|**Отменить** удаляет продажи или подсчёты пакета (например, если один период отправили дважды).|Остатки не отменяются: каждая отправка заменяет прежний остаток каждого товара.</value>
+  </data>
+  <data name="ayuda.integracion.errores.titulo" xml:space="preserve">
+    <value>Почему отправка отклонена?</value>
+  </data>
+  <data name="ayuda.integracion.errores.cuerpo" xml:space="preserve">
+    <value>Веб-сервис сохраняет корректные записи и отклоняет ошибочные (состояние **Частично**). Если нет ни одной корректной записи или ошибка в ключе или XML, отклоняется вся отправка.</value>
+  </data>
+  <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
+    <value>**Ключ интеграции недействителен**: его пересоздали или скопировали с ошибкой; скопируйте снова или создайте новый.|**XML не соответствует схеме**: в сообщении указана строка; форматы лежат в Esquemas (Ventas.xsd, Stock.xsd, Conteos.xsd).|**Магазин не принадлежит компании ключа**: атрибут codigoLocal должен быть магазином этой компании.|**Товар или секция не существуют**: кода нет в компании или магазине.|**Не удалось подключиться к веб-сервису**: проверьте, что сайт работает, и адрес в разделе Подключение.</value>
   </data>
 </root>

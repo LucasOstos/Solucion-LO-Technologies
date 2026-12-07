@@ -2949,7 +2949,7 @@
     <value>各売り場のこの3つのデータが、指標とシミュレーションの元になります。不足していると結果が不完全になります。</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**通行量**：売り場を通る客の推定割合（%）。店舗での観察や計数で求めます。|**面積**：売り場のm²。現行平面図があれば、マス数×1マスのm²です。|**位置**：平面図のゾーン（手前・中央・奥）。現行平面図があれば自動で計算されます。下の**マップ**に平面図が表示されます。</value>
+    <value>**回遊率**：売り場を通る客の割合（%）。店舗が**連携**で来店人数のカウントを受け取っていれば自動計算、そうでなければ観察にもとづいて手入力します。|**面積**：売り場のm²。現行平面図があれば、マス数×1マスのm²です。|**位置**：平面図のゾーン（手前・中央・奥）。現行平面図があれば自動で計算されます。下の**マップ**に平面図が表示されます。</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
     <value>平面図が保存されないのはなぜ？</value>
@@ -3658,5 +3658,281 @@
   </data>
   <data name="plano.errSinAcceso" xml:space="preserve">
     <value>入口から行けない売り場があります：{0}。各売り場は入口につながる通路に接している必要があります。</value>
+  </data>
+  <data name="principal.integracion.titulo" xml:space="preserve">
+    <value>連携</value>
+  </data>
+  <data name="principal.integracion.desc" xml:space="preserve">
+    <value>POSシステムからのデータ</value>
+  </data>
+  <data name="integracion.titulo" xml:space="preserve">
+    <value>連携 - LO Technologies</value>
+  </data>
+  <data name="integracion.subtitulo" xml:space="preserve">
+    <value>店舗のPOSシステムから届くデータ</value>
+  </data>
+  <data name="integracion.conexion" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="integracion.conexionAyuda" xml:space="preserve">
+    <value>顧客のPOSシステムに設定する内容です：Webサービスのアドレスと企業のキー。</value>
+  </data>
+  <data name="integracion.direccion" xml:space="preserve">
+    <value>Webサービスのアドレス</value>
+  </data>
+  <data name="integracion.verWsdl" xml:space="preserve">
+    <value>サービスの説明を見る（WSDL）</value>
+  </data>
+  <data name="integracion.claveEmpresa" xml:space="preserve">
+    <value>企業の連携キー</value>
+  </data>
+  <data name="integracion.btnGenerar" xml:space="preserve">
+    <value>キーを発行</value>
+  </data>
+  <data name="integracion.btnRegenerar" xml:space="preserve">
+    <value>キーを再発行</value>
+  </data>
+  <data name="integracion.confirmarRegenerar" xml:space="preserve">
+    <value>新しいキーを発行すると現在のキーは使えなくなり、POSシステムに新しいキーを設定し直す必要があります。続けますか？</value>
+  </data>
+  <data name="integracion.claveNuevaAviso" xml:space="preserve">
+    <value>今すぐキーをコピーしてください。安全のため暗号化して保存され、再表示されません。</value>
+  </data>
+  <data name="integracion.copiar" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="integracion.copiada" xml:space="preserve">
+    <value>コピーしました</value>
+  </data>
+  <data name="integracion.claveGenerada" xml:space="preserve">
+    <value>{0} に発行</value>
+  </data>
+  <data name="integracion.claveNoGenerada" xml:space="preserve">
+    <value>未発行</value>
+  </data>
+  <data name="integracion.sinLocal" xml:space="preserve">
+    <value>店舗を選択してください</value>
+  </data>
+  <data name="integracion.msgClaveGenerada" xml:space="preserve">
+    <value>連携キーを発行しました。シミュレーターにも入力済みです。</value>
+  </data>
+  <data name="integracion.simulador" xml:space="preserve">
+    <value>POSシステムのシミュレーター</value>
+  </data>
+  <data name="integracion.simuladorAyuda" xml:space="preserve">
+    <value>店舗のシステムと同じようにレシート・在庫・来店人数を作成し、企業のキーを使って実際にWebサービスへ送信します。</value>
+  </data>
+  <data name="integracion.claveSimulador" xml:space="preserve">
+    <value>連携キー *</value>
+  </data>
+  <data name="integracion.ticketsDia" xml:space="preserve">
+    <value>1日あたりのレシート数</value>
+  </data>
+  <data name="integracion.desde" xml:space="preserve">
+    <value>開始日</value>
+  </data>
+  <data name="integracion.hasta" xml:space="preserve">
+    <value>終了日</value>
+  </data>
+  <data name="integracion.queEnviar" xml:space="preserve">
+    <value>送信するデータ</value>
+  </data>
+  <data name="integracion.enviarVentas" xml:space="preserve">
+    <value>売上（レシート）</value>
+  </data>
+  <data name="integracion.enviarStock" xml:space="preserve">
+    <value>閉店時の在庫</value>
+  </data>
+  <data name="integracion.enviarConteos" xml:space="preserve">
+    <value>来店人数のカウント</value>
+  </data>
+  <data name="integracion.btnEnviar" xml:space="preserve">
+    <value>期間を送信</value>
+  </data>
+  <data name="integracion.btnIniciarVivo" xml:space="preserve">
+    <value>ライブ開始</value>
+  </data>
+  <data name="integracion.btnDetenerVivo" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="integracion.enviando" xml:space="preserve">
+    <value>送信中…</value>
+  </data>
+  <data name="integracion.ultimoEnvio" xml:space="preserve">
+    <value>最後の送信</value>
+  </data>
+  <data name="integracion.resumenSimulacion" xml:space="preserve">
+    <value>シミュレーターが {0} 件のレシートを作成しました（{1}）。</value>
+  </data>
+  <data name="integracion.sinStockParaEnviar" xml:space="preserve">
+    <value>在庫は送信されませんでした：店舗の商品に在庫が登録されていません。</value>
+  </data>
+  <data name="integracion.sinDatosTramo" xml:space="preserve">
+    <value>この時間帯のデータはありません</value>
+  </data>
+  <data name="integracion.errRespuesta" xml:space="preserve">
+    <value>Webサービスから有効な応答がありませんでした（HTTPコード {0}）。</value>
+  </data>
+  <data name="integracion.datosEnvio" xml:space="preserve">
+    <value>送信 {0} 件 · バッチ {1} · 受理 {2} · 却下 {3} · {4} ms</value>
+  </data>
+  <data name="integracion.verXmlEnviado" xml:space="preserve">
+    <value>送信したXMLを見る</value>
+  </data>
+  <data name="integracion.verRespuesta" xml:space="preserve">
+    <value>Webサービスの応答を見る</value>
+  </data>
+  <data name="integracion.lineasMas" xml:space="preserve">
+    <value>…（ほか {0} 行）</value>
+  </data>
+  <data name="integracion.estadoVivo" xml:space="preserve">
+    <value>ライブ：送信 {0} 回 · 最終 {1}</value>
+  </data>
+  <data name="integracion.errSinClaveSimulador" xml:space="preserve">
+    <value>企業の連携キーを入力してください（または上で発行してください）。</value>
+  </data>
+  <data name="integracion.errConexion" xml:space="preserve">
+    <value>Webサービスに接続できませんでした：{0}</value>
+  </data>
+  <data name="integracion.lotes" xml:space="preserve">
+    <value>受信したバッチ</value>
+  </data>
+  <data name="integracion.lotesAyuda" xml:space="preserve">
+    <value>店舗に入ったすべてのデータ（連携またはファイル）。「取り消し」でそのバッチの売上またはカウントを削除します。</value>
+  </data>
+  <data name="integracion.colOrigen" xml:space="preserve">
+    <value>取得元</value>
+  </data>
+  <data name="integracion.colAceptados" xml:space="preserve">
+    <value>受理</value>
+  </data>
+  <data name="integracion.colRechazados" xml:space="preserve">
+    <value>却下</value>
+  </data>
+  <data name="integracion.confirmarDeshacer" xml:space="preserve">
+    <value>このバッチを取り消しますか？売上またはカウントが削除されます。</value>
+  </data>
+  <data name="integracion.sinLotes" xml:space="preserve">
+    <value>この店舗にはまだデータが届いていません。</value>
+  </data>
+  <data name="integracion.msgDeshecho" xml:space="preserve">
+    <value>バッチを取り消しました：{0} 件を削除しました。</value>
+  </data>
+  <data name="integracion.notaSector" xml:space="preserve">
+    <value>回遊率は連携で届く来店人数のカウントから計算されます。</value>
+  </data>
+  <data name="integracion.errClave" xml:space="preserve">
+    <value>連携キーが無効です。</value>
+  </data>
+  <data name="integracion.errSinLocal" xml:space="preserve">
+    <value>XMLのルート要素に codigoLocal 属性がありません。</value>
+  </data>
+  <data name="integracion.errLocalAjeno" xml:space="preserve">
+    <value>店舗 {0} は存在しないか、キーの企業のものではありません。</value>
+  </data>
+  <data name="integracion.errSectorNoExiste" xml:space="preserve">
+    <value>売り場 {0} はこの店舗にありません。</value>
+  </data>
+  <data name="integracion.errFechaHora" xml:space="preserve">
+    <value>日時が無効です：「{0}」。形式：YYYY-MM-DDThh:mm:ss</value>
+  </data>
+  <data name="integracion.errFechaFutura" xml:space="preserve">
+    <value>日時 {0} は未来の日時です。</value>
+  </data>
+  <data name="simulador.errSinProductos" xml:space="preserve">
+    <value>売上をシミュレーションできる、価格付きの有効な商品がありません。</value>
+  </data>
+  <data name="simulador.errSinSectores" xml:space="preserve">
+    <value>来店人数をシミュレーションできる有効な売り場がありません。</value>
+  </data>
+  <data name="simulador.errNadaQueEnviar" xml:space="preserve">
+    <value>送信するデータを1つ以上選んでください。</value>
+  </data>
+  <data name="simulador.errTickets" xml:space="preserve">
+    <value>1日あたりのレシート数は1〜{0}の範囲で入力してください。</value>
+  </data>
+  <data name="simulador.errPeriodo" xml:space="preserve">
+    <value>開始日を終了日より後にすることはできません。</value>
+  </data>
+  <data name="simulador.errFuturo" xml:space="preserve">
+    <value>期間の終了日を未来の日付にすることはできません。</value>
+  </data>
+  <data name="simulador.errDias" xml:space="preserve">
+    <value>期間は最大 {0} 日までです。</value>
+  </data>
+  <data name="valor.conteo" xml:space="preserve">
+    <value>カウント</value>
+  </data>
+  <data name="valor.integracion" xml:space="preserve">
+    <value>連携</value>
+  </data>
+  <data name="valor.aceptado" xml:space="preserve">
+    <value>受理</value>
+  </data>
+  <data name="valor.parcial" xml:space="preserve">
+    <value>一部受理</value>
+  </data>
+  <data name="valor.rechazado" xml:space="preserve">
+    <value>却下</value>
+  </data>
+  <data name="ayuda.integracion.queEs.titulo" xml:space="preserve">
+    <value>連携とは</value>
+  </data>
+  <data name="ayuda.integracion.queEs.cuerpo" xml:space="preserve">
+    <value>実際の店舗では、**POSシステム**がファイルを使わずに**Webサービス**（IntegracionWS）経由で自動的にLO Technologiesへデータを送ります。本プロジェクトではこの画面でそのシステムをシミュレートしますが、送信は本物です。顧客のシステムと同じようにXMLを作成してWebサービスを呼び出します。</value>
+  </data>
+  <data name="ayuda.integracion.queEs.pasos" xml:space="preserve">
+    <value>**接続**：Webサービスのアドレスと企業のキー。|**POSシステムのシミュレーター**：売上・在庫・来店人数を作成して送信。|**受信したバッチ**：届いたデータと受理・却下の件数、取り消し。</value>
+  </data>
+  <data name="ayuda.integracion.clave.titulo" xml:space="preserve">
+    <value>連携キーを発行する</value>
+  </data>
+  <data name="ayuda.integracion.clave.cuerpo" xml:space="preserve">
+    <value>キーは送信ごとに企業を識別します。有効なキーがないとWebサービスはデータを受け付けません。パスワードと同様に暗号化（ハッシュのみ）して保存されます。</value>
+  </data>
+  <data name="ayuda.integracion.clave.pasos" xml:space="preserve">
+    <value>画面上部で企業の店舗を選びます。|**接続**で**キーを発行**をクリックします。|**コピー**でコピーし、WebサービスのアドレスとともにPOSシステムに設定します。シミュレーターにも入力されます。</value>
+  </data>
+  <data name="ayuda.integracion.clave.consejo" xml:space="preserve">
+    <value>キーは一度しか表示されません。紛失・漏えいした場合は**キーを再発行**を使います。古いキーはすぐに使えなくなります。</value>
+  </data>
+  <data name="ayuda.integracion.simulador.titulo" xml:space="preserve">
+    <value>シミュレーターでデータを送る</value>
+  </data>
+  <data name="ayuda.integracion.simulador.cuerpo" xml:space="preserve">
+    <value>シミュレーターが店舗の動きを作ります：昼と夕方にピークがある時間ごとのレシート、人気と売り場の通行量に応じた商品、閉店時の在庫、入口と各売り場を通る人数。</value>
+  </data>
+  <data name="ayuda.integracion.simulador.pasos" xml:space="preserve">
+    <value>**連携キー**が入力されているか確認します（発行すると自動で入力されます）。|期間（**開始日**／**終了日**、最大31日）、**1日あたりのレシート数**、**送信するデータ**を選びます。|**期間を送信**をクリックします。種類ごとに状態（**受理**・**一部受理**・**却下**）、バッチ、受理件数、却下件数、エラーが表示されます。|**送信したXMLを見る**と**Webサービスの応答を見る**で実際のやり取りを確認できます。|**ライブ開始**を押すと、**停止**するまで10秒ごとに直近10分間の動きを送信します。</value>
+  </data>
+  <data name="ayuda.integracion.simulador.consejo" xml:space="preserve">
+    <value>デモでは、別のタブで**指標**を開き、期間を送信してから更新すると、売上と回遊率が変わっています。同じ内容を2回送った場合は、片方のバッチを取り消してください。</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.titulo" xml:space="preserve">
+    <value>カウントから計算する回遊率</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.cuerpo" xml:space="preserve">
+    <value>センサーが店舗に入った人数と各売り場を通った人数を数えます。このカウントがあると、各売り場の回遊率は手入力ではなく自動計算になります：**売り場を通った人数 ÷ 店舗に入った人数 × 100**（直近30日のカウント）。</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.pasos" xml:space="preserve">
+    <value>シミュレーターで**来店人数のカウント**にチェックを入れて期間を送信します。|**レイアウトと売り場**で、各売り場の回遊率に計算値が入り、入力欄はロックされます。|カウントのバッチをすべて取り消すと、回遊率は再び手入力になります。</value>
+  </data>
+  <data name="ayuda.integracion.lotes.titulo" xml:space="preserve">
+    <value>受信したバッチと取り消し</value>
+  </data>
+  <data name="ayuda.integracion.lotes.cuerpo" xml:space="preserve">
+    <value>受理された送信は、取り込んだファイルと同じく店舗のバッチとして保存されます。**取得元**列で、連携かCSV・Excel・XMLファイルかがわかります。</value>
+  </data>
+  <data name="ayuda.integracion.lotes.pasos" xml:space="preserve">
+    <value>**受理**：保存された件数。**却下**：エラーのあった件数。数字をクリックすると理由が表示されます。|**取り消し**でそのバッチの売上またはカウントを削除します（同じ期間を2回送った場合など）。|在庫は取り消せません。送信のたびに各商品の在庫が置き換わります。</value>
+  </data>
+  <data name="ayuda.integracion.errores.titulo" xml:space="preserve">
+    <value>送信が却下された理由</value>
+  </data>
+  <data name="ayuda.integracion.errores.cuerpo" xml:space="preserve">
+    <value>Webサービスは正しいレコードを保存し、エラーのあるものを却下します（状態：**一部受理**）。正しいものが1件もない場合や、キー・XMLに問題がある場合は送信全体が却下されます。</value>
+  </data>
+  <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
+    <value>**連携キーが無効です**：再発行されたか、コピーを誤っています。もう一度コピーするか、新しく発行してください。|**XMLがスキーマに合っていません**：メッセージに行番号が出ます。形式はEsquemas（Ventas.xsd、Stock.xsd、Conteos.xsd）にあります。|**店舗がキーの企業のものではありません**：codigoLocal 属性はその企業の店舗である必要があります。|**商品または売り場が存在しません**：コードが企業または店舗にありません。|**Webサービスに接続できません**：サイトが動作しているか、**接続**のアドレスを確認してください。</value>
   </data>
 </root>

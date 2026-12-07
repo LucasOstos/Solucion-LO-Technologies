@@ -2949,7 +2949,7 @@
     <value>تغذّي هذه البيانات الثلاث لكل قسم المؤشرات والمحاكاة. وإذا كانت ناقصة تكون النتائج غير مكتملة.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**حركة المرور**: النسبة التقديرية للعملاء المارين بالقسم، بالملاحظة أو العدّ في المتجر.|**المساحة**: م² القسم؛ ومع وجود مخطط حالي تساوي عدد الخلايا مضروبًا في مساحة كل خلية.|**الموقع**: منطقة المخطط (الواجهة أو الوسط أو الخلف)؛ ومع وجود مخطط حالي يُحسب تلقائيًا. تعرض **الخريطة** أدناه المخطط.</value>
+    <value>**الحركة**: نسبة العملاء الذين يمرون بالقسم. إذا كان المتجر يتلقى أعداد الزوار عبر **التكامل** فتُحسب تلقائيًا؛ وإلا تُدخل يدويًا بالملاحظة.|**المساحة**: م² القسم؛ ومع وجود مخطط حالي تساوي عدد الخلايا مضروبًا في مساحة كل خلية.|**الموقع**: منطقة المخطط (الواجهة أو الوسط أو الخلف)؛ ومع وجود مخطط حالي يُحسب تلقائيًا. تعرض **الخريطة** أدناه المخطط.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
     <value>لماذا لا يُحفظ المخطط؟</value>
@@ -3658,5 +3658,281 @@
   </data>
   <data name="plano.errSinAcceso" xml:space="preserve">
     <value>لا يمكن الوصول من المدخل إلى: {0}. يجب أن يلامس كل قسم ممرًا متصلًا بالمدخل.</value>
+  </data>
+  <data name="principal.integracion.titulo" xml:space="preserve">
+    <value>التكامل</value>
+  </data>
+  <data name="principal.integracion.desc" xml:space="preserve">
+    <value>بيانات نظام نقاط البيع</value>
+  </data>
+  <data name="integracion.titulo" xml:space="preserve">
+    <value>التكامل - LO Technologies</value>
+  </data>
+  <data name="integracion.subtitulo" xml:space="preserve">
+    <value>البيانات الواردة من نظام نقاط البيع في المتجر</value>
+  </data>
+  <data name="integracion.conexion" xml:space="preserve">
+    <value>الاتصال</value>
+  </data>
+  <data name="integracion.conexionAyuda" xml:space="preserve">
+    <value>هذا ما يُضبط في نظام نقاط البيع لدى العميل: عنوان خدمة الويب ومفتاح الشركة.</value>
+  </data>
+  <data name="integracion.direccion" xml:space="preserve">
+    <value>عنوان خدمة الويب</value>
+  </data>
+  <data name="integracion.verWsdl" xml:space="preserve">
+    <value>عرض وصف الخدمة (WSDL)</value>
+  </data>
+  <data name="integracion.claveEmpresa" xml:space="preserve">
+    <value>مفتاح تكامل الشركة</value>
+  </data>
+  <data name="integracion.btnGenerar" xml:space="preserve">
+    <value>إنشاء المفتاح</value>
+  </data>
+  <data name="integracion.btnRegenerar" xml:space="preserve">
+    <value>إعادة إنشاء المفتاح</value>
+  </data>
+  <data name="integracion.confirmarRegenerar" xml:space="preserve">
+    <value>سيتم إنشاء مفتاح جديد وسيتوقف المفتاح الحالي عن العمل: يجب ضبط نظام نقاط البيع بالمفتاح الجديد. هل تريد المتابعة؟</value>
+  </data>
+  <data name="integracion.claveNuevaAviso" xml:space="preserve">
+    <value>انسخ المفتاح الآن: لأسباب أمنية يُحفظ مشفرًا ولن يُعرض مرة أخرى.</value>
+  </data>
+  <data name="integracion.copiar" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="integracion.copiada" xml:space="preserve">
+    <value>تم النسخ!</value>
+  </data>
+  <data name="integracion.claveGenerada" xml:space="preserve">
+    <value>أُنشئ في {0}</value>
+  </data>
+  <data name="integracion.claveNoGenerada" xml:space="preserve">
+    <value>لم يُنشأ بعد</value>
+  </data>
+  <data name="integracion.sinLocal" xml:space="preserve">
+    <value>اختر متجرًا</value>
+  </data>
+  <data name="integracion.msgClaveGenerada" xml:space="preserve">
+    <value>تم إنشاء مفتاح التكامل. وقد أُدخل في المحاكي.</value>
+  </data>
+  <data name="integracion.simulador" xml:space="preserve">
+    <value>نظام نقاط بيع محاكى</value>
+  </data>
+  <data name="integracion.simuladorAyuda" xml:space="preserve">
+    <value>يُنشئ الإيصالات والمخزون وأعداد الزوار كما يفعل نظام المتجر، ويرسلها فعليًا إلى خدمة الويب بمفتاح الشركة.</value>
+  </data>
+  <data name="integracion.claveSimulador" xml:space="preserve">
+    <value>مفتاح التكامل *</value>
+  </data>
+  <data name="integracion.ticketsDia" xml:space="preserve">
+    <value>إيصالات في اليوم</value>
+  </data>
+  <data name="integracion.desde" xml:space="preserve">
+    <value>من</value>
+  </data>
+  <data name="integracion.hasta" xml:space="preserve">
+    <value>إلى</value>
+  </data>
+  <data name="integracion.queEnviar" xml:space="preserve">
+    <value>ما الذي يُرسل</value>
+  </data>
+  <data name="integracion.enviarVentas" xml:space="preserve">
+    <value>المبيعات (الإيصالات)</value>
+  </data>
+  <data name="integracion.enviarStock" xml:space="preserve">
+    <value>المخزون عند الإغلاق</value>
+  </data>
+  <data name="integracion.enviarConteos" xml:space="preserve">
+    <value>أعداد الزوار</value>
+  </data>
+  <data name="integracion.btnEnviar" xml:space="preserve">
+    <value>إرسال الفترة</value>
+  </data>
+  <data name="integracion.btnIniciarVivo" xml:space="preserve">
+    <value>بدء البث المباشر</value>
+  </data>
+  <data name="integracion.btnDetenerVivo" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="integracion.enviando" xml:space="preserve">
+    <value>جارٍ الإرسال…</value>
+  </data>
+  <data name="integracion.ultimoEnvio" xml:space="preserve">
+    <value>آخر إرسال</value>
+  </data>
+  <data name="integracion.resumenSimulacion" xml:space="preserve">
+    <value>أنشأ المحاكي {0} إيصالًا ({1}).</value>
+  </data>
+  <data name="integracion.sinStockParaEnviar" xml:space="preserve">
+    <value>لم يُرسل المخزون: لا يوجد مخزون مسجل لمنتجات المتجر.</value>
+  </data>
+  <data name="integracion.sinDatosTramo" xml:space="preserve">
+    <value>لا بيانات في هذه الفترة</value>
+  </data>
+  <data name="integracion.errRespuesta" xml:space="preserve">
+    <value>لم تُرجع خدمة الويب استجابة صالحة (رمز HTTP {0}).</value>
+  </data>
+  <data name="integracion.datosEnvio" xml:space="preserve">
+    <value>أُرسل {0} سجلًا · الدفعة {1} · مقبول {2} · مرفوض {3} · {4} مللي ثانية</value>
+  </data>
+  <data name="integracion.verXmlEnviado" xml:space="preserve">
+    <value>عرض XML المرسل</value>
+  </data>
+  <data name="integracion.verRespuesta" xml:space="preserve">
+    <value>عرض استجابة خدمة الويب</value>
+  </data>
+  <data name="integracion.lineasMas" xml:space="preserve">
+    <value>… ({0} سطرًا إضافيًا)</value>
+  </data>
+  <data name="integracion.estadoVivo" xml:space="preserve">
+    <value>مباشر: {0} عمليات إرسال · الأخيرة عند {1}</value>
+  </data>
+  <data name="integracion.errSinClaveSimulador" xml:space="preserve">
+    <value>أدخل مفتاح تكامل الشركة (أو أنشئ مفتاحًا في الأعلى).</value>
+  </data>
+  <data name="integracion.errConexion" xml:space="preserve">
+    <value>تعذّر الاتصال بخدمة الويب: {0}</value>
+  </data>
+  <data name="integracion.lotes" xml:space="preserve">
+    <value>الدفعات المستلمة</value>
+  </data>
+  <data name="integracion.lotesAyuda" xml:space="preserve">
+    <value>كل ما دخل إلى المتجر: عبر التكامل أو من ملف. "تراجع" يحذف مبيعات تلك الدفعة أو أعدادها.</value>
+  </data>
+  <data name="integracion.colOrigen" xml:space="preserve">
+    <value>المصدر</value>
+  </data>
+  <data name="integracion.colAceptados" xml:space="preserve">
+    <value>مقبول</value>
+  </data>
+  <data name="integracion.colRechazados" xml:space="preserve">
+    <value>مرفوض</value>
+  </data>
+  <data name="integracion.confirmarDeshacer" xml:space="preserve">
+    <value>هل تريد التراجع عن هذه الدفعة؟ ستُحذف مبيعاتها أو أعدادها.</value>
+  </data>
+  <data name="integracion.sinLotes" xml:space="preserve">
+    <value>لم تصل أي بيانات إلى هذا المتجر بعد.</value>
+  </data>
+  <data name="integracion.msgDeshecho" xml:space="preserve">
+    <value>تم التراجع عن الدفعة: حُذف {0} سجلًا.</value>
+  </data>
+  <data name="integracion.notaSector" xml:space="preserve">
+    <value>تُحسب الحركة من أعداد الزوار الواردة عبر التكامل.</value>
+  </data>
+  <data name="integracion.errClave" xml:space="preserve">
+    <value>مفتاح التكامل غير صالح.</value>
+  </data>
+  <data name="integracion.errSinLocal" xml:space="preserve">
+    <value>السمة codigoLocal مفقودة في العنصر الجذر لملف XML.</value>
+  </data>
+  <data name="integracion.errLocalAjeno" xml:space="preserve">
+    <value>المتجر {0} غير موجود أو لا يتبع شركة المفتاح.</value>
+  </data>
+  <data name="integracion.errSectorNoExiste" xml:space="preserve">
+    <value>القسم {0} غير موجود في المتجر.</value>
+  </data>
+  <data name="integracion.errFechaHora" xml:space="preserve">
+    <value>تاريخ ووقت غير صالحين: "{0}". الصيغة: YYYY-MM-DDThh:mm:ss.</value>
+  </data>
+  <data name="integracion.errFechaFutura" xml:space="preserve">
+    <value>التاريخ والوقت {0} في المستقبل.</value>
+  </data>
+  <data name="simulador.errSinProductos" xml:space="preserve">
+    <value>لا توجد في المتجر منتجات نشطة لها سعر لمحاكاة المبيعات.</value>
+  </data>
+  <data name="simulador.errSinSectores" xml:space="preserve">
+    <value>لا توجد في المتجر أقسام نشطة لمحاكاة أعداد الزوار.</value>
+  </data>
+  <data name="simulador.errNadaQueEnviar" xml:space="preserve">
+    <value>اختر نوع بيانات واحدًا على الأقل للإرسال.</value>
+  </data>
+  <data name="simulador.errTickets" xml:space="preserve">
+    <value>يجب أن تكون الإيصالات اليومية بين 1 و{0}.</value>
+  </data>
+  <data name="simulador.errPeriodo" xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ البداية بعد تاريخ النهاية.</value>
+  </data>
+  <data name="simulador.errFuturo" xml:space="preserve">
+    <value>لا يمكن أن تنتهي الفترة في تاريخ مستقبلي.</value>
+  </data>
+  <data name="simulador.errDias" xml:space="preserve">
+    <value>يمكن أن تتضمن الفترة {0} يومًا كحد أقصى.</value>
+  </data>
+  <data name="valor.conteo" xml:space="preserve">
+    <value>عدّ</value>
+  </data>
+  <data name="valor.integracion" xml:space="preserve">
+    <value>التكامل</value>
+  </data>
+  <data name="valor.aceptado" xml:space="preserve">
+    <value>مقبول</value>
+  </data>
+  <data name="valor.parcial" xml:space="preserve">
+    <value>جزئي</value>
+  </data>
+  <data name="valor.rechazado" xml:space="preserve">
+    <value>مرفوض</value>
+  </data>
+  <data name="ayuda.integracion.queEs.titulo" xml:space="preserve">
+    <value>ما هو التكامل؟</value>
+  </data>
+  <data name="ayuda.integracion.queEs.cuerpo" xml:space="preserve">
+    <value>في متجر حقيقي، يرسل **نظام نقاط البيع** بياناته تلقائيًا إلى LO Technologies عبر **خدمة ويب** (IntegracionWS) دون تحميل ملفات. في المشروع يُحاكى هذا النظام في هذه الشاشة، لكن الإرسال حقيقي: يُنشئ ملف XML ويستدعي خدمة الويب كما يفعل نظام العميل.</value>
+  </data>
+  <data name="ayuda.integracion.queEs.pasos" xml:space="preserve">
+    <value>**الاتصال**: عنوان خدمة الويب ومفتاح الشركة.|**نظام نقاط بيع محاكى**: يُنشئ المبيعات والمخزون وأعداد الزوار ويرسلها.|**الدفعات المستلمة**: ما وصل، مع المقبول والمرفوض وخيار التراجع.</value>
+  </data>
+  <data name="ayuda.integracion.clave.titulo" xml:space="preserve">
+    <value>إنشاء مفتاح التكامل</value>
+  </data>
+  <data name="ayuda.integracion.clave.cuerpo" xml:space="preserve">
+    <value>يحدد المفتاح الشركة في كل إرسال: بدون مفتاح صالح لا تقبل خدمة الويب أي بيانات. ويُحفظ مشفرًا (التجزئة فقط) مثل كلمات المرور.</value>
+  </data>
+  <data name="ayuda.integracion.clave.pasos" xml:space="preserve">
+    <value>اختر متجرًا للشركة في أعلى الشاشة.|في **الاتصال**، انقر على **إنشاء المفتاح**.|انسخه بزر **نسخ** واضبطه في نظام نقاط البيع مع عنوان خدمة الويب. كما يُدخل في المحاكي.</value>
+  </data>
+  <data name="ayuda.integracion.clave.consejo" xml:space="preserve">
+    <value>يُعرض المفتاح مرة واحدة فقط. إذا فُقد أو تسرّب فاستخدم **إعادة إنشاء المفتاح**: يتوقف القديم عن العمل فورًا.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.titulo" xml:space="preserve">
+    <value>إرسال البيانات بالمحاكي</value>
+  </data>
+  <data name="ayuda.integracion.simulador.cuerpo" xml:space="preserve">
+    <value>يختلق المحاكي نشاط المتجر: إيصالات بالساعة مع ذروة عند الظهر والمساء، ومنتجات حسب شعبيتها وحركة قسمها، والمخزون عند الإغلاق والأشخاص المارين بالمدخل وبكل قسم.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.pasos" xml:space="preserve">
+    <value>تأكد من وجود **مفتاح التكامل** (يُملأ تلقائيًا عند إنشائه).|اختر الفترة (**من** / **إلى**، حتى 31 يومًا) و**الإيصالات في اليوم** و**ما الذي يُرسل**.|انقر على **إرسال الفترة**. لكل نوع ترى الحالة (**مقبول** أو **جزئي** أو **مرفوض**) والدفعة والمقبول والمرفوض والأخطاء.|افتح **عرض XML المرسل** و**عرض استجابة خدمة الويب** لرؤية التبادل الحقيقي.|**بدء البث المباشر** يرسل كل 10 ثوانٍ ما حدث في آخر 10 دقائق حتى تنقر على **إيقاف**.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.consejo" xml:space="preserve">
+    <value>للعرض التوضيحي: افتح **المؤشرات** في علامة تبويب أخرى، وأرسل فترة ثم حدّثها: تكون المبيعات والحركة قد تغيرت. إذا أرسلت الشيء نفسه مرتين فتراجع عن إحدى الدفعتين.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.titulo" xml:space="preserve">
+    <value>الحركة المحسوبة من الأعداد</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.cuerpo" xml:space="preserve">
+    <value>تعدّ المستشعرات الأشخاص الذين يدخلون المتجر والذين يمرون بكل قسم. مع هذه الأعداد لا تُدخل حركة كل قسم يدويًا بل تُحسب تلقائيًا: **الأشخاص الذين مروا بالقسم ÷ الأشخاص الذين دخلوا المتجر × 100**، باستخدام أعداد آخر 30 يومًا.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.pasos" xml:space="preserve">
+    <value>حدّد **أعداد الزوار** في المحاكي وأرسل فترة.|في **المخطط والأقسام** تظهر حركة كل قسم بالقيمة المحسوبة ويُقفل الحقل.|إذا تم التراجع عن كل دفعات الأعداد، تعود الحركة لتُدخل يدويًا.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.titulo" xml:space="preserve">
+    <value>الدفعات المستلمة والتراجع</value>
+  </data>
+  <data name="ayuda.integracion.lotes.cuerpo" xml:space="preserve">
+    <value>يُحفظ كل إرسال مقبول كدفعة للمتجر، مثل الملف المستورد. يوضح عمود **المصدر** ما إذا جاء عبر التكامل أو في ملف CSV أو Excel أو XML.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.pasos" xml:space="preserve">
+    <value>**مقبول**: السجلات المحفوظة. **مرفوض**: سجلات بها أخطاء؛ انقر على الرقم لرؤية الأسباب.|**تراجع** يحذف مبيعات تلك الدفعة أو أعدادها (مثلًا إذا أُرسلت الفترة نفسها مرتين).|لا يمكن التراجع عن المخزون: كل إرسال يستبدل المخزون السابق لكل منتج.</value>
+  </data>
+  <data name="ayuda.integracion.errores.titulo" xml:space="preserve">
+    <value>لماذا رُفض الإرسال؟</value>
+  </data>
+  <data name="ayuda.integracion.errores.cuerpo" xml:space="preserve">
+    <value>تحفظ خدمة الويب السجلات الصحيحة وترفض التي بها أخطاء (الحالة **جزئي**). إذا لم يكن أي سجل صحيحًا، أو فشل المفتاح أو ملف XML، يُرفض الإرسال بالكامل.</value>
+  </data>
+  <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
+    <value>**مفتاح التكامل غير صالح**: أُعيد إنشاؤه أو نُسخ خطأً؛ انسخه مجددًا أو أنشئ مفتاحًا جديدًا.|**ملف XML لا يطابق المخطط**: تشير الرسالة إلى السطر؛ الصيغ موجودة في Esquemas (Ventas.xsd وStock.xsd وConteos.xsd).|**المتجر لا يتبع شركة المفتاح**: يجب أن تكون السمة codigoLocal متجرًا لتلك الشركة.|**منتج أو قسم غير موجود**: الرمز غير موجود في الشركة أو المتجر.|**تعذّر الاتصال بخدمة الويب**: تحقق من أن الموقع يعمل ومن العنوان في الاتصال.</value>
   </data>
 </root>

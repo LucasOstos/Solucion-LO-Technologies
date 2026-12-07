@@ -10,7 +10,7 @@ using BE;
 namespace SERVICIO.Logica
 {
     /// <summary>
-    /// Patrón Strategy — rol: ESTRATEGIA CONCRETA. Lee archivos XML de ventas o de stock.
+    /// Patrón Strategy — rol: ESTRATEGIA CONCRETA. Lee archivos XML de ventas, de stock o de conteos de personas (estos solo por la integración).
     /// Antes de leer, valida el archivo contra su esquema XSD (Esquemas/Ventas.xsd o Esquemas/Stock.xsd, en la carpeta del sitio).
     /// Devuelve las mismas filas que los lectores tabulares, así la validación de cada registro es la misma para todos los formatos.
     /// </summary>
@@ -21,7 +21,8 @@ namespace SERVICIO.Logica
         private static readonly Dictionary<string, FormatoXml> FORMATOS = new Dictionary<string, FormatoXml>
         {
             { ImportacionBE.TIPO_VENTA, new FormatoXml("Ventas", "Venta", "Ventas.xsd", "codigo", "fecha", "cantidad", "importe") },
-            { ImportacionBE.TIPO_STOCK, new FormatoXml("Stock", "Producto", "Stock.xsd", "codigo", "cantidad", "minimo", "maximo") }
+            { ImportacionBE.TIPO_STOCK, new FormatoXml("Stock", "Producto", "Stock.xsd", "codigo", "cantidad", "minimo", "maximo") },
+            { ImportacionBE.TIPO_CONTEO, new FormatoXml("Conteos", "Conteo", "Conteos.xsd", "sector", "fechaHora", "personas") }
         };
 
         #region Strategy — Estrategia concreta: implementación de ILectorDatos
@@ -48,6 +49,13 @@ namespace SERVICIO.Logica
         }
         #endregion
 
+        // Atributo del elemento raíz (por ejemplo codigoLocal, que la integración necesita para saber de qué local son los datos).
+        // Se llama después de Leer, que ya validó el documento.
+        public static string AtributoRaiz(byte[] pContenido, string pAtributo)
+        {
+            XDocument documento = Cargar(pContenido);
+            return ((string)documento.Root.Attribute(pAtributo) ?? "").Trim();
+        }
         #region XML y esquema
         // Sin DTD ni referencias externas: un XML malicioso no puede leer archivos del servidor (XXE)
         private static XDocument Cargar(byte[] pContenido)

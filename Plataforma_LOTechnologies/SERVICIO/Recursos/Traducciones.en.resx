@@ -2949,7 +2949,7 @@
     <value>These three values of each section feed the indicators and simulations. If they are missing, the results are incomplete.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Traffic**: estimated % of customers who pass through the section, by observation or counting in the store.|**Area**: the section's m²; with a current floor plan it is the number of cells times the m² of each one.|**Location**: area of the floor plan (front, center or back); with a current floor plan it is calculated automatically. The **map** below shows the floor plan.</value>
+    <value>**Traffic**: % of customers who pass the section. If the store receives people counts through the **integration**, it is calculated automatically; otherwise it is entered by hand from observation.|**Area**: the section's m²; with a current floor plan it is the number of cells times the m² of each one.|**Location**: area of the floor plan (front, center or back); with a current floor plan it is calculated automatically. The **map** below shows the floor plan.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
     <value>Why isn't the floor plan saved?</value>
@@ -3658,5 +3658,281 @@
   </data>
   <data name="plano.errSinAcceso" xml:space="preserve">
     <value>These sections can't be reached from the entrance: {0}. Each section must touch an aisle connected to the entrance.</value>
+  </data>
+  <data name="principal.integracion.titulo" xml:space="preserve">
+    <value>Integration</value>
+  </data>
+  <data name="principal.integracion.desc" xml:space="preserve">
+    <value>Data from the point-of-sale system</value>
+  </data>
+  <data name="integracion.titulo" xml:space="preserve">
+    <value>Integration - LO Technologies</value>
+  </data>
+  <data name="integracion.subtitulo" xml:space="preserve">
+    <value>Data that arrives from the store's point-of-sale system</value>
+  </data>
+  <data name="integracion.conexion" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="integracion.conexionAyuda" xml:space="preserve">
+    <value>This is what gets configured in the customer's point-of-sale system: the web service address and the company key.</value>
+  </data>
+  <data name="integracion.direccion" xml:space="preserve">
+    <value>Web service address</value>
+  </data>
+  <data name="integracion.verWsdl" xml:space="preserve">
+    <value>View the service description (WSDL)</value>
+  </data>
+  <data name="integracion.claveEmpresa" xml:space="preserve">
+    <value>Company integration key</value>
+  </data>
+  <data name="integracion.btnGenerar" xml:space="preserve">
+    <value>Generate key</value>
+  </data>
+  <data name="integracion.btnRegenerar" xml:space="preserve">
+    <value>Regenerate key</value>
+  </data>
+  <data name="integracion.confirmarRegenerar" xml:space="preserve">
+    <value>A new key will be generated and the current one will stop working: the point-of-sale system will have to be set up with the new one. Continue?</value>
+  </data>
+  <data name="integracion.claveNuevaAviso" xml:space="preserve">
+    <value>Copy the key now: for security it is stored encrypted and will not be shown again.</value>
+  </data>
+  <data name="integracion.copiar" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="integracion.copiada" xml:space="preserve">
+    <value>Copied!</value>
+  </data>
+  <data name="integracion.claveGenerada" xml:space="preserve">
+    <value>Generated on {0}</value>
+  </data>
+  <data name="integracion.claveNoGenerada" xml:space="preserve">
+    <value>Not generated yet</value>
+  </data>
+  <data name="integracion.sinLocal" xml:space="preserve">
+    <value>Choose a store</value>
+  </data>
+  <data name="integracion.msgClaveGenerada" xml:space="preserve">
+    <value>Integration key generated. It is already filled in the simulator.</value>
+  </data>
+  <data name="integracion.simulador" xml:space="preserve">
+    <value>Simulated point-of-sale system</value>
+  </data>
+  <data name="integracion.simuladorAyuda" xml:space="preserve">
+    <value>It generates receipts, stock and people counts as the store's system would, and really sends them to the web service with the company key.</value>
+  </data>
+  <data name="integracion.claveSimulador" xml:space="preserve">
+    <value>Integration key *</value>
+  </data>
+  <data name="integracion.ticketsDia" xml:space="preserve">
+    <value>Receipts per day</value>
+  </data>
+  <data name="integracion.desde" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="integracion.hasta" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="integracion.queEnviar" xml:space="preserve">
+    <value>What to send</value>
+  </data>
+  <data name="integracion.enviarVentas" xml:space="preserve">
+    <value>Sales (receipts)</value>
+  </data>
+  <data name="integracion.enviarStock" xml:space="preserve">
+    <value>Closing stock</value>
+  </data>
+  <data name="integracion.enviarConteos" xml:space="preserve">
+    <value>People counts</value>
+  </data>
+  <data name="integracion.btnEnviar" xml:space="preserve">
+    <value>Send period</value>
+  </data>
+  <data name="integracion.btnIniciarVivo" xml:space="preserve">
+    <value>Start live</value>
+  </data>
+  <data name="integracion.btnDetenerVivo" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="integracion.enviando" xml:space="preserve">
+    <value>Sending…</value>
+  </data>
+  <data name="integracion.ultimoEnvio" xml:space="preserve">
+    <value>Last delivery</value>
+  </data>
+  <data name="integracion.resumenSimulacion" xml:space="preserve">
+    <value>The simulator generated {0} receipts ({1}).</value>
+  </data>
+  <data name="integracion.sinStockParaEnviar" xml:space="preserve">
+    <value>No stock was sent: the store has no stock loaded for its products.</value>
+  </data>
+  <data name="integracion.sinDatosTramo" xml:space="preserve">
+    <value>No data in this interval</value>
+  </data>
+  <data name="integracion.errRespuesta" xml:space="preserve">
+    <value>The web service did not return a valid response (HTTP code {0}).</value>
+  </data>
+  <data name="integracion.datosEnvio" xml:space="preserve">
+    <value>{0} records sent · batch {1} · {2} accepted · {3} rejected · {4} ms</value>
+  </data>
+  <data name="integracion.verXmlEnviado" xml:space="preserve">
+    <value>View the XML sent</value>
+  </data>
+  <data name="integracion.verRespuesta" xml:space="preserve">
+    <value>View the web service response</value>
+  </data>
+  <data name="integracion.lineasMas" xml:space="preserve">
+    <value>… ({0} more lines)</value>
+  </data>
+  <data name="integracion.estadoVivo" xml:space="preserve">
+    <value>Live: {0} deliveries · last at {1}</value>
+  </data>
+  <data name="integracion.errSinClaveSimulador" xml:space="preserve">
+    <value>Enter the company's integration key (or generate one above).</value>
+  </data>
+  <data name="integracion.errConexion" xml:space="preserve">
+    <value>Could not connect to the web service: {0}</value>
+  </data>
+  <data name="integracion.lotes" xml:space="preserve">
+    <value>Received batches</value>
+  </data>
+  <data name="integracion.lotesAyuda" xml:space="preserve">
+    <value>Everything that came into the store: through the integration or from a file. "Undo" deletes the sales or counts of that batch.</value>
+  </data>
+  <data name="integracion.colOrigen" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="integracion.colAceptados" xml:space="preserve">
+    <value>Accepted</value>
+  </data>
+  <data name="integracion.colRechazados" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="integracion.confirmarDeshacer" xml:space="preserve">
+    <value>Undo this batch? Its sales or counts will be deleted.</value>
+  </data>
+  <data name="integracion.sinLotes" xml:space="preserve">
+    <value>No data has arrived at this store yet.</value>
+  </data>
+  <data name="integracion.msgDeshecho" xml:space="preserve">
+    <value>Batch undone: {0} records were deleted.</value>
+  </data>
+  <data name="integracion.notaSector" xml:space="preserve">
+    <value>Traffic is calculated from the people counts that arrive through the integration.</value>
+  </data>
+  <data name="integracion.errClave" xml:space="preserve">
+    <value>The integration key is not valid.</value>
+  </data>
+  <data name="integracion.errSinLocal" xml:space="preserve">
+    <value>The codigoLocal attribute is missing from the XML root element.</value>
+  </data>
+  <data name="integracion.errLocalAjeno" xml:space="preserve">
+    <value>Store {0} does not exist or does not belong to the key's company.</value>
+  </data>
+  <data name="integracion.errSectorNoExiste" xml:space="preserve">
+    <value>Section {0} does not exist in the store.</value>
+  </data>
+  <data name="integracion.errFechaHora" xml:space="preserve">
+    <value>Invalid date and time: "{0}". Format: YYYY-MM-DDThh:mm:ss.</value>
+  </data>
+  <data name="integracion.errFechaFutura" xml:space="preserve">
+    <value>The date and time {0} is in the future.</value>
+  </data>
+  <data name="simulador.errSinProductos" xml:space="preserve">
+    <value>The store has no active products with a price to simulate sales.</value>
+  </data>
+  <data name="simulador.errSinSectores" xml:space="preserve">
+    <value>The store has no active sections to simulate people counts.</value>
+  </data>
+  <data name="simulador.errNadaQueEnviar" xml:space="preserve">
+    <value>Choose at least one type of data to send.</value>
+  </data>
+  <data name="simulador.errTickets" xml:space="preserve">
+    <value>Receipts per day must be between 1 and {0}.</value>
+  </data>
+  <data name="simulador.errPeriodo" xml:space="preserve">
+    <value>The start date cannot be after the end date.</value>
+  </data>
+  <data name="simulador.errFuturo" xml:space="preserve">
+    <value>The period cannot end on a future date.</value>
+  </data>
+  <data name="simulador.errDias" xml:space="preserve">
+    <value>The period can have at most {0} days.</value>
+  </data>
+  <data name="valor.conteo" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="valor.integracion" xml:space="preserve">
+    <value>Integration</value>
+  </data>
+  <data name="valor.aceptado" xml:space="preserve">
+    <value>Accepted</value>
+  </data>
+  <data name="valor.parcial" xml:space="preserve">
+    <value>Partial</value>
+  </data>
+  <data name="valor.rechazado" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="ayuda.integracion.queEs.titulo" xml:space="preserve">
+    <value>What is the integration?</value>
+  </data>
+  <data name="ayuda.integracion.queEs.cuerpo" xml:space="preserve">
+    <value>In a real store, the **point-of-sale system** sends its data to LO Technologies by itself through a **web service** (IntegracionWS), without uploading files. In the project that system is simulated on this screen, but the delivery is real: it builds the XML and calls the web service just like the customer's system would.</value>
+  </data>
+  <data name="ayuda.integracion.queEs.pasos" xml:space="preserve">
+    <value>**Connection**: the web service address and the company key.|**Simulated point-of-sale system**: generates and sends sales, stock and people counts.|**Received batches**: what arrived, with what was accepted, what was rejected and the option to undo.</value>
+  </data>
+  <data name="ayuda.integracion.clave.titulo" xml:space="preserve">
+    <value>Generate the integration key</value>
+  </data>
+  <data name="ayuda.integracion.clave.cuerpo" xml:space="preserve">
+    <value>The key identifies the company in every delivery: without a valid key, the web service accepts no data. It is stored encrypted (only its hash), like passwords.</value>
+  </data>
+  <data name="ayuda.integracion.clave.pasos" xml:space="preserve">
+    <value>Choose one of the company's stores at the top of the screen.|Under **Connection**, click **Generate key**.|Copy it with **Copy** and set it up in the point-of-sale system together with the web service address. It is also filled in the simulator.</value>
+  </data>
+  <data name="ayuda.integracion.clave.consejo" xml:space="preserve">
+    <value>The key is shown only once. If it is lost or leaked, use **Regenerate key**: the old one stops working immediately.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.titulo" xml:space="preserve">
+    <value>Send data with the simulator</value>
+  </data>
+  <data name="ayuda.integracion.simulador.cuerpo" xml:space="preserve">
+    <value>The simulator makes up the store's activity: receipts per hour with peaks at noon and in the evening, products according to their popularity and their section's traffic, closing stock and the people who pass the entrance and each section.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.pasos" xml:space="preserve">
+    <value>Check that the **integration key** is there (it is filled in when you generate it).|Choose the period (**From** / **To**, up to 31 days), the **receipts per day** and **what to send**.|Click **Send period**. For each type you see the status (**Accepted**, **Partial** or **Rejected**), the batch, accepted, rejected and the errors.|Open **View the XML sent** and **View the web service response** to see the real exchange.|**Start live** sends every 10 seconds what happened in the last 10 minutes, until you click **Stop**.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.consejo" xml:space="preserve">
+    <value>For the demo: open **Indicators** in another tab, send a period and refresh it: sales and traffic have already changed. If you sent the same thing twice, undo one of the batches.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.titulo" xml:space="preserve">
+    <value>Traffic calculated from the counts</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.cuerpo" xml:space="preserve">
+    <value>Sensors count the people who enter the store and those who pass each section. With those counts, each section's traffic is no longer entered by hand and is calculated automatically: **people who passed the section ÷ people who entered the store × 100**, using the last 30 days of counts.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.pasos" xml:space="preserve">
+    <value>Tick **People counts** in the simulator and send a period.|In **Layout and sections**, each section's traffic already shows the calculated value and the field is locked.|If all count batches are undone, traffic is entered by hand again.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.titulo" xml:space="preserve">
+    <value>Received batches and undo</value>
+  </data>
+  <data name="ayuda.integracion.lotes.cuerpo" xml:space="preserve">
+    <value>Each accepted delivery is stored as a batch of the store, just like an imported file. The **Source** column tells whether it came through the integration or in a CSV, Excel or XML file.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.pasos" xml:space="preserve">
+    <value>**Accepted**: records saved. **Rejected**: records with errors; click the number to see why.|**Undo** deletes the sales or counts of that batch (for example, if the same period was sent twice).|Stock is not undone: each delivery replaces the previous stock of each product.</value>
+  </data>
+  <data name="ayuda.integracion.errores.titulo" xml:space="preserve">
+    <value>Why was a delivery rejected?</value>
+  </data>
+  <data name="ayuda.integracion.errores.cuerpo" xml:space="preserve">
+    <value>The web service saves the correct records and rejects those with errors (status **Partial**). If none is correct, or the key or the XML fails, the whole delivery is rejected.</value>
+  </data>
+  <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
+    <value>**The integration key is not valid**: it was regenerated or copied wrongly; copy it again or generate a new one.|**The XML does not follow the schema**: the message gives the line; the formats are in Esquemas (Ventas.xsd, Stock.xsd, Conteos.xsd).|**The store does not belong to the key's company**: the codigoLocal attribute must be a store of that company.|**Product or section does not exist**: the code does not exist in the company or the store.|**Could not connect to the web service**: check that the site is running and the address under Connection.</value>
   </data>
 </root>

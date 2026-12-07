@@ -25,6 +25,7 @@ public partial class PaginaLayoutSectores : PaginaSegura
     private LayoutBLL layoutBLL = new LayoutBLL();
     private SectorBLL sectorBLL = new SectorBLL();
     private PlanoBLL planoBLL = new PlanoBLL();
+    private CirculacionBLL circulacionBLL = new CirculacionBLL();
     private HashSet<int> layoutsConPlano = new HashSet<int>();
     private int CodigoLocalActual
     {
@@ -295,13 +296,21 @@ public partial class PaginaLayoutSectores : PaginaSegura
     {
         return CodigoLocalActual != 0 && planoBLL.ObtenerPlanoVigente(CodigoLocalActual) != null;
     }
-    // Con plano vigente, la superficie y la ubicación salen del plano: no se cargan a mano
+    // Con plano vigente, la superficie y la ubicación salen del plano: no se cargan a mano.
+    // Con conteos de personas de la integración, tampoco la circulación: se calcula con los conteos.
     private void ConfigurarCamposDelPlano()
     {
         bool tienePlano = TienePlanoVigente();
         tbSuperficieSector.Enabled = !tienePlano;
         ddlUbicacionSector.Enabled = !tienePlano;
         lblNotaPlano.Visible = tienePlano;
+        bool tieneConteos = TieneConteos();
+        tbCirculacionSector.Enabled = !tieneConteos;
+        lblNotaConteos.Visible = tieneConteos;
+    }
+    private bool TieneConteos()
+    {
+        return CodigoLocalActual != 0 && circulacionBLL.TieneConteos(CodigoLocalActual);
     }
     protected void btnNuevoSector_Click(object sender, EventArgs e)
     {
@@ -332,6 +341,11 @@ public partial class PaginaLayoutSectores : PaginaSegura
         bool esEdicion = hfEsEdicionSector.Value == "true";
         decimal? circulacion = LeerDecimal(tbCirculacionSector.Text);
         decimal? superficie = LeerDecimal(tbSuperficieSector.Text);
+        if (TieneConteos())
+        {
+            // Se conserva el valor guardado: al guardar, SectorBLL la vuelve a calcular con los conteos
+            circulacion = esEdicion ? sectorBLL.ObtenerSectorPorCodigo(int.Parse(hfCodigoSector.Value))?.Circulacion : null;
+        }
         string ubicacion = ddlUbicacionSector.SelectedValue;
         if (TienePlanoVigente())
         {

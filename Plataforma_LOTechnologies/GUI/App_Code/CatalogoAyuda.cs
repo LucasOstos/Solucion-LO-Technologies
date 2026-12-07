@@ -46,7 +46,7 @@ public static class CatalogoAyuda
                 new TemaAyuda("productos.exportar", "&#8681;", "#btnExportarXml", false, "productos.crear"))
         },
         {
-            "stock", Pantalla("stock", "principal.stockVentas.titulo", "PaginaStockVentas.aspx", PermisoNombres.CargarStockVentas, new[] { "productos", "indicadores" },
+            "stock", Pantalla("stock", "principal.stockVentas.titulo", "PaginaStockVentas.aspx", PermisoNombres.CargarStockVentas, new[] { "productos", "integracion", "indicadores" },
                 new TemaAyuda("stock.importar", "&#8679;", "#fuArchivo|#btnImportar", true, "stock.errores", "stock.deshacer"),
                 new TemaAyuda("stock.manual", "&#9998;", "#ddlTipoCarga|#btnCargaManual", false, "stock.importar"),
                 new TemaAyuda("stock.consultar", "&#9636;", "#ddlPeriodo|#tabVentas", false, "stock.deshacer"),
@@ -63,6 +63,15 @@ public static class CatalogoAyuda
                 new TemaAyuda("escenarios.supuestos", "&#8721;", ".esc-supuestos", false, "escenarios.variaciones"),
                 new TemaAyuda("escenarios.eliminar", "&#10005;", ".esc-tarjeta-acciones", false, "escenarios.estado"),
                 new TemaAyuda("escenarios.errores", "!", "#planoAvisos|#lblErroresPlano|#lblMensajeModal|#tbNombreEscenario|#lblMensaje|#btnNuevoEscenario", false, "escenarios.crear"))
+        },
+        {
+            "integracion", Pantalla("integracion", "principal.integracion.titulo", "PaginaIntegracion.aspx", PermisoNombres.GestionarIntegracion, new[] { "stock", "layout", "indicadores" },
+                new TemaAyuda("integracion.queEs", "&#9432;", "#pnlConexion", false, "integracion.clave", "integracion.simulador"),
+                new TemaAyuda("integracion.clave", "&#128273;", "#btnGenerarClave|#pnlConexion", true, "integracion.simulador"),
+                new TemaAyuda("integracion.simulador", "&#9654;", "#btnEnviar|#pnlSimulador", true, "integracion.lotes", "integracion.circulacion"),
+                new TemaAyuda("integracion.circulacion", "&#8644;", "#chkConteos|#pnlSimulador", false, "integracion.simulador"),
+                new TemaAyuda("integracion.lotes", "&#9776;", "#pnlLotes", false, "integracion.errores"),
+                new TemaAyuda("integracion.errores", "!", "#lblMensajeSimulador|#pnlResultados|#pnlLotes", false, "integracion.clave", "integracion.lotes"))
         },
         {
             "comparacion", Pantalla("comparacion", "principal.comparacion.titulo", "PaginaComparacionEscenarios.aspx", PermisoNombres.CompararEscenarios, new[] { "escenarios", "reportes" },

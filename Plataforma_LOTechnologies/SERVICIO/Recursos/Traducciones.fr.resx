@@ -2949,7 +2949,7 @@
     <value>Ces trois données de chaque rayon alimentent les indicateurs et les simulations. Si elles manquent, les résultats sont incomplets.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Fréquentation** : % estimé de clients qui passent par le rayon, par observation ou comptage.|**Surface** : m² du rayon ; avec un plan en vigueur, c'est le nombre de cases multiplié par les m² de chacune.|**Emplacement** : zone du plan (avant, centre ou fond) ; avec un plan en vigueur, il est calculé automatiquement. La **carte** ci-dessous montre le plan.</value>
+    <value>**Fréquentation** : % de clients qui passent par le rayon. Si le magasin reçoit des comptages de personnes par l'**intégration**, elle se calcule automatiquement ; sinon elle se saisit à la main d'après observation.|**Surface** : m² du rayon ; avec un plan en vigueur, c'est le nombre de cases multiplié par les m² de chacune.|**Emplacement** : zone du plan (avant, centre ou fond) ; avec un plan en vigueur, il est calculé automatiquement. La **carte** ci-dessous montre le plan.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
     <value>Pourquoi le plan n'est-il pas enregistré ?</value>
@@ -3658,5 +3658,281 @@
   </data>
   <data name="plano.errSinAcceso" xml:space="preserve">
     <value>Ces rayons ne sont pas accessibles depuis l'entrée : {0}. Chaque rayon doit toucher une allée reliée à l'entrée.</value>
+  </data>
+  <data name="principal.integracion.titulo" xml:space="preserve">
+    <value>Intégration</value>
+  </data>
+  <data name="principal.integracion.desc" xml:space="preserve">
+    <value>Données du système de caisse</value>
+  </data>
+  <data name="integracion.titulo" xml:space="preserve">
+    <value>Intégration - LO Technologies</value>
+  </data>
+  <data name="integracion.subtitulo" xml:space="preserve">
+    <value>Données reçues du système de caisse du magasin</value>
+  </data>
+  <data name="integracion.conexion" xml:space="preserve">
+    <value>Connexion</value>
+  </data>
+  <data name="integracion.conexionAyuda" xml:space="preserve">
+    <value>C'est ce qu'on configure dans le système de caisse du client : l'adresse du service web et la clé de l'entreprise.</value>
+  </data>
+  <data name="integracion.direccion" xml:space="preserve">
+    <value>Adresse du service web</value>
+  </data>
+  <data name="integracion.verWsdl" xml:space="preserve">
+    <value>Voir la description du service (WSDL)</value>
+  </data>
+  <data name="integracion.claveEmpresa" xml:space="preserve">
+    <value>Clé d'intégration de l'entreprise</value>
+  </data>
+  <data name="integracion.btnGenerar" xml:space="preserve">
+    <value>Générer la clé</value>
+  </data>
+  <data name="integracion.btnRegenerar" xml:space="preserve">
+    <value>Régénérer la clé</value>
+  </data>
+  <data name="integracion.confirmarRegenerar" xml:space="preserve">
+    <value>Une nouvelle clé va être générée et l'actuelle ne fonctionnera plus : le système de caisse devra être configuré avec la nouvelle. Continuer ?</value>
+  </data>
+  <data name="integracion.claveNuevaAviso" xml:space="preserve">
+    <value>Copiez la clé maintenant : pour des raisons de sécurité, elle est enregistrée chiffrée et ne sera plus affichée.</value>
+  </data>
+  <data name="integracion.copiar" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="integracion.copiada" xml:space="preserve">
+    <value>Copiée !</value>
+  </data>
+  <data name="integracion.claveGenerada" xml:space="preserve">
+    <value>Générée le {0}</value>
+  </data>
+  <data name="integracion.claveNoGenerada" xml:space="preserve">
+    <value>Pas encore générée</value>
+  </data>
+  <data name="integracion.sinLocal" xml:space="preserve">
+    <value>Choisissez un magasin</value>
+  </data>
+  <data name="integracion.msgClaveGenerada" xml:space="preserve">
+    <value>Clé d'intégration générée. Elle est déjà saisie dans le simulateur.</value>
+  </data>
+  <data name="integracion.simulador" xml:space="preserve">
+    <value>Système de caisse simulé</value>
+  </data>
+  <data name="integracion.simuladorAyuda" xml:space="preserve">
+    <value>Il génère des tickets, du stock et des comptages de personnes comme le ferait le système du magasin, et les envoie réellement au service web avec la clé de l'entreprise.</value>
+  </data>
+  <data name="integracion.claveSimulador" xml:space="preserve">
+    <value>Clé d'intégration *</value>
+  </data>
+  <data name="integracion.ticketsDia" xml:space="preserve">
+    <value>Tickets par jour</value>
+  </data>
+  <data name="integracion.desde" xml:space="preserve">
+    <value>Du</value>
+  </data>
+  <data name="integracion.hasta" xml:space="preserve">
+    <value>Au</value>
+  </data>
+  <data name="integracion.queEnviar" xml:space="preserve">
+    <value>Quoi envoyer</value>
+  </data>
+  <data name="integracion.enviarVentas" xml:space="preserve">
+    <value>Ventes (tickets)</value>
+  </data>
+  <data name="integracion.enviarStock" xml:space="preserve">
+    <value>Stock à la clôture</value>
+  </data>
+  <data name="integracion.enviarConteos" xml:space="preserve">
+    <value>Comptages de personnes</value>
+  </data>
+  <data name="integracion.btnEnviar" xml:space="preserve">
+    <value>Envoyer la période</value>
+  </data>
+  <data name="integracion.btnIniciarVivo" xml:space="preserve">
+    <value>Démarrer en direct</value>
+  </data>
+  <data name="integracion.btnDetenerVivo" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="integracion.enviando" xml:space="preserve">
+    <value>Envoi…</value>
+  </data>
+  <data name="integracion.ultimoEnvio" xml:space="preserve">
+    <value>Dernier envoi</value>
+  </data>
+  <data name="integracion.resumenSimulacion" xml:space="preserve">
+    <value>Le simulateur a généré {0} tickets ({1}).</value>
+  </data>
+  <data name="integracion.sinStockParaEnviar" xml:space="preserve">
+    <value>Aucun stock envoyé : le magasin n'a pas de stock enregistré pour ses produits.</value>
+  </data>
+  <data name="integracion.sinDatosTramo" xml:space="preserve">
+    <value>Aucune donnée sur cet intervalle</value>
+  </data>
+  <data name="integracion.errRespuesta" xml:space="preserve">
+    <value>Le service web n'a pas renvoyé de réponse valide (code HTTP {0}).</value>
+  </data>
+  <data name="integracion.datosEnvio" xml:space="preserve">
+    <value>{0} enregistrements envoyés · lot {1} · {2} acceptés · {3} rejetés · {4} ms</value>
+  </data>
+  <data name="integracion.verXmlEnviado" xml:space="preserve">
+    <value>Voir le XML envoyé</value>
+  </data>
+  <data name="integracion.verRespuesta" xml:space="preserve">
+    <value>Voir la réponse du service web</value>
+  </data>
+  <data name="integracion.lineasMas" xml:space="preserve">
+    <value>… ({0} lignes de plus)</value>
+  </data>
+  <data name="integracion.estadoVivo" xml:space="preserve">
+    <value>En direct : {0} envois · dernier à {1}</value>
+  </data>
+  <data name="integracion.errSinClaveSimulador" xml:space="preserve">
+    <value>Saisissez la clé d'intégration de l'entreprise (ou générez-en une ci-dessus).</value>
+  </data>
+  <data name="integracion.errConexion" xml:space="preserve">
+    <value>Impossible de se connecter au service web : {0}</value>
+  </data>
+  <data name="integracion.lotes" xml:space="preserve">
+    <value>Lots reçus</value>
+  </data>
+  <data name="integracion.lotesAyuda" xml:space="preserve">
+    <value>Tout ce qui est entré dans le magasin : par l'intégration ou par fichier. « Annuler » supprime les ventes ou les comptages de ce lot.</value>
+  </data>
+  <data name="integracion.colOrigen" xml:space="preserve">
+    <value>Origine</value>
+  </data>
+  <data name="integracion.colAceptados" xml:space="preserve">
+    <value>Acceptés</value>
+  </data>
+  <data name="integracion.colRechazados" xml:space="preserve">
+    <value>Rejetés</value>
+  </data>
+  <data name="integracion.confirmarDeshacer" xml:space="preserve">
+    <value>Annuler ce lot ? Ses ventes ou comptages seront supprimés.</value>
+  </data>
+  <data name="integracion.sinLotes" xml:space="preserve">
+    <value>Aucune donnée n'est encore arrivée dans ce magasin.</value>
+  </data>
+  <data name="integracion.msgDeshecho" xml:space="preserve">
+    <value>Lot annulé : {0} enregistrements supprimés.</value>
+  </data>
+  <data name="integracion.notaSector" xml:space="preserve">
+    <value>La fréquentation est calculée à partir des comptages de personnes reçus par l'intégration.</value>
+  </data>
+  <data name="integracion.errClave" xml:space="preserve">
+    <value>La clé d'intégration n'est pas valide.</value>
+  </data>
+  <data name="integracion.errSinLocal" xml:space="preserve">
+    <value>L'attribut codigoLocal manque dans l'élément racine du XML.</value>
+  </data>
+  <data name="integracion.errLocalAjeno" xml:space="preserve">
+    <value>Le magasin {0} n'existe pas ou n'appartient pas à l'entreprise de la clé.</value>
+  </data>
+  <data name="integracion.errSectorNoExiste" xml:space="preserve">
+    <value>Le rayon {0} n'existe pas dans le magasin.</value>
+  </data>
+  <data name="integracion.errFechaHora" xml:space="preserve">
+    <value>Date et heure invalides : « {0} ». Format : AAAA-MM-JJThh:mm:ss.</value>
+  </data>
+  <data name="integracion.errFechaFutura" xml:space="preserve">
+    <value>La date et l'heure {0} sont dans le futur.</value>
+  </data>
+  <data name="simulador.errSinProductos" xml:space="preserve">
+    <value>Le magasin n'a pas de produits actifs avec un prix pour simuler des ventes.</value>
+  </data>
+  <data name="simulador.errSinSectores" xml:space="preserve">
+    <value>Le magasin n'a pas de rayons actifs pour simuler des comptages de personnes.</value>
+  </data>
+  <data name="simulador.errNadaQueEnviar" xml:space="preserve">
+    <value>Choisissez au moins un type de données à envoyer.</value>
+  </data>
+  <data name="simulador.errTickets" xml:space="preserve">
+    <value>Les tickets par jour doivent être compris entre 1 et {0}.</value>
+  </data>
+  <data name="simulador.errPeriodo" xml:space="preserve">
+    <value>La date de début ne peut pas être postérieure à la date de fin.</value>
+  </data>
+  <data name="simulador.errFuturo" xml:space="preserve">
+    <value>La période ne peut pas se terminer à une date future.</value>
+  </data>
+  <data name="simulador.errDias" xml:space="preserve">
+    <value>La période peut compter au maximum {0} jours.</value>
+  </data>
+  <data name="valor.conteo" xml:space="preserve">
+    <value>Comptage</value>
+  </data>
+  <data name="valor.integracion" xml:space="preserve">
+    <value>Intégration</value>
+  </data>
+  <data name="valor.aceptado" xml:space="preserve">
+    <value>Accepté</value>
+  </data>
+  <data name="valor.parcial" xml:space="preserve">
+    <value>Partiel</value>
+  </data>
+  <data name="valor.rechazado" xml:space="preserve">
+    <value>Rejeté</value>
+  </data>
+  <data name="ayuda.integracion.queEs.titulo" xml:space="preserve">
+    <value>Qu'est-ce que l'intégration ?</value>
+  </data>
+  <data name="ayuda.integracion.queEs.cuerpo" xml:space="preserve">
+    <value>Dans un vrai magasin, le **système de caisse** envoie lui-même ses données à LO Technologies via un **service web** (IntegracionWS), sans importer de fichiers. Dans le projet, ce système est simulé sur cet écran, mais l'envoi est réel : il construit le XML et appelle le service web comme le ferait le système du client.</value>
+  </data>
+  <data name="ayuda.integracion.queEs.pasos" xml:space="preserve">
+    <value>**Connexion** : l'adresse du service web et la clé de l'entreprise.|**Système de caisse simulé** : génère et envoie ventes, stock et comptages de personnes.|**Lots reçus** : ce qui est arrivé, avec ce qui a été accepté, rejeté et l'option d'annuler.</value>
+  </data>
+  <data name="ayuda.integracion.clave.titulo" xml:space="preserve">
+    <value>Générer la clé d'intégration</value>
+  </data>
+  <data name="ayuda.integracion.clave.cuerpo" xml:space="preserve">
+    <value>La clé identifie l'entreprise à chaque envoi : sans clé valide, le service web n'accepte aucune donnée. Elle est enregistrée chiffrée (seulement son empreinte), comme les mots de passe.</value>
+  </data>
+  <data name="ayuda.integracion.clave.pasos" xml:space="preserve">
+    <value>Choisissez un magasin de l'entreprise en haut de l'écran.|Dans **Connexion**, cliquez sur **Générer la clé**.|Copiez-la avec **Copier** et configurez-la dans le système de caisse avec l'adresse du service web. Elle est aussi saisie dans le simulateur.</value>
+  </data>
+  <data name="ayuda.integracion.clave.consejo" xml:space="preserve">
+    <value>La clé n'est affichée qu'une fois. Si elle est perdue ou divulguée, utilisez **Régénérer la clé** : l'ancienne cesse aussitôt de fonctionner.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.titulo" xml:space="preserve">
+    <value>Envoyer des données avec le simulateur</value>
+  </data>
+  <data name="ayuda.integracion.simulador.cuerpo" xml:space="preserve">
+    <value>Le simulateur invente l'activité du magasin : tickets par heure avec des pics à midi et le soir, produits selon leur popularité et la fréquentation de leur rayon, stock à la clôture et personnes passant par l'entrée et chaque rayon.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.pasos" xml:space="preserve">
+    <value>Vérifiez que la **clé d'intégration** est saisie (elle se remplit quand vous la générez).|Choisissez la période (**Du** / **Au**, jusqu'à 31 jours), les **tickets par jour** et **quoi envoyer**.|Cliquez sur **Envoyer la période**. Pour chaque type, vous voyez l'état (**Accepté**, **Partiel** ou **Rejeté**), le lot, les acceptés, les rejetés et les erreurs.|Ouvrez **Voir le XML envoyé** et **Voir la réponse du service web** pour voir l'échange réel.|**Démarrer en direct** envoie toutes les 10 secondes ce qui s'est passé pendant les 10 dernières minutes, jusqu'à ce que vous cliquiez sur **Arrêter**.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.consejo" xml:space="preserve">
+    <value>Pour la démo : ouvrez **Indicateurs** dans un autre onglet, envoyez une période et actualisez-le : les ventes et la fréquentation ont déjà changé. Si vous avez envoyé deux fois la même chose, annulez l'un des lots.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.titulo" xml:space="preserve">
+    <value>Fréquentation calculée avec les comptages</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.cuerpo" xml:space="preserve">
+    <value>Les capteurs comptent les personnes qui entrent dans le magasin et celles qui passent par chaque rayon. Avec ces comptages, la fréquentation de chaque rayon n'est plus saisie à la main et se calcule automatiquement : **personnes passées par le rayon ÷ personnes entrées dans le magasin × 100**, sur les 30 derniers jours de comptages.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.pasos" xml:space="preserve">
+    <value>Cochez **Comptages de personnes** dans le simulateur et envoyez une période.|Dans **Plan et rayons**, la fréquentation de chaque rayon affiche déjà la valeur calculée et le champ est verrouillé.|Si tous les lots de comptages sont annulés, la fréquentation se saisit de nouveau à la main.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.titulo" xml:space="preserve">
+    <value>Lots reçus et annulation</value>
+  </data>
+  <data name="ayuda.integracion.lotes.cuerpo" xml:space="preserve">
+    <value>Chaque envoi accepté devient un lot du magasin, comme un fichier importé. La colonne **Origine** indique s'il est venu par l'intégration ou dans un fichier CSV, Excel ou XML.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.pasos" xml:space="preserve">
+    <value>**Acceptés** : enregistrements sauvegardés. **Rejetés** : enregistrements en erreur ; cliquez sur le nombre pour voir pourquoi.|**Annuler** supprime les ventes ou comptages de ce lot (par exemple si la même période a été envoyée deux fois).|Le stock ne s'annule pas : chaque envoi remplace le stock précédent de chaque produit.</value>
+  </data>
+  <data name="ayuda.integracion.errores.titulo" xml:space="preserve">
+    <value>Pourquoi un envoi a-t-il été rejeté ?</value>
+  </data>
+  <data name="ayuda.integracion.errores.cuerpo" xml:space="preserve">
+    <value>Le service web enregistre les enregistrements corrects et rejette ceux qui ont des erreurs (état **Partiel**). Si aucun n'est correct, ou si la clé ou le XML échoue, tout l'envoi est rejeté.</value>
+  </data>
+  <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
+    <value>**La clé d'intégration n'est pas valide** : elle a été régénérée ou mal copiée ; copiez-la à nouveau ou générez-en une nouvelle.|**Le XML ne respecte pas le schéma** : le message indique la ligne ; les formats sont dans Esquemas (Ventas.xsd, Stock.xsd, Conteos.xsd).|**Le magasin n'appartient pas à l'entreprise de la clé** : l'attribut codigoLocal doit être un magasin de cette entreprise.|**Produit ou rayon inexistant** : le code n'existe pas dans l'entreprise ou le magasin.|**Impossible de se connecter au service web** : vérifiez que le site fonctionne et l'adresse dans Connexion.</value>
   </data>
 </root>

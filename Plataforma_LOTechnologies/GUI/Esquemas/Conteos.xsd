@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Esquema de los conteos de personas que envían los sensores del local por la integración (IntegracionWS.RecibirConteos).
+     Cada conteo son las personas que pasaron por un sensor en un período (normalmente una hora).
+     Sin el atributo sector, el conteo es de la entrada del local.
+     Ejemplo:
+     <Conteos codigoLocal="3">
+       <Conteo fechaHora="2026-12-01T10:00:00" personas="120"/>
+       <Conteo sector="7" fechaHora="2026-12-01T10:00:00" personas="85"/>
+     </Conteos> -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="Conteos">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Conteo" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <!-- Código del sector en LO Technologies. Sin este atributo = sensor de la entrada -->
+            <xs:attribute name="sector" type="xs:positiveInteger" use="optional"/>
+            <!-- Fecha y hora del conteo: AAAA-MM-DDThh:mm:ss -->
+            <xs:attribute name="fechaHora" type="xs:dateTime" use="required"/>
+            <!-- Personas contadas: entero mayor o igual a 0 -->
+            <xs:attribute name="personas" type="xs:nonNegativeInteger" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <!-- Código del local en LO Technologies: obligatorio -->
+      <xs:attribute name="codigoLocal" type="xs:positiveInteger" use="required"/>
+      <xs:attribute name="local" type="xs:string" use="optional"/>
+      <xs:attribute name="generado" type="xs:dateTime" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

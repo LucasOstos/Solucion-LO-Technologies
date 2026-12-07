@@ -36,6 +36,7 @@ namespace BE
         public const string GestionarLayoutSectores = "Gestionar layout y sectores";
         public const string GestionarProductos = "Gestionar productos y categorías";
         public const string CargarStockVentas = "Cargar stock y ventas";
+        public const string GestionarIntegracion = "Gestionar integración"; // el mismo nombre que crea Scripts/Lote17_Integracion.sql
         public const string GestionarEscenarios = "Gestionar escenarios";
         public const string CompararEscenarios = "Comparar escenarios";
         public const string VisualizarIndicadores = "Visualizar indicadores";

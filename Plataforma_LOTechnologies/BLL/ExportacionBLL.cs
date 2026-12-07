@@ -82,9 +82,12 @@ namespace BLL
         private XElement Raiz(string pNombre, int pCodigoLocal)
         {
             LocalBE local = localDAL.ObtenerLocalPorCodigo(pCodigoLocal);
-            return new XElement(pNombre,
+            var raiz = new XElement(pNombre,
                 new XAttribute("local", local == null ? "" : local.Nombre),
                 new XAttribute("generado", DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)));
+            // Con el código del local, un archivo de ventas o de stock exportado también se puede enviar por la integración (IntegracionWS)
+            if (pNombre == "Ventas" || pNombre == "Stock") raiz.Add(new XAttribute("codigoLocal", pCodigoLocal));
+            return raiz;
         }
         private static string Numero(decimal pValor)
         {

@@ -2949,7 +2949,7 @@
     <value>Esses três dados de cada setor alimentam os indicadores e as simulações. Se faltarem, os resultados ficam incompletos.</value>
   </data>
   <data name="ayuda.layout.circulacion.pasos" xml:space="preserve">
-    <value>**Circulação**: % estimado de clientes que passam pelo setor, por observação ou contagem na loja.|**Área**: m² do setor; com planta vigente é a quantidade de células vezes os m² de cada uma.|**Localização**: zona da planta (frente, centro ou fundo); com planta vigente é calculada sozinha. O **mapa** abaixo mostra a planta.</value>
+    <value>**Circulação**: % de clientes que passam pelo setor. Se a loja recebe contagens de pessoas pela **integração**, é calculada sozinha; se não, é digitada por observação.|**Área**: m² do setor; com planta vigente é a quantidade de células vezes os m² de cada uma.|**Localização**: zona da planta (frente, centro ou fundo); com planta vigente é calculada sozinha. O **mapa** abaixo mostra a planta.</value>
   </data>
   <data name="ayuda.layout.errores.titulo" xml:space="preserve">
     <value>Por que a planta não é salva?</value>
@@ -3658,5 +3658,281 @@
   </data>
   <data name="plano.errSinAcceso" xml:space="preserve">
     <value>Não se chega da entrada a: {0}. Cada setor precisa encostar em um corredor ligado à entrada.</value>
+  </data>
+  <data name="principal.integracion.titulo" xml:space="preserve">
+    <value>Integração</value>
+  </data>
+  <data name="principal.integracion.desc" xml:space="preserve">
+    <value>Dados do sistema de ponto de venda</value>
+  </data>
+  <data name="integracion.titulo" xml:space="preserve">
+    <value>Integração - LO Technologies</value>
+  </data>
+  <data name="integracion.subtitulo" xml:space="preserve">
+    <value>Dados que chegam do sistema de ponto de venda da loja</value>
+  </data>
+  <data name="integracion.conexion" xml:space="preserve">
+    <value>Conexão</value>
+  </data>
+  <data name="integracion.conexionAyuda" xml:space="preserve">
+    <value>É isto que se configura no sistema de ponto de venda do cliente: o endereço do web service e a chave da empresa.</value>
+  </data>
+  <data name="integracion.direccion" xml:space="preserve">
+    <value>Endereço do web service</value>
+  </data>
+  <data name="integracion.verWsdl" xml:space="preserve">
+    <value>Ver a descrição do serviço (WSDL)</value>
+  </data>
+  <data name="integracion.claveEmpresa" xml:space="preserve">
+    <value>Chave de integração da empresa</value>
+  </data>
+  <data name="integracion.btnGenerar" xml:space="preserve">
+    <value>Gerar chave</value>
+  </data>
+  <data name="integracion.btnRegenerar" xml:space="preserve">
+    <value>Gerar nova chave</value>
+  </data>
+  <data name="integracion.confirmarRegenerar" xml:space="preserve">
+    <value>Será gerada uma chave nova e a atual deixará de funcionar: o sistema de ponto de venda terá de ser configurado com a nova. Continuar?</value>
+  </data>
+  <data name="integracion.claveNuevaAviso" xml:space="preserve">
+    <value>Copie a chave agora: por segurança ela é guardada cifrada e não será mostrada novamente.</value>
+  </data>
+  <data name="integracion.copiar" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="integracion.copiada" xml:space="preserve">
+    <value>Copiada!</value>
+  </data>
+  <data name="integracion.claveGenerada" xml:space="preserve">
+    <value>Gerada em {0}</value>
+  </data>
+  <data name="integracion.claveNoGenerada" xml:space="preserve">
+    <value>Ainda não foi gerada</value>
+  </data>
+  <data name="integracion.sinLocal" xml:space="preserve">
+    <value>Escolha uma loja</value>
+  </data>
+  <data name="integracion.msgClaveGenerada" xml:space="preserve">
+    <value>Chave de integração gerada. Ela já ficou preenchida no simulador.</value>
+  </data>
+  <data name="integracion.simulador" xml:space="preserve">
+    <value>Sistema de ponto de venda simulado</value>
+  </data>
+  <data name="integracion.simuladorAyuda" xml:space="preserve">
+    <value>Gera tickets, estoque e contagens de pessoas como faria o sistema da loja e os envia de verdade ao web service, com a chave da empresa.</value>
+  </data>
+  <data name="integracion.claveSimulador" xml:space="preserve">
+    <value>Chave de integração *</value>
+  </data>
+  <data name="integracion.ticketsDia" xml:space="preserve">
+    <value>Tickets por dia</value>
+  </data>
+  <data name="integracion.desde" xml:space="preserve">
+    <value>De</value>
+  </data>
+  <data name="integracion.hasta" xml:space="preserve">
+    <value>Até</value>
+  </data>
+  <data name="integracion.queEnviar" xml:space="preserve">
+    <value>O que enviar</value>
+  </data>
+  <data name="integracion.enviarVentas" xml:space="preserve">
+    <value>Vendas (tickets)</value>
+  </data>
+  <data name="integracion.enviarStock" xml:space="preserve">
+    <value>Estoque no fechamento</value>
+  </data>
+  <data name="integracion.enviarConteos" xml:space="preserve">
+    <value>Contagens de pessoas</value>
+  </data>
+  <data name="integracion.btnEnviar" xml:space="preserve">
+    <value>Enviar período</value>
+  </data>
+  <data name="integracion.btnIniciarVivo" xml:space="preserve">
+    <value>Iniciar ao vivo</value>
+  </data>
+  <data name="integracion.btnDetenerVivo" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="integracion.enviando" xml:space="preserve">
+    <value>Enviando…</value>
+  </data>
+  <data name="integracion.ultimoEnvio" xml:space="preserve">
+    <value>Último envio</value>
+  </data>
+  <data name="integracion.resumenSimulacion" xml:space="preserve">
+    <value>O simulador gerou {0} tickets ({1}).</value>
+  </data>
+  <data name="integracion.sinStockParaEnviar" xml:space="preserve">
+    <value>Não foi enviado estoque: a loja não tem estoque carregado para seus produtos.</value>
+  </data>
+  <data name="integracion.sinDatosTramo" xml:space="preserve">
+    <value>Sem dados neste intervalo</value>
+  </data>
+  <data name="integracion.errRespuesta" xml:space="preserve">
+    <value>O web service não devolveu uma resposta válida (código HTTP {0}).</value>
+  </data>
+  <data name="integracion.datosEnvio" xml:space="preserve">
+    <value>{0} registros enviados · lote {1} · {2} aceitos · {3} rejeitados · {4} ms</value>
+  </data>
+  <data name="integracion.verXmlEnviado" xml:space="preserve">
+    <value>Ver o XML enviado</value>
+  </data>
+  <data name="integracion.verRespuesta" xml:space="preserve">
+    <value>Ver a resposta do web service</value>
+  </data>
+  <data name="integracion.lineasMas" xml:space="preserve">
+    <value>… (mais {0} linhas)</value>
+  </data>
+  <data name="integracion.estadoVivo" xml:space="preserve">
+    <value>Ao vivo: {0} envios · último às {1}</value>
+  </data>
+  <data name="integracion.errSinClaveSimulador" xml:space="preserve">
+    <value>Digite a chave de integração da empresa (ou gere uma acima).</value>
+  </data>
+  <data name="integracion.errConexion" xml:space="preserve">
+    <value>Não foi possível conectar ao web service: {0}</value>
+  </data>
+  <data name="integracion.lotes" xml:space="preserve">
+    <value>Lotes recebidos</value>
+  </data>
+  <data name="integracion.lotesAyuda" xml:space="preserve">
+    <value>Tudo o que entrou na loja: pela integração ou por arquivo. "Desfazer" apaga as vendas ou as contagens desse lote.</value>
+  </data>
+  <data name="integracion.colOrigen" xml:space="preserve">
+    <value>Origem</value>
+  </data>
+  <data name="integracion.colAceptados" xml:space="preserve">
+    <value>Aceitos</value>
+  </data>
+  <data name="integracion.colRechazados" xml:space="preserve">
+    <value>Rejeitados</value>
+  </data>
+  <data name="integracion.confirmarDeshacer" xml:space="preserve">
+    <value>Desfazer este lote? Suas vendas ou contagens serão apagadas.</value>
+  </data>
+  <data name="integracion.sinLotes" xml:space="preserve">
+    <value>Ainda não chegaram dados a esta loja.</value>
+  </data>
+  <data name="integracion.msgDeshecho" xml:space="preserve">
+    <value>Lote desfeito: {0} registros foram apagados.</value>
+  </data>
+  <data name="integracion.notaSector" xml:space="preserve">
+    <value>A circulação é calculada com as contagens de pessoas que chegam pela integração.</value>
+  </data>
+  <data name="integracion.errClave" xml:space="preserve">
+    <value>A chave de integração não é válida.</value>
+  </data>
+  <data name="integracion.errSinLocal" xml:space="preserve">
+    <value>Falta o atributo codigoLocal no elemento raiz do XML.</value>
+  </data>
+  <data name="integracion.errLocalAjeno" xml:space="preserve">
+    <value>A loja {0} não existe ou não é da empresa da chave.</value>
+  </data>
+  <data name="integracion.errSectorNoExiste" xml:space="preserve">
+    <value>O setor {0} não existe na loja.</value>
+  </data>
+  <data name="integracion.errFechaHora" xml:space="preserve">
+    <value>Data e hora inválida: "{0}". Formato: AAAA-MM-DDThh:mm:ss.</value>
+  </data>
+  <data name="integracion.errFechaFutura" xml:space="preserve">
+    <value>A data e hora {0} é futura.</value>
+  </data>
+  <data name="simulador.errSinProductos" xml:space="preserve">
+    <value>A loja não tem produtos ativos com preço para simular vendas.</value>
+  </data>
+  <data name="simulador.errSinSectores" xml:space="preserve">
+    <value>A loja não tem setores ativos para simular contagens de pessoas.</value>
+  </data>
+  <data name="simulador.errNadaQueEnviar" xml:space="preserve">
+    <value>Escolha pelo menos um tipo de dado para enviar.</value>
+  </data>
+  <data name="simulador.errTickets" xml:space="preserve">
+    <value>Os tickets por dia devem estar entre 1 e {0}.</value>
+  </data>
+  <data name="simulador.errPeriodo" xml:space="preserve">
+    <value>A data inicial não pode ser posterior à data final.</value>
+  </data>
+  <data name="simulador.errFuturo" xml:space="preserve">
+    <value>O período não pode terminar em uma data futura.</value>
+  </data>
+  <data name="simulador.errDias" xml:space="preserve">
+    <value>O período pode ter no máximo {0} dias.</value>
+  </data>
+  <data name="valor.conteo" xml:space="preserve">
+    <value>Contagem</value>
+  </data>
+  <data name="valor.integracion" xml:space="preserve">
+    <value>Integração</value>
+  </data>
+  <data name="valor.aceptado" xml:space="preserve">
+    <value>Aceito</value>
+  </data>
+  <data name="valor.parcial" xml:space="preserve">
+    <value>Parcial</value>
+  </data>
+  <data name="valor.rechazado" xml:space="preserve">
+    <value>Rejeitado</value>
+  </data>
+  <data name="ayuda.integracion.queEs.titulo" xml:space="preserve">
+    <value>O que é a integração?</value>
+  </data>
+  <data name="ayuda.integracion.queEs.cuerpo" xml:space="preserve">
+    <value>Em uma loja real, o **sistema de ponto de venda** envia sozinho seus dados à LO Technologies por um **web service** (IntegracionWS), sem carregar arquivos. No projeto esse sistema é simulado nesta tela, mas o envio é real: monta o XML e chama o web service como faria o sistema do cliente.</value>
+  </data>
+  <data name="ayuda.integracion.queEs.pasos" xml:space="preserve">
+    <value>**Conexão**: o endereço do web service e a chave da empresa.|**Sistema de ponto de venda simulado**: gera e envia vendas, estoque e contagens de pessoas.|**Lotes recebidos**: o que chegou, com o aceito, o rejeitado e a opção de desfazer.</value>
+  </data>
+  <data name="ayuda.integracion.clave.titulo" xml:space="preserve">
+    <value>Gerar a chave de integração</value>
+  </data>
+  <data name="ayuda.integracion.clave.cuerpo" xml:space="preserve">
+    <value>A chave identifica a empresa em cada envio: sem uma chave válida, o web service não aceita dados. Ela é guardada cifrada (só o hash), como as senhas.</value>
+  </data>
+  <data name="ayuda.integracion.clave.pasos" xml:space="preserve">
+    <value>Escolha uma loja da empresa no topo da tela.|Em **Conexão**, clique em **Gerar chave**.|Copie-a com **Copiar** e configure-a no sistema de ponto de venda junto com o endereço do web service. Ela também fica preenchida no simulador.</value>
+  </data>
+  <data name="ayuda.integracion.clave.consejo" xml:space="preserve">
+    <value>A chave é mostrada uma única vez. Se for perdida ou vazar, use **Gerar nova chave**: a anterior deixa de funcionar na hora.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.titulo" xml:space="preserve">
+    <value>Enviar dados com o simulador</value>
+  </data>
+  <data name="ayuda.integracion.simulador.cuerpo" xml:space="preserve">
+    <value>O simulador inventa a atividade da loja: tickets por hora com picos ao meio-dia e à tarde, produtos conforme sua popularidade e o movimento do setor, o estoque no fechamento e as pessoas que passam pela entrada e por cada setor.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.pasos" xml:space="preserve">
+    <value>Confira se a **chave de integração** está preenchida (ela é preenchida ao gerá-la).|Escolha o período (**De** / **Até**, até 31 dias), os **tickets por dia** e **o que enviar**.|Clique em **Enviar período**. Para cada tipo você vê o estado (**Aceito**, **Parcial** ou **Rejeitado**), o lote, os aceitos, os rejeitados e os erros.|Abra **Ver o XML enviado** e **Ver a resposta do web service** para ver a troca real.|**Iniciar ao vivo** envia a cada 10 segundos o que aconteceu nos últimos 10 minutos, até você clicar em **Parar**.</value>
+  </data>
+  <data name="ayuda.integracion.simulador.consejo" xml:space="preserve">
+    <value>Para a demo: abra **Indicadores** em outra aba, envie um período e atualize-a: as vendas e a circulação já mudaram. Se enviou duas vezes o mesmo, desfaça um dos lotes.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.titulo" xml:space="preserve">
+    <value>Circulação calculada com as contagens</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.cuerpo" xml:space="preserve">
+    <value>Os sensores contam as pessoas que entram na loja e as que passam por cada setor. Com essas contagens, a circulação de cada setor deixa de ser digitada e é calculada sozinha: **pessoas que passaram pelo setor ÷ pessoas que entraram na loja × 100**, com os últimos 30 dias de contagens.</value>
+  </data>
+  <data name="ayuda.integracion.circulacion.pasos" xml:space="preserve">
+    <value>Marque **Contagens de pessoas** no simulador e envie um período.|Em **Layout e setores**, a circulação de cada setor já tem o valor calculado e o campo fica bloqueado.|Se todos os lotes de contagens forem desfeitos, a circulação volta a ser digitada.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.titulo" xml:space="preserve">
+    <value>Lotes recebidos e desfazer</value>
+  </data>
+  <data name="ayuda.integracion.lotes.cuerpo" xml:space="preserve">
+    <value>Cada envio aceito fica como um lote da loja, igual a um arquivo importado. A coluna **Origem** indica se veio pela integração ou em um arquivo CSV, Excel ou XML.</value>
+  </data>
+  <data name="ayuda.integracion.lotes.pasos" xml:space="preserve">
+    <value>**Aceitos**: registros guardados. **Rejeitados**: registros com erro; clique no número para ver os motivos.|**Desfazer** apaga as vendas ou contagens desse lote (por exemplo, se o mesmo período foi enviado duas vezes).|O estoque não se desfaz: cada envio substitui o estoque anterior de cada produto.</value>
+  </data>
+  <data name="ayuda.integracion.errores.titulo" xml:space="preserve">
+    <value>Por que um envio foi rejeitado?</value>
+  </data>
+  <data name="ayuda.integracion.errores.cuerpo" xml:space="preserve">
+    <value>O web service guarda os registros corretos e rejeita os que têm erros (estado **Parcial**). Se nenhum estiver correto, ou falhar a chave ou o XML, o envio inteiro é rejeitado.</value>
+  </data>
+  <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
+    <value>**A chave de integração não é válida**: foi gerada novamente ou copiada errado; copie de novo ou gere uma nova.|**O XML não respeita o esquema**: a mensagem indica a linha; os formatos estão em Esquemas (Ventas.xsd, Stock.xsd, Conteos.xsd).|**A loja não é da empresa da chave**: o atributo codigoLocal deve ser uma loja dessa empresa.|**Produto ou setor inexistente**: o código não existe na empresa ou na loja.|**Não foi possível conectar ao web service**: verifique se o site está funcionando e o endereço em Conexão.</value>
   </data>
 </root>

@@ -48,6 +48,7 @@
     <Compile Include="ExportacionBE.cs" />
     <Compile Include="Idioma.cs" />
     <Compile Include="ImportacionBE.cs" />
+    <Compile Include="IntegracionBE.cs" />
     <Compile Include="IndicadorBE.cs" />
     <Compile Include="LayoutBE.cs" />
     <Compile Include="LocalBE.cs" />

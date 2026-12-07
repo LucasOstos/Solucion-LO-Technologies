@@ -88,6 +88,18 @@ namespace DAL
             }
         }
         // Superficie y ubicación calculadas a partir del plano dibujado del local
+        // Circulación calculada con los conteos de personas de la integración
+        public void ActualizarCirculacion(int pCodigoSector, decimal? pCirculacion)
+        {
+            using (SqlConnection CO = acceso.NuevaConexion())
+            using (SqlCommand CM = new SqlCommand("UPDATE Sector SET Circulacion = @Circulacion WHERE CodigoSector = @CodigoSector", CO))
+            {
+                CM.Parameters.AddWithValue("@Circulacion", (object)pCirculacion ?? DBNull.Value);
+                CM.Parameters.AddWithValue("@CodigoSector", pCodigoSector);
+                CO.Open();
+                CM.ExecuteNonQuery();
+            }
+        }
         public void ActualizarDatosDelPlano(int pCodigoSector, decimal pSuperficie, string pUbicacion)
         {
             string query = "UPDATE Sector SET Superficie = @Superficie, Ubicacion = @Ubicacion WHERE CodigoSector = @CodigoSector";

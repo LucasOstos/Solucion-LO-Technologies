@@ -12,7 +12,7 @@ using SERVICIO.Logica;
 namespace BLL
 {
     /// <summary>
-    /// Importación de ventas y stock desde archivos.
+    /// Importación de ventas y stock desde archivos, y de ventas, stock y conteos desde la integración (IntegracionBLL).
     /// Patrón Strategy — rol: CONTEXTO. Elige el lector (ILectorDatos) según la extensión del archivo
     /// y trabaja con las filas que devuelve, sin saber si venían de un CSV, un Excel o un XML.
     /// </summary>
@@ -46,6 +46,10 @@ namespace BLL
         private const string COL_IMPORTE = "importe";
         private const string COL_MINIMO = "minimo";
         private const string COL_MAXIMO = "maximo";
+        private const string COL_SECTOR = "sector";
+        private const string COL_FECHAHORA = "fechahora";
+        private const string COL_PERSONAS = "personas";
+        private const int ERRORES_GUARDADOS = 50; // de un lote de la integración se guardan los primeros errores
 
         // Nombres aceptados para cada columna del encabezado (sin tildes, espacios ni mayúsculas)
         private static readonly Dictionary<string, string[]> ALIAS_COLUMNAS = new Dictionary<string, string[]>
@@ -55,7 +59,10 @@ namespace BLL
             { COL_CANTIDAD, new[] { "cantidad", "unidades", "quantity", "qty" } },
             { COL_IMPORTE,  new[] { "importe", "importetotal", "monto", "total", "amount" } },
             { COL_MINIMO,   new[] { "minimo", "stockminimo", "min" } },
-            { COL_MAXIMO,   new[] { "maximo", "stockmaximo", "max" } }
+            { COL_MAXIMO,   new[] { "maximo", "stockmaximo", "max" } },
+            { COL_SECTOR,   new[] { "sector", "codigosector" } },
+            { COL_FECHAHORA, new[] { "fechahora", "datetime" } },
+            { COL_PERSONAS, new[] { "personas", "people", "visitantes" } }
         };
         private static readonly string[] FORMATOS_FECHA =
         {
@@ -77,30 +84,77 @@ namespace BLL
             int codigoEmpresa = ControlAcceso.Validar(EntidadEmpresa.Local, pCodigoLocal);
             var resultado = new ResultadoImportacion();
             bool esVenta = pTipo == ImportacionBE.TIPO_VENTA;
+            if (!esVenta && pTipo != ImportacionBE.TIPO_STOCK)
+            {
+                resultado.Errores.Add(new ErrorImportacion(0, "importar.errFormato")); // los conteos solo llegan por la integración
+                return resultado;
+            }
 
             List<string[]> filas = LeerArchivo(pNombreArchivo, pArchivo, pTipo, resultado);
             if (filas == null) return resultado;
 
+            Usuario usuario = Sesion.Instancia.Usuario;
+            var importacion = new ImportacionBE
+            {
+                CodigoLocal = pCodigoLocal,
+                Tipo = pTipo,
+                NombreArchivo = Path.GetFileName(pNombreArchivo),
+                Usuario = $"{usuario.Nombre} {usuario.Apellido}"
+            };
+            Procesar(codigoEmpresa, importacion, filas, false, resultado);
+            if (resultado.CodigoImportacion > 0)
+            {
+                SucesoServicio.Instancia.RegistrarSuceso(importacion.Usuario,
+                    $"Importar datos de {(esVenta ? "ventas" : "stock")} ({importacion.CantidadFilas} filas, {importacion.NombreArchivo})", "Gestión operaciones", 2);
+            }
+            return resultado;
+        }
+
+        // Valida las filas leídas (la primera es el encabezado) y guarda las correctas.
+        // pParcial = false (archivos): si una fila tiene error no se guarda ninguna.
+        // pParcial = true (integración): se guardan las filas correctas y las demás se cuentan como rechazadas.
+        // No usa la sesión: la integración llega sin usuario conectado (la empresa ya viene validada).
+        internal void Procesar(int pCodigoEmpresa, ImportacionBE pImportacion, List<string[]> pFilas, bool pParcial, ResultadoImportacion pResultado)
+        {
+            string tipo = pImportacion.Tipo;
+            bool esVenta = tipo == ImportacionBE.TIPO_VENTA;
+            bool esConteo = tipo == ImportacionBE.TIPO_CONTEO;
+            int codigoLocal = pImportacion.CodigoLocal;
+            var resultado = pResultado;
+            List<string[]> filas = pFilas;
+
             Dictionary<string, int> columnas = MapearColumnas(filas[0]);
-            string[] obligatorias = esVenta ? new[] { COL_CODIGO, COL_FECHA, COL_CANTIDAD } : new[] { COL_CODIGO, COL_CANTIDAD };
+            string[] obligatorias = esVenta ? new[] { COL_CODIGO, COL_FECHA, COL_CANTIDAD }
+                                  : esConteo ? new[] { COL_FECHAHORA, COL_PERSONAS }
+                                  : new[] { COL_CODIGO, COL_CANTIDAD };
             foreach (string columna in obligatorias.Where(c => !columnas.ContainsKey(c)))
             {
                 resultado.Errores.Add(new ErrorImportacion(1, "importar.errFaltaColumna", columna));
             }
-            if (resultado.Errores.Count > 0) return resultado;
+            if (resultado.Errores.Count > 0) return;
 
-            Dictionary<int, ProductoImportable> productos = importacionDAL.ObtenerProductosImportables(codigoEmpresa, pCodigoLocal);
+            Dictionary<int, ProductoImportable> productos = esConteo ? new Dictionary<int, ProductoImportable>()
+                                                                     : importacionDAL.ObtenerProductosImportables(pCodigoEmpresa, codigoLocal);
+            HashSet<int> sectoresDelLocal = esConteo ? new HashSet<int>(new SectorDAL().ObtenerSectoresPorLocal(codigoLocal).Select(s => s.CodigoSector))
+                                                     : new HashSet<int>();
             var ventas = new List<VentaBE>();
             var stocks = new List<StockBE>();
+            var conteos = new List<ConteoBE>();
             var filaDeProducto = new Dictionary<int, int>(); // stock: un producto no puede venir dos veces
             for (int i = 1; i < filas.Count; i++)
             {
                 int numeroFila = i + 1;
                 string[] fila = filas[i];
+                if (esConteo)
+                {
+                    ConteoBE conteo = LeerConteo(fila, columnas, sectoresDelLocal, codigoLocal, numeroFila, resultado);
+                    if (conteo != null) conteos.Add(conteo);
+                    continue;
+                }
                 ProductoImportable producto = LeerProducto(Celda(fila, columnas, COL_CODIGO), productos, numeroFila, resultado);
                 if (esVenta)
                 {
-                    VentaBE venta = LeerVenta(fila, columnas, producto, pCodigoLocal, numeroFila, resultado);
+                    VentaBE venta = LeerVenta(fila, columnas, producto, codigoLocal, numeroFila, resultado);
                     if (venta != null)
                     {
                         ventas.Add(venta);
@@ -109,7 +163,7 @@ namespace BLL
                 }
                 else
                 {
-                    StockBE stock = LeerStock(fila, columnas, producto, pCodigoLocal, numeroFila, resultado);
+                    StockBE stock = LeerStock(fila, columnas, producto, codigoLocal, numeroFila, resultado);
                     if (stock != null)
                     {
                         int filaAnterior;
@@ -123,32 +177,54 @@ namespace BLL
                     }
                 }
             }
+            int validas = esVenta ? ventas.Count : esConteo ? conteos.Count : stocks.Count;
             if (resultado.Errores.Count > 0)
             {
-                resultado.FilasSinUbicar = 0;
-                return resultado;
+                resultado.FilasRechazadas = resultado.Errores.Where(e => e.Fila > 0).Select(e => e.Fila).Distinct().Count();
+                if (!pParcial || validas == 0)
+                {
+                    resultado.FilasSinUbicar = 0;
+                    return;
+                }
+            }
+            if (validas == 0)
+            {
+                resultado.Errores.Add(new ErrorImportacion(0, "importar.errVacio"));
+                return;
             }
 
-            Usuario usuario = Sesion.Instancia.Usuario;
-            var importacion = new ImportacionBE
+            ImportacionBE importacion = pImportacion;
+            importacion.Fecha = DateTime.Now;
+            importacion.CantidadFilas = validas;
+            importacion.Estado = ImportacionBE.ESTADO_APLICADA;
+            if (importacion.MetodoIntegracion != null)
             {
-                CodigoLocal = pCodigoLocal,
-                Tipo = esVenta ? ImportacionBE.TIPO_VENTA : ImportacionBE.TIPO_STOCK,
-                NombreArchivo = Path.GetFileName(pNombreArchivo),
-                Fecha = DateTime.Now,
-                Usuario = $"{usuario.Nombre} {usuario.Apellido}",
-                CantidadFilas = esVenta ? ventas.Count : stocks.Count,
-                Estado = ImportacionBE.ESTADO_APLICADA
-            };
+                importacion.Rechazados = resultado.FilasRechazadas;
+                importacion.ErroresIntegracion = resultado.Errores.Count == 0 ? null : string.Join("\n", resultado.Errores.Take(ERRORES_GUARDADOS)
+                    .Select(e => string.Join("\t", new[] { e.Fila.ToString(), e.Clave }.Concat(e.Parametros.Select(p => Convert.ToString(p, CultureInfo.InvariantCulture))))));
+            }
             var codigos = new List<int>();
-            resultado.CodigoImportacion = esVenta ? importacionDAL.RegistrarVentas(importacion, ventas, codigos)
-                                                  : importacionDAL.RegistrarStock(importacion, stocks, codigos);
-            resultado.FilasImportadas = importacion.CantidadFilas;
+            string tabla;
+            if (esVenta)
+            {
+                resultado.CodigoImportacion = importacionDAL.RegistrarVentas(importacion, ventas, codigos);
+                tabla = "Venta";
+            }
+            else if (esConteo)
+            {
+                resultado.CodigoImportacion = importacionDAL.RegistrarConteos(importacion, conteos, codigos);
+                tabla = "ConteoCirculacion";
+            }
+            else
+            {
+                resultado.CodigoImportacion = importacionDAL.RegistrarStock(importacion, stocks, codigos);
+                tabla = "Stock";
+            }
+            resultado.FilasImportadas = validas;
             digitos.ActualizarDigitoFila("Importacion", resultado.CodigoImportacion);
-            digitos.ActualizarDigitoFilas(esVenta ? "Venta" : "Stock", codigos.Cast<object>());
-            SucesoServicio.Instancia.RegistrarSuceso(importacion.Usuario,
-                $"Importar datos de {(esVenta ? "ventas" : "stock")} ({importacion.CantidadFilas} filas, {importacion.NombreArchivo})", "Gestión operaciones", 2);
-            return resultado;
+            if (importacion.MetodoIntegracion != null) digitos.ActualizarDigitoFila("IntegracionLote", resultado.CodigoImportacion);
+            digitos.ActualizarDigitoFilas(tabla, codigos.Cast<object>());
+            if (esConteo) new CirculacionBLL().Recalcular(codigoLocal);
         }
 
         // Borra todas las ventas que entraron con una importación (por ejemplo, si el archivo se importó dos veces)
@@ -158,10 +234,12 @@ namespace BLL
             ImportacionBE importacion = importacionDAL.ObtenerImportacionPorCodigo(pCodigoImportacion);
             if (importacion == null || !importacion.PuedeDeshacer) throw new ExcepcionTraducible("importar.errNoDeshacer");
             int borradas = importacionDAL.DeshacerImportacion(pCodigoImportacion);
-            digitos.ActualizarDigitoVertical("Venta");
+            bool esConteo = importacion.Tipo == ImportacionBE.TIPO_CONTEO;
+            digitos.ActualizarDigitoVertical(esConteo ? "ConteoCirculacion" : "Venta");
             digitos.ActualizarDigitoFila("Importacion", pCodigoImportacion);
+            if (esConteo) new CirculacionBLL().Recalcular(importacion.CodigoLocal);
             SucesoServicio.Instancia.RegistrarSuceso($"{Sesion.Instancia.Usuario.Nombre} {Sesion.Instancia.Usuario.Apellido}",
-                $"Deshacer importación de ventas ({borradas} ventas, {importacion.NombreArchivo})", "Gestión operaciones", 2);
+                $"Deshacer importación de {(esConteo ? "conteos" : "ventas")} ({borradas} registros, {importacion.NombreArchivo})", "Gestión operaciones", 2);
             return borradas;
         }
 
@@ -328,6 +406,31 @@ namespace BLL
                 return null;
             }
             return new StockBE(0, pCodigoLocal, pProducto.CodigoProducto, cantidad.Value, minimo, maximo, DateTime.Now.ToString("yyyy-MM"), DateTime.Now);
+        }
+
+        // Conteo de personas: sector vacío = sensor de la entrada; la fecha y hora no puede ser futura
+        private static ConteoBE LeerConteo(string[] pFila, Dictionary<string, int> pColumnas, HashSet<int> pSectoresDelLocal, int pCodigoLocal, int pNumeroFila, ResultadoImportacion pResultado)
+        {
+            int erroresAntes = pResultado.Errores.Count;
+            string textoSector = Celda(pFila, pColumnas, COL_SECTOR);
+            int? sector = null;
+            if (textoSector != "")
+            {
+                int codigo;
+                if (!int.TryParse(textoSector, NumberStyles.None, CultureInfo.InvariantCulture, out codigo) || !pSectoresDelLocal.Contains(codigo))
+                    pResultado.Errores.Add(new ErrorImportacion(pNumeroFila, "integracion.errSectorNoExiste", textoSector));
+                else sector = codigo;
+            }
+            string textoFecha = Celda(pFila, pColumnas, COL_FECHAHORA);
+            DateTime fechaHora;
+            if (!DateTime.TryParse(textoFecha, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out fechaHora))
+                pResultado.Errores.Add(new ErrorImportacion(pNumeroFila, "integracion.errFechaHora", textoFecha));
+            else if (fechaHora > DateTime.Now.AddMinutes(10))
+                pResultado.Errores.Add(new ErrorImportacion(pNumeroFila, "integracion.errFechaFutura", textoFecha));
+            int? personas = LeerEntero(Celda(pFila, pColumnas, COL_PERSONAS), COL_PERSONAS, pNumeroFila, pResultado);
+            if (personas != null && personas.Value < 0) pResultado.Errores.Add(new ErrorImportacion(pNumeroFila, "importar.errNumero", COL_PERSONAS, personas.Value));
+            if (pResultado.Errores.Count > erroresAntes) return null;
+            return new ConteoBE { CodigoLocal = pCodigoLocal, CodigoSector = sector, FechaHora = fechaHora, Personas = personas.Value };
         }
 
         private static int? LeerEntero(string pTexto, string pColumna, int pNumeroFila, ResultadoImportacion pResultado)
