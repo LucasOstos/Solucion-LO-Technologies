@@ -93,8 +93,6 @@ public partial class PaginaEscenarios : PaginaSegura
     }
     private void CargarEscenarios()
     {
-        rptSupuestos.DataSource = IndicadorBLL.ObtenerSupuestos();
-        rptSupuestos.DataBind();
         pnlSituacionActual.Visible = false;
         if (CodigoLocalActual == 0)
         {
@@ -143,19 +141,34 @@ public partial class PaginaEscenarios : PaginaSegura
     private void CalcularEstimaciones(List<EscenarioListado> pEscenarios)
     {
         List<IndicadorSectorListado> reales = IndicadoresReales;
+        litPanelesCalculo.Text = "";
         if (reales.Count == 0) return;
         decimal ventasActuales = reales.Sum(r => r.Ventas);
         decimal indiceActual = Math.Round(reales.Average(r => r.IndiceGlobal), 2);
+        var paneles = new System.Text.StringBuilder();
+        Func<string, object[], string> traducir = Traducir;
         foreach (EscenarioListado escenario in pEscenarios)
         {
-            List<IndicadorSectorListado> proyectados = indicadorBLL.ProyectarIndicadores(reales, escenarioBLL.ObtenerCambiosPorEscenario(escenario.CodigoEscenario),
-                                                                                         escenarioBLL.ObtenerPlanoEscenario(escenario.CodigoEscenario));
+            ResultadoAnalisis calculo;
+            List<IndicadorSectorListado> proyectados = indicadorBLL.ProyectarIndicadores(CodigoLocalActual, reales, escenarioBLL.ObtenerCambiosPorEscenario(escenario.CodigoEscenario),
+                                                                                         escenarioBLL.ObtenerPlanoEscenario(escenario.CodigoEscenario), out calculo);
+            calculo.Codigo = "proyeccion-" + escenario.CodigoEscenario; // un panel por escenario
+            paneles.Append(PanelCalculo.Generar(calculo, traducir));
+            escenariosConCalculo.Add(escenario.CodigoEscenario);
             escenario.VentasEstimadas = proyectados.Sum(p => p.Ventas);
             escenario.CirculacionEstimada = Math.Round(proyectados.Average(p => p.Circulacion), 1);
             escenario.IndiceGlobalEstimado = Math.Round(proyectados.Average(p => p.IndiceGlobal), 2);
             escenario.VariacionVentas = IndicadorBLL.Variacion(escenario.VentasEstimadas, ventasActuales);
             escenario.VariacionIndice = escenario.IndiceGlobalEstimado - indiceActual;
         }
+        litPanelesCalculo.Text = paneles.ToString();
+    }
+    private HashSet<int> escenariosConCalculo = new HashSet<int>();
+    // "Ver cálculo" de la proyección: la cadena distancia → circulación → ventas/m² → ventas de ese escenario
+    protected string BotonProyeccion(object pCodigoEscenario)
+    {
+        int codigo = Convert.ToInt32(pCodigoEscenario);
+        return escenariosConCalculo.Contains(codigo) ? PanelCalculo.Boton("proyeccion-" + codigo, Traducir("calculo.verCalculo")) : "";
     }
     protected string MostrarVariacionPorcentaje(object pVariacion)
     {

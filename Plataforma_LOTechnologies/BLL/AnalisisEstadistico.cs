@@ -252,3 +252,92 @@ namespace BLL
         }
     }
 }
+
+namespace BLL
+{
+    /// <summary>
+    /// Estrategia concreta: curva ABC (Pareto) de los productos por importe vendido.
+    /// A = los productos que suman el primer 80 % de las ventas, B = hasta el 95 %, C = el resto.
+    /// Se cruza con la cobertura de stock (stock ÷ venta diaria promedio) usando sus cuartiles:
+    /// un A con cobertura por debajo del primer cuartil es riesgo de quiebre; un C por encima del tercer cuartil es exceso.
+    /// Datos: Y = importe vendido, X = cobertura en días (−1 = sin ventas o sin stock).
+    /// </summary>
+    public class AnalisisPareto : IAnalisisEstadistico
+    {
+        public const decimal CORTE_A = 80m;
+        public const decimal CORTE_B = 95m;
+        public const int MINIMO_PRODUCTOS = 3;
+        private const int BARRAS_EN_GRAFICO = 40;
+
+        public ResultadoAnalisis Calcular(DatosAnalisis pDatos)
+        {
+            var resultado = new ResultadoAnalisis { Codigo = ResultadoAnalisis.PARETO, ClaveTitulo = "calculo.pareto.titulo", ClaveExplicacion = "calculo.pareto.explicacion" };
+            List<PuntoAnalisis> vendidos = pDatos.Puntos.Where(p => p.Y > 0).OrderByDescending(p => p.Y).ThenBy(p => p.Etiqueta).ToList();
+            if (vendidos.Count < MINIMO_PRODUCTOS)
+            {
+                resultado.DatosSuficientes = false;
+                resultado.ClaveDatosInsuficientes = "calculo.pareto.pocosProductos";
+                resultado.ParametrosInsuficientes = new object[] { MINIMO_PRODUCTOS, vendidos.Count };
+                return resultado;
+            }
+            decimal total = vendidos.Sum(p => p.Y);
+            var grafico = new GraficoAnalisis
+            {
+                Tipo = GraficoAnalisis.BARRAS,
+                ClaveEjeY = "calculo.ejeImporte",
+                ClavesColumnas = { "calculo.colImporte", "calculo.colParticipacion", "calculo.colAcumulado", "calculo.colCobertura" }
+            };
+            decimal acumulado = 0;
+            int a = 0, b = 0, c = 0;
+            foreach (PuntoAnalisis p in vendidos)
+            {
+                decimal participacion = p.Y / total * 100;
+                // El producto que cruza el 80 % (o el 95 %) todavía pertenece a la clase anterior
+                string clase = acumulado < CORTE_A ? "A" : acumulado < CORTE_B ? "B" : "C";
+                acumulado += participacion;
+                if (clase == "A") a++; else if (clase == "B") b++; else c++;
+                resultado.Filas.Add(new FilaAnalisis
+                {
+                    Codigo = p.Codigo,
+                    Etiqueta = p.Etiqueta,
+                    Valores = { p.Y, Estadistica.R(participacion), Estadistica.R(Math.Min(100, acumulado)), p.X < 0 ? (decimal?)null : Math.Round(p.X, 0) },
+                    Clasificacion = clase
+                });
+                if (grafico.Puntos.Count < BARRAS_EN_GRAFICO)
+                {
+                    grafico.Puntos.Add(new PuntoGrafico { X = grafico.Puntos.Count + 1, Y = p.Y, Etiqueta = p.Etiqueta, Clasificacion = clase });
+                    grafico.Linea.Add(new PuntoGrafico { X = grafico.Linea.Count + 1, Y = Math.Min(100, acumulado) });
+                }
+            }
+            // Cuartiles de la cobertura (solo productos con ventas y stock)
+            List<decimal> coberturas = vendidos.Where(p => p.X >= 0).Select(p => p.X).OrderBy(x => x).ToList();
+            bool hayCuartiles = coberturas.Count >= 4;
+            decimal q1 = hayCuartiles ? Cuartil(coberturas, 0.25m) : 0, q3 = hayCuartiles ? Cuartil(coberturas, 0.75m) : 0;
+
+            resultado.Valores["total"] = total;
+            resultado.Valores["a"] = a;
+            resultado.Valores["b"] = b;
+            resultado.Valores["c"] = c + pDatos.Puntos.Count(p => p.Y <= 0); // los que no vendieron son C
+            resultado.Valores["hayCuartiles"] = hayCuartiles ? 1 : 0;
+            resultado.Valores["q1"] = Math.Round(q1, 1);
+            resultado.Valores["q3"] = Math.Round(q3, 1);
+            resultado.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.totalVentas", "Σ importe", "Σ = {0} ({1})", total, vendidos.Count));
+            resultado.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.participacion", "% = importe ÷ Σ × 100", "% = importe ÷ {0} × 100", total));
+            resultado.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.acumulado", "% acumulado = Σ % (de mayor a menor)", "A < {0} % ≤ B < {1} % ≤ C", CORTE_A, CORTE_B));
+            resultado.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.clases", "A · B · C", "A = {0} · B = {1} · C = {2}", a, b, resultado.Valores["c"]));
+            resultado.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.cobertura", "cobertura = stock ÷ (unidades vendidas ÷ días)", "n = {0}", coberturas.Count));
+            if (hayCuartiles)
+                resultado.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.cuartiles", "Q1 = percentil 25 · Q3 = percentil 75", "Q1 = {0} · Q3 = {1}", Math.Round(q1, 1), Math.Round(q3, 1)));
+            resultado.Grafico = grafico;
+            return resultado;
+        }
+        // Cuartil con interpolación lineal entre los dos valores vecinos (como CUARTIL.INC de Excel)
+        public static decimal Cuartil(List<decimal> pOrdenados, decimal pProporcion)
+        {
+            decimal posicion = (pOrdenados.Count - 1) * pProporcion;
+            int abajo = (int)Math.Floor(posicion);
+            int arriba = Math.Min(pOrdenados.Count - 1, abajo + 1);
+            return pOrdenados[abajo] + (pOrdenados[arriba] - pOrdenados[abajo]) * (posicion - abajo);
+        }
+    }
+}

@@ -11,6 +11,8 @@
     <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/EstilosAnalisisProductos.css" />
+    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosCalculo.css" />
+    <script type="text/javascript" src="/JS/CalculoJS.js" defer="defer"></script>
 </head>
 <body>
     <form id="formAnalisisProductos" runat="server">
@@ -51,17 +53,17 @@
                         <summary runat="server" Clave="analisis.comoSeDetecta">¿Cómo se detecta cada oportunidad?</summary>
                         <dl>
                             <dt runat="server" Clave="analisis.tipoEstrellaEscondida">Estrella escondida</dt>
-                            <dd runat="server" Clave="analisis.ayudaEstrella">Está en el 25% de productos que más venden del local (por importe), rota (stock para 60 días o menos) y está en un sector con circulación 10 puntos o más por debajo del promedio. Se sugiere una exhibición adicional en un sector compatible con más tránsito; si no hay ninguno, acercar su sector al frente.</dd>
+                            <dd runat="server" Clave="analisis.ayudaEstrella">Es un producto de clase A (curva ABC: los que suman el 80 % de las ventas) y su sector tiene circulación baja (puntaje z de −0,5 o menos). Se sugiere una exhibición adicional en un sector compatible con más tránsito; si no hay ninguno, acercar su sector al frente. Prioridad alta si el sector sugerido tiene circulación alta (z de +0,5 o más).</dd>
                             <dt runat="server" Clave="analisis.tipoLugarPrivilegiado">Ocupa lugar privilegiado</dt>
-                            <dd runat="server" Clave="analisis.ayudaLugar">Está en el 25% que menos vende (o no vendió nada) y ocupa un sector con circulación 10 puntos o más por encima del promedio.</dd>
+                            <dd runat="server" Clave="analisis.ayudaLugar">Es un producto de clase C (o no vendió nada) y ocupa un sector de circulación alta (puntaje z de +0,5 o más).</dd>
                             <dt runat="server" Clave="analisis.tipoSinMovimiento">Sin movimiento</dt>
                             <dd runat="server" Clave="analisis.ayudaSinMovimiento">Tiene stock en el local y ninguna venta en el período.</dd>
                             <dt runat="server" Clave="analisis.tipoRiesgoQuiebre">Riesgo de quiebre</dt>
-                            <dd runat="server" Clave="analisis.ayudaQuiebre">Al ritmo de venta del período, el stock alcanza para menos de 7 días (o ya no hay stock).</dd>
+                            <dd runat="server" Clave="analisis.ayudaQuiebre">Se vende pero ya no tiene stock, o es un producto A cuya cobertura está por debajo del cuartil inferior (Q1) de los productos del local.</dd>
                             <dt runat="server" Clave="analisis.tipoSinUbicar">Sin ubicar con ventas</dt>
                             <dd runat="server" Clave="analisis.ayudaSinUbicar">Se vende en el local pero no está ubicado en ningún sector: sus ventas no cuentan en los indicadores por sector.</dd>
                             <dt runat="server" Clave="analisis.tipoCoberturaExcesiva">Cobertura excesiva</dt>
-                            <dd runat="server" Clave="analisis.ayudaCoberturaExcesiva">Se vende, pero al ritmo del período el stock alcanza para más de 180 días: es mercadería inmovilizada.</dd>
+                            <dd runat="server" Clave="analisis.ayudaCoberturaExcesiva">Es un producto C cuya cobertura está por encima del cuartil superior (Q3) de los productos del local: es mercadería inmovilizada.</dd>
                         </dl>
                     </details>
                 </div>
@@ -91,6 +93,15 @@
                         </div>
                     </div>
 
+                    <%-- Curva ABC (Pareto) del período: A suman el 80 % de las ventas, B hasta el 95 %, C el resto --%>
+                    <div class="tarjeta ap-abc" id="pnlAbc">
+                        <div>
+                            <h2 runat="server" Clave="calculo.pareto.titulo">Curva ABC de los productos</h2>
+                            <p class="texto-secundario"><asp:Literal ID="litResumenAbc" runat="server" /></p>
+                        </div>
+                        <asp:Literal ID="litBotonPareto" runat="server" />
+                    </div>
+                    <asp:Literal ID="litPanelPareto" runat="server" />
                     <div class="filtros">
                         <asp:TextBox ID="tbBuscarProducto" runat="server" CssClass="campo-buscar" placeholder="Buscar producto o categoría..." ClavePlaceholder="analisis.buscarPlaceholder"
                             ClaveAria="analisis.buscarPlaceholder" AutoPostBack="true" OnTextChanged="Filtro_Changed" />
@@ -121,6 +132,7 @@
                                             <%# HttpUtility.HtmlEncode(Eval("CodigoInterno") + " - " + Eval("NombreProducto")) %>
                                             <span class='<%# "etiqueta ap-etiqueta-" + Eval("Prioridad").ToString().ToLower() %>'><%# TraducirValor(Eval("Prioridad")) %></span>
                                             <span class="etiqueta ap-etiqueta-tipo"><%# HttpUtility.HtmlEncode(TraducirTipo(Eval("Tipo"))) %></span>
+                                            <%# EtiquetaAbc(Eval("ClaseABC")) %>
                                         </div>
                                         <div class="texto-secundario ap-candidato-ubicacion">
                                             <%# HttpUtility.HtmlEncode(Eval("NombreCategoria")) %> &middot;
@@ -159,6 +171,7 @@
                             <thead>
                                 <tr>
                                     <th runat="server" Clave="productos.colProducto">Producto</th>
+                                    <th runat="server" Clave="calculo.colClase">Clase</th>
                                     <th runat="server" Clave="productos.colCategoria">Categoría</th>
                                     <th runat="server" Clave="analisis.colSectorActual">Sector Actual</th>
                                     <th runat="server" Clave="stock.colUnidades">Unidades</th>
@@ -172,6 +185,7 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td class="texto-principal"><%# HttpUtility.HtmlEncode(Eval("CodigoInterno") + " - " + Eval("NombreProducto")) %></td>
+                                            <td><%# EtiquetaAbc(Eval("ClaseABC")) %></td>
                                             <td><%# HttpUtility.HtmlEncode(Eval("NombreCategoria")) %></td>
                                             <td><%# HttpUtility.HtmlEncode(MostrarSector(Eval("SectorActual"))) %></td>
                                             <td><%# Eval("Ventas") %></td>

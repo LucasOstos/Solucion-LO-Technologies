@@ -180,8 +180,6 @@ public partial class PaginaComparacionEscenarios : PaginaSegura
 
     protected void btnComparar_Click(object sender, EventArgs e)
     {
-        rptSupuestos.DataSource = IndicadorBLL.ObtenerSupuestos();
-        rptSupuestos.DataBind();
         if (ddlEscenarioA.Items.Count == 0 || ddlEscenarioB.Items.Count == 0)
         {
             MostrarMensaje(Traducir("comun.completeDatos"), esExito: false);
@@ -215,8 +213,16 @@ public partial class PaginaComparacionEscenarios : PaginaSegura
         // Escenario dibujado: su plano propuesto (null = situación actual o escenario creado con la lista de acciones)
         PlanoLocal planoA = escenarioA == null ? null : escenarioBLL.ObtenerPlanoEscenario(codigoEscenarioA);
         PlanoLocal planoB = escenarioB == null ? null : escenarioBLL.ObtenerPlanoEscenario(codigoEscenarioB);
-        List<IndicadorSectorListado> proyectadosA = indicadorBLL.ProyectarIndicadores(indicadoresReales, cambiosA, planoA);
-        List<IndicadorSectorListado> proyectadosB = indicadorBLL.ProyectarIndicadores(indicadoresReales, cambiosB, planoB);
+        ResultadoAnalisis calculoA, calculoB;
+        List<IndicadorSectorListado> proyectadosA = indicadorBLL.ProyectarIndicadores(CodigoLocalActual, indicadoresReales, cambiosA, planoA, out calculoA);
+        List<IndicadorSectorListado> proyectadosB = indicadorBLL.ProyectarIndicadores(CodigoLocalActual, indicadoresReales, cambiosB, planoB, out calculoB);
+        // "Ver cálculo" de cada lado (la situación actual no tiene proyección)
+        calculoA.Codigo = "proyeccion-a";
+        calculoB.Codigo = "proyeccion-b";
+        Func<string, object[], string> traducir = Traducir;
+        litPanelesCalculo.Text = (escenarioA == null ? "" : PanelCalculo.Generar(calculoA, traducir)) + PanelCalculo.Generar(calculoB, traducir);
+        litBotonCalculoA.Text = escenarioA == null ? "" : PanelCalculo.Boton(calculoA.Codigo, Traducir("calculo.verCalculo"));
+        litBotonCalculoB.Text = PanelCalculo.Boton(calculoB.Codigo, Traducir("calculo.verCalculo"));
         rptIndicadoresA.DataSource = ArmarResumenProyectado(proyectadosA);
         rptIndicadoresA.DataBind();
         rptIndicadoresB.DataSource = ArmarResumenProyectado(proyectadosB);

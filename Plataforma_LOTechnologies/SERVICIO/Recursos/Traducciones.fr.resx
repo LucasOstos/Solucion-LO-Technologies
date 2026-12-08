@@ -2322,16 +2322,16 @@
     <value>Vendu mais non placé</value>
   </data>
   <data name="analisis.ayudaEstrella" xml:space="preserve">
-    <value>Il fait partie des 25 % de produits les plus vendus du magasin (en montant), tourne bien (stock pour 60 jours ou moins) et se trouve dans un rayon dont la circulation est inférieure d'au moins 10 points à la moyenne. Une présentation supplémentaire dans un rayon compatible plus fréquenté (du même type ou contenant déjà des produits de sa catégorie) est suggérée ; à défaut, rapprocher son rayon de l'entrée. Priorité haute si l'écart de circulation atteint 25 points ou plus.</value>
+    <value>C'est un produit de classe A (courbe ABC : ceux qui font 80 % des ventes) et son rayon a une faible fréquentation (score z de −0,5 ou moins). Une exposition supplémentaire dans un rayon compatible plus fréquenté est suggérée ; s'il n'y en a pas, rapprocher son rayon de l'entrée. Priorité haute si le rayon suggéré est très fréquenté (z de +0,5 ou plus).</value>
   </data>
   <data name="analisis.ayudaLugar" xml:space="preserve">
-    <value>Il fait partie des 25 % les moins vendus (ou ne s'est pas vendu) et occupe un rayon dont la circulation dépasse la moyenne d'au moins 10 points.</value>
+    <value>C'est un produit de classe C (ou sans vente) qui occupe un rayon très fréquenté (score z de +0,5 ou plus).</value>
   </data>
   <data name="analisis.ayudaSinMovimiento" xml:space="preserve">
     <value>Il a du stock en magasin et aucune vente sur la période.</value>
   </data>
   <data name="analisis.ayudaQuiebre" xml:space="preserve">
-    <value>Au rythme de vente de la période, le stock dure moins de 7 jours (ou il n'y a plus de stock).</value>
+    <value>Il se vend mais n'a plus de stock, ou c'est un produit A dont la couverture est inférieure au quartile inférieur (Q1) des produits du magasin.</value>
   </data>
   <data name="analisis.ayudaSinUbicar" xml:space="preserve">
     <value>Il se vend en magasin mais n'est placé dans aucun rayon : ses ventes ne comptent pas dans les indicateurs par rayon.</value>
@@ -2349,13 +2349,13 @@
     <value>Tous les produits analysés ont au moins une observation.</value>
   </data>
   <data name="analisis.motivoQuiebre" xml:space="preserve">
-    <value>Il reste {0} unités : de quoi tenir {1:0} jours au rythme de vente de la période (moins de {2}). Réapprovisionner.</value>
+    <value>C'est un produit A (parmi ceux qui font 80 % des ventes) et ses {0} unités durent {1:0} jours, moins que le quartile inférieur du magasin ({2:0.#} jours). Réapprovisionner.</value>
   </data>
   <data name="analisis.motivoSinUbicar" xml:space="preserve">
     <value>Il a vendu {0} unités ({1:$#,##0}) mais n'est placé dans aucun rayon du magasin : ses ventes ne s'ajoutent pas aux indicateurs par rayon. Placez-le dans Produits et catégories.</value>
   </data>
   <data name="analisis.motivoEstrella" xml:space="preserve">
-    <value>Il fait partie des meilleures ventes du magasin, mais dans un rayon peu fréquenté ({0:0.#} %). Une présentation supplémentaire dans {1} ({2:0.#} % de circulation) pourrait augmenter ses ventes.</value>
+    <value>C'est un produit A (parmi ceux qui font 80 % des ventes), mais son rayon a une faible fréquentation ({0:0.#} %). Une exposition supplémentaire dans {1} ({2:0.#} % de fréquentation) pourrait augmenter ses ventes.</value>
   </data>
   <data name="analisis.motivoLugarSinVentas" xml:space="preserve">
     <value>Aucune vente sur la période alors qu'il occupe un rayon très fréquenté ({0:0.#} % de circulation) avec {1} unités en stock. Cet espace rapporterait davantage avec un produit plus vendu.</value>
@@ -2364,10 +2364,10 @@
     <value>Il a {0} unités en stock et aucune vente au cours des {1} derniers jours. Envisager une promotion ou l'arrêt du produit.</value>
   </data>
   <data name="analisis.motivoLugarPrivilegiado" xml:space="preserve">
-    <value>Il fait partie des produits les moins vendus, mais dans un rayon très fréquenté ({0:0.#} % de circulation, la moyenne est de {1:0.#} %). Il vaut mieux libérer cet espace pour des produits plus vendus.</value>
+    <value>C'est un produit C (parmi ceux qui contribuent le moins aux ventes), mais il est dans un rayon très fréquenté ({0:0.#} %, la moyenne est de {1:0.#} %). Mieux vaut libérer cet espace pour des produits qui se vendent mieux.</value>
   </data>
   <data name="analisis.motivoEstrellaFrente" xml:space="preserve">
-    <value>Il fait partie des produits qui se vendent et tournent le plus, mais {1} a peu de circulation ({0:0.#} %) et aucun autre rayon compatible n'est plus fréquenté. Rapprocher {1} de l'entrée pourrait augmenter ses ventes.</value>
+    <value>C'est un produit A, mais {1} a une faible fréquentation ({0:0.#} %) et aucun autre rayon compatible n'est plus fréquenté. Rapprocher {1} de l'entrée du magasin pourrait augmenter ses ventes.</value>
   </data>
   <data name="empresas.colLocales" xml:space="preserve">
     <value>Magasins</value>
@@ -2433,10 +2433,10 @@
     <value>Situation actuelle (sans changements)</value>
   </data>
   <data name="escenarios.supuestos" xml:space="preserve">
-    <value>Hypothèses de la simulation</value>
+    <value>Comment un scénario est-il projeté ?</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>Chaque action modifie les valeurs réelles du dernier mois du rayon choisi selon ces pourcentages. Ce sont des estimations du modèle (pas une prévision exacte) qui ne tiennent pas compte de l'effet sur les autres rayons (par exemple, le rayon qui quitte l'entrée).</value>
+    <value>La projection n'utilise pas de pourcentages fixes : avec les données du magasin, on ajuste une droite de fréquentation selon la distance à l'entrée et une autre de ventes au m² selon la fréquentation. Chaque scénario a son « Voir le calcul » avec les chiffres.</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>Action</value>
@@ -2496,10 +2496,10 @@
     <value>Couverture excessive</value>
   </data>
   <data name="analisis.ayudaCoberturaExcesiva" xml:space="preserve">
-    <value>Il se vend, mais au rythme de la période le stock dure plus de 180 jours : c'est de la marchandise immobilisée.</value>
+    <value>C'est un produit C dont la couverture dépasse le quartile supérieur (Q3) des produits du magasin : c'est de la marchandise immobilisée.</value>
   </data>
   <data name="analisis.motivoCoberturaExcesiva" xml:space="preserve">
-    <value>Il a {0} unités : au rythme de vente de la période, elles durent {1:#,##0} jours (plus de {2}). Freiner les achats ou faire une promotion.</value>
+    <value>C'est un produit C et ses {0} unités durent {1:#,##0} jours, plus que le quartile supérieur du magasin ({2:0.#} jours). Freiner les achats ou faire une promotion.</value>
   </data>
   <data name="pdf.sinPeriodoAnterior" xml:space="preserve">
     <value>Aucune donnée pour la période précédente</value>
@@ -2802,13 +2802,13 @@
     <value>Utilisez **Approuvé** pour le scénario qui sera appliqué dans le magasin, afin que toute l'équipe le sache.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.titulo" xml:space="preserve">
-    <value>Hypothèses de la simulation</value>
+    <value>Comment un scénario est projeté</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>Chaque action modifie les valeurs réelles du rayon selon des pourcentages fixes, visibles dans le tableau **Hypothèses de la simulation** en bas de l'écran. Par exemple, déplacer un rayon vers l'avant ajoute 15 points de fréquentation et 10 % de ventes.</value>
+    <value>Les estimations viennent de deux droites ajustées avec les données du magasin : la fréquentation selon les pas depuis l'entrée (plan en vigueur) et les ventes au m² selon la fréquentation. Si le scénario rapproche un rayon de l'entrée, on estime sa nouvelle fréquentation, puis ses ventes au m², multipliées par la surface du scénario.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>Ouvrez **Hypothèses de la simulation** en bas de l'écran.|Repérez l'action qui vous intéresse et regardez l'évolution de la fréquentation, des ventes et de la surface.|Ce sont des estimations : elles ne prédisent ni le résultat exact ni l'effet sur les autres rayons.</value>
+    <value>Sur la carte du scénario, cliquez sur **Voir le calcul**.|Regardez les deux droites : la pente b₁ indique la fréquentation gagnée par pas de moins jusqu'à l'entrée et b₂ les ventes au m² par point de fréquentation.|Le tableau ne montre que les rayons qui changent, avec leurs valeurs avant et après (′).|Si le magasin n'a pas de plan dessiné ou peu de rayons, la droite ne peut pas être ajustée et le calcul l'indique.|Gardez à l'esprit que ce sont des estimations : elles ne prédisent ni le résultat exact ni l'effet sur les autres rayons.</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>Supprimer un scénario</value>
@@ -3126,7 +3126,7 @@
     <value>Analyser les produits du magasin</value>
   </data>
   <data name="ayuda.analisis.analizar.cuerpo" xml:space="preserve">
-    <value>L'analyse examine pour chaque produit ses ventes, son stock et la fréquentation de son rayon, et détecte des opportunités : produits qui se vendraient mieux ailleurs, qui ne tournent pas ou bientôt en rupture.</value>
+    <value>L'analyse classe les produits avec la courbe ABC (leur contribution aux ventes), compare leur couverture aux quartiles du magasin et la fréquentation de leur rayon à la moyenne, et détecte des opportunités : produits qui se vendraient mieux ailleurs, qui ne bougent pas ou qui vont manquer de stock.</value>
   </data>
   <data name="ayuda.analisis.analizar.pasos" xml:space="preserve">
     <value>Choisissez le magasin et la période (du et au).|Cliquez sur **Analyser les produits**.|En haut, vous voyez combien de produits ont été analysés et combien d'opportunités il y a en priorité haute, moyenne et basse.</value>
@@ -3138,7 +3138,7 @@
     <value>Chaque produit signalé a un type et une priorité. Le motif sur chaque carte explique les chiffres à l'origine.</value>
   </data>
   <data name="ayuda.analisis.tipos.pasos" xml:space="preserve">
-    <value>**Étoile cachée** : se vend beaucoup mais se trouve dans un rayon peu fréquenté.|**Occupe un emplacement privilégié** : se vend peu dans un rayon très fréquenté.|**Sans mouvement** : a du stock et aucune vente.|**Risque de rupture** : le stock dure moins de 7 jours.|**Couverture excessive** : le stock dure plus de 180 jours.|**Vendu mais non placé** : se vend mais n'a pas de rayon dans le magasin.</value>
+    <value>**Étoile cachée** : produit A dans un rayon peu fréquenté.|**Occupe un emplacement privilégié** : produit C (ou sans vente) dans un rayon très fréquenté.|**Sans mouvement** : a du stock et aucune vente.|**Risque de rupture** : sans stock mais avec des ventes, ou produit A avec une couverture inférieure au quartile inférieur du magasin.|**Couverture excessive** : produit C avec une couverture supérieure au quartile supérieur du magasin.|**Vendu mais non placé** : se vend mais n'a pas de rayon dans le magasin.</value>
   </data>
   <data name="ayuda.analisis.acciones.titulo" xml:space="preserve">
     <value>Que faire de chaque opportunité</value>
@@ -3987,7 +3987,7 @@
     <value>Tendance des ventes par semaine</value>
   </data>
   <data name="calculo.tendencia.explicacion" xml:space="preserve">
-    <value>Régression linéaire des ventes de chaque semaine (blocs de 7 jours se terminant aujourd'hui) en fonction du numéro de semaine. La pente indique de combien les ventes montent ou baissent par semaine ; avec |t| ≥ 2, la tendance est nette. La droite projette les 4 semaines suivantes avec une bande de ± 2 erreurs types.</value>
+    <value>Régression linéaire des ventes de chaque semaine (blocs de 7 jours se terminant aujourd'hui) selon le numéro de semaine. Les semaines sans vente sont traitées comme des données manquantes (et non comme zéro), car ce sont souvent des jours sans données chargées. La pente indique de combien les ventes montent ou baissent par semaine ; avec |t| ≥ 2 la tendance est nette. La droite projette les 4 prochaines semaines avec une bande de ± 2 erreurs types.</value>
   </data>
   <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
     <value>Il faut au moins {0} semaines de ventes pour voir une tendance (il y en a {1}).</value>
@@ -4165,5 +4165,143 @@
   </data>
   <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
     <value>Cliquez sur **Voir le calcul** dans une carte de l'analyse ou une recommandation.|Le panneau montre la formule, la même formule avec les chiffres du magasin et le graphique. Si vous venez d'une recommandation, son rayon est mis en évidence.|**Données** contient le tableau de toutes les valeurs ; ▲ et ▼ indiquent ce qui est au-dessus ou en dessous de l'attendu.|S'il manque des données (par exemple moins de 3 rayons avec surface), le panneau l'indique au lieu d'afficher un résultat peu fiable.|Fermez avec **×** ou la touche Échap.</value>
+  </data>
+  <data name="calculo.pareto.titulo" xml:space="preserve">
+    <value>Courbe ABC des produits</value>
+  </data>
+  <data name="calculo.pareto.explicacion" xml:space="preserve">
+    <value>Analyse de Pareto : les produits sont triés du plus grand au plus petit montant vendu et leur part du total est cumulée. Classe A : ceux qui font les premiers 80 % des ventes ; B : jusqu'à 95 % ; C : le reste (et ceux sans vente). Les quartiles de la couverture (Q1 et Q3) indiquent ce qui est peu ou beaucoup de stock dans ce magasin : un produit A sous Q1 risque la rupture et un C au-dessus de Q3 a une couverture excessive.</value>
+  </data>
+  <data name="calculo.pareto.pocosProductos" xml:space="preserve">
+    <value>Il faut au moins {0} produits avec des ventes sur la période pour construire la courbe ABC (il y en a {1}).</value>
+  </data>
+  <data name="calculo.ejeImporte" xml:space="preserve">
+    <value>Montant vendu</value>
+  </data>
+  <data name="calculo.colImporte" xml:space="preserve">
+    <value>Montant</value>
+  </data>
+  <data name="calculo.colParticipacion" xml:space="preserve">
+    <value>% du total</value>
+  </data>
+  <data name="calculo.colAcumulado" xml:space="preserve">
+    <value>% cumulé</value>
+  </data>
+  <data name="calculo.colCobertura" xml:space="preserve">
+    <value>Couverture (jours)</value>
+  </data>
+  <data name="calculo.colClase" xml:space="preserve">
+    <value>Classe</value>
+  </data>
+  <data name="calculo.curvaAcumulada" xml:space="preserve">
+    <value>% cumulé des ventes</value>
+  </data>
+  <data name="calculo.paso.totalVentas" xml:space="preserve">
+    <value>Montant total vendu sur la période (entre parenthèses, nombre de produits avec ventes)</value>
+  </data>
+  <data name="calculo.paso.participacion" xml:space="preserve">
+    <value>Part de chaque produit dans le total</value>
+  </data>
+  <data name="calculo.paso.acumulado" xml:space="preserve">
+    <value>Part cumulée et seuils des classes</value>
+  </data>
+  <data name="calculo.paso.clases" xml:space="preserve">
+    <value>Nombre de produits par classe (ceux sans vente comptent comme C)</value>
+  </data>
+  <data name="calculo.paso.cobertura" xml:space="preserve">
+    <value>Couverture de chaque produit avec ventes et stock : jours que dure le stock au rythme de la période</value>
+  </data>
+  <data name="calculo.paso.cuartiles" xml:space="preserve">
+    <value>Quartiles de la couverture : 25 % des produits ont moins de Q1 jours et 25 % plus de Q3</value>
+  </data>
+  <data name="analisis.resumenAbc" xml:space="preserve">
+    <value>{0} produits A (80 % des ventes), {1} B (jusqu'à 95 %) et {2} C (le reste, y compris ceux sans vente).</value>
+  </data>
+  <data name="analisis.resumenCuartiles" xml:space="preserve">
+    <value>La couverture typique du magasin va de {0} à {1} jours (Q1–Q3).</value>
+  </data>
+  <data name="calculo.proyeccion.titulo" xml:space="preserve">
+    <value>Projection du scénario</value>
+  </data>
+  <data name="calculo.proyeccion.explicacion" xml:space="preserve">
+    <value>La projection enchaîne deux régressions linéaires faites avec les données du magasin, sans pourcentages fixes : 1) fréquentation selon les pas depuis l'entrée (rayons du plan en vigueur) et 2) ventes au m² selon la fréquentation (celle des Indicateurs). Si le scénario rapproche ou éloigne un rayon de l'entrée, la droite 1 estime sa nouvelle fréquentation ; la pente de la droite 2 ajuste ses ventes au m², multipliées par la surface du scénario. Les rayons qui ne changent pas gardent leurs valeurs réelles.</value>
+  </data>
+  <data name="calculo.paso.rectaDistancia" xml:space="preserve">
+    <value>Droite 1 : fréquentation selon les pas depuis l'entrée (plan en vigueur)</value>
+  </data>
+  <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
+    <value>Droite 1 : impossible à ajuster (pas assez de rayons placés sur le plan en vigueur). Sans plan dessiné, déplacer à l'avant ou au fond prend la fréquentation du rayon le plus ou le moins fréquenté</value>
+  </data>
+  <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
+    <value>Droite 2 : ventes au m² selon la fréquentation</value>
+  </data>
+  <data name="calculo.paso.sinRectaCirculacion" xml:space="preserve">
+    <value>Droite 2 : impossible à ajuster (pas assez de rayons avec surface et ventes) ; les ventes au m² ne changent pas</value>
+  </data>
+  <data name="calculo.paso.nuevaCirculacion" xml:space="preserve">
+    <value>Nouvelle fréquentation de chaque rayon dont la distance à l'entrée change (entre 0 et 100 %)</value>
+  </data>
+  <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
+    <value>Nouvelles ventes au m² : elles se déplacent selon la pente de la droite 2</value>
+  </data>
+  <data name="calculo.paso.nuevasVentas" xml:space="preserve">
+    <value>Nouvelles ventes : ventes au m² multipliées par la surface du scénario (sans surface, en proportion de l'attendu par la droite 2)</value>
+  </data>
+  <data name="calculo.paso.reubicar" xml:space="preserve">
+    <value>Déplacer les produits phares : le rayon monte au moins jusqu'aux ventes au m² attendues pour sa fréquentation</value>
+  </data>
+  <data name="calculo.ejePasos" xml:space="preserve">
+    <value>Pas depuis l'entrée</value>
+  </data>
+  <data name="calculo.colPasos" xml:space="preserve">
+    <value>Pas</value>
+  </data>
+  <data name="calculo.colPasosNuevos" xml:space="preserve">
+    <value>Pas′</value>
+  </data>
+  <data name="calculo.colCirculacionActual" xml:space="preserve">
+    <value>Fréquentation</value>
+  </data>
+  <data name="calculo.colCirculacionNueva" xml:space="preserve">
+    <value>Fréquentation′</value>
+  </data>
+  <data name="calculo.colVentasM2Nueva" xml:space="preserve">
+    <value>Ventes/m²′</value>
+  </data>
+  <data name="calculo.colSuperficieNueva" xml:space="preserve">
+    <value>Surface′ (m²)</value>
+  </data>
+  <data name="calculo.colVentasActuales" xml:space="preserve">
+    <value>Ventes</value>
+  </data>
+  <data name="calculo.colVentasNuevas" xml:space="preserve">
+    <value>Ventes′</value>
+  </data>
+  <data name="calculo.sectoresHoy" xml:space="preserve">
+    <value>Rayons aujourd'hui</value>
+  </data>
+  <data name="calculo.conElEscenario" xml:space="preserve">
+    <value>Avec le scénario</value>
+  </data>
+  <data name="ayuda.analisis.abc.titulo" xml:space="preserve">
+    <value>Courbe ABC et quartiles</value>
+  </data>
+  <data name="ayuda.analisis.abc.cuerpo" xml:space="preserve">
+    <value>Les produits sont classés par une analyse de Pareto : A sont les quelques-uns qui font 80 % des ventes, B ceux qui mènent à 95 % et C le reste. La couverture de chaque produit est comparée aux quartiles du magasin lui-même, au lieu de jours fixes.</value>
+  </data>
+  <data name="ayuda.analisis.abc.pasos" xml:space="preserve">
+    <value>Analysez les produits et regardez la carte **Courbe ABC des produits** : elle indique combien il y en a dans chaque classe et la plage de couverture typique (Q1–Q3).|Cliquez sur **Voir le calcul** pour voir le graphique en barres avec la courbe cumulée et le tableau produit par produit.|Chaque carte et le tableau des produits sans recommandation affichent la classe **A**, **B** ou **C** du produit.</value>
+  </data>
+  <data name="ayuda.analisis.abc.consejo" xml:space="preserve">
+    <value>Avec moins de 3 produits vendus la courbe n'est pas construite, et avec moins de 4 en stock il n'y a pas de quartiles : dans ce cas, aucun risque de rupture lié à la couverture ni couverture excessive n'est détecté.</value>
+  </data>
+  <data name="calculo.sube" xml:space="preserve">
+    <value>Les ventes augmentent</value>
+  </data>
+  <data name="calculo.baja" xml:space="preserve">
+    <value>Les ventes baissent</value>
+  </data>
+  <data name="calculo.paso.sinCambios" xml:space="preserve">
+    <value>Le scénario ne change ni la distance à l'entrée, ni la surface, ni l'exposition d'aucun rayon : les valeurs réelles sont conservées</value>
   </data>
 </root>

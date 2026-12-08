@@ -40,6 +40,37 @@ public static class GraficoSvg
     }
 
     #region Dispersión y serie
+    // Nombres de los puntos de una dispersión sin que se pisen: los puntos que caen en el mismo lugar
+    // comparten un solo nombre ("A, B") y los nombres que se superponen se corren hacia abajo.
+    private const double ALTO_NOMBRE = 13, ANCHO_LETRA = 6.3;
+    private class NombrePunto { public double X, Y, Ancho; public bool Izquierda; public string Texto, Completo; }
+    private static void NombresDePuntos(StringBuilder sb, List<PuntoGrafico> pPuntos, Func<decimal, double> px, Func<decimal, double> py)
+    {
+        var nombres = new List<NombrePunto>();
+        foreach (var grupo in pPuntos.Where(p => !string.IsNullOrEmpty(p.Etiqueta))
+                                     .GroupBy(p => Math.Round(px(p.X) / 4) + "|" + Math.Round(py(p.Y) / 4)))
+        {
+            PuntoGrafico primero = grupo.First();
+            string completo = string.Join(", ", grupo.Select(p => p.Etiqueta).Distinct());
+            string texto = Recortar(completo, 30);
+            double x = px(primero.X), ancho = texto.Length * ANCHO_LETRA;
+            bool izquierda = x + 8 + ancho > ANCHO - 4; // cerca del borde derecho va a la izquierda del punto
+            nombres.Add(new NombrePunto { X = izquierda ? x - 8 - ancho : x + 8, Y = py(primero.Y) - 6, Ancho = ancho, Izquierda = izquierda, Texto = texto, Completo = completo });
+        }
+        var ubicados = new List<NombrePunto>();
+        foreach (NombrePunto n in nombres.OrderBy(n => n.Y))
+        {
+            bool choca = true;
+            for (int intento = 0; choca && intento < 8; intento++)
+            {
+                choca = ubicados.Any(u => n.X < u.X + u.Ancho && u.X < n.X + n.Ancho && Math.Abs(n.Y - u.Y) < ALTO_NOMBRE);
+                if (choca) n.Y = ubicados.Where(u => n.X < u.X + u.Ancho && u.X < n.X + n.Ancho && Math.Abs(n.Y - u.Y) < ALTO_NOMBRE).Max(u => u.Y) + ALTO_NOMBRE;
+            }
+            ubicados.Add(n);
+            sb.AppendFormat(CultureInfo.InvariantCulture, "<text class=\"calc-punto-nombre\" x=\"{0:0.#}\" y=\"{1:0.#}\" text-anchor=\"start\"><title>{3}</title>{2}</text>",
+                n.X, n.Y, HttpUtility.HtmlEncode(n.Texto), HttpUtility.HtmlEncode(n.Completo));
+        }
+    }
     private static void Cartesiano(StringBuilder sb, GraficoAnalisis g, Func<string, string> t)
     {
         var todos = g.Puntos.Concat(g.Linea).Concat(g.BandaInferior).Concat(g.BandaSuperior).ToList();
@@ -89,15 +120,9 @@ public static class GraficoSvg
             sb.Append("<g class=\"calc-punto\" data-etiqueta=\"").Append(HttpUtility.HtmlAttributeEncode(p.Etiqueta ?? "")).Append("\">");
             sb.AppendFormat(CultureInfo.InvariantCulture, "<circle cx=\"{0:0.#}\" cy=\"{1:0.#}\" r=\"5.5\" fill=\"{2}\"><title>{3}: {4}</title></circle>",
                 px(p.X), py(p.Y), color, HttpUtility.HtmlEncode(p.Etiqueta), HttpUtility.HtmlEncode(Numero(p.Y)));
-            if (g.Tipo == GraficoAnalisis.DISPERSION)
-            {
-                // Cerca del borde derecho el nombre va a la izquierda del punto, para que no se corte
-                bool aLaIzquierda = px(p.X) > ANCHO - DER - 110;
-                sb.AppendFormat(CultureInfo.InvariantCulture, "<text class=\"calc-punto-nombre\" x=\"{0:0.#}\" y=\"{1:0.#}\" text-anchor=\"{3}\">{2}</text>",
-                    px(p.X) + (aLaIzquierda ? -8 : 8), py(p.Y) - 6, HttpUtility.HtmlEncode(Recortar(p.Etiqueta, 16)), aLaIzquierda ? "end" : "start");
-            }
             sb.Append("</g>");
         }
+        if (g.Tipo == GraficoAnalisis.DISPERSION) NombresDePuntos(sb, g.Puntos, px, py);
     }
     #endregion
 
@@ -111,10 +136,12 @@ public static class GraficoSvg
         maxY += rango * 0.08m;
         if (minY < 0) minY -= rango * 0.08m;
         Func<decimal, double> py = y => ARR + (1 - (double)((y - minY) / (maxY - minY))) * (ALTO - ARR - ABA);
-        double ancho = (double)(ANCHO - IZQ - DER) / n;
+        bool conAcumulada = g.Linea.Count > 1;
+        int derecha = conAcumulada ? 46 : DER; // lugar para el eje del % acumulado
+        double ancho = (double)(ANCHO - IZQ - derecha) / n;
         EjeY(sb, minY, maxY, py, t(g.ClaveEjeY));
         double cero = py(0);
-        sb.AppendFormat(CultureInfo.InvariantCulture, "<line class=\"calc-cero\" x1=\"{0}\" x2=\"{1}\" y1=\"{2:0.#}\" y2=\"{2:0.#}\" />", IZQ, ANCHO - DER, cero);
+        sb.AppendFormat(CultureInfo.InvariantCulture, "<line class=\"calc-cero\" x1=\"{0}\" x2=\"{1}\" y1=\"{2:0.#}\" y2=\"{2:0.#}\" />", IZQ, ANCHO - derecha, cero);
         for (int i = 0; i < n; i++)
         {
             PuntoGrafico p = g.Puntos[i];
@@ -131,9 +158,14 @@ public static class GraficoSvg
             sb.Append("</g>");
         }
         // Curva acumulada (Pareto), en % sobre el mismo ancho
-        if (g.Linea.Count > 1)
+        if (conAcumulada)
         {
             Func<decimal, double> pyPorcentaje = v => ARR + (1 - (double)(v / 100m)) * (ALTO - ARR - ABA);
+            // Eje derecho: 0 % a 100 % de la curva acumulada
+            sb.Append("<g class=\"calc-eje calc-eje-porcentaje\">");
+            foreach (int v in new[] { 0, 25, 50, 75, 100 })
+                sb.AppendFormat(CultureInfo.InvariantCulture, "<text x=\"{0}\" y=\"{1:0.#}\" text-anchor=\"start\">{2} %</text>", ANCHO - derecha + 6, pyPorcentaje(v) + 4, v);
+            sb.Append("</g>");
             var puntos = g.Linea.Select((p, i) => Par(IZQ + i * ancho + ancho / 2, pyPorcentaje(p.Y)));
             sb.Append("<polyline class=\"calc-acumulada\" points=\"").Append(string.Join(" ", puntos)).Append("\" />");
         }

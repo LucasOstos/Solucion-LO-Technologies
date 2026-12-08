@@ -209,3 +209,8 @@
 .esc-reubicar label {
     margin-inline-start: 4px;
 }
+
+/* "Ver cálculo" de la proyección en cada tarjeta (lote 18b) */
+.esc-ver-calculo {
+    margin: 4px 0 10px;
+}

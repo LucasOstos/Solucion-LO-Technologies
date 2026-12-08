@@ -2322,16 +2322,16 @@
     <value>Verkauft, aber nicht platziert</value>
   </data>
   <data name="analisis.ayudaEstrella" xml:space="preserve">
-    <value>Es gehört zu den 25 % der umsatzstärksten Produkte der Filiale, hat einen guten Umschlag (Bestand für höchstens 60 Tage) und liegt in einem Bereich mit mindestens 10 Punkten unter der durchschnittlichen Frequenz. Empfohlen wird eine zusätzliche Platzierung in einem passenden, stärker frequentierten Bereich (gleicher Typ oder mit Produkten derselben Kategorie); gibt es keinen, den eigenen Bereich näher an den Eingang verlegen. Hohe Priorität ab 25 Punkten Frequenzunterschied.</value>
+    <value>Es ist ein Produkt der Klasse A (ABC-Kurve: die 80 % des Umsatzes) und sein Bereich hat wenig Frequenz (z-Wert von −0,5 oder weniger). Empfohlen wird eine zusätzliche Platzierung in einem passenden Bereich mit mehr Frequenz; gibt es keinen, den Bereich nach vorne rücken. Hohe Priorität, wenn der vorgeschlagene Bereich viel Frequenz hat (z von +0,5 oder mehr).</value>
   </data>
   <data name="analisis.ayudaLugar" xml:space="preserve">
-    <value>Es gehört zu den 25 % mit dem geringsten Umsatz (oder wurde nicht verkauft) und belegt einen Bereich mit mindestens 10 Punkten über der durchschnittlichen Frequenz.</value>
+    <value>Es ist ein Produkt der Klasse C (oder ohne Verkäufe) und belegt einen stark frequentierten Bereich (z-Wert von +0,5 oder mehr).</value>
   </data>
   <data name="analisis.ayudaSinMovimiento" xml:space="preserve">
     <value>Es hat Bestand in der Filiale und keine Verkäufe im Zeitraum.</value>
   </data>
   <data name="analisis.ayudaQuiebre" xml:space="preserve">
-    <value>Beim Verkaufstempo des Zeitraums reicht der Bestand weniger als 7 Tage (oder er ist aufgebraucht).</value>
+    <value>Es verkauft sich, hat aber keinen Bestand mehr, oder es ist ein A-Produkt, dessen Reichweite unter dem unteren Quartil (Q1) der Produkte der Filiale liegt.</value>
   </data>
   <data name="analisis.ayudaSinUbicar" xml:space="preserve">
     <value>Es wird in der Filiale verkauft, ist aber keinem Bereich zugeordnet: Seine Verkäufe zählen nicht in den Bereichskennzahlen.</value>
@@ -2349,13 +2349,13 @@
     <value>Alle analysierten Produkte haben mindestens einen Hinweis.</value>
   </data>
   <data name="analisis.motivoQuiebre" xml:space="preserve">
-    <value>Es bleiben {0} Einheiten: genug für {1:0} Tage beim Verkaufstempo des Zeitraums (weniger als {2}). Nachfüllen.</value>
+    <value>Es ist ein A-Produkt (gehört zu den 80 % des Umsatzes) und seine {0} Einheiten reichen {1:0} Tage, weniger als das untere Quartil der Filiale ({2:0.#} Tage). Nachbestellen.</value>
   </data>
   <data name="analisis.motivoSinUbicar" xml:space="preserve">
     <value>Es wurden {0} Einheiten verkauft ({1:$#,##0}), aber das Produkt ist keinem Bereich der Filiale zugeordnet: Die Verkäufe fließen nicht in die Bereichskennzahlen ein. Ordnen Sie es unter Produkte und Kategorien zu.</value>
   </data>
   <data name="analisis.motivoEstrella" xml:space="preserve">
-    <value>Es gehört zu den Bestsellern der Filiale, liegt aber in einem Bereich mit wenig Frequenz ({0:0.#} %). Eine zusätzliche Platzierung in {1} ({2:0.#} % Frequenz) könnte den Absatz steigern.</value>
+    <value>Es ist ein A-Produkt (gehört zu den 80 % des Umsatzes), aber sein Bereich hat wenig Frequenz ({0:0.#} %). Eine zusätzliche Platzierung in {1} ({2:0.#} % Frequenz) könnte den Umsatz steigern.</value>
   </data>
   <data name="analisis.motivoLugarSinVentas" xml:space="preserve">
     <value>Keine Verkäufe im Zeitraum, obwohl es einen stark frequentierten Bereich ({0:0.#} % Frequenz) mit {1} Einheiten Bestand belegt. Mit einem umsatzstärkeren Produkt würde dieser Platz mehr bringen.</value>
@@ -2364,10 +2364,10 @@
     <value>Es hat {0} Einheiten Bestand und keine Verkäufe in den letzten {1} Tagen. Eine Aktion oder die Auslistung prüfen.</value>
   </data>
   <data name="analisis.motivoLugarPrivilegiado" xml:space="preserve">
-    <value>Es gehört zu den umsatzschwächsten Produkten, liegt aber in einem stark frequentierten Bereich ({0:0.#} % Frequenz, Durchschnitt {1:0.#} %). Dieser Platz sollte für umsatzstärkere Produkte frei gemacht werden.</value>
+    <value>Es ist ein C-Produkt (trägt am wenigsten zum Umsatz bei), steht aber in einem stark frequentierten Bereich ({0:0.#} %, der Durchschnitt liegt bei {1:0.#} %). Diesen Platz besser für umsatzstärkere Produkte freigeben.</value>
   </data>
   <data name="analisis.motivoEstrellaFrente" xml:space="preserve">
-    <value>Es gehört zu den Produkten mit dem höchsten Umsatz und Umschlag, aber {1} hat wenig Frequenz ({0:0.#} %) und es gibt keinen anderen passenden Bereich mit mehr Frequenz. {1} näher an den Eingang zu verlegen könnte den Absatz steigern.</value>
+    <value>Es ist ein A-Produkt, aber {1} hat wenig Frequenz ({0:0.#} %) und es gibt keinen anderen passenden Bereich mit mehr Frequenz. {1} nach vorne zu rücken könnte den Umsatz steigern.</value>
   </data>
   <data name="empresas.colLocales" xml:space="preserve">
     <value>Filialen</value>
@@ -2433,10 +2433,10 @@
     <value>Aktuelle Situation (ohne Änderungen)</value>
   </data>
   <data name="escenarios.supuestos" xml:space="preserve">
-    <value>Annahmen der Simulation</value>
+    <value>Wie wird ein Szenario prognostiziert?</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>Jede Aktion verändert die tatsächlichen Werte des letzten Monats des gewählten Bereichs um diese Prozentsätze. Es sind Schätzungen des Modells (keine exakte Vorhersage) und sie berücksichtigen nicht die Wirkung auf andere Bereiche (z. B. den Bereich, der den Eingang verlässt).</value>
+    <value>Die Prognose verwendet keine festen Prozentsätze: Aus den Daten der Filiale wird eine Gerade für Frequenz gegen Abstand zum Eingang und eine für Verkäufe pro m² gegen Frequenz angepasst. Jedes Szenario hat sein eigenes „Berechnung ansehen“ mit den Zahlen.</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>Aktion</value>
@@ -2496,10 +2496,10 @@
     <value>Zu hohe Reichweite</value>
   </data>
   <data name="analisis.ayudaCoberturaExcesiva" xml:space="preserve">
-    <value>Es wird verkauft, aber beim Tempo des Zeitraums reicht der Bestand mehr als 180 Tage: Das ist gebundene Ware.</value>
+    <value>Es ist ein C-Produkt, dessen Reichweite über dem oberen Quartil (Q3) der Produkte der Filiale liegt: gebundene Ware.</value>
   </data>
   <data name="analisis.motivoCoberturaExcesiva" xml:space="preserve">
-    <value>Es hat {0} Einheiten: Beim Verkaufstempo des Zeitraums reichen sie {1:#,##0} Tage (mehr als {2}). Einkäufe stoppen oder eine Aktion machen.</value>
+    <value>Es ist ein C-Produkt und seine {0} Einheiten reichen {1:#,##0} Tage, mehr als das obere Quartil der Filiale ({2:0.#} Tage). Einkäufe stoppen oder eine Aktion machen.</value>
   </data>
   <data name="pdf.sinPeriodoAnterior" xml:space="preserve">
     <value>Keine Daten zum Vorzeitraum</value>
@@ -2802,13 +2802,13 @@
     <value>Verwenden Sie **Genehmigt** für das Szenario, das in der Filiale umgesetzt wird, damit es für das ganze Team klar ist.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.titulo" xml:space="preserve">
-    <value>Annahmen der Simulation</value>
+    <value>Wie ein Szenario prognostiziert wird</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>Jede Aktion verändert die echten Werte des Bereichs um feste Prozentsätze, die in der Tabelle **Annahmen der Simulation** unten auf der Seite stehen. Wird ein Bereich zum Beispiel nach vorne verlegt, kommen 15 Punkte Kundenfrequenz und 10 % Verkäufe hinzu.</value>
+    <value>Die Schätzungen beruhen auf zwei Geraden aus den Daten der Filiale: Frequenz nach Schritten vom Eingang (aktueller Grundriss) und Verkäufe pro m² nach Frequenz. Rückt das Szenario einen Bereich näher an den Eingang, wird seine neue Frequenz geschätzt, daraus die Verkäufe pro m², die mit der Fläche des Szenarios multipliziert werden.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>Unten auf der Seite **Annahmen der Simulation** öffnen.|Die gewünschte Aktion suchen und ablesen, wie sich Kundenfrequenz, Verkäufe und Fläche ändern.|Beachten Sie, dass es Schätzungen sind: Sie sagen weder das genaue Ergebnis noch die Wirkung auf andere Bereiche voraus.</value>
+    <value>Klicken Sie auf der Szenariokarte auf **Berechnung ansehen**.|Sehen Sie sich die beiden Geraden an: Die Steigung b₁ zeigt, wie viel Frequenz pro Schritt näher am Eingang gewonnen wird, b₂ wie viel pro m² je Frequenzpunkt verkauft wird.|Die Tabelle zeigt nur die Bereiche, die sich ändern, mit ihren Werten vorher und nachher (′).|Hat die Filiale keinen gezeichneten Grundriss oder wenige Bereiche, kann die Gerade nicht angepasst werden; die Berechnung weist darauf hin.|Beachten Sie, dass es Schätzungen sind: Sie sagen weder das genaue Ergebnis noch die Wirkung auf andere Bereiche voraus.</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>Ein Szenario löschen</value>
@@ -3126,7 +3126,7 @@
     <value>Die Produkte der Filiale analysieren</value>
   </data>
   <data name="ayuda.analisis.analizar.cuerpo" xml:space="preserve">
-    <value>Die Analyse prüft für jedes Produkt Verkäufe, Bestand und die Kundenfrequenz seines Bereichs und erkennt Chancen: Produkte, die anderswo mehr verkaufen würden, die sich nicht bewegen oder bald ausverkauft sind.</value>
+    <value>Die Analyse teilt die Produkte mit der ABC-Kurve ein (Beitrag zum Umsatz), vergleicht ihre Reichweite mit den Quartilen der Filiale und die Frequenz ihres Bereichs mit dem Durchschnitt und erkennt Chancen: Produkte, die anderswo mehr verkaufen würden, die sich nicht bewegen oder bald ausverkauft sind.</value>
   </data>
   <data name="ayuda.analisis.analizar.pasos" xml:space="preserve">
     <value>Wählen Sie Filiale und Zeitraum (von und bis).|Klicken Sie auf **Produkte analysieren**.|Oben sehen Sie, wie viele Produkte analysiert wurden und wie viele Chancen mit hoher, mittlerer und niedriger Priorität es gibt.</value>
@@ -3138,7 +3138,7 @@
     <value>Jedes auffällige Produkt hat einen Typ und eine Priorität. Der Grund auf jeder Karte erklärt die Zahlen dahinter.</value>
   </data>
   <data name="ayuda.analisis.tipos.pasos" xml:space="preserve">
-    <value>**Versteckter Star**: verkauft viel, steht aber in einem Bereich mit wenig Kundenfrequenz.|**Belegt einen Top-Platz**: verkauft wenig in einem stark frequentierten Bereich.|**Ohne Bewegung**: hat Bestand und keine Verkäufe.|**Risiko eines Fehlbestands**: Der Bestand reicht weniger als 7 Tage.|**Zu hohe Reichweite**: Der Bestand reicht mehr als 180 Tage.|**Verkauft, aber nicht platziert**: wird verkauft, hat aber keinen Bereich in der Filiale.</value>
+    <value>**Versteckter Star**: A-Produkt in einem Bereich mit wenig Frequenz.|**Belegt einen Top-Platz**: C-Produkt (oder ohne Verkäufe) in einem stark frequentierten Bereich.|**Ohne Bewegung**: hat Bestand und keine Verkäufe.|**Risiko eines Fehlbestands**: kein Bestand, aber Verkäufe, oder A-Produkt mit Reichweite unter dem unteren Quartil der Filiale.|**Zu hohe Reichweite**: C-Produkt mit Reichweite über dem oberen Quartil der Filiale.|**Verkauft, aber nicht platziert**: wird verkauft, hat aber keinen Bereich in der Filiale.</value>
   </data>
   <data name="ayuda.analisis.acciones.titulo" xml:space="preserve">
     <value>Was mit jeder Chance zu tun ist</value>
@@ -3987,7 +3987,7 @@
     <value>Wöchentlicher Umsatztrend</value>
   </data>
   <data name="calculo.tendencia.explicacion" xml:space="preserve">
-    <value>Lineare Regression der Wochenumsätze (7-Tage-Blöcke bis heute) gegen die Wochennummer. Die Steigung zeigt, wie stark die Verkäufe pro Woche steigen oder sinken; bei |t| ≥ 2 ist der Trend eindeutig. Die Gerade prognostiziert die nächsten 4 Wochen mit einem Band von ± 2 Standardfehlern.</value>
+    <value>Lineare Regression der Wochenverkäufe (7-Tage-Blöcke bis heute) gegen die Wochennummer. Wochen ohne Verkäufe gelten als fehlende Daten (nicht als null), da meist keine Daten geladen wurden. Die Steigung zeigt, wie stark die Verkäufe pro Woche steigen oder fallen; bei |t| ≥ 2 ist der Trend klar. Die Gerade prognostiziert die nächsten 4 Wochen mit einem Band von ± 2 Standardfehlern.</value>
   </data>
   <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
     <value>Für einen Trend sind mindestens {0} Wochen mit Verkäufen nötig (vorhanden: {1}).</value>
@@ -4165,5 +4165,143 @@
   </data>
   <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
     <value>Klicken Sie auf einer Analysekarte oder bei einer Empfehlung auf **Berechnung ansehen**.|Das Fenster zeigt die Formel, dieselbe Formel mit den Zahlen der Filiale und das Diagramm. Kommen Sie von einer Empfehlung, ist ihr Bereich markiert.|Unter **Daten** steht die Tabelle mit allen Werten; ▲ und ▼ markieren, was über oder unter dem Erwarteten liegt.|Fehlen Daten (z. B. weniger als 3 Bereiche mit Fläche), sagt das Fenster das, statt ein unzuverlässiges Ergebnis zu zeigen.|Schließen mit **×** oder der Esc-Taste.</value>
+  </data>
+  <data name="calculo.pareto.titulo" xml:space="preserve">
+    <value>ABC-Kurve der Produkte</value>
+  </data>
+  <data name="calculo.pareto.explicacion" xml:space="preserve">
+    <value>Pareto-Analyse: Die Produkte werden nach Umsatz absteigend sortiert und ihr Anteil am Gesamtumsatz wird kumuliert. Klasse A: die ersten 80 % des Umsatzes; B: bis 95 %; C: der Rest (und Produkte ohne Verkäufe). Die Quartile der Reichweite (Q1 und Q3) zeigen, was in dieser Filiale wenig oder viel Bestand ist: Ein A-Produkt unter Q1 hat ein Fehlbestandsrisiko, ein C-Produkt über Q3 eine zu hohe Reichweite.</value>
+  </data>
+  <data name="calculo.pareto.pocosProductos" xml:space="preserve">
+    <value>Für die ABC-Kurve werden mindestens {0} Produkte mit Verkäufen im Zeitraum benötigt (vorhanden: {1}).</value>
+  </data>
+  <data name="calculo.ejeImporte" xml:space="preserve">
+    <value>Umsatz</value>
+  </data>
+  <data name="calculo.colImporte" xml:space="preserve">
+    <value>Betrag</value>
+  </data>
+  <data name="calculo.colParticipacion" xml:space="preserve">
+    <value>% vom Gesamt</value>
+  </data>
+  <data name="calculo.colAcumulado" xml:space="preserve">
+    <value>Kumuliert %</value>
+  </data>
+  <data name="calculo.colCobertura" xml:space="preserve">
+    <value>Reichweite (Tage)</value>
+  </data>
+  <data name="calculo.colClase" xml:space="preserve">
+    <value>Klasse</value>
+  </data>
+  <data name="calculo.curvaAcumulada" xml:space="preserve">
+    <value>Kumulierter Umsatzanteil</value>
+  </data>
+  <data name="calculo.paso.totalVentas" xml:space="preserve">
+    <value>Gesamtumsatz im Zeitraum (in Klammern: Anzahl der Produkte mit Verkäufen)</value>
+  </data>
+  <data name="calculo.paso.participacion" xml:space="preserve">
+    <value>Anteil jedes Produkts am Gesamtumsatz</value>
+  </data>
+  <data name="calculo.paso.acumulado" xml:space="preserve">
+    <value>Kumulierter Anteil und Klassengrenzen</value>
+  </data>
+  <data name="calculo.paso.clases" xml:space="preserve">
+    <value>Anzahl der Produkte je Klasse (Produkte ohne Verkäufe zählen als C)</value>
+  </data>
+  <data name="calculo.paso.cobertura" xml:space="preserve">
+    <value>Reichweite jedes Produkts mit Verkäufen und Bestand: Tage, die der Bestand beim Tempo des Zeitraums reicht</value>
+  </data>
+  <data name="calculo.paso.cuartiles" xml:space="preserve">
+    <value>Quartile der Reichweite: 25 % der Produkte liegen unter Q1 Tagen, 25 % über Q3</value>
+  </data>
+  <data name="analisis.resumenAbc" xml:space="preserve">
+    <value>{0} A-Produkte (80 % des Umsatzes), {1} B (bis 95 %) und {2} C (der Rest, einschließlich Produkte ohne Verkäufe).</value>
+  </data>
+  <data name="analisis.resumenCuartiles" xml:space="preserve">
+    <value>Die typische Reichweite der Filiale liegt zwischen {0} und {1} Tagen (Q1–Q3).</value>
+  </data>
+  <data name="calculo.proyeccion.titulo" xml:space="preserve">
+    <value>Prognose des Szenarios</value>
+  </data>
+  <data name="calculo.proyeccion.explicacion" xml:space="preserve">
+    <value>Die Prognose verkettet zwei lineare Regressionen aus den Daten der Filiale, ohne feste Prozentsätze: 1) Frequenz gegen Schritte vom Eingang (Bereiche des aktuellen Grundrisses) und 2) Verkäufe pro m² gegen Frequenz (die aus den Kennzahlen). Rückt das Szenario einen Bereich näher an den Eingang oder weiter weg, schätzt Gerade 1 die neue Frequenz; die Steigung von Gerade 2 passt die Verkäufe pro m² an, die mit der Fläche des Szenarios multipliziert werden. Unveränderte Bereiche behalten ihre tatsächlichen Werte.</value>
+  </data>
+  <data name="calculo.paso.rectaDistancia" xml:space="preserve">
+    <value>Gerade 1: Frequenz nach Schritten vom Eingang (aktueller Grundriss)</value>
+  </data>
+  <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
+    <value>Gerade 1: kann nicht angepasst werden (zu wenige Bereiche im aktuellen Grundriss platziert). Ohne gezeichneten Grundriss übernimmt „nach vorne“ bzw. „nach hinten“ die Frequenz des Bereichs mit der höchsten bzw. niedrigsten Frequenz</value>
+  </data>
+  <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
+    <value>Gerade 2: Verkäufe pro m² nach Frequenz</value>
+  </data>
+  <data name="calculo.paso.sinRectaCirculacion" xml:space="preserve">
+    <value>Gerade 2: kann nicht angepasst werden (zu wenige Bereiche mit Fläche und Verkäufen); die Verkäufe pro m² ändern sich nicht</value>
+  </data>
+  <data name="calculo.paso.nuevaCirculacion" xml:space="preserve">
+    <value>Neue Frequenz jedes Bereichs, dessen Abstand zum Eingang sich ändert (zwischen 0 und 100 %)</value>
+  </data>
+  <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
+    <value>Neue Verkäufe pro m²: sie verschieben sich entlang der Steigung von Gerade 2</value>
+  </data>
+  <data name="calculo.paso.nuevasVentas" xml:space="preserve">
+    <value>Neue Verkäufe: Verkäufe pro m² mal Fläche des Szenarios (ohne Fläche im Verhältnis zum Erwartungswert von Gerade 2)</value>
+  </data>
+  <data name="calculo.paso.reubicar" xml:space="preserve">
+    <value>Top-Produkte umplatzieren: Der Bereich steigt mindestens auf die für seine Frequenz erwarteten Verkäufe pro m²</value>
+  </data>
+  <data name="calculo.ejePasos" xml:space="preserve">
+    <value>Schritte vom Eingang</value>
+  </data>
+  <data name="calculo.colPasos" xml:space="preserve">
+    <value>Schritte</value>
+  </data>
+  <data name="calculo.colPasosNuevos" xml:space="preserve">
+    <value>Schritte′</value>
+  </data>
+  <data name="calculo.colCirculacionActual" xml:space="preserve">
+    <value>Frequenz</value>
+  </data>
+  <data name="calculo.colCirculacionNueva" xml:space="preserve">
+    <value>Frequenz′</value>
+  </data>
+  <data name="calculo.colVentasM2Nueva" xml:space="preserve">
+    <value>Verkäufe/m²′</value>
+  </data>
+  <data name="calculo.colSuperficieNueva" xml:space="preserve">
+    <value>Fläche′ (m²)</value>
+  </data>
+  <data name="calculo.colVentasActuales" xml:space="preserve">
+    <value>Verkäufe</value>
+  </data>
+  <data name="calculo.colVentasNuevas" xml:space="preserve">
+    <value>Verkäufe′</value>
+  </data>
+  <data name="calculo.sectoresHoy" xml:space="preserve">
+    <value>Bereiche heute</value>
+  </data>
+  <data name="calculo.conElEscenario" xml:space="preserve">
+    <value>Mit dem Szenario</value>
+  </data>
+  <data name="ayuda.analisis.abc.titulo" xml:space="preserve">
+    <value>ABC-Kurve und Quartile</value>
+  </data>
+  <data name="ayuda.analisis.abc.cuerpo" xml:space="preserve">
+    <value>Die Produkte werden per Pareto-Analyse eingeteilt: A sind die wenigen, die 80 % des Umsatzes machen, B die bis 95 % und C der Rest. Die Reichweite jedes Produkts wird mit den Quartilen der eigenen Filiale verglichen statt mit festen Tagen.</value>
+  </data>
+  <data name="ayuda.analisis.abc.pasos" xml:space="preserve">
+    <value>Analysieren Sie die Produkte und sehen Sie sich die Karte **ABC-Kurve der Produkte** an: Sie zeigt, wie viele es je Klasse gibt und die typische Reichweite (Q1–Q3).|Klicken Sie auf **Berechnung ansehen**, um das Balkendiagramm mit der kumulierten Kurve und die Tabelle Produkt für Produkt zu sehen.|Jede Karte und die Tabelle der Produkte ohne Empfehlung zeigen die Klasse **A**, **B** oder **C** des Produkts.</value>
+  </data>
+  <data name="ayuda.analisis.abc.consejo" xml:space="preserve">
+    <value>Bei weniger als 3 Produkten mit Verkäufen wird keine Kurve erstellt, bei weniger als 4 mit Bestand gibt es keine Quartile: Dann werden weder reichweitenbasierte Fehlbestandsrisiken noch zu hohe Reichweiten erkannt.</value>
+  </data>
+  <data name="calculo.sube" xml:space="preserve">
+    <value>Umsatz steigt</value>
+  </data>
+  <data name="calculo.baja" xml:space="preserve">
+    <value>Umsatz sinkt</value>
+  </data>
+  <data name="calculo.paso.sinCambios" xml:space="preserve">
+    <value>Das Szenario ändert bei keinem Bereich den Abstand zum Eingang, die Fläche oder die Präsentation: Die tatsächlichen Werte bleiben</value>
   </data>
 </root>

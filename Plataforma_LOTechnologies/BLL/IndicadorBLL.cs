@@ -229,7 +229,8 @@ namespace BLL
                 datos.Puntos.Add(new PuntoAnalisis { Codigo = ind.CodigoSector, Etiqueta = ind.Sector, X = ind.Circulacion, Y = Math.Round(ind.VentasPorM2.Value, 2) });
             return Analizar(new AnalisisRegresion(), datos);
         }
-        // Tendencia: ventas del local por semana (bloques de 7 días que terminan hoy), desde la primera semana con ventas
+        // Tendencia: ventas del local por semana (bloques de 7 días que terminan hoy). Una semana sin ventas se toma como
+        // dato que falta (no se cargaron ventas), no como cero: si no, unas semanas vacías tiran la recta
         public ResultadoAnalisis AnalizarTendencia(int pCodigoLocal)
         {
             ControlAcceso.Validar(EntidadEmpresa.Local, pCodigoLocal);
@@ -241,8 +242,8 @@ namespace BLL
             {
                 DateTime desde = inicio.AddDays(7 * k), hasta = desde.AddDays(6);
                 decimal total = porDia.Where(d => d.Key >= desde && d.Key <= hasta).Sum(d => d.Value);
-                if (semanas.Count == 0 && total <= 0) continue; // antes de la primera venta no hay datos del local
-                semanas.Add(new PuntoAnalisis { Codigo = semanas.Count + 1, X = semanas.Count + 1, Y = total, Etiqueta = desde.ToString("dd/MM") + "–" + hasta.ToString("dd/MM") });
+                if (total <= 0) continue;
+                semanas.Add(new PuntoAnalisis { Codigo = k + 1, X = k + 1, Y = total, Etiqueta = desde.ToString("dd/MM") + "–" + hasta.ToString("dd/MM") });
             }
             return Analizar(new AnalisisTendencia(), new DatosAnalisis { Puntos = semanas, SemanasAProyectar = SEMANAS_PROYECCION });
         }
@@ -289,85 +290,105 @@ namespace BLL
             return pValor == null ? (decimal?)null : Estadistica.R(pValor.Value);
         }
         #endregion
-        private class CoeficienteCambio
+        #region Proyección de escenarios (sin supuestos fijos)
+        public const string ACCION_REUBICAR = "Reubicar productos destacados";
+
+        public List<IndicadorSectorListado> ProyectarIndicadores(int pCodigoLocal, List<IndicadorSectorListado> pIndicadoresReales, List<EscenarioCambio> pCambios, PlanoLocal pPlanoEscenario = null)
         {
-            public decimal DeltaCirculacion { get; set; }
-            public decimal DeltaVentas { get; set; }
-            public decimal DeltaSuperficie { get; set; }
+            ResultadoAnalisis calculo;
+            return ProyectarIndicadores(pCodigoLocal, pIndicadoresReales, pCambios, pPlanoEscenario, out calculo);
         }
-        private static readonly Dictionary<string, CoeficienteCambio> COEFICIENTES = new Dictionary<string, CoeficienteCambio>
+        // Cadena de la proyección, con dos rectas ajustadas con los datos del propio local:
+        //   1. circulación = a₁ + b₁ · pasos desde la entrada (sectores del plano vigente)  → circulación' = circulación + b₁ × (pasos' − pasos)
+        //   2. ventas/m² = a₂ + b₂ · circulación (la regresión de Indicadores)              → ventas/m²' = ventas/m² + b₂ × (circulación' − circulación)
+        //   3. ventas' = ventas/m²' × superficie'
+        // Los pasos y la superficie nuevos salen del plano dibujado del escenario. En un escenario hecho con la lista de acciones:
+        // "Mover al frente/al fondo" toma la distancia del sector más cerca/más lejos de la entrada, "Ampliar/Reducir" toma la superficie
+        // del siguiente sector más grande/más chico, y "Reubicar productos destacados" lleva las ventas/m² hasta lo esperado para su circulación.
+        public List<IndicadorSectorListado> ProyectarIndicadores(int pCodigoLocal, List<IndicadorSectorListado> pIndicadoresReales, List<EscenarioCambio> pCambios,
+                                                                 PlanoLocal pPlanoEscenario, out ResultadoAnalisis pCalculo)
         {
-            { "Mover al frente", new CoeficienteCambio { DeltaCirculacion = 15m, DeltaVentas = 10m } },
-            { "Mover al fondo", new CoeficienteCambio { DeltaCirculacion = -15m, DeltaVentas = -10m } },
-            { "Ampliar superficie", new CoeficienteCambio { DeltaCirculacion = 5m, DeltaVentas = 12m, DeltaSuperficie = 20m } },
-            { "Reducir superficie", new CoeficienteCambio { DeltaCirculacion = -5m, DeltaVentas = -8m, DeltaSuperficie = -20m } },
-            { "Reubicar productos destacados", new CoeficienteCambio { DeltaCirculacion = 8m, DeltaVentas = 6m } }
-        };
-        // Supuestos de la simulación, para mostrarlos en Escenarios y Comparación ("¿de dónde salen los números?")
-        public static List<SupuestoSimulacion> ObtenerSupuestos()
-        {
-            return COEFICIENTES.Select(c => new SupuestoSimulacion
-            {
-                Accion = c.Key,
-                DeltaCirculacion = c.Value.DeltaCirculacion,
-                DeltaVentas = c.Value.DeltaVentas,
-                DeltaSuperficie = c.Value.DeltaSuperficie
-            }).ToList();
-        }
-        // pPlanoEscenario: plano propuesto de un escenario dibujado. Si está, la superficie de cada sector dibujado sale del plano
-        // (celdas x m²) en lugar del porcentaje fijo de "Ampliar/Reducir superficie".
-        public List<IndicadorSectorListado> ProyectarIndicadores(List<IndicadorSectorListado> pIndicadoresReales, List<EscenarioCambio> pCambios, PlanoLocal pPlanoEscenario = null)
-        {
-            Dictionary<int, MetricaSectorPlano> metricasPlano = pPlanoEscenario == null ? new Dictionary<int, MetricaSectorPlano>() : GeometriaPlano.CalcularMetricas(pPlanoEscenario);
-            // Un sector puede tener más de una acción (en un escenario dibujado: moverse y agrandarse); se aplican todas
-            var accionesPorCodigo = new Dictionary<int, List<string>>();
-            var accionesPorNombre = new Dictionary<string, List<string>>();
-            foreach (var cambio in pCambios)
-            {
-                if (cambio.CodigoSector != null && !string.IsNullOrEmpty(cambio.Accion))
-                {
-                    if (!accionesPorCodigo.ContainsKey(cambio.CodigoSector.Value)) accionesPorCodigo[cambio.CodigoSector.Value] = new List<string>();
-                    accionesPorCodigo[cambio.CodigoSector.Value].Add(cambio.Accion);
-                    continue;
-                }
-                int pos = cambio.Descripcion == null ? -1 : cambio.Descripcion.IndexOf(": ");
-                if (pos > 0)
-                {
-                    string nombre = cambio.Descripcion.Substring(0, pos);
-                    if (!accionesPorNombre.ContainsKey(nombre)) accionesPorNombre[nombre] = new List<string>();
-                    accionesPorNombre[nombre].Add(cambio.Descripcion.Substring(pos + 2));
-                }
-            }
-            // El índice proyectado se mide con la escala (promedio y desvío) de los valores REALES, así dos escenarios comparten la misma vara
+            Dictionary<int, List<string>> acciones = AgruparAcciones(pIndicadoresReales, pCambios);
+            LayoutBE vigente = new LayoutDAL().ObtenerLayoutVigente(pCodigoLocal);
+            PlanoLocal planoVigente = vigente == null ? null : new PlanoDAL().ObtenerPlano(vigente.CodigoLayout);
+            Dictionary<int, MetricaSectorPlano> antes = planoVigente == null ? new Dictionary<int, MetricaSectorPlano>() : GeometriaPlano.CalcularMetricas(planoVigente);
+            Dictionary<int, MetricaSectorPlano> despues = pPlanoEscenario == null ? null : GeometriaPlano.CalcularMetricas(pPlanoEscenario);
+
+            // Recta 1: circulación contra distancia a la entrada
+            List<PuntoAnalisis> puntosDistancia = pIndicadoresReales
+                .Where(r => antes.ContainsKey(r.CodigoSector) && antes[r.CodigoSector].PasosDesdeEntrada != null)
+                .Select(r => new PuntoAnalisis { Codigo = r.CodigoSector, Etiqueta = r.Sector, X = antes[r.CodigoSector].PasosDesdeEntrada.Value, Y = r.Circulacion }).ToList();
+            Estadistica.Recta recta1 = puntosDistancia.Count >= AnalisisRegresion.MINIMO_SECTORES ? Estadistica.AjustarRecta(puntosDistancia) : null;
+            if (recta1 != null && recta1.Sxx == 0) recta1 = null;
+            // Recta 2: ventas por m² contra circulación
+            ResultadoAnalisis regresion = AnalizarRegresion(pIndicadoresReales);
+            bool hayRecta2 = regresion.DatosSuficientes;
+            decimal a2 = regresion.Valor("a"), b2 = regresion.Valor("b");
+
+            List<int> pasosConocidos = antes.Values.Where(m => m.PasosDesdeEntrada != null).Select(m => m.PasosDesdeEntrada.Value).ToList();
+            List<decimal> superficies = pIndicadoresReales.Where(r => r.Superficie > 0).Select(r => r.Superficie.Value).OrderBy(s => s).ToList();
+            decimal circulacionMaxima = pIndicadoresReales.Count > 0 ? pIndicadoresReales.Max(r => r.Circulacion) : 0;
+            decimal circulacionMinima = pIndicadoresReales.Count > 0 ? pIndicadoresReales.Min(r => r.Circulacion) : 0;
+
+            pCalculo = ArmarCalculoProyeccion(recta1, regresion, puntosDistancia);
+            bool huboReubicacion = false;
             EscalaIndice escala = EscalaIndice.Calcular(pIndicadoresReales);
             var proyectados = new List<IndicadorSectorListado>();
             foreach (var real in pIndicadoresReales)
             {
-                decimal ventasProyectadas = real.Ventas;
-                decimal circulacionProyectada = real.Circulacion;
-                decimal? superficieProyectada = real.Superficie;
-                List<string> acciones;
-                if (!accionesPorCodigo.TryGetValue(real.CodigoSector, out acciones) && !accionesPorNombre.TryGetValue(real.Sector, out acciones)) acciones = new List<string>();
-                foreach (string accion in acciones)
+                List<string> delSector;
+                if (!acciones.TryGetValue(real.CodigoSector, out delSector)) delSector = new List<string>();
+                MetricaSectorPlano metricaAntes, metricaDespues = null;
+                antes.TryGetValue(real.CodigoSector, out metricaAntes);
+                int? pasosAntes = metricaAntes?.PasosDesdeEntrada, pasosDespues = pasosAntes;
+                decimal? superficie = real.Superficie;
+                bool moverFrente = delSector.Contains(GeometriaPlano.ACCION_MOVER_FRENTE), moverFondo = delSector.Contains(GeometriaPlano.ACCION_MOVER_FONDO);
+                if (despues != null && despues.TryGetValue(real.CodigoSector, out metricaDespues))
                 {
-                    CoeficienteCambio coef;
-                    if (!COEFICIENTES.TryGetValue(accion, out coef)) continue;
-                    ventasProyectadas = ventasProyectadas * (1 + coef.DeltaVentas / 100);
-                    circulacionProyectada = Math.Max(0, Math.Min(100, circulacionProyectada * (1 + coef.DeltaCirculacion / 100)));
-                    if (superficieProyectada != null) superficieProyectada = Math.Round(superficieProyectada.Value * (1 + coef.DeltaSuperficie / 100), 2);
+                    pasosDespues = metricaDespues.PasosDesdeEntrada;
+                    // La superficie del plano propuesto solo se toma si cambia respecto del plano vigente
+                    if (metricaAntes == null || metricaDespues.Superficie != metricaAntes.Superficie) superficie = metricaDespues.Superficie;
                 }
-                MetricaSectorPlano metrica;
-                if (metricasPlano.TryGetValue(real.CodigoSector, out metrica)) superficieProyectada = metrica.Superficie;
-                decimal? ventasM2Proyectadas = DAL.IndicadorDAL.CalcularVentasPorM2(ventasProyectadas, superficieProyectada);
+                else
+                {
+                    if (moverFrente && pasosConocidos.Count > 0) pasosDespues = pasosConocidos.Min();
+                    if (moverFondo && pasosConocidos.Count > 0) pasosDespues = pasosConocidos.Max();
+                    if (delSector.Contains(GeometriaPlano.ACCION_AMPLIAR) && real.Superficie != null)
+                        superficie = superficies.Where(s => s > real.Superficie.Value).DefaultIfEmpty(real.Superficie.Value).Min();
+                    if (delSector.Contains(GeometriaPlano.ACCION_REDUCIR) && real.Superficie != null)
+                        superficie = superficies.Where(s => s < real.Superficie.Value).DefaultIfEmpty(real.Superficie.Value).Max();
+                }
+                // 1. Circulación
+                decimal circulacion = real.Circulacion;
+                if (recta1 != null && pasosAntes != null && pasosDespues != null && pasosDespues != pasosAntes)
+                    circulacion = Math.Max(0, Math.Min(100, real.Circulacion + recta1.B * (pasosDespues.Value - pasosAntes.Value)));
+                else if (planoVigente == null && moverFrente) circulacion = circulacionMaxima; // sin plano: la circulación del sector con más tránsito
+                else if (planoVigente == null && moverFondo) circulacion = circulacionMinima;
+                circulacion = Math.Round(circulacion, 1);
+                // 2. Ventas por m²
+                decimal? ventasM2 = real.VentasPorM2;
+                if (ventasM2 != null && hayRecta2) ventasM2 = Math.Max(0, ventasM2.Value + b2 * (circulacion - real.Circulacion));
+                if (delSector.Contains(ACCION_REUBICAR) && ventasM2 != null && hayRecta2)
+                {
+                    ventasM2 = Math.Max(ventasM2.Value, a2 + b2 * circulacion);
+                    huboReubicacion = true;
+                }
+                // 3. Ventas (si no cambió nada se dejan las reales, sin redondeos)
+                bool cambio = circulacion != real.Circulacion || superficie != real.Superficie || ventasM2 != real.VentasPorM2;
+                decimal ventas = real.Ventas;
+                if (cambio && ventasM2 != null && superficie > 0) ventas = ventasM2.Value * superficie.Value;
+                else if (cambio && hayRecta2 && a2 + b2 * real.Circulacion > 0 && a2 + b2 * circulacion > 0)
+                    ventas = real.Ventas * (a2 + b2 * circulacion) / (a2 + b2 * real.Circulacion); // sin superficie: proporcional a lo esperado
+                ventas = Math.Round(ventas, 2);
                 var proyectado = new IndicadorSectorListado
                 {
                     CodigoSector = real.CodigoSector,
                     Sector = real.Sector,
-                    Ventas = Math.Round(ventasProyectadas, 2),
+                    Ventas = ventas,
                     Margen = real.Margen, // el escenario cambia ubicación y superficie, no precios ni costos
-                    Superficie = superficieProyectada,
-                    VentasPorM2 = ventasM2Proyectadas,
-                    Circulacion = Math.Round(circulacionProyectada, 1),
+                    Superficie = superficie,
+                    VentasPorM2 = cambio ? DAL.IndicadorDAL.CalcularVentasPorM2(ventas, superficie) : real.VentasPorM2,
+                    Circulacion = circulacion,
                     Rotacion = real.Rotacion,
                     CoberturaDias = real.CoberturaDias,
                     UnidadesVendidas = real.UnidadesVendidas,
@@ -376,8 +397,90 @@ namespace BLL
                 proyectado.IndiceGlobal = CalcularIndice(proyectado, escala);
                 proyectado.ClaseIndiceGlobal = ClasificarIndice(proyectado.IndiceGlobal);
                 proyectados.Add(proyectado);
+                if (cambio || pasosDespues != pasosAntes)
+                {
+                    pCalculo.Filas.Add(new FilaAnalisis
+                    {
+                        Codigo = real.CodigoSector,
+                        Etiqueta = real.Sector,
+                        Valores = { pasosAntes, pasosDespues, real.Circulacion, circulacion, ventasM2 == null ? (decimal?)null : Estadistica.R(ventasM2.Value), superficie, real.Ventas, ventas },
+                        Clasificacion = ventas > real.Ventas ? "sube" : ventas < real.Ventas ? "baja" : "normal"
+                    });
+                    if (recta1 != null && pasosDespues != null)
+                        pCalculo.Grafico.Puntos.Add(new PuntoGrafico { X = pasosDespues.Value, Y = circulacion, Etiqueta = real.Sector + " ′", Clasificacion = "proyeccion" });
+                }
             }
+            // La recta 1 se dibuja sobre todo el rango de pasos, incluidos los del escenario
+            if (recta1 != null && pCalculo.Grafico.Puntos.Count > 0)
+            {
+                decimal minimo = pCalculo.Grafico.Puntos.Min(p => p.X), maximo = pCalculo.Grafico.Puntos.Max(p => p.X);
+                pCalculo.Grafico.Linea.Clear();
+                pCalculo.Grafico.Linea.Add(new PuntoGrafico { X = minimo, Y = recta1.Estimar(minimo) });
+                pCalculo.Grafico.Linea.Add(new PuntoGrafico { X = maximo, Y = recta1.Estimar(maximo) });
+            }
+            if (pCalculo.Filas.Count == 0)
+                pCalculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.sinCambios", "ventas′ = ventas", "ventas′ = ventas"));
+            if (huboReubicacion)
+                pCalculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.reubicar", "ventas/m²′ = máx(ventas/m²′, a₂ + b₂ · circulación′)", "a₂ = {0} · b₂ = {1}", a2, b2));
             return proyectados;
         }
+        // Acciones de cada sector (por código o, en escenarios viejos, por el nombre en la descripción "Sector: Acción")
+        private static Dictionary<int, List<string>> AgruparAcciones(List<IndicadorSectorListado> pReales, List<EscenarioCambio> pCambios)
+        {
+            var acciones = new Dictionary<int, List<string>>();
+            foreach (var cambio in pCambios ?? new List<EscenarioCambio>())
+            {
+                int? codigo = cambio.CodigoSector;
+                string accion = cambio.Accion;
+                if ((codigo == null || string.IsNullOrEmpty(accion)) && cambio.Descripcion != null)
+                {
+                    int pos = cambio.Descripcion.IndexOf(": ");
+                    if (pos <= 0) continue;
+                    string nombre = cambio.Descripcion.Substring(0, pos);
+                    codigo = pReales.FirstOrDefault(r => r.Sector == nombre)?.CodigoSector;
+                    accion = cambio.Descripcion.Substring(pos + 2);
+                }
+                if (codigo == null || string.IsNullOrEmpty(accion)) continue;
+                if (!acciones.ContainsKey(codigo.Value)) acciones[codigo.Value] = new List<string>();
+                acciones[codigo.Value].Add(accion);
+            }
+            return acciones;
+        }
+        // Pasos del "Ver cálculo" de un escenario: las dos rectas y cómo se encadenan
+        private static ResultadoAnalisis ArmarCalculoProyeccion(Estadistica.Recta pRecta1, ResultadoAnalisis pRegresion, List<PuntoAnalisis> pPuntosDistancia)
+        {
+            var calculo = new ResultadoAnalisis { Codigo = "proyeccion", ClaveTitulo = "calculo.proyeccion.titulo", ClaveExplicacion = "calculo.proyeccion.explicacion" };
+            if (pRecta1 != null)
+                calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.rectaDistancia", "circulación = a₁ + b₁ · pasos", "circulación = {0} + {1} · pasos · R² = {2} · n = {3}",
+                    Estadistica.R(pRecta1.A), Estadistica.R(pRecta1.B), Estadistica.R(pRecta1.R2), pRecta1.N));
+            else
+                calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.sinRectaDistancia", "circulación′ = circulación", "n < {0}", AnalisisRegresion.MINIMO_SECTORES));
+            if (pRegresion.DatosSuficientes)
+                calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.rectaCirculacion", "ventas/m² = a₂ + b₂ · circulación", "ventas/m² = {0} + {1} · circulación · R² = {2}",
+                    Estadistica.R(pRegresion.Valor("a")), Estadistica.R(pRegresion.Valor("b")), Estadistica.R(pRegresion.Valor("r2"))));
+            else
+                calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.sinRectaCirculacion", "ventas/m²′ = ventas/m²", "n < {0}", AnalisisRegresion.MINIMO_SECTORES));
+            calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.nuevaCirculacion", "circulación′ = circulación + b₁ × (pasos′ − pasos)", "b₁ = {0}", pRecta1 == null ? 0 : Estadistica.R(pRecta1.B)));
+            calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.nuevasVentasM2", "ventas/m²′ = ventas/m² + b₂ × (circulación′ − circulación)", "b₂ = {0}", pRegresion.DatosSuficientes ? Estadistica.R(pRegresion.Valor("b")) : 0));
+            calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.nuevasVentas", "ventas′ = ventas/m²′ × superficie′", "ventas′ = ventas/m²′ × superficie′"));
+            calculo.Grafico = new GraficoAnalisis
+            {
+                Tipo = GraficoAnalisis.DISPERSION,
+                ClaveEjeX = "calculo.ejePasos",
+                ClaveEjeY = "calculo.ejeCirculacion",
+                ClavesColumnas = { "calculo.colPasos", "calculo.colPasosNuevos", "calculo.colCirculacionActual", "calculo.colCirculacionNueva",
+                                   "calculo.colVentasM2Nueva", "calculo.colSuperficieNueva", "calculo.colVentasActuales", "calculo.colVentasNuevas" }
+            };
+            if (pRecta1 != null)
+            {
+                foreach (PuntoAnalisis p in pPuntosDistancia)
+                    calculo.Grafico.Puntos.Add(new PuntoGrafico { X = p.X, Y = p.Y, Etiqueta = p.Etiqueta, Clasificacion = "normal" });
+                decimal minimo = pPuntosDistancia.Min(p => p.X), maximo = pPuntosDistancia.Max(p => p.X);
+                calculo.Grafico.Linea.Add(new PuntoGrafico { X = minimo, Y = pRecta1.Estimar(minimo) });
+                calculo.Grafico.Linea.Add(new PuntoGrafico { X = maximo, Y = pRecta1.Estimar(maximo) });
+            }
+            return calculo;
+        }
+        #endregion
     }
 }

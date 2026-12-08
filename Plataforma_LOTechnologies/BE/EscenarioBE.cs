@@ -32,13 +32,6 @@ namespace BE
         public int RecomendacionesBorradas { get; set; }
         public bool PlanoBorrado { get; set; }
     }
-    public class SupuestoSimulacion
-    {
-        public string Accion { get; set; }
-        public decimal DeltaCirculacion { get; set; }
-        public decimal DeltaVentas { get; set; }
-        public decimal DeltaSuperficie { get; set; }
-    }
     public class EscenarioCambio
     {
         public int CodigoCambio { get; set; }

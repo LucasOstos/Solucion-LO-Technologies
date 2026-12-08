@@ -2322,16 +2322,16 @@
     <value>Sin ubicar con ventas</value>
   </data>
   <data name="analisis.ayudaEstrella" xml:space="preserve">
-    <value>Está en el 25% de productos que más venden del local (por importe), rota (stock para 60 días o menos) y está en un sector con circulación 10 puntos o más por debajo del promedio. Se sugiere una exhibición adicional en un sector compatible (del mismo tipo o donde ya hay productos de su categoría) con más tránsito; si no hay ninguno, acercar su sector al frente. Prioridad alta si la diferencia de circulación es de 25 puntos o más.</value>
+    <value>Es un producto de clase A (curva ABC: los que suman el 80 % de las ventas) y su sector tiene circulación baja (puntaje z de −0,5 o menos). Se sugiere una exhibición adicional en un sector compatible con más tránsito; si no hay ninguno, acercar su sector al frente. Prioridad alta si el sector sugerido tiene circulación alta (z de +0,5 o más).</value>
   </data>
   <data name="analisis.ayudaLugar" xml:space="preserve">
-    <value>Está en el 25% que menos vende (o no vendió nada) y ocupa un sector con circulación 10 puntos o más por encima del promedio.</value>
+    <value>Es un producto de clase C (o no vendió nada) y ocupa un sector de circulación alta (puntaje z de +0,5 o más).</value>
   </data>
   <data name="analisis.ayudaSinMovimiento" xml:space="preserve">
     <value>Tiene stock en el local y ninguna venta en el período.</value>
   </data>
   <data name="analisis.ayudaQuiebre" xml:space="preserve">
-    <value>Al ritmo de venta del período, el stock alcanza para menos de 7 días (o ya no hay stock).</value>
+    <value>Se vende pero ya no tiene stock, o es un producto A cuya cobertura está por debajo del cuartil inferior (Q1) de los productos del local.</value>
   </data>
   <data name="analisis.ayudaSinUbicar" xml:space="preserve">
     <value>Se vende en el local pero no está ubicado en ningún sector: sus ventas no cuentan en los indicadores por sector.</value>
@@ -2349,13 +2349,13 @@
     <value>Todos los productos analizados tienen alguna observación.</value>
   </data>
   <data name="analisis.motivoQuiebre" xml:space="preserve">
-    <value>Quedan {0} unidades: alcanzan para {1:0} días al ritmo de venta del período (menos de {2}). Reponer.</value>
+    <value>Es un producto A (de los que suman el 80 % de las ventas) y sus {0} unidades alcanzan para {1:0} días, menos que el cuartil inferior del local ({2:0.#} días). Reponer.</value>
   </data>
   <data name="analisis.motivoSinUbicar" xml:space="preserve">
     <value>Vendió {0} unidades ({1:$#,##0}) pero no está ubicado en ningún sector del local: sus ventas no suman a los indicadores por sector. Ubicalo en Productos y categorías.</value>
   </data>
   <data name="analisis.motivoEstrella" xml:space="preserve">
-    <value>Está entre los productos que más venden del local, pero en un sector de poca circulación ({0:0.#}%). Una exhibición adicional en {1} ({2:0.#}% de circulación) podría aumentar sus ventas.</value>
+    <value>Es un producto A (de los que suman el 80 % de las ventas), pero su sector tiene circulación baja ({0:0.#}%). Una exhibición adicional en {1} ({2:0.#}% de circulación) podría aumentar sus ventas.</value>
   </data>
   <data name="analisis.motivoLugarSinVentas" xml:space="preserve">
     <value>No tuvo ventas en el período y ocupa un sector de mucho tránsito ({0:0.#}% de circulación) con {1} unidades en stock. Ese espacio rendiría más con un producto de mayor venta.</value>
@@ -2364,10 +2364,10 @@
     <value>Tiene {0} unidades en stock y ninguna venta en los últimos {1} días. Evaluar una promoción o discontinuarlo.</value>
   </data>
   <data name="analisis.motivoLugarPrivilegiado" xml:space="preserve">
-    <value>Está entre los productos que menos venden, pero en un sector de mucho tránsito ({0:0.#}% de circulación, el promedio es {1:0.#}%). Conviene liberar ese espacio para productos de mayor venta.</value>
+    <value>Es un producto C (de los que menos aportan a las ventas), pero está en un sector de circulación alta ({0:0.#}%, el promedio es {1:0.#}%). Conviene liberar ese espacio para productos de mayor venta.</value>
   </data>
   <data name="analisis.motivoEstrellaFrente" xml:space="preserve">
-    <value>Está entre los productos que más venden y rotan del local, pero {1} tiene poca circulación ({0:0.#}%) y no hay otro sector compatible con más tránsito. Acercar {1} al frente del local podría aumentar sus ventas.</value>
+    <value>Es un producto A, pero {1} tiene circulación baja ({0:0.#}%) y no hay otro sector compatible con más tránsito. Acercar {1} al frente del local podría aumentar sus ventas.</value>
   </data>
   <data name="empresas.colLocales" xml:space="preserve">
     <value>Locales</value>
@@ -2433,10 +2433,10 @@
     <value>Situación actual (sin cambios)</value>
   </data>
   <data name="escenarios.supuestos" xml:space="preserve">
-    <value>Supuestos de la simulación</value>
+    <value>¿Cómo se proyecta un escenario?</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>Cada acción cambia los valores reales del último mes del sector elegido en estos porcentajes. Son estimaciones del modelo (no una predicción exacta) y no tienen en cuenta el efecto sobre los otros sectores (por ejemplo, el sector que deja el frente).</value>
+    <value>La proyección no usa porcentajes fijos: con los datos del local se ajusta una recta de circulación contra distancia a la entrada y otra de ventas por m² contra circulación. Cada escenario tiene su «Ver cálculo» con los números.</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>Acción</value>
@@ -2496,10 +2496,10 @@
     <value>Cobertura excesiva</value>
   </data>
   <data name="analisis.ayudaCoberturaExcesiva" xml:space="preserve">
-    <value>Se vende, pero al ritmo del período el stock alcanza para más de 180 días: es mercadería inmovilizada.</value>
+    <value>Es un producto C cuya cobertura está por encima del cuartil superior (Q3) de los productos del local: es mercadería inmovilizada.</value>
   </data>
   <data name="analisis.motivoCoberturaExcesiva" xml:space="preserve">
-    <value>Tiene {0} unidades: al ritmo de venta del período alcanzan para {1:#,##0} días (más de {2}). Frenar compras o hacer una promoción.</value>
+    <value>Es un producto C y sus {0} unidades alcanzan para {1:#,##0} días, más que el cuartil superior del local ({2:0.#} días). Frenar compras o hacer una promoción.</value>
   </data>
   <data name="pdf.sinPeriodoAnterior" xml:space="preserve">
     <value>Sin datos del período anterior</value>
@@ -2802,13 +2802,13 @@
     <value>Usá **Aprobado** para el escenario que se va a aplicar en el local, así queda claro para todo el equipo.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.titulo" xml:space="preserve">
-    <value>Supuestos de la simulación</value>
+    <value>Cómo se proyecta un escenario</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>Cada acción cambia los valores reales del sector en porcentajes fijos, que se ven en la tabla **Supuestos de la simulación** al pie de la pantalla. Por ejemplo, mover un sector al frente suma 15 puntos de circulación y 10% de ventas.</value>
+    <value>Las estimaciones salen de dos rectas ajustadas con los datos del local: la circulación según los pasos desde la entrada (plano vigente) y las ventas por m² según la circulación. Si el escenario acerca un sector a la entrada, se estima su nueva circulación, con ella sus ventas por m², y se multiplican por la superficie del escenario.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>Abrí **Supuestos de la simulación** al pie de la pantalla.|Buscá la acción que te interesa y mirá cuánto cambian la circulación, las ventas y la superficie.|Tené en cuenta que son estimaciones: no predicen el resultado exacto ni el efecto sobre los otros sectores.</value>
+    <value>En la tarjeta del escenario, hacé clic en **Ver cálculo**.|Mirá las dos rectas: la pendiente b₁ dice cuánta circulación se gana por cada paso menos hasta la entrada y b₂ cuánto venden por m² por cada punto de circulación.|La tabla muestra solo los sectores que cambian, con sus valores antes y después (′).|Si el local no tiene plano dibujado o hay pocos sectores, la recta no se puede ajustar y el cálculo lo indica.|Tené en cuenta que son estimaciones: no predicen el resultado exacto ni el efecto sobre los otros sectores.</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>Eliminar un escenario</value>
@@ -3126,7 +3126,7 @@
     <value>Analizar los productos del local</value>
   </data>
   <data name="ayuda.analisis.analizar.cuerpo" xml:space="preserve">
-    <value>El análisis revisa producto por producto sus ventas, su stock y la circulación del sector donde está, y detecta oportunidades: productos que venderían más en otro lugar, que no se mueven o que se están por quedar sin stock.</value>
+    <value>El análisis clasifica los productos con la curva ABC (cuánto aportan a las ventas), compara su cobertura con los cuartiles del local y la circulación de su sector con el promedio, y detecta oportunidades: productos que venderían más en otro lugar, que no se mueven o que se están por quedar sin stock.</value>
   </data>
   <data name="ayuda.analisis.analizar.pasos" xml:space="preserve">
     <value>Elegí el local y el período (desde y hasta).|Hacé clic en **Analizar productos**.|Arriba ves cuántos productos se analizaron y cuántas oportunidades hay de prioridad alta, media y baja.</value>
@@ -3138,7 +3138,7 @@
     <value>Cada producto con observación tiene un tipo y una prioridad. El motivo de cada tarjeta explica los números que lo generaron.</value>
   </data>
   <data name="ayuda.analisis.tipos.pasos" xml:space="preserve">
-    <value>**Estrella escondida**: vende mucho pero está en un sector con poca circulación.|**Ocupa lugar privilegiado**: vende poco en un sector de mucho tránsito.|**Sin movimiento**: tiene stock y ninguna venta.|**Riesgo de quiebre**: el stock alcanza para menos de 7 días.|**Cobertura excesiva**: el stock alcanza para más de 180 días.|**Sin ubicar con ventas**: se vende pero no tiene sector en el local.</value>
+    <value>**Estrella escondida**: producto A en un sector de circulación baja.|**Ocupa lugar privilegiado**: producto C (o sin ventas) en un sector de circulación alta.|**Sin movimiento**: tiene stock y ninguna venta.|**Riesgo de quiebre**: sin stock pero con ventas, o producto A con cobertura menor al cuartil inferior del local.|**Cobertura excesiva**: producto C con cobertura mayor al cuartil superior del local.|**Sin ubicar con ventas**: se vende pero no tiene sector en el local.</value>
   </data>
   <data name="ayuda.analisis.acciones.titulo" xml:space="preserve">
     <value>Qué hacer con cada oportunidad</value>
@@ -3987,7 +3987,7 @@
     <value>Tendencia de las ventas por semana</value>
   </data>
   <data name="calculo.tendencia.explicacion" xml:space="preserve">
-    <value>Regresión lineal de las ventas de cada semana (bloques de 7 días que terminan hoy) contra el número de semana. La pendiente dice cuánto suben o bajan las ventas por semana; con |t| ≥ 2 la tendencia es clara. La recta proyecta las próximas 4 semanas con una banda de ± 2 errores estándar.</value>
+    <value>Regresión lineal de las ventas de cada semana (bloques de 7 días que terminan hoy) contra el número de semana. Las semanas sin ventas se toman como datos faltantes (no como cero), porque suelen ser días sin datos cargados. La pendiente dice cuánto suben o bajan las ventas por semana; con |t| ≥ 2 la tendencia es clara. La recta proyecta las próximas 4 semanas con una banda de ± 2 errores estándar.</value>
   </data>
   <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
     <value>Hacen falta al menos {0} semanas con ventas para ver una tendencia (hay {1}).</value>
@@ -4165,5 +4165,143 @@
   </data>
   <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
     <value>Hacé clic en **Ver cálculo** en una tarjeta del análisis o en una recomendación.|El panel muestra la fórmula, la misma fórmula con los números del local y el gráfico. Si venís de una recomendación, su sector queda marcado.|En **Datos** está la tabla con todos los valores; ▲ y ▼ marcan lo que está por encima o por debajo de lo esperado.|Si faltan datos (por ejemplo, menos de 3 sectores con superficie), el panel lo dice en lugar de mostrar un resultado poco confiable.|Cerrá con **×** o con la tecla Esc.</value>
+  </data>
+  <data name="calculo.pareto.titulo" xml:space="preserve">
+    <value>Curva ABC de los productos</value>
+  </data>
+  <data name="calculo.pareto.explicacion" xml:space="preserve">
+    <value>Análisis de Pareto: los productos se ordenan de mayor a menor importe vendido y se acumula su participación en el total. Clase A: los que suman el primer 80 % de las ventas; B: hasta el 95 %; C: el resto (y los que no vendieron). Los cuartiles de la cobertura (Q1 y Q3) marcan qué es poco o mucho stock en este local: un producto A por debajo de Q1 está en riesgo de quiebre y un C por encima de Q3 tiene cobertura excesiva.</value>
+  </data>
+  <data name="calculo.pareto.pocosProductos" xml:space="preserve">
+    <value>Se necesitan al menos {0} productos con ventas en el período para armar la curva ABC (hay {1}).</value>
+  </data>
+  <data name="calculo.ejeImporte" xml:space="preserve">
+    <value>Importe vendido</value>
+  </data>
+  <data name="calculo.colImporte" xml:space="preserve">
+    <value>Importe</value>
+  </data>
+  <data name="calculo.colParticipacion" xml:space="preserve">
+    <value>% del total</value>
+  </data>
+  <data name="calculo.colAcumulado" xml:space="preserve">
+    <value>% acumulado</value>
+  </data>
+  <data name="calculo.colCobertura" xml:space="preserve">
+    <value>Cobertura (días)</value>
+  </data>
+  <data name="calculo.colClase" xml:space="preserve">
+    <value>Clase</value>
+  </data>
+  <data name="calculo.curvaAcumulada" xml:space="preserve">
+    <value>% acumulado de las ventas</value>
+  </data>
+  <data name="calculo.paso.totalVentas" xml:space="preserve">
+    <value>Importe total vendido en el período (entre paréntesis, cantidad de productos con ventas)</value>
+  </data>
+  <data name="calculo.paso.participacion" xml:space="preserve">
+    <value>Participación de cada producto en el total</value>
+  </data>
+  <data name="calculo.paso.acumulado" xml:space="preserve">
+    <value>Participación acumulada y cortes de las clases</value>
+  </data>
+  <data name="calculo.paso.clases" xml:space="preserve">
+    <value>Cantidad de productos por clase (los que no vendieron cuentan como C)</value>
+  </data>
+  <data name="calculo.paso.cobertura" xml:space="preserve">
+    <value>Cobertura de cada producto con ventas y stock: días que alcanza el stock al ritmo del período</value>
+  </data>
+  <data name="calculo.paso.cuartiles" xml:space="preserve">
+    <value>Cuartiles de la cobertura: el 25 % de los productos tiene menos de Q1 días y el 25 % más de Q3</value>
+  </data>
+  <data name="analisis.resumenAbc" xml:space="preserve">
+    <value>{0} productos A (suman el 80 % de las ventas), {1} B (hasta el 95 %) y {2} C (el resto, incluidos los que no vendieron).</value>
+  </data>
+  <data name="analisis.resumenCuartiles" xml:space="preserve">
+    <value>La cobertura típica del local va de {0} a {1} días (Q1–Q3).</value>
+  </data>
+  <data name="calculo.proyeccion.titulo" xml:space="preserve">
+    <value>Proyección del escenario</value>
+  </data>
+  <data name="calculo.proyeccion.explicacion" xml:space="preserve">
+    <value>La proyección encadena dos regresiones lineales hechas con los datos del local, sin porcentajes fijos: 1) circulación contra pasos desde la entrada (sectores del plano vigente) y 2) ventas por m² contra circulación (la de Indicadores). Si el escenario acerca o aleja un sector de la entrada, con la recta 1 se estima su nueva circulación; con la pendiente de la recta 2 se ajustan sus ventas por m², que se multiplican por la superficie del escenario. Los sectores que no cambian conservan sus valores reales.</value>
+  </data>
+  <data name="calculo.paso.rectaDistancia" xml:space="preserve">
+    <value>Recta 1: circulación según los pasos desde la entrada (plano vigente)</value>
+  </data>
+  <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
+    <value>Recta 1: no se puede ajustar (faltan sectores ubicados en el plano vigente). Sin plano dibujado, mover al frente o al fondo toma la circulación del sector con más o con menos tránsito</value>
+  </data>
+  <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
+    <value>Recta 2: ventas por m² según la circulación</value>
+  </data>
+  <data name="calculo.paso.sinRectaCirculacion" xml:space="preserve">
+    <value>Recta 2: no se puede ajustar (faltan sectores con superficie y ventas); las ventas por m² no cambian</value>
+  </data>
+  <data name="calculo.paso.nuevaCirculacion" xml:space="preserve">
+    <value>Nueva circulación de cada sector que cambia de distancia a la entrada (entre 0 y 100 %)</value>
+  </data>
+  <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
+    <value>Nuevas ventas por m²: se desplazan sobre la pendiente de la recta 2</value>
+  </data>
+  <data name="calculo.paso.nuevasVentas" xml:space="preserve">
+    <value>Nuevas ventas: ventas por m² por la superficie del escenario (sin superficie, en proporción a lo esperado por la recta 2)</value>
+  </data>
+  <data name="calculo.paso.reubicar" xml:space="preserve">
+    <value>Reubicar productos destacados: el sector sube al menos hasta las ventas por m² esperadas para su circulación</value>
+  </data>
+  <data name="calculo.ejePasos" xml:space="preserve">
+    <value>Pasos desde la entrada</value>
+  </data>
+  <data name="calculo.colPasos" xml:space="preserve">
+    <value>Pasos</value>
+  </data>
+  <data name="calculo.colPasosNuevos" xml:space="preserve">
+    <value>Pasos′</value>
+  </data>
+  <data name="calculo.colCirculacionActual" xml:space="preserve">
+    <value>Circulación</value>
+  </data>
+  <data name="calculo.colCirculacionNueva" xml:space="preserve">
+    <value>Circulación′</value>
+  </data>
+  <data name="calculo.colVentasM2Nueva" xml:space="preserve">
+    <value>Ventas/m²′</value>
+  </data>
+  <data name="calculo.colSuperficieNueva" xml:space="preserve">
+    <value>Superficie′ (m²)</value>
+  </data>
+  <data name="calculo.colVentasActuales" xml:space="preserve">
+    <value>Ventas</value>
+  </data>
+  <data name="calculo.colVentasNuevas" xml:space="preserve">
+    <value>Ventas′</value>
+  </data>
+  <data name="calculo.sectoresHoy" xml:space="preserve">
+    <value>Sectores hoy</value>
+  </data>
+  <data name="calculo.conElEscenario" xml:space="preserve">
+    <value>Con el escenario</value>
+  </data>
+  <data name="ayuda.analisis.abc.titulo" xml:space="preserve">
+    <value>Curva ABC y cuartiles</value>
+  </data>
+  <data name="ayuda.analisis.abc.cuerpo" xml:space="preserve">
+    <value>Los productos se clasifican con un análisis de Pareto: A son los pocos que hacen el 80 % de las ventas, B los que llevan hasta el 95 % y C el resto. La cobertura de cada producto se compara con los cuartiles del propio local, en lugar de usar días fijos.</value>
+  </data>
+  <data name="ayuda.analisis.abc.pasos" xml:space="preserve">
+    <value>Analizá los productos y mirá la tarjeta **Curva ABC de los productos**: dice cuántos hay de cada clase y entre cuántos días va la cobertura típica (Q1–Q3).|Hacé clic en **Ver cálculo** para ver el gráfico de barras con la curva acumulada y la tabla producto por producto.|Cada tarjeta y la tabla de productos sin recomendación muestran la clase **A**, **B** o **C** del producto.</value>
+  </data>
+  <data name="ayuda.analisis.abc.consejo" xml:space="preserve">
+    <value>Con menos de 3 productos con ventas no se arma la curva, y con menos de 4 con stock no hay cuartiles: en ese caso no se detectan riesgos de quiebre por cobertura ni coberturas excesivas.</value>
+  </data>
+  <data name="calculo.sube" xml:space="preserve">
+    <value>Suben las ventas</value>
+  </data>
+  <data name="calculo.baja" xml:space="preserve">
+    <value>Bajan las ventas</value>
+  </data>
+  <data name="calculo.paso.sinCambios" xml:space="preserve">
+    <value>El escenario no cambia la distancia a la entrada, la superficie ni la exhibición de ningún sector: se mantienen los valores reales</value>
   </data>
 </root>

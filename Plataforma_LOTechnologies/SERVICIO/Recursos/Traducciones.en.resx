@@ -2322,16 +2322,16 @@
     <value>Selling but not placed</value>
   </data>
   <data name="analisis.ayudaEstrella" xml:space="preserve">
-    <value>It is in the store's top 25% of products by sales amount, turns over well (stock for 60 days or less) and sits in a section whose traffic is 10 points or more below average. An additional display in a busier compatible section (same type, or one that already has products of its category) is suggested; if there is none, move its section closer to the front. High priority if the traffic gap is 25 points or more.</value>
+    <value>It is a class A product (ABC curve: those making 80% of sales) and its section has low traffic (z-score of −0.5 or less). An additional display in a compatible section with more traffic is suggested; if there is none, move its section to the front. High priority if the suggested section has high traffic (z of +0.5 or more).</value>
   </data>
   <data name="analisis.ayudaLugar" xml:space="preserve">
-    <value>It is in the bottom 25% by sales (or sold nothing) and occupies a section whose traffic is 10 points or more above average.</value>
+    <value>It is a class C product (or sold nothing) and occupies a high-traffic section (z-score of +0.5 or more).</value>
   </data>
   <data name="analisis.ayudaSinMovimiento" xml:space="preserve">
     <value>It has stock in the store and no sales in the period.</value>
   </data>
   <data name="analisis.ayudaQuiebre" xml:space="preserve">
-    <value>At the period's sales pace, the stock lasts less than 7 days (or there is no stock left).</value>
+    <value>It sells but is out of stock, or it is an A product whose coverage is below the lower quartile (Q1) of the store's products.</value>
   </data>
   <data name="analisis.ayudaSinUbicar" xml:space="preserve">
     <value>It sells in the store but is not placed in any section: its sales do not count in the section indicators.</value>
@@ -2349,13 +2349,13 @@
     <value>All analyzed products have at least one observation.</value>
   </data>
   <data name="analisis.motivoQuiebre" xml:space="preserve">
-    <value>{0} units left: enough for {1:0} days at the period's sales pace (less than {2}). Restock.</value>
+    <value>It is an A product (among those making 80% of sales) and its {0} units last {1:0} days, less than the store's lower quartile ({2:0.#} days). Restock.</value>
   </data>
   <data name="analisis.motivoSinUbicar" xml:space="preserve">
     <value>It sold {0} units ({1:$#,##0}) but is not placed in any section of the store: its sales do not add to the section indicators. Place it in Products and categories.</value>
   </data>
   <data name="analisis.motivoEstrella" xml:space="preserve">
-    <value>It is among the store's best sellers, but in a low-traffic section ({0:0.#}%). An additional display in {1} ({2:0.#}% traffic) could increase its sales.</value>
+    <value>It is an A product (among those making 80% of sales), but its section has low traffic ({0:0.#}%). An additional display in {1} ({2:0.#}% traffic) could increase its sales.</value>
   </data>
   <data name="analisis.motivoLugarSinVentas" xml:space="preserve">
     <value>It had no sales in the period and occupies a busy section ({0:0.#}% traffic) with {1} units in stock. That space would yield more with a better-selling product.</value>
@@ -2364,10 +2364,10 @@
     <value>It has {0} units in stock and no sales in the last {1} days. Consider a promotion or discontinuing it.</value>
   </data>
   <data name="analisis.motivoLugarPrivilegiado" xml:space="preserve">
-    <value>It is among the lowest sellers, but in a busy section ({0:0.#}% traffic, the average is {1:0.#}%). It is worth freeing that space for better-selling products.</value>
+    <value>It is a C product (among those contributing least to sales), but it is in a high-traffic section ({0:0.#}%, the average is {1:0.#}%). It is better to free that space for better-selling products.</value>
   </data>
   <data name="analisis.motivoEstrellaFrente" xml:space="preserve">
-    <value>It is among the store's best-selling, fast-moving products, but {1} has little traffic ({0:0.#}%) and there is no other compatible section with more traffic. Moving {1} closer to the store front could increase its sales.</value>
+    <value>It is an A product, but {1} has low traffic ({0:0.#}%) and there is no other compatible section with more traffic. Moving {1} to the front of the store could increase its sales.</value>
   </data>
   <data name="empresas.colLocales" xml:space="preserve">
     <value>Stores</value>
@@ -2433,10 +2433,10 @@
     <value>Current situation (no changes)</value>
   </data>
   <data name="escenarios.supuestos" xml:space="preserve">
-    <value>Simulation assumptions</value>
+    <value>How is a scenario projected?</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>Each action changes the actual values of the last month for the chosen section by these percentages. They are model estimates (not an exact prediction) and do not take into account the effect on other sections (for example, the section that leaves the front).</value>
+    <value>The projection does not use fixed percentages: using the store's data, one line is fitted for traffic against distance to the entrance and another for sales per m² against traffic. Each scenario has its own “See calculation” with the numbers.</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>Action</value>
@@ -2496,10 +2496,10 @@
     <value>Excessive coverage</value>
   </data>
   <data name="analisis.ayudaCoberturaExcesiva" xml:space="preserve">
-    <value>It sells, but at the period's pace the stock lasts more than 180 days: it is tied-up merchandise.</value>
+    <value>It is a C product whose coverage is above the upper quartile (Q3) of the store's products: it is tied-up merchandise.</value>
   </data>
   <data name="analisis.motivoCoberturaExcesiva" xml:space="preserve">
-    <value>It has {0} units: at the period's sales pace they last {1:#,##0} days (more than {2}). Hold purchases or run a promotion.</value>
+    <value>It is a C product and its {0} units last {1:#,##0} days, more than the store's upper quartile ({2:0.#} days). Stop purchasing or run a promotion.</value>
   </data>
   <data name="pdf.sinPeriodoAnterior" xml:space="preserve">
     <value>No data for the previous period</value>
@@ -2802,13 +2802,13 @@
     <value>Use **Approved** for the scenario that will be applied in the store, so it is clear to the whole team.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.titulo" xml:space="preserve">
-    <value>Simulation assumptions</value>
+    <value>How a scenario is projected</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>Each action changes the section's real values by fixed percentages, shown in the **Simulation assumptions** table at the bottom of the screen. For example, moving a section to the front adds 15 points of traffic and 10% of sales.</value>
+    <value>The estimates come from two lines fitted with the store's data: traffic by steps from the entrance (current floor plan) and sales per m² by traffic. If the scenario moves a section closer to the entrance, its new traffic is estimated, then its sales per m², which are multiplied by the scenario's area.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>Open **Simulation assumptions** at the bottom of the screen.|Find the action you are interested in and see how much traffic, sales and area change.|Keep in mind they are estimates: they do not predict the exact result or the effect on other sections.</value>
+    <value>On the scenario card, click **See calculation**.|Look at the two lines: slope b₁ tells how much traffic is gained per step closer to the entrance and b₂ how much is sold per m² per traffic point.|The table only shows the sections that change, with their values before and after (′).|If the store has no floor plan drawn or few sections, the line cannot be fitted and the calculation says so.|Keep in mind these are estimates: they do not predict the exact result or the effect on other sections.</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>Deleting a scenario</value>
@@ -3126,7 +3126,7 @@
     <value>Analyzing the store's products</value>
   </data>
   <data name="ayuda.analisis.analizar.cuerpo" xml:space="preserve">
-    <value>The analysis reviews each product's sales, stock and the traffic of its section, and detects opportunities: products that would sell more elsewhere, that don't move or that are about to run out.</value>
+    <value>The analysis classifies products with the ABC curve (how much they contribute to sales), compares their coverage with the store's quartiles and their section's traffic with the average, and detects opportunities: products that would sell more elsewhere, that do not move, or that are about to run out of stock.</value>
   </data>
   <data name="ayuda.analisis.analizar.pasos" xml:space="preserve">
     <value>Choose the store and the period (from and to).|Click **Analyze products**.|At the top you see how many products were analyzed and how many high, medium and low priority opportunities there are.</value>
@@ -3138,7 +3138,7 @@
     <value>Each product with an observation has a type and a priority. The reason on each card explains the numbers behind it.</value>
   </data>
   <data name="ayuda.analisis.tipos.pasos" xml:space="preserve">
-    <value>**Hidden star**: sells a lot but is in a low-traffic section.|**Takes a prime spot**: sells little in a high-traffic section.|**No movement**: has stock and no sales.|**Stock-out risk**: stock lasts less than 7 days.|**Excessive coverage**: stock lasts more than 180 days.|**Selling but not placed**: sells but has no section in the store.</value>
+    <value>**Hidden star**: A product in a low-traffic section.|**Takes a prime spot**: C product (or with no sales) in a high-traffic section.|**No movement**: has stock and no sales.|**Stock-out risk**: out of stock but selling, or A product with coverage below the store's lower quartile.|**Excessive coverage**: C product with coverage above the store's upper quartile.|**Selling but not placed**: sells but has no section in the store.</value>
   </data>
   <data name="ayuda.analisis.acciones.titulo" xml:space="preserve">
     <value>What to do with each opportunity</value>
@@ -3987,7 +3987,7 @@
     <value>Weekly sales trend</value>
   </data>
   <data name="calculo.tendencia.explicacion" xml:space="preserve">
-    <value>Linear regression of each week's sales (7-day blocks ending today) against the week number. The slope shows how much sales rise or fall per week; with |t| ≥ 2 the trend is clear. The line projects the next 4 weeks with a band of ± 2 standard errors.</value>
+    <value>Linear regression of each week's sales (7-day blocks ending today) against the week number. Weeks with no sales are treated as missing data (not as zero), since they are usually days with no data loaded. The slope tells how much sales rise or fall per week; with |t| ≥ 2 the trend is clear. The line projects the next 4 weeks with a band of ± 2 standard errors.</value>
   </data>
   <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
     <value>At least {0} weeks with sales are needed to see a trend (there are {1}).</value>
@@ -4165,5 +4165,143 @@
   </data>
   <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
     <value>Click **See calculation** on an analysis card or a recommendation.|The panel shows the formula, the same formula with the store's numbers and the chart. If you came from a recommendation, its section is highlighted.|**Data** has the table with every value; ▲ and ▼ mark what is above or below expected.|If data is missing (for example, fewer than 3 sections with area), the panel says so instead of showing an unreliable result.|Close with **×** or the Esc key.</value>
+  </data>
+  <data name="calculo.pareto.titulo" xml:space="preserve">
+    <value>ABC curve of products</value>
+  </data>
+  <data name="calculo.pareto.explicacion" xml:space="preserve">
+    <value>Pareto analysis: products are sorted from highest to lowest sales amount and their share of the total is accumulated. Class A: those that make up the first 80% of sales; B: up to 95%; C: the rest (and those with no sales). The coverage quartiles (Q1 and Q3) show what is little or a lot of stock in this store: an A product below Q1 is at risk of a stock-out and a C product above Q3 has excessive coverage.</value>
+  </data>
+  <data name="calculo.pareto.pocosProductos" xml:space="preserve">
+    <value>At least {0} products with sales in the period are needed to build the ABC curve (there are {1}).</value>
+  </data>
+  <data name="calculo.ejeImporte" xml:space="preserve">
+    <value>Sales amount</value>
+  </data>
+  <data name="calculo.colImporte" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="calculo.colParticipacion" xml:space="preserve">
+    <value>% of total</value>
+  </data>
+  <data name="calculo.colAcumulado" xml:space="preserve">
+    <value>Cumulative %</value>
+  </data>
+  <data name="calculo.colCobertura" xml:space="preserve">
+    <value>Coverage (days)</value>
+  </data>
+  <data name="calculo.colClase" xml:space="preserve">
+    <value>Class</value>
+  </data>
+  <data name="calculo.curvaAcumulada" xml:space="preserve">
+    <value>Cumulative % of sales</value>
+  </data>
+  <data name="calculo.paso.totalVentas" xml:space="preserve">
+    <value>Total sales amount in the period (in parentheses, number of products with sales)</value>
+  </data>
+  <data name="calculo.paso.participacion" xml:space="preserve">
+    <value>Share of each product in the total</value>
+  </data>
+  <data name="calculo.paso.acumulado" xml:space="preserve">
+    <value>Cumulative share and class cut-offs</value>
+  </data>
+  <data name="calculo.paso.clases" xml:space="preserve">
+    <value>Number of products per class (those with no sales count as C)</value>
+  </data>
+  <data name="calculo.paso.cobertura" xml:space="preserve">
+    <value>Coverage of each product with sales and stock: days the stock lasts at the period's pace</value>
+  </data>
+  <data name="calculo.paso.cuartiles" xml:space="preserve">
+    <value>Coverage quartiles: 25% of products have fewer than Q1 days and 25% more than Q3</value>
+  </data>
+  <data name="analisis.resumenAbc" xml:space="preserve">
+    <value>{0} A products (80% of sales), {1} B (up to 95%) and {2} C (the rest, including those with no sales).</value>
+  </data>
+  <data name="analisis.resumenCuartiles" xml:space="preserve">
+    <value>The store's typical coverage ranges from {0} to {1} days (Q1–Q3).</value>
+  </data>
+  <data name="calculo.proyeccion.titulo" xml:space="preserve">
+    <value>Scenario projection</value>
+  </data>
+  <data name="calculo.proyeccion.explicacion" xml:space="preserve">
+    <value>The projection chains two linear regressions built with the store's own data, with no fixed percentages: 1) traffic against steps from the entrance (sections of the current floor plan) and 2) sales per m² against traffic (the one in Indicators). If the scenario moves a section closer to or farther from the entrance, line 1 estimates its new traffic; the slope of line 2 adjusts its sales per m², which are multiplied by the scenario's area. Sections that do not change keep their actual values.</value>
+  </data>
+  <data name="calculo.paso.rectaDistancia" xml:space="preserve">
+    <value>Line 1: traffic by steps from the entrance (current floor plan)</value>
+  </data>
+  <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
+    <value>Line 1: cannot be fitted (not enough sections placed on the current floor plan). With no floor plan drawn, moving to the front or back takes the traffic of the section with the most or least traffic</value>
+  </data>
+  <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
+    <value>Line 2: sales per m² by traffic</value>
+  </data>
+  <data name="calculo.paso.sinRectaCirculacion" xml:space="preserve">
+    <value>Line 2: cannot be fitted (not enough sections with area and sales); sales per m² do not change</value>
+  </data>
+  <data name="calculo.paso.nuevaCirculacion" xml:space="preserve">
+    <value>New traffic of each section whose distance to the entrance changes (between 0 and 100%)</value>
+  </data>
+  <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
+    <value>New sales per m²: they move along the slope of line 2</value>
+  </data>
+  <data name="calculo.paso.nuevasVentas" xml:space="preserve">
+    <value>New sales: sales per m² times the scenario's area (with no area, in proportion to what line 2 expects)</value>
+  </data>
+  <data name="calculo.paso.reubicar" xml:space="preserve">
+    <value>Relocate featured products: the section rises at least to the sales per m² expected for its traffic</value>
+  </data>
+  <data name="calculo.ejePasos" xml:space="preserve">
+    <value>Steps from the entrance</value>
+  </data>
+  <data name="calculo.colPasos" xml:space="preserve">
+    <value>Steps</value>
+  </data>
+  <data name="calculo.colPasosNuevos" xml:space="preserve">
+    <value>Steps′</value>
+  </data>
+  <data name="calculo.colCirculacionActual" xml:space="preserve">
+    <value>Traffic</value>
+  </data>
+  <data name="calculo.colCirculacionNueva" xml:space="preserve">
+    <value>Traffic′</value>
+  </data>
+  <data name="calculo.colVentasM2Nueva" xml:space="preserve">
+    <value>Sales/m²′</value>
+  </data>
+  <data name="calculo.colSuperficieNueva" xml:space="preserve">
+    <value>Area′ (m²)</value>
+  </data>
+  <data name="calculo.colVentasActuales" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="calculo.colVentasNuevas" xml:space="preserve">
+    <value>Sales′</value>
+  </data>
+  <data name="calculo.sectoresHoy" xml:space="preserve">
+    <value>Sections today</value>
+  </data>
+  <data name="calculo.conElEscenario" xml:space="preserve">
+    <value>With the scenario</value>
+  </data>
+  <data name="ayuda.analisis.abc.titulo" xml:space="preserve">
+    <value>ABC curve and quartiles</value>
+  </data>
+  <data name="ayuda.analisis.abc.cuerpo" xml:space="preserve">
+    <value>Products are classified with a Pareto analysis: A are the few that make 80% of sales, B those that take it up to 95%, and C the rest. Each product's coverage is compared with the store's own quartiles instead of fixed days.</value>
+  </data>
+  <data name="ayuda.analisis.abc.pasos" xml:space="preserve">
+    <value>Analyze the products and look at the **ABC curve of products** card: it shows how many there are in each class and the typical coverage range (Q1–Q3).|Click **See calculation** to see the bar chart with the cumulative curve and the product-by-product table.|Each card and the table of products without a recommendation show the product's class **A**, **B** or **C**.</value>
+  </data>
+  <data name="ayuda.analisis.abc.consejo" xml:space="preserve">
+    <value>With fewer than 3 products with sales the curve is not built, and with fewer than 4 with stock there are no quartiles: in that case no coverage-based stock-out risks or excessive coverage are detected.</value>
+  </data>
+  <data name="calculo.sube" xml:space="preserve">
+    <value>Sales go up</value>
+  </data>
+  <data name="calculo.baja" xml:space="preserve">
+    <value>Sales go down</value>
+  </data>
+  <data name="calculo.paso.sinCambios" xml:space="preserve">
+    <value>The scenario does not change any section's distance to the entrance, area or display: actual values are kept</value>
   </data>
 </root>

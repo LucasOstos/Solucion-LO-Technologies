@@ -97,6 +97,8 @@ public static class PanelCalculo
     {
         switch (pClasificacion)
         {
+            case "sube": return " <span class=\"calc-marca calc-marca-arriba\">&#9650; " + HttpUtility.HtmlEncode(t("calculo.sube")) + "</span>";
+            case "baja": return " <span class=\"calc-marca calc-marca-abajo\">&#9660; " + HttpUtility.HtmlEncode(t("calculo.baja")) + "</span>";
             case "arriba": return " <span class=\"calc-marca calc-marca-arriba\">&#9650; " + HttpUtility.HtmlEncode(t("calculo.porEncima")) + "</span>";
             case "abajo": return " <span class=\"calc-marca calc-marca-abajo\">&#9660; " + HttpUtility.HtmlEncode(t("calculo.porDebajo")) + "</span>";
             case "proyeccion": return " <span class=\"calc-marca\">" + HttpUtility.HtmlEncode(t("calculo.proyeccion")) + "</span>";
@@ -123,6 +125,19 @@ public static class PanelCalculo
                 items.Add(Item("#334155", t("calculo.rectaAjustada"), true));
                 items.Add(Item("#c7d8ff", t("calculo.bandaProyeccion")));
                 break;
+        }
+        if (pResultado.Codigo != null && pResultado.Codigo.StartsWith("proyeccion") && pResultado.Grafico != null && pResultado.Grafico.Puntos.Count > 0)
+        {
+            items.Add(Item("#2f6bff", t("calculo.sectoresHoy")));
+            items.Add(Item("#94a3b8", t("calculo.conElEscenario")));
+            items.Add(Item("#334155", t("calculo.rectaAjustada"), true));
+        }
+        if (pResultado.Codigo == ResultadoAnalisis.PARETO)
+        {
+            items.Add(Item("#1f9d55", "A"));
+            items.Add(Item("#d69e2e", "B"));
+            items.Add(Item("#94a3b8", "C"));
+            items.Add(Item("#b45309", t("calculo.curvaAcumulada"), true));
         }
         if (items.Count == 0) return "";
         return "<ul class=\"calc-leyenda\">" + string.Concat(items) + "</ul>";

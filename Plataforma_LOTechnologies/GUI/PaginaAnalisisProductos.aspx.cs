@@ -179,7 +179,8 @@ public partial class PaginaAnalisisProductos : PaginaSegura
         }
         int codigoLocal = int.Parse(ddlLocal.SelectedValue);
         // Las ventas se filtran por fecha desde y hasta inclusive (hasta no puede pasar de hoy)
-        List<ProductoAnalisisListado> resultado = analisisBLL.DetectarOportunidades(codigoLocal, periodoDesde, periodoHasta);
+        ResultadoAnalisis pareto;
+        List<ProductoAnalisisListado> resultado = analisisBLL.DetectarOportunidades(codigoLocal, periodoDesde, periodoHasta, out pareto);
         CodigoLocalAnalizado = codigoLocal;
         if (resultado.Count == 0)
         {
@@ -188,6 +189,24 @@ public partial class PaginaAnalisisProductos : PaginaSegura
             return;
         }
         ultimoResultado = resultado;
+        MostrarPareto(pareto);
         MostrarResultados(resultado);
+    }
+    // Resumen de la curva ABC y su "Ver cálculo" (los literales guardan el HTML en el ViewState para los filtros)
+    private void MostrarPareto(ResultadoAnalisis pPareto)
+    {
+        Func<string, object[], string> traducir = Traducir;
+        litResumenAbc.Text = HttpUtility.HtmlEncode(pPareto.DatosSuficientes
+            ? Traducir("analisis.resumenAbc", pPareto.Valor("a"), pPareto.Valor("b"), pPareto.Valor("c"))
+              + (pPareto.Valor("hayCuartiles") == 1 ? " " + Traducir("analisis.resumenCuartiles", PanelCalculo.Formatear(pPareto.Valor("q1")), PanelCalculo.Formatear(pPareto.Valor("q3"))) : "")
+            : Traducir(pPareto.ClaveDatosInsuficientes, pPareto.ParametrosInsuficientes));
+        litBotonPareto.Text = PanelCalculo.Boton(ResultadoAnalisis.PARETO, Traducir("calculo.verCalculo"));
+        litPanelPareto.Text = PanelCalculo.Generar(pPareto, traducir);
+    }
+    protected static string EtiquetaAbc(object pClase)
+    {
+        string clase = pClase as string;
+        if (string.IsNullOrEmpty(clase)) return "";
+        return "<span class=\"etiqueta ap-abc-" + clase.ToLowerInvariant() + "\" title=\"ABC\">" + HttpUtility.HtmlEncode(clase) + "</span>";
     }
 }

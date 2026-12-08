@@ -166,3 +166,35 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Curva ABC (lote 18b) */
+.ap-abc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ap-abc h2 {
+    margin: 0 0 4px;
+}
+
+.ap-abc p {
+    margin: 0;
+}
+
+.ap-abc-a {
+    background-color: #e8f7ee;
+    color: #146c43;
+}
+
+.ap-abc-b {
+    background-color: #fdf3dd;
+    color: #8a5a00;
+}
+
+.ap-abc-c {
+    background-color: #eef1f5;
+    color: #4b5563;
+}

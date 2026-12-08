@@ -2322,16 +2322,16 @@
     <value>未配置だが販売あり</value>
   </data>
   <data name="analisis.ayudaEstrella" xml:space="preserve">
-    <value>店舗で売上金額上位25%に入り、回転が良く（在庫60日分以下）、動線が平均より10ポイント以上低い売場にある商品です。人通りの多い互換性のある売場（同じ種類、または同じカテゴリの商品がすでにある売場）での追加陳列を提案し、該当がなければ自分の売場を入口側へ移動することを提案します。動線の差が25ポイント以上なら優先度は高です。</value>
+    <value>Aクラス商品（ABC曲線で売上の80%を占める商品）で、売り場の通行量が低い（zスコア −0.5以下）場合です。通行量の多い適合売り場での追加陳列を提案し、該当がなければその売り場を前方に移すことを提案します。提案先の通行量が高い（z +0.5以上）場合は優先度「高」です。</value>
   </data>
   <data name="analisis.ayudaLugar" xml:space="preserve">
-    <value>売上下位25%（または販売なし）で、動線が平均より10ポイント以上高い売場にあります。</value>
+    <value>Cクラス商品（または売上なし）で、通行量の多い売り場（zスコア +0.5以上）にある場合です。</value>
   </data>
   <data name="analisis.ayudaSinMovimiento" xml:space="preserve">
     <value>店舗に在庫があり、期間中の売上がありません。</value>
   </data>
   <data name="analisis.ayudaQuiebre" xml:space="preserve">
-    <value>期間の販売ペースでは在庫が7日未満しかもちません（または在庫切れ）。</value>
+    <value>売れているのに在庫がない場合、またはAクラス商品で在庫日数が店舗の商品の第1四分位数（Q1）を下回る場合です。</value>
   </data>
   <data name="analisis.ayudaSinUbicar" xml:space="preserve">
     <value>店舗で販売されていますが、どの売場にも配置されていません。売上は売場別の指標に含まれません。</value>
@@ -2349,13 +2349,13 @@
     <value>分析したすべての商品に指摘があります。</value>
   </data>
   <data name="analisis.motivoQuiebre" xml:space="preserve">
-    <value>残り {0} 個：期間の販売ペースで {1:0} 日分です（{2} 日未満）。補充してください。</value>
+    <value>Aクラス商品（売上の80%を占める商品）で、{0}個の在庫は{1:0}日分と、店舗の第1四分位数（{2:0.#}日）を下回っています。補充してください。</value>
   </data>
   <data name="analisis.motivoSinUbicar" xml:space="preserve">
     <value>{0} 個（{1:$#,##0}）売れましたが、店舗のどの売場にも配置されていません。売上は売場別の指標に加算されません。「商品とカテゴリ」で配置してください。</value>
   </data>
   <data name="analisis.motivoEstrella" xml:space="preserve">
-    <value>店舗の売れ筋商品ですが、動線の少ない売場（{0:0.#}%）にあります。{1}（動線 {2:0.#}%）で追加陳列すれば売上が伸びる可能性があります。</value>
+    <value>Aクラス商品（売上の80%を占める商品）ですが、売り場の通行量が低め（{0:0.#}%）です。{1}（通行量{2:0.#}%）に追加陳列すると売上が伸びる可能性があります。</value>
   </data>
   <data name="analisis.motivoLugarSinVentas" xml:space="preserve">
     <value>期間中の売上がなく、人通りの多い売場（動線 {0:0.#}%）を在庫 {1} 個で占めています。より売れる商品を置けばそのスペースはもっと生かせます。</value>
@@ -2364,10 +2364,10 @@
     <value>在庫が {0} 個あり、直近 {1} 日間の売上がありません。販促か取り扱い中止を検討してください。</value>
   </data>
   <data name="analisis.motivoLugarPrivilegiado" xml:space="preserve">
-    <value>売上の少ない商品ですが、人通りの多い売場（動線 {0:0.#}%、平均は {1:0.#}%）にあります。そのスペースをより売れる商品に譲るとよいでしょう。</value>
+    <value>Cクラス商品（売上への貢献が最も小さい商品）ですが、通行量の多い売り場（{0:0.#}%、平均は{1:0.#}%）にあります。よく売れる商品のためにスペースを空けることをおすすめします。</value>
   </data>
   <data name="analisis.motivoEstrellaFrente" xml:space="preserve">
-    <value>店舗で最も売れて回転の良い商品ですが、{1} は動線が少なく（{0:0.#}%）、人通りの多い互換性のある売場が他にありません。{1} を入口側へ移動すれば売上が伸びる可能性があります。</value>
+    <value>Aクラス商品ですが、{1}は通行量が低め（{0:0.#}%）で、より通行量の多い適合売り場がありません。{1}を店舗の前方に移すと売上が伸びる可能性があります。</value>
   </data>
   <data name="empresas.colLocales" xml:space="preserve">
     <value>店舗数</value>
@@ -2433,10 +2433,10 @@
     <value>現状（変更なし）</value>
   </data>
   <data name="escenarios.supuestos" xml:space="preserve">
-    <value>シミュレーションの前提条件</value>
+    <value>シナリオの予測方法</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>各アクションは、選択した売場の直近1か月の実績値をこの割合で変化させます。モデルによる推定（正確な予測ではありません）であり、他の売場への影響（たとえば入口側から外れる売場）は考慮していません。</value>
+    <value>予測には固定の割合を使いません。店舗のデータから、入口までの距離に対する通行量の直線と、通行量に対する1m²あたり売上の直線を求めます。各シナリオの「計算を見る」で数値を確認できます。</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>アクション</value>
@@ -2496,10 +2496,10 @@
     <value>在庫過多</value>
   </data>
   <data name="analisis.ayudaCoberturaExcesiva" xml:space="preserve">
-    <value>販売はありますが、期間の販売ペースでは在庫が180日以上もちます。滞留在庫です。</value>
+    <value>Cクラス商品で、在庫日数が店舗の商品の第3四分位数（Q3）を上回る場合です。滞留在庫です。</value>
   </data>
   <data name="analisis.motivoCoberturaExcesiva" xml:space="preserve">
-    <value>在庫は {0} 個で、期間の販売ペースでは {1:#,##0} 日分あります（{2} 日超）。仕入れを抑えるか販促を行ってください。</value>
+    <value>Cクラス商品で、{0}個の在庫は{1:#,##0}日分と、店舗の第3四分位数（{2:0.#}日）を上回っています。仕入れを抑えるか販促を行ってください。</value>
   </data>
   <data name="pdf.sinPeriodoAnterior" xml:space="preserve">
     <value>前期間のデータなし</value>
@@ -2802,13 +2802,13 @@
     <value>店舗で実施するシナリオには**承認済み**を使うと、チーム全員に伝わります。</value>
   </data>
   <data name="ayuda.escenarios.supuestos.titulo" xml:space="preserve">
-    <value>シミュレーションの前提条件</value>
+    <value>シナリオの予測方法</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>各アクションは、売り場の実際の値を一定の割合で変更します。割合は画面下部の**シミュレーションの前提条件**の表で確認できます。たとえば売り場を前方に移すと、通行量が15ポイント、売上が10%増えます。</value>
+    <value>推定値は、店舗のデータで求めた2本の直線から計算されます：入口からの歩数による通行量（現行フロア図）と、通行量による1m²あたり売上です。シナリオで売り場を入口に近づけると、新しい通行量、次に1m²あたり売上を推定し、シナリオの面積を掛けます。</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>画面下部の**シミュレーションの前提条件**を開きます。|目的のアクションを探し、通行量・売上・面積の変化を確認します。|これは見積もりであり、正確な結果や他の売り場への影響を予測するものではありません。</value>
+    <value>シナリオのカードで**計算を見る**をクリックします。|2本の直線を確認します：傾きb₁は入口に1歩近づくごとに増える通行量、b₂は通行量1ポイントあたりの1m²売上を表します。|表には変化する売り場だけが、変更前と変更後（′）の値とともに表示されます。|フロア図がない、または売り場が少ない場合は直線を作成できず、計算画面にその旨が表示されます。|これは推定値であり、正確な結果や他の売り場への影響を予測するものではありません。</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>シナリオを削除する</value>
@@ -3126,7 +3126,7 @@
     <value>店舗の商品を分析する</value>
   </data>
   <data name="ayuda.analisis.analizar.cuerpo" xml:space="preserve">
-    <value>分析では、商品ごとに売上・在庫・置かれている売り場の通行量を確認し、別の場所ならもっと売れる商品、動いていない商品、在庫切れが近い商品などの機会を見つけます。</value>
+    <value>分析では、ABC曲線で商品を分類し（売上への貢献度）、在庫日数を店舗の四分位数と、売り場の通行量を平均と比較して、機会を検出します：別の場所ならもっと売れる商品、動かない商品、在庫切れが近い商品などです。</value>
   </data>
   <data name="ayuda.analisis.analizar.pasos" xml:space="preserve">
     <value>店舗と期間（開始・終了）を選びます。|**商品を分析**をクリックします。|上部に、分析した商品数と、優先度（高・中・低）ごとの機会の数が表示されます。</value>
@@ -3138,7 +3138,7 @@
     <value>指摘のある商品には、種類と優先度が付きます。各カードの理由に、その根拠となる数値が書かれています。</value>
   </data>
   <data name="ayuda.analisis.tipos.pasos" xml:space="preserve">
-    <value>**隠れたスター商品**：よく売れるが、通行量の少ない売り場にある。|**好立地を占有**：人通りの多い売り場にあるが、あまり売れない。|**動きなし**：在庫があるのに売上がない。|**欠品リスク**：在庫が7日分未満。|**在庫過多**：在庫が180日分超。|**未配置だが販売あり**：売れているが、店舗内で売り場が設定されていない。</value>
+    <value>**隠れたスター商品**：通行量の少ない売り場にあるA商品。|**好立地を占有**：通行量の多い売り場にあるC商品（または売上なし）。|**動きなし**：在庫があるのに売上がない。|**欠品リスク**：売れているのに在庫がない、または在庫日数が店舗の第1四分位数を下回るA商品。|**在庫過多**：在庫日数が店舗の第3四分位数を上回るC商品。|**未配置だが販売あり**：売れているが、店舗内で売り場が設定されていない。</value>
   </data>
   <data name="ayuda.analisis.acciones.titulo" xml:space="preserve">
     <value>機会ごとの対応</value>
@@ -3987,7 +3987,7 @@
     <value>週ごとの売上の傾向</value>
   </data>
   <data name="calculo.tendencia.explicacion" xml:space="preserve">
-    <value>各週（今日までの7日間ごと）の売上を週番号に対して線形回帰したものです。傾きは1週間あたりの売上の増減を示し、|t| ≥ 2 なら傾向ははっきりしています。直線で今後4週間を予測し、± 標準誤差2つ分の幅を表示します。</value>
+    <value>週ごとの売上（今日で終わる7日間のブロック）を週番号に対して線形回帰します。売上のない週は、データが登録されていない日であることが多いため、ゼロではなく欠損データとして扱います。傾きは1週間あたりの売上の増減を示し、|t| ≥ 2 なら傾向は明確です。直線で今後4週間を予測し、± 標準誤差の2倍の帯を表示します。</value>
   </data>
   <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
     <value>傾向を見るには、売上のある週が {0} 週以上必要です（現在 {1}）。</value>
@@ -4165,5 +4165,143 @@
   </data>
   <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
     <value>分析カードや推奨事項の**計算を見る**をクリックします。|パネルには式、店舗の数値を入れた式、グラフが表示されます。推奨事項から開いた場合はその売り場が強調されます。|**データ**には全数値の表があり、▲と▼は予想より上か下かを示します。|データが足りない場合（例：面積のある売り場が3つ未満）は、信頼性の低い結果を出さずにその旨を表示します。|**×**またはEscキーで閉じます。</value>
+  </data>
+  <data name="calculo.pareto.titulo" xml:space="preserve">
+    <value>商品のABC曲線</value>
+  </data>
+  <data name="calculo.pareto.explicacion" xml:space="preserve">
+    <value>パレート分析：商品を売上金額の多い順に並べ、合計に占める割合を累積します。Aクラス：売上の最初の80%を占める商品、B：95%まで、C：残り（売上のない商品を含む）。在庫日数の四分位数（Q1とQ3）は、この店舗で在庫が少ない・多いの目安です。Q1未満のA商品は欠品リスク、Q3を超えるC商品は在庫過多です。</value>
+  </data>
+  <data name="calculo.pareto.pocosProductos" xml:space="preserve">
+    <value>ABC曲線を作成するには、期間内に売上のある商品が{0}件以上必要です（現在{1}件）。</value>
+  </data>
+  <data name="calculo.ejeImporte" xml:space="preserve">
+    <value>売上金額</value>
+  </data>
+  <data name="calculo.colImporte" xml:space="preserve">
+    <value>金額</value>
+  </data>
+  <data name="calculo.colParticipacion" xml:space="preserve">
+    <value>構成比 %</value>
+  </data>
+  <data name="calculo.colAcumulado" xml:space="preserve">
+    <value>累積 %</value>
+  </data>
+  <data name="calculo.colCobertura" xml:space="preserve">
+    <value>在庫日数</value>
+  </data>
+  <data name="calculo.colClase" xml:space="preserve">
+    <value>クラス</value>
+  </data>
+  <data name="calculo.curvaAcumulada" xml:space="preserve">
+    <value>売上の累積 %</value>
+  </data>
+  <data name="calculo.paso.totalVentas" xml:space="preserve">
+    <value>期間の売上金額合計（かっこ内は売上のある商品数）</value>
+  </data>
+  <data name="calculo.paso.participacion" xml:space="preserve">
+    <value>各商品の構成比</value>
+  </data>
+  <data name="calculo.paso.acumulado" xml:space="preserve">
+    <value>累積構成比とクラスの区切り</value>
+  </data>
+  <data name="calculo.paso.clases" xml:space="preserve">
+    <value>クラスごとの商品数（売上のない商品はC）</value>
+  </data>
+  <data name="calculo.paso.cobertura" xml:space="preserve">
+    <value>売上と在庫のある各商品の在庫日数：期間のペースで在庫が持つ日数</value>
+  </data>
+  <data name="calculo.paso.cuartiles" xml:space="preserve">
+    <value>在庫日数の四分位数：商品の25%はQ1日未満、25%はQ3日超</value>
+  </data>
+  <data name="analisis.resumenAbc" xml:space="preserve">
+    <value>A商品 {0}件（売上の80%）、B {1}件（95%まで）、C {2}件（残り、売上のない商品を含む）。</value>
+  </data>
+  <data name="analisis.resumenCuartiles" xml:space="preserve">
+    <value>この店舗の標準的な在庫日数は{0}～{1}日です（Q1～Q3）。</value>
+  </data>
+  <data name="calculo.proyeccion.titulo" xml:space="preserve">
+    <value>シナリオの予測</value>
+  </data>
+  <data name="calculo.proyeccion.explicacion" xml:space="preserve">
+    <value>予測は、固定の割合を使わず、店舗のデータで作った2本の線形回帰をつなげて計算します：1）入口からの歩数に対する通行量（現行フロア図の売り場）、2）通行量に対する1m²あたり売上（指標画面のもの）。シナリオで売り場を入口に近づけたり遠ざけたりすると、直線1で新しい通行量を推定し、直線2の傾きで1m²あたり売上を調整し、シナリオの面積を掛けます。変わらない売り場は実績値のままです。</value>
+  </data>
+  <data name="calculo.paso.rectaDistancia" xml:space="preserve">
+    <value>直線1：入口からの歩数による通行量（現行フロア図）</value>
+  </data>
+  <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
+    <value>直線1：作成できません（現行フロア図に配置された売り場が不足）。フロア図がない場合、前方・奥への移動は通行量が最も多い・少ない売り場の値を使います</value>
+  </data>
+  <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
+    <value>直線2：通行量による1m²あたり売上</value>
+  </data>
+  <data name="calculo.paso.sinRectaCirculacion" xml:space="preserve">
+    <value>直線2：作成できません（面積と売上のある売り場が不足）。1m²あたり売上は変わりません</value>
+  </data>
+  <data name="calculo.paso.nuevaCirculacion" xml:space="preserve">
+    <value>入口からの距離が変わる各売り場の新しい通行量（0～100%）</value>
+  </data>
+  <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
+    <value>新しい1m²あたり売上：直線2の傾きに沿って変化します</value>
+  </data>
+  <data name="calculo.paso.nuevasVentas" xml:space="preserve">
+    <value>新しい売上：1m²あたり売上 × シナリオの面積（面積がない場合は直線2の期待値に比例）</value>
+  </data>
+  <data name="calculo.paso.reubicar" xml:space="preserve">
+    <value>注目商品の再配置：売り場は少なくとも通行量から期待される1m²あたり売上まで上がります</value>
+  </data>
+  <data name="calculo.ejePasos" xml:space="preserve">
+    <value>入口からの歩数</value>
+  </data>
+  <data name="calculo.colPasos" xml:space="preserve">
+    <value>歩数</value>
+  </data>
+  <data name="calculo.colPasosNuevos" xml:space="preserve">
+    <value>歩数′</value>
+  </data>
+  <data name="calculo.colCirculacionActual" xml:space="preserve">
+    <value>通行量</value>
+  </data>
+  <data name="calculo.colCirculacionNueva" xml:space="preserve">
+    <value>通行量′</value>
+  </data>
+  <data name="calculo.colVentasM2Nueva" xml:space="preserve">
+    <value>売上/m²′</value>
+  </data>
+  <data name="calculo.colSuperficieNueva" xml:space="preserve">
+    <value>面積′ (m²)</value>
+  </data>
+  <data name="calculo.colVentasActuales" xml:space="preserve">
+    <value>売上</value>
+  </data>
+  <data name="calculo.colVentasNuevas" xml:space="preserve">
+    <value>売上′</value>
+  </data>
+  <data name="calculo.sectoresHoy" xml:space="preserve">
+    <value>現在の売り場</value>
+  </data>
+  <data name="calculo.conElEscenario" xml:space="preserve">
+    <value>シナリオ適用後</value>
+  </data>
+  <data name="ayuda.analisis.abc.titulo" xml:space="preserve">
+    <value>ABC曲線と四分位数</value>
+  </data>
+  <data name="ayuda.analisis.abc.cuerpo" xml:space="preserve">
+    <value>商品はパレート分析で分類されます。Aは売上の80%を占める少数の商品、Bは95%までの商品、Cは残りです。各商品の在庫日数は、固定の日数ではなく、その店舗自身の四分位数と比較します。</value>
+  </data>
+  <data name="ayuda.analisis.abc.pasos" xml:space="preserve">
+    <value>商品を分析し、**商品のABC曲線**カードを確認します。各クラスの件数と標準的な在庫日数の範囲（Q1～Q3）が表示されます。|**計算を見る**をクリックすると、累積曲線付きの棒グラフと商品ごとの表が表示されます。|各カードと推奨のない商品の表には、商品のクラス（**A**、**B**、**C**）が表示されます。</value>
+  </data>
+  <data name="ayuda.analisis.abc.consejo" xml:space="preserve">
+    <value>売上のある商品が3件未満だと曲線は作成されず、在庫のある商品が4件未満だと四分位数がありません。その場合、在庫日数による欠品リスクや在庫過多は検出されません。</value>
+  </data>
+  <data name="calculo.sube" xml:space="preserve">
+    <value>売上増</value>
+  </data>
+  <data name="calculo.baja" xml:space="preserve">
+    <value>売上減</value>
+  </data>
+  <data name="calculo.paso.sinCambios" xml:space="preserve">
+    <value>このシナリオでは、どの売り場の入口からの距離・面積・陳列も変わらないため、実績値のままです</value>
   </data>
 </root>

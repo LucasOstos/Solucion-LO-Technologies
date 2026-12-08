@@ -29,6 +29,7 @@ namespace BE
         public decimal? Margen { get; set; } // % (null = el producto no tiene costo)
         public int Stock { get; set; }
         public decimal? CoberturaDias { get; set; } // null = sin ventas en el período
+        public string ClaseABC { get; set; } // A / B / C de la curva de Pareto (C también si no vendió)
         public decimal Circulacion { get; set; } // circulación del sector actual
         public string Tipo { get; set; }
         public string Prioridad { get; set; } // Alta / Media / Baja ("" = sin observaciones)

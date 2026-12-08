@@ -287,8 +287,8 @@ public partial class PaginaReportes : PaginaSegura
             NombrePropuesto = escenarioPropuesto.Nombre,
             LayoutBase = NombreLayout(layoutBase),
             LayoutPropuesto = NombreLayout(escenarioPropuesto.CodigoLayout),
-            Base = indicadorBLL.ProyectarIndicadores(pIndicadores, cambiosBase, planoEscenarioBase),
-            Propuesto = indicadorBLL.ProyectarIndicadores(pIndicadores, cambiosPropuesto, planoEscenarioPropuesto),
+            Base = indicadorBLL.ProyectarIndicadores(CodigoLocalActual, pIndicadores, cambiosBase, planoEscenarioBase),
+            Propuesto = indicadorBLL.ProyectarIndicadores(CodigoLocalActual, pIndicadores, cambiosPropuesto, planoEscenarioPropuesto),
             CambiosPropuesto = cambiosPropuesto.Select(DescribirCambio).Where(c => c != "").ToList(),
             PlanoBase = ArmarPlanoReporte(planoEscenarioBase ?? (layoutBase == null ? null : planoBLL.ObtenerPlano(layoutBase.Value))),
             PlanoPropuesto = ArmarPlanoReporte(planoEscenarioPropuesto ?? (escenarioPropuesto.CodigoLayout == null ? null : planoBLL.ObtenerPlano(escenarioPropuesto.CodigoLayout.Value)))

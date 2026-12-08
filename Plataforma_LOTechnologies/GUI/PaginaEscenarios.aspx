@@ -14,6 +14,8 @@
     <link rel="stylesheet" type="text/css" href="/Estilos/EstilosEscenarios.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/MapaLocal.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/PlanoEditor.css" />
+    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosCalculo.css" />
+    <script type="text/javascript" src="/JS/CalculoJS.js" defer="defer"></script>
     <script type="text/javascript" src="/JS/EscenariosJS.js"></script>
     <script type="text/javascript" src="/JS/PlanoEditorJS.js"></script>
 </head>
@@ -92,6 +94,7 @@
                                     <div><%# MostrarVariacionPuntos(Eval("VariacionIndice")) %></div>
                                 </div>
                             </div>
+                            <div class="esc-ver-calculo"><%# BotonProyeccion(Eval("CodigoEscenario")) %></div>
 
                             <div class="esc-tarjeta-botones">
                                 <asp:LinkButton runat="server" CssClass="boton-secundario esc-boton-full" ToolTip="Ver detalle" ClaveTitle="layout.verDetalle"
@@ -109,33 +112,14 @@
                     <FooterTemplate></div></FooterTemplate>
                 </asp:Repeater>
 
+                <%-- Paneles "Ver cálculo" de la proyección de cada escenario --%>
+                <asp:Literal ID="litPanelesCalculo" runat="server" />
+
                 <asp:Label ID="lblSinEscenarios" runat="server" Text="Este local todavía no tiene escenarios creados." Clave="escenarios.sinEscenarios" Visible="false" CssClass="sin-resultados" />
 
                 <details class="tarjeta esc-supuestos">
-                    <summary runat="server" Clave="escenarios.supuestos">Supuestos de la simulación</summary>
-                    <p class="texto-secundario" runat="server" Clave="escenarios.ayudaSupuestos">Cada acción cambia los valores reales del último mes del sector elegido en estos porcentajes. Son estimaciones del modelo (no una predicción exacta) y no tienen en cuenta el efecto sobre los otros sectores (por ejemplo, el sector que deja el frente).</p>
-                    <table class="tabla">
-                        <thead>
-                            <tr>
-                                <th runat="server" Clave="escenarios.colAccion">Acción</th>
-                                <th runat="server" Clave="layout.colCirculacion">Circulación</th>
-                                <th runat="server" Clave="indicadores.colVentas">Ventas</th>
-                                <th runat="server" Clave="layout.colSuperficie">Superficie</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <asp:Repeater ID="rptSupuestos" runat="server">
-                                <ItemTemplate>
-                                    <tr>
-                                        <td class="texto-principal"><%# TraducirValor(Eval("Accion")) %></td>
-                                        <td><%# MostrarDelta(Eval("DeltaCirculacion")) %></td>
-                                        <td><%# MostrarDelta(Eval("DeltaVentas")) %></td>
-                                        <td><%# MostrarDelta(Eval("DeltaSuperficie")) %></td>
-                                    </tr>
-                                </ItemTemplate>
-                            </asp:Repeater>
-                        </tbody>
-                    </table>
+                    <summary runat="server" Clave="escenarios.supuestos">¿Cómo se proyecta un escenario?</summary>
+                    <p class="texto-secundario" runat="server" Clave="escenarios.ayudaSupuestos">La proyección no usa porcentajes fijos: con los datos del local se ajusta una recta de circulación contra distancia a la entrada y otra de ventas por m² contra circulación. Cada escenario tiene su «Ver cálculo» con los números.</p>
                 </details>
 
             </div>

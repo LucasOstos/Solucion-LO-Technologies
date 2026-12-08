@@ -60,7 +60,7 @@ public static class CatalogoAyuda
                 new TemaAyuda("escenarios.crear", "+", "#planoGrilla|.esc-cambios-sectores|#btnNuevoEscenario", true, "escenarios.supuestos", "escenarios.errores"),
                 new TemaAyuda("escenarios.variaciones", "&#9636;", "#pnlSituacionActual|.esc-stats", false, "escenarios.queEs"),
                 new TemaAyuda("escenarios.estado", "&#9873;", ".esc-estado-detalle|.esc-tarjeta-botones", true, "escenarios.eliminar"),
-                new TemaAyuda("escenarios.supuestos", "&#8721;", ".esc-supuestos", false, "escenarios.variaciones"),
+                new TemaAyuda("escenarios.supuestos", "&#8721;", ".esc-ver-calculo|.esc-supuestos", false, "escenarios.variaciones"),
                 new TemaAyuda("escenarios.eliminar", "&#10005;", ".esc-tarjeta-acciones", false, "escenarios.estado"),
                 new TemaAyuda("escenarios.errores", "!", "#planoAvisos|#lblErroresPlano|#lblMensajeModal|#tbNombreEscenario|#lblMensaje|#btnNuevoEscenario", false, "escenarios.crear"))
         },
@@ -90,8 +90,9 @@ public static class CatalogoAyuda
         },
         {
             "analisis", Pantalla("analisis", "principal.analisisProductos.titulo", "PaginaAnalisisProductos.aspx", PermisoNombres.AnalizarProductos, new[] { "productos", "escenarios", "stock" },
-                new TemaAyuda("analisis.analizar", "&#9881;", "#btnDetectar", false, "analisis.tipos"),
-                new TemaAyuda("analisis.tipos", "&#9432;", ".ap-como-se-detecta", false, "analisis.acciones"),
+                new TemaAyuda("analisis.analizar", "&#9881;", "#btnDetectar", false, "analisis.abc", "analisis.tipos"),
+                new TemaAyuda("analisis.abc", "&#8721;", "#pnlAbc|#btnDetectar", true, "analisis.tipos", "analisis.analizar"),
+                new TemaAyuda("analisis.tipos", "&#9432;", ".ap-como-se-detecta", false, "analisis.abc", "analisis.acciones"),
                 new TemaAyuda("analisis.acciones", "&#10148;", "#ddlFiltroTipo|#btnDetectar", true, "analisis.tipos"))
         },
         {
