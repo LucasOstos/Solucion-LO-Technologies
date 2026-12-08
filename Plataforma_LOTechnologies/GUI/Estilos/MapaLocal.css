@@ -217,3 +217,22 @@
     border-radius: 4px;
     padding: 0 4px;
 }
+
+/* Selector "Indicador" del mapa: etiqueta arriba del desplegable, como en los formularios */
+.mapa-selector-indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 200px;
+}
+
+    .mapa-selector-indicador label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #2a3448;
+    }
+
+    .mapa-selector-indicador .selector {
+        min-width: 200px;
+        cursor: pointer;
+    }

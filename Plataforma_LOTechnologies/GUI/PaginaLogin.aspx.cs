@@ -32,7 +32,7 @@ public partial class PaginaLogin : System.Web.UI.Page
 
             Sesion.Instancia.Login(superUsuario);
             Sesion.Instancia.IntegridadComprometida = !integridad;
-            //SuperUsuarioServicio.Instancia.RegistrarSinFallar($"{superUsuario.Nombre} {superUsuario.Apellido}", "Inicio de Sesión (superusuario)", "Acceso", 2);
+            SucesoServicio.Instancia.RegistrarSuceso($"{superUsuario.Nombre} {superUsuario.Apellido}", "Inicio de Sesión (Personal de LO)", "Acceso", 2);
             Response.Redirect(integridad ? "PaginaPrincipal.aspx" : "PaginaDigitosVerificadores.aspx");
             return;
         }
@@ -44,29 +44,7 @@ public partial class PaginaLogin : System.Web.UI.Page
             return;
         }
         UsuarioBLL accesoUsuarioBLL = new UsuarioBLL();
-        LoginResultado resultado = accesoUsuarioBLL.ValidarLogin(email, contrasenia, pEscribir: true);
-        /*UsuarioBLL accesoUsuarioBLL = new UsuarioBLL();
-        DigitoVerificador digitosBLL = new DigitoVerificador();
-        bool integridadOK = digitosBLL.ValidarIntegridadDatos();
-        string email = tbEmail.Text.Trim();
-        string contrasenia = tbContrasenia.Text.Trim();
-        LoginResultado resultado = accesoUsuarioBLL.ValidarLogin(email, contrasenia, pEscribir: integridadOK);
-        if (resultado.Resultado == ResultadoLogin.Exitoso)
-        {
-            resultado.Usuario.Perfil = new PermisoBLL().ObtenerPerfil(resultado.Usuario.Perfil.Codigo);
-        }
-        if (!integridadOK)
-        {
-            bool puedeRecalcular = resultado.Resultado == ResultadoLogin.Exitoso && resultado.Usuario.Perfil != null && resultado.Usuario.Perfil.TienePermiso(PermisoNombres.RecalcularDigitos);
-            if (puedeRecalcular)
-            {
-                Sesion.Instancia.Login(resultado.Usuario);
-                Sesion.Instancia.IntegridadComprometida = true;
-                Response.Redirect("PaginaDigitosVerificadores.aspx");
-            }
-            else { Sesion.Instancia.Logout(); MostrarError("El sistema no está disponible"); }
-            return;            
-        }*/
+        LoginResultado resultado = accesoUsuarioBLL.ValidarLogin(email, contrasenia, pEscribir: true);        
         switch (resultado.Resultado)
         {
             case ResultadoLogin.Exitoso:

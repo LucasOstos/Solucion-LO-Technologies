@@ -2436,7 +2436,7 @@
     <value>How is a scenario projected?</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>The projection does not use fixed percentages: using the store's data, one line is fitted for traffic against distance to the entrance and another for sales per m² against traffic. Each scenario has its own “See calculation” with the numbers.</value>
+    <value>The projection does not use fixed percentages: using the store's data, a line of traffic against distance to the entrance is fitted, and each section's sales change in the same proportion as its traffic. Each scenario has its own “See calculation” with the numbers.</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>Action</value>
@@ -2805,10 +2805,10 @@
     <value>How a scenario is projected</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>The estimates come from two lines fitted with the store's data: traffic by steps from the entrance (current floor plan) and sales per m² by traffic. If the scenario moves a section closer to the entrance, its new traffic is estimated, then its sales per m², which are multiplied by the scenario's area.</value>
+    <value>The estimates come from a line fitted with the store's data: traffic by steps from the entrance (current floor plan). If the scenario moves a section closer to the entrance, its new traffic is estimated; its sales per m² change in the same proportion and are multiplied by the scenario's area.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>On the scenario card, click **See calculation**.|Look at the two lines: slope b₁ tells how much traffic is gained per step closer to the entrance and b₂ how much is sold per m² per traffic point.|The table only shows the sections that change, with their values before and after (′).|If the store has no floor plan drawn or few sections, the line cannot be fitted and the calculation says so.|Keep in mind these are estimates: they do not predict the exact result or the effect on other sections.</value>
+    <value>On the scenario card, click **See calculation**.|Look at the line: slope b₁ tells how much traffic is gained or lost per step to the entrance.|Each section's sales per m² change in the same proportion as its traffic (if traffic rises 20%, so do its sales per m²).|The table only shows the sections that change, with their values before and after (′).|If the store has no floor plan drawn or few sections, the line cannot be fitted and the calculation says so.|Keep in mind these are estimates: they do not predict the exact result or the effect on other sections.</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>Deleting a scenario</value>
@@ -4224,7 +4224,7 @@
     <value>Scenario projection</value>
   </data>
   <data name="calculo.proyeccion.explicacion" xml:space="preserve">
-    <value>The projection chains two linear regressions built with the store's own data, with no fixed percentages: 1) traffic against steps from the entrance (sections of the current floor plan) and 2) sales per m² against traffic (the one in Indicators). If the scenario moves a section closer to or farther from the entrance, line 1 estimates its new traffic; the slope of line 2 adjusts its sales per m², which are multiplied by the scenario's area. Sections that do not change keep their actual values.</value>
+    <value>The projection uses the store's own data, with no fixed percentages. A linear regression of traffic against steps from the entrance (sections of the current floor plan) estimates the new traffic of each section the scenario moves closer or farther. Sales per m² change in the same proportion as traffic: each section keeps its conversion (what it sells per traffic point), so a section with no sales still has none. They are then multiplied by the scenario's area. Sections that do not change keep their actual values.</value>
   </data>
   <data name="calculo.paso.rectaDistancia" xml:space="preserve">
     <value>Line 1: traffic by steps from the entrance (current floor plan)</value>
@@ -4242,10 +4242,10 @@
     <value>New traffic of each section whose distance to the entrance changes (between 0 and 100%)</value>
   </data>
   <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
-    <value>New sales per m²: they move along the slope of line 2</value>
+    <value>New sales per m²: they change in the same proportion as traffic</value>
   </data>
   <data name="calculo.paso.nuevasVentas" xml:space="preserve">
-    <value>New sales: sales per m² times the scenario's area (with no area, in proportion to what line 2 expects)</value>
+    <value>New sales: sales per m² times the scenario's area (with no area, sales change in proportion to traffic)</value>
   </data>
   <data name="calculo.paso.reubicar" xml:space="preserve">
     <value>Relocate featured products: the section rises at least to the sales per m² expected for its traffic</value>
@@ -4303,5 +4303,8 @@
   </data>
   <data name="calculo.paso.sinCambios" xml:space="preserve">
     <value>The scenario does not change any section's distance to the entrance, area or display: actual values are kept</value>
+  </data>
+  <data name="auditoria.paginaDe" xml:space="preserve">
+    <value>Page {0} of {1}</value>
   </data>
 </root>

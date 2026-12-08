@@ -81,10 +81,11 @@
 
                     <div class="aud-paginacion">
                         <asp:Label ID="lblMostrando" runat="server" CssClass="texto-secundario" Text="Mostrando los últimos 3 días" />
-                        <div>
+                        <asp:Panel ID="pnlPaginas" runat="server" CssClass="aud-paginas">
                             <asp:Button ID="btnAnterior" runat="server" CssClass="boton-secundario" Text="Anterior" Clave="comun.anterior" OnClick="btnAnterior_Click" CausesValidation="false" />
+                            <asp:Label ID="lblPagina" runat="server" CssClass="texto-secundario" />
                             <asp:Button ID="btnSiguiente" runat="server" CssClass="boton-secundario" Text="Siguiente" Clave="comun.siguiente" OnClick="btnSiguiente_Click" CausesValidation="false" />
-                        </div>
+                        </asp:Panel>
                     </div>
                 </div>
             </div>

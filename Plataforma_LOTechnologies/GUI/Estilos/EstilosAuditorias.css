@@ -9,3 +9,9 @@
     background-color: #fff4e5;
     color: #b3691e;
 }
+/* Paginado de la bitácora */
+.aud-paginas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}

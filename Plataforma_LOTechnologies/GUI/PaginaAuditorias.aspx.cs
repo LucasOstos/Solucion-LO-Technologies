@@ -23,7 +23,7 @@ public partial class PaginaAuditorias : PaginaSegura
         if (!IsPostBack)
         {
             CargarDropdownTipos();
-            CargarBitacora(SucesoServicio.Instancia.ObtenerSucesosUltimosTresDias());
+            CargarBitacora(ObtenerSucesosActuales());
             lblMostrando.Text = Traducir("auditoria.ultimosTresDias");
         }
     }
@@ -39,8 +39,24 @@ public partial class PaginaAuditorias : PaginaSegura
             ddlTipoSuceso.Items.Add(new System.Web.UI.WebControls.ListItem(tipo, tipo));
         }
     }
+    // Paginado: se muestran 15 sucesos por página; el filtro aplicado se guarda en el ViewState para
+    // volver a consultar al pasar de página
+    private const int SUCESOS_POR_PAGINA = 15;
+    private int PaginaActual
+    {
+        get { return (int?)ViewState["Pagina"] ?? 0; }
+        set { ViewState["Pagina"] = value; }
+    }
+    private List<Suceso> ObtenerSucesosActuales()
+    {
+        if (!((bool?)ViewState["HayFiltro"] ?? false)) return SucesoServicio.Instancia.ObtenerSucesosUltimosTresDias();
+        return SucesoServicio.Instancia.FiltrarSucesos((DateTime?)ViewState["FiltroDesde"], (DateTime?)ViewState["FiltroHasta"],
+            (string)ViewState["FiltroBusqueda"], (string)ViewState["FiltroTipo"], (int?)ViewState["FiltroCriticidad"]);
+    }
     private void CargarBitacora(List<Suceso> sucesos)
     {
+        int paginas = Math.Max(1, (int)Math.Ceiling(sucesos.Count / (double)SUCESOS_POR_PAGINA));
+        PaginaActual = Math.Max(0, Math.Min(PaginaActual, paginas - 1));
         if (sucesos.Count == 0)
         {
             rptBitacora.Visible = false;
@@ -50,10 +66,14 @@ public partial class PaginaAuditorias : PaginaSegura
         {
             rptBitacora.Visible = true;
             lblSinSucesos.Visible = false;
-            rptBitacora.DataSource = sucesos;
+            rptBitacora.DataSource = sucesos.Skip(PaginaActual * SUCESOS_POR_PAGINA).Take(SUCESOS_POR_PAGINA).ToList();
             rptBitacora.DataBind();
         }
-    }    
+        pnlPaginas.Visible = paginas > 1;
+        lblPagina.Text = Traducir("auditoria.paginaDe", PaginaActual + 1, paginas);
+        btnAnterior.Enabled = PaginaActual > 0;
+        btnSiguiente.Enabled = PaginaActual < paginas - 1;
+    }
     public string ObtenerClaseCriticidad(string criticidad)
     {
         switch (criticidad)
@@ -94,7 +114,14 @@ public partial class PaginaAuditorias : PaginaSegura
             MostrarMensaje(Traducir("auditoria.errFechas"), esExito: false);
             return;
         }
-        List<Suceso> resultado = SucesoServicio.Instancia.FiltrarSucesos(desde, hasta, busqueda, tipoSuceso, criticidad);
+        ViewState["HayFiltro"] = true;
+        ViewState["FiltroDesde"] = desde;
+        ViewState["FiltroHasta"] = hasta;
+        ViewState["FiltroBusqueda"] = busqueda;
+        ViewState["FiltroTipo"] = tipoSuceso;
+        ViewState["FiltroCriticidad"] = criticidad;
+        PaginaActual = 0;
+        List<Suceso> resultado = ObtenerSucesosActuales();
         if (resultado.Count == 0)
         {
             MostrarMensaje(Traducir("auditoria.msgSinSucesos"), esExito: true);
@@ -144,6 +171,14 @@ public partial class PaginaAuditorias : PaginaSegura
             }
         }
     }
-    protected void btnAnterior_Click(object sender, EventArgs e) { }
-    protected void btnSiguiente_Click(object sender, EventArgs e) { }    
+    protected void btnAnterior_Click(object sender, EventArgs e)
+    {
+        PaginaActual--;
+        CargarBitacora(ObtenerSucesosActuales());
+    }
+    protected void btnSiguiente_Click(object sender, EventArgs e)
+    {
+        PaginaActual++;
+        CargarBitacora(ObtenerSucesosActuales());
+    }
 }

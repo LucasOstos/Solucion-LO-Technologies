@@ -101,7 +101,6 @@ namespace SERVICIO.Logica
             string firmaEsperada = encriptado.FirmarHMAC($"{emailHash}|{contraseniaHash}|{nombreCifrado}|{apellidoCifrado}");
             if (!string.Equals(firmaEsperada, verificador, StringComparison.OrdinalIgnoreCase))
             {
-                //RegistrarSinFallar("Superusuario", "Archivo del superusuario alterado", "Seguridad", 3);
                 return null;
             }
             string emailIngresado = encriptado.EncriptarContraseña((pEmail ?? "").Trim().ToLowerInvariant());

@@ -2436,7 +2436,7 @@
     <value>Senaryo nasıl öngörülür?</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>Projeksiyon sabit yüzdeler kullanmaz: mağaza verileriyle girişe uzaklığa göre trafik doğrusu ve trafiğe göre m² başına satış doğrusu çıkarılır. Her senaryonun rakamları gösteren kendi «Hesaplamayı gör» düğmesi vardır.</value>
+    <value>Projeksiyon sabit yüzdeler kullanmaz: mağaza verileriyle girişe uzaklığa göre trafik doğrusu çıkarılır ve her reyonun satışı trafiğiyle aynı oranda değişir. Her senaryonun rakamları gösteren kendi «Hesaplamayı gör» düğmesi vardır.</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>Eylem</value>
@@ -2805,10 +2805,10 @@
     <value>Senaryo nasıl öngörülür</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>Tahminler mağaza verileriyle çıkarılan iki doğrudan gelir: girişten adım sayısına göre trafik (geçerli kat planı) ve trafiğe göre m² başına satış. Senaryo bir reyonu girişe yaklaştırırsa yeni trafiği, ardından m² başına satışı tahmin edilir ve senaryonun alanıyla çarpılır.</value>
+    <value>Tahminler mağaza verileriyle çıkarılan bir doğrudan gelir: girişten adım sayısına göre trafik (geçerli kat planı). Senaryo bir reyonu girişe yaklaştırırsa yeni trafiği tahmin edilir; m² başına satış aynı oranda değişir ve senaryonun alanıyla çarpılır.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>Senaryo kartında **Hesaplamayı gör**'e tıklayın.|İki doğruya bakın: b₁ eğimi girişe her adım yaklaşmada kazanılan trafiği, b₂ her trafik puanı başına m²'de satılanı gösterir.|Tablo yalnızca değişen reyonları önceki ve sonraki (′) değerleriyle gösterir.|Mağazanın çizilmiş planı yoksa veya az reyon varsa doğru oluşturulamaz ve hesaplama bunu belirtir.|Bunların tahmin olduğunu unutmayın: kesin sonucu veya diğer reyonlara etkisini öngörmez.</value>
+    <value>Senaryo kartında **Hesaplamayı gör**'e tıklayın.|Doğruya bakın: b₁ eğimi girişe kadar her adımda kazanılan veya kaybedilen trafiği gösterir.|Her reyonun m² başına satışı trafiğiyle aynı oranda değişir (trafik %20 artarsa m² başına satış da artar).|Tablo yalnızca değişen reyonları önceki ve sonraki (′) değerleriyle gösterir.|Mağazanın çizilmiş planı yoksa veya az reyon varsa doğru oluşturulamaz ve hesaplama bunu belirtir.|Bunların tahmin olduğunu unutmayın: kesin sonucu veya diğer reyonlara etkisini öngörmez.</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>Senaryo silme</value>
@@ -4224,7 +4224,7 @@
     <value>Senaryo projeksiyonu</value>
   </data>
   <data name="calculo.proyeccion.explicacion" xml:space="preserve">
-    <value>Projeksiyon, sabit yüzdeler kullanmadan mağazanın kendi verileriyle yapılan iki doğrusal regresyonu zincirler: 1) girişten adım sayısına göre trafik (geçerli kat planındaki reyonlar) ve 2) trafiğe göre m² başına satış (Göstergeler'deki). Senaryo bir reyonu girişe yaklaştırır veya uzaklaştırırsa, doğru 1 yeni trafiği tahmin eder; doğru 2'nin eğimi m² başına satışı ayarlar ve bu, senaryonun alanıyla çarpılır. Değişmeyen reyonlar gerçek değerlerini korur.</value>
+    <value>Projeksiyon sabit yüzdeler kullanmadan mağazanın verilerini kullanır. Girişten adım sayısına göre trafiğin doğrusal regresyonu (geçerli kat planındaki reyonlar), senaryonun yaklaştırdığı veya uzaklaştırdığı her reyonun yeni trafiğini tahmin eder. m² başına satış trafikle aynı oranda değişir: her reyon dönüşümünü (trafik puanı başına satışını) korur, bu yüzden satışı olmayan reyon satışsız kalır. Ardından senaryonun alanıyla çarpılır. Değişmeyen reyonlar gerçek değerlerini korur.</value>
   </data>
   <data name="calculo.paso.rectaDistancia" xml:space="preserve">
     <value>Doğru 1: girişten adım sayısına göre trafik (geçerli kat planı)</value>
@@ -4242,10 +4242,10 @@
     <value>Girişe uzaklığı değişen her reyonun yeni trafiği (%0 ile %100 arası)</value>
   </data>
   <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
-    <value>Yeni m² başına satış: doğru 2'nin eğimi boyunca kayar</value>
+    <value>Yeni m² başına satış: trafikle aynı oranda değişir</value>
   </data>
   <data name="calculo.paso.nuevasVentas" xml:space="preserve">
-    <value>Yeni satış: m² başına satış × senaryonun alanı (alan yoksa doğru 2'nin beklentisiyle orantılı)</value>
+    <value>Yeni satış: m² başına satış × senaryonun alanı (alan yoksa satış trafikle orantılı değişir)</value>
   </data>
   <data name="calculo.paso.reubicar" xml:space="preserve">
     <value>Öne çıkan ürünleri yeniden yerleştirme: reyon en az trafiğine göre beklenen m² başına satışa yükselir</value>
@@ -4303,5 +4303,8 @@
   </data>
   <data name="calculo.paso.sinCambios" xml:space="preserve">
     <value>Senaryo hiçbir reyonun girişe uzaklığını, alanını veya teşhirini değiştirmiyor: gerçek değerler korunur</value>
+  </data>
+  <data name="auditoria.paginaDe" xml:space="preserve">
+    <value>Sayfa {0} / {1}</value>
   </data>
 </root>

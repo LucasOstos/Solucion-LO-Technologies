@@ -1,4 +1,4 @@
-/* Panel "Ver cálculo" (App_Code/PanelCalculo.cs y GraficoSvg.cs) */
+﻿/* Panel "Ver cálculo" (App_Code/PanelCalculo.cs y GraficoSvg.cs) */
 .calc-boton {
     display: inline-flex;
     align-items: center;
@@ -230,6 +230,11 @@ body.calc-abierto {
 .calc-tabla td {
     text-align: end;
     font-variant-numeric: tabular-nums;
+}
+
+/* Los títulos de las columnas de números van alineados igual que los números */
+.calc-tabla thead th:not(:first-child) {
+    text-align: end;
 }
 
 .calc-tabla tr.calc-resaltado {

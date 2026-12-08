@@ -365,9 +365,11 @@ namespace BLL
                 else if (planoVigente == null && moverFrente) circulacion = circulacionMaxima; // sin plano: la circulación del sector con más tránsito
                 else if (planoVigente == null && moverFondo) circulacion = circulacionMinima;
                 circulacion = Math.Round(circulacion, 1);
-                // 2. Ventas por m²
+                // 2. Ventas por m²: proporcionales a la circulación (cada sector conserva su conversión,
+                //    lo que vende por cada punto de circulación; un sector que no vende sigue sin vender)
+                decimal factor = real.Circulacion > 0 ? circulacion / real.Circulacion : 1;
                 decimal? ventasM2 = real.VentasPorM2;
-                if (ventasM2 != null && hayRecta2) ventasM2 = Math.Max(0, ventasM2.Value + b2 * (circulacion - real.Circulacion));
+                if (ventasM2 != null) ventasM2 = ventasM2.Value * factor;
                 if (delSector.Contains(ACCION_REUBICAR) && ventasM2 != null && hayRecta2)
                 {
                     ventasM2 = Math.Max(ventasM2.Value, a2 + b2 * circulacion);
@@ -377,8 +379,7 @@ namespace BLL
                 bool cambio = circulacion != real.Circulacion || superficie != real.Superficie || ventasM2 != real.VentasPorM2;
                 decimal ventas = real.Ventas;
                 if (cambio && ventasM2 != null && superficie > 0) ventas = ventasM2.Value * superficie.Value;
-                else if (cambio && hayRecta2 && a2 + b2 * real.Circulacion > 0 && a2 + b2 * circulacion > 0)
-                    ventas = real.Ventas * (a2 + b2 * circulacion) / (a2 + b2 * real.Circulacion); // sin superficie: proporcional a lo esperado
+                else if (cambio) ventas = real.Ventas * factor; // sin superficie: proporcional a la circulación
                 ventas = Math.Round(ventas, 2);
                 var proyectado = new IndicadorSectorListado
                 {
@@ -421,7 +422,12 @@ namespace BLL
             if (pCalculo.Filas.Count == 0)
                 pCalculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.sinCambios", "ventas′ = ventas", "ventas′ = ventas"));
             if (huboReubicacion)
+            {
+                // La recta 2 solo se usa para "Reubicar productos destacados"
+                pCalculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.rectaCirculacion", "ventas/m² = a₂ + b₂ · circulación", "ventas/m² = {0} + {1} · circulación · R² = {2}",
+                    Estadistica.R(a2), Estadistica.R(b2), Estadistica.R(regresion.Valor("r2"))));
                 pCalculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.reubicar", "ventas/m²′ = máx(ventas/m²′, a₂ + b₂ · circulación′)", "a₂ = {0} · b₂ = {1}", a2, b2));
+            }
             return proyectados;
         }
         // Acciones de cada sector (por código o, en escenarios viejos, por el nombre en la descripción "Sector: Acción")
@@ -455,13 +461,8 @@ namespace BLL
                     Estadistica.R(pRecta1.A), Estadistica.R(pRecta1.B), Estadistica.R(pRecta1.R2), pRecta1.N));
             else
                 calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.sinRectaDistancia", "circulación′ = circulación", "n < {0}", AnalisisRegresion.MINIMO_SECTORES));
-            if (pRegresion.DatosSuficientes)
-                calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.rectaCirculacion", "ventas/m² = a₂ + b₂ · circulación", "ventas/m² = {0} + {1} · circulación · R² = {2}",
-                    Estadistica.R(pRegresion.Valor("a")), Estadistica.R(pRegresion.Valor("b")), Estadistica.R(pRegresion.Valor("r2"))));
-            else
-                calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.sinRectaCirculacion", "ventas/m²′ = ventas/m²", "n < {0}", AnalisisRegresion.MINIMO_SECTORES));
             calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.nuevaCirculacion", "circulación′ = circulación + b₁ × (pasos′ − pasos)", "b₁ = {0}", pRecta1 == null ? 0 : Estadistica.R(pRecta1.B)));
-            calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.nuevasVentasM2", "ventas/m²′ = ventas/m² + b₂ × (circulación′ − circulación)", "b₂ = {0}", pRegresion.DatosSuficientes ? Estadistica.R(pRegresion.Valor("b")) : 0));
+            calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.nuevasVentasM2", "ventas/m²′ = ventas/m² × circulación′ ÷ circulación", "ventas/m²′ = ventas/m² × circulación′ ÷ circulación"));
             calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.nuevasVentas", "ventas′ = ventas/m²′ × superficie′", "ventas′ = ventas/m²′ × superficie′"));
             calculo.Grafico = new GraficoAnalisis
             {

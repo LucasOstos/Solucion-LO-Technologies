@@ -2436,7 +2436,7 @@
     <value>Como um cenário é projetado?</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>A projeção não usa percentuais fixos: com os dados da loja ajusta-se uma reta de circulação contra distância à entrada e outra de vendas por m² contra circulação. Cada cenário tem o seu «Ver cálculo» com os números.</value>
+    <value>A projeção não usa percentuais fixos: com os dados da loja ajusta-se uma reta de circulação contra distância à entrada, e as vendas de cada setor mudam na mesma proporção que sua circulação. Cada cenário tem o seu «Ver cálculo» com os números.</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>Ação</value>
@@ -2805,10 +2805,10 @@
     <value>Como um cenário é projetado</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>As estimativas saem de duas retas ajustadas com os dados da loja: a circulação segundo os passos desde a entrada (planta vigente) e as vendas por m² segundo a circulação. Se o cenário aproxima um setor da entrada, estima-se a sua nova circulação, com ela as vendas por m², que são multiplicadas pela área do cenário.</value>
+    <value>As estimativas saem de uma reta ajustada com os dados da loja: a circulação segundo os passos desde a entrada (planta vigente). Se o cenário aproxima um setor da entrada, estima-se a sua nova circulação; as vendas por m² mudam na mesma proporção e são multiplicadas pela área do cenário.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>No cartão do cenário, clique em **Ver cálculo**.|Veja as duas retas: a inclinação b₁ diz quanta circulação se ganha por cada passo a menos até a entrada e b₂ quanto se vende por m² por ponto de circulação.|A tabela mostra só os setores que mudam, com os valores antes e depois (′).|Se a loja não tem planta desenhada ou há poucos setores, a reta não pode ser ajustada e o cálculo indica isso.|Lembre-se de que são estimativas: não preveem o resultado exato nem o efeito sobre os outros setores.</value>
+    <value>No cartão do cenário, clique em **Ver cálculo**.|Veja a reta: a inclinação b₁ diz quanta circulação se ganha ou se perde por cada passo até a entrada.|As vendas por m² de cada setor mudam na mesma proporção que a sua circulação (se a circulação sobe 20 %, as vendas por m² também).|A tabela mostra só os setores que mudam, com os valores antes e depois (′).|Se a loja não tem planta desenhada ou há poucos setores, a reta não pode ser ajustada e o cálculo indica isso.|Lembre-se de que são estimativas: não preveem o resultado exato nem o efeito sobre os outros setores.</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>Excluir um cenário</value>
@@ -4224,7 +4224,7 @@
     <value>Projeção do cenário</value>
   </data>
   <data name="calculo.proyeccion.explicacion" xml:space="preserve">
-    <value>A projeção encadeia duas regressões lineares feitas com os dados da loja, sem percentuais fixos: 1) circulação contra passos desde a entrada (setores da planta vigente) e 2) vendas por m² contra circulação (a de Indicadores). Se o cenário aproxima ou afasta um setor da entrada, a reta 1 estima a nova circulação; a inclinação da reta 2 ajusta as vendas por m², que são multiplicadas pela área do cenário. Os setores que não mudam mantêm seus valores reais.</value>
+    <value>A projeção usa os dados da loja, sem percentuais fixos. Com uma regressão linear da circulação contra os passos desde a entrada (setores da planta vigente) estima-se a nova circulação de cada setor que o cenário aproxima ou afasta. As vendas por m² mudam na mesma proporção que a circulação: cada setor mantém sua conversão (o que vende por ponto de circulação), então um setor que não vende continua sem vender. Depois são multiplicadas pela área do cenário. Os setores que não mudam mantêm seus valores reais.</value>
   </data>
   <data name="calculo.paso.rectaDistancia" xml:space="preserve">
     <value>Reta 1: circulação segundo os passos desde a entrada (planta vigente)</value>
@@ -4242,10 +4242,10 @@
     <value>Nova circulação de cada setor que muda de distância à entrada (entre 0 e 100 %)</value>
   </data>
   <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
-    <value>Novas vendas por m²: deslocam-se pela inclinação da reta 2</value>
+    <value>Novas vendas por m²: mudam na mesma proporção que a circulação</value>
   </data>
   <data name="calculo.paso.nuevasVentas" xml:space="preserve">
-    <value>Novas vendas: vendas por m² vezes a área do cenário (sem área, em proporção ao esperado pela reta 2)</value>
+    <value>Novas vendas: vendas por m² vezes a área do cenário (sem área, as vendas mudam em proporção à circulação)</value>
   </data>
   <data name="calculo.paso.reubicar" xml:space="preserve">
     <value>Realocar produtos destacados: o setor sobe pelo menos até as vendas por m² esperadas para sua circulação</value>
@@ -4303,5 +4303,8 @@
   </data>
   <data name="calculo.paso.sinCambios" xml:space="preserve">
     <value>O cenário não muda a distância à entrada, a área nem a exposição de nenhum setor: mantêm-se os valores reais</value>
+  </data>
+  <data name="auditoria.paginaDe" xml:space="preserve">
+    <value>Página {0} de {1}</value>
   </data>
 </root>

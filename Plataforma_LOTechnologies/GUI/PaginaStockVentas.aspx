@@ -27,8 +27,11 @@
                     </div>
                     <div class="acciones-encabezado">
                         <uc:PanelAyuda ID="ayuda" runat="server" Pantalla="stock" />
-                        <asp:Button ID="btnImportar" runat="server" CssClass="boton-secundario" Text="Importar archivo" Clave="stock.btnImportarArchivo" OnClick="btnImportar_Click" CausesValidation="false" />
-                        <asp:Button ID="btnCargaManual" runat="server" CssClass="boton-nuevo" Text="Carga Manual" Clave="stock.btnCargaManual" OnClick="btnCargaManual_Click" CausesValidation="false" />
+                        <%-- Acción principal arriba y la secundaria debajo, del mismo ancho --%>
+                        <div class="acciones-apiladas">
+                            <asp:Button ID="btnCargaManual" runat="server" CssClass="boton-nuevo" Text="Carga Manual" Clave="stock.btnCargaManual" OnClick="btnCargaManual_Click" CausesValidation="false" />
+                            <asp:Button ID="btnImportar" runat="server" CssClass="boton-secundario" Text="Importar archivo" Clave="stock.btnImportarArchivo" OnClick="btnImportar_Click" CausesValidation="false" />
+                        </div>
                     </div>
                 </div>
 

@@ -2436,7 +2436,7 @@
     <value>シナリオの予測方法</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>予測には固定の割合を使いません。店舗のデータから、入口までの距離に対する通行量の直線と、通行量に対する1m²あたり売上の直線を求めます。各シナリオの「計算を見る」で数値を確認できます。</value>
+    <value>予測には固定の割合を使いません。店舗のデータから入口までの距離に対する通行量の直線を求め、各売り場の売上は通行量と同じ割合で変化します。各シナリオの「計算を見る」で数値を確認できます。</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>アクション</value>
@@ -2805,10 +2805,10 @@
     <value>シナリオの予測方法</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>推定値は、店舗のデータで求めた2本の直線から計算されます：入口からの歩数による通行量（現行フロア図）と、通行量による1m²あたり売上です。シナリオで売り場を入口に近づけると、新しい通行量、次に1m²あたり売上を推定し、シナリオの面積を掛けます。</value>
+    <value>推定値は、店舗のデータで求めた直線（入口からの歩数による通行量、現行フロア図）から計算されます。シナリオで売り場を入口に近づけると新しい通行量を推定し、1m²あたり売上を同じ割合で変化させ、シナリオの面積を掛けます。</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>シナリオのカードで**計算を見る**をクリックします。|2本の直線を確認します：傾きb₁は入口に1歩近づくごとに増える通行量、b₂は通行量1ポイントあたりの1m²売上を表します。|表には変化する売り場だけが、変更前と変更後（′）の値とともに表示されます。|フロア図がない、または売り場が少ない場合は直線を作成できず、計算画面にその旨が表示されます。|これは推定値であり、正確な結果や他の売り場への影響を予測するものではありません。</value>
+    <value>シナリオのカードで**計算を見る**をクリックします。|直線を確認します：傾きb₁は入口までの1歩ごとに増減する通行量を表します。|各売り場の1m²あたり売上は通行量と同じ割合で変化します（通行量が20%増えれば1m²あたり売上も20%増えます）。|表には変化する売り場だけが、変更前と変更後（′）の値とともに表示されます。|フロア図がない、または売り場が少ない場合は直線を作成できず、計算画面にその旨が表示されます。|これは推定値であり、正確な結果や他の売り場への影響を予測するものではありません。</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>シナリオを削除する</value>
@@ -4224,7 +4224,7 @@
     <value>シナリオの予測</value>
   </data>
   <data name="calculo.proyeccion.explicacion" xml:space="preserve">
-    <value>予測は、固定の割合を使わず、店舗のデータで作った2本の線形回帰をつなげて計算します：1）入口からの歩数に対する通行量（現行フロア図の売り場）、2）通行量に対する1m²あたり売上（指標画面のもの）。シナリオで売り場を入口に近づけたり遠ざけたりすると、直線1で新しい通行量を推定し、直線2の傾きで1m²あたり売上を調整し、シナリオの面積を掛けます。変わらない売り場は実績値のままです。</value>
+    <value>予測は固定の割合を使わず、店舗のデータで計算します。入口からの歩数に対する通行量の線形回帰（現行フロア図の売り場）で、シナリオで近づけたり遠ざけたりする売り場の新しい通行量を推定します。1m²あたり売上は通行量と同じ割合で変化します。各売り場はコンバージョン（通行量1ポイントあたりの売上）を保つため、売上のない売り場は売上なしのままです。その後、シナリオの面積を掛けます。変わらない売り場は実績値のままです。</value>
   </data>
   <data name="calculo.paso.rectaDistancia" xml:space="preserve">
     <value>直線1：入口からの歩数による通行量（現行フロア図）</value>
@@ -4242,10 +4242,10 @@
     <value>入口からの距離が変わる各売り場の新しい通行量（0～100%）</value>
   </data>
   <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
-    <value>新しい1m²あたり売上：直線2の傾きに沿って変化します</value>
+    <value>新しい1m²あたり売上：通行量と同じ割合で変化します</value>
   </data>
   <data name="calculo.paso.nuevasVentas" xml:space="preserve">
-    <value>新しい売上：1m²あたり売上 × シナリオの面積（面積がない場合は直線2の期待値に比例）</value>
+    <value>新しい売上：1m²あたり売上 × シナリオの面積（面積がない場合は通行量に比例して変化）</value>
   </data>
   <data name="calculo.paso.reubicar" xml:space="preserve">
     <value>注目商品の再配置：売り場は少なくとも通行量から期待される1m²あたり売上まで上がります</value>
@@ -4303,5 +4303,8 @@
   </data>
   <data name="calculo.paso.sinCambios" xml:space="preserve">
     <value>このシナリオでは、どの売り場の入口からの距離・面積・陳列も変わらないため、実績値のままです</value>
+  </data>
+  <data name="auditoria.paginaDe" xml:space="preserve">
+    <value>{1}ページ中{0}ページ</value>
   </data>
 </root>

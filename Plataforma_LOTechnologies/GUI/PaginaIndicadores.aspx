@@ -161,7 +161,7 @@
                 <asp:Panel ID="pnlMapa" runat="server" CssClass="tarjeta" Visible="false">
                     <div class="mapa-encabezado">
                         <h2 runat="server" Clave="mapa.titulo">Mapa del local</h2>
-                        <div>
+                        <div class="mapa-selector-indicador">
                             <asp:Label runat="server" Text="Indicador" AssociatedControlID="ddlIndicadorMapa" Clave="mapa.indicador" />
                             <asp:DropDownList ID="ddlIndicadorMapa" runat="server" CssClass="selector" AutoPostBack="true" OnSelectedIndexChanged="Filtro_Changed">
                                 <asp:ListItem Text="Ventas" Value="ventas" Clave="indicadores.colVentas" />

@@ -2436,7 +2436,7 @@
     <value>Comment un scénario est-il projeté ?</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>La projection n'utilise pas de pourcentages fixes : avec les données du magasin, on ajuste une droite de fréquentation selon la distance à l'entrée et une autre de ventes au m² selon la fréquentation. Chaque scénario a son « Voir le calcul » avec les chiffres.</value>
+    <value>La projection n'utilise pas de pourcentages fixes : avec les données du magasin, on ajuste une droite de fréquentation selon la distance à l'entrée, et les ventes de chaque rayon changent dans la même proportion que sa fréquentation. Chaque scénario a son « Voir le calcul » avec les chiffres.</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>Action</value>
@@ -2805,10 +2805,10 @@
     <value>Comment un scénario est projeté</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>Les estimations viennent de deux droites ajustées avec les données du magasin : la fréquentation selon les pas depuis l'entrée (plan en vigueur) et les ventes au m² selon la fréquentation. Si le scénario rapproche un rayon de l'entrée, on estime sa nouvelle fréquentation, puis ses ventes au m², multipliées par la surface du scénario.</value>
+    <value>Les estimations viennent d'une droite ajustée avec les données du magasin : la fréquentation selon les pas depuis l'entrée (plan en vigueur). Si le scénario rapproche un rayon de l'entrée, on estime sa nouvelle fréquentation ; ses ventes au m² changent dans la même proportion et sont multipliées par la surface du scénario.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>Sur la carte du scénario, cliquez sur **Voir le calcul**.|Regardez les deux droites : la pente b₁ indique la fréquentation gagnée par pas de moins jusqu'à l'entrée et b₂ les ventes au m² par point de fréquentation.|Le tableau ne montre que les rayons qui changent, avec leurs valeurs avant et après (′).|Si le magasin n'a pas de plan dessiné ou peu de rayons, la droite ne peut pas être ajustée et le calcul l'indique.|Gardez à l'esprit que ce sont des estimations : elles ne prédisent ni le résultat exact ni l'effet sur les autres rayons.</value>
+    <value>Sur la carte du scénario, cliquez sur **Voir le calcul**.|Regardez la droite : la pente b₁ indique la fréquentation gagnée ou perdue par pas jusqu'à l'entrée.|Les ventes au m² de chaque rayon changent dans la même proportion que sa fréquentation (si la fréquentation monte de 20 %, ses ventes au m² aussi).|Le tableau ne montre que les rayons qui changent, avec leurs valeurs avant et après (′).|Si le magasin n'a pas de plan dessiné ou peu de rayons, la droite ne peut pas être ajustée et le calcul l'indique.|Gardez à l'esprit que ce sont des estimations : elles ne prédisent ni le résultat exact ni l'effet sur les autres rayons.</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>Supprimer un scénario</value>
@@ -4224,7 +4224,7 @@
     <value>Projection du scénario</value>
   </data>
   <data name="calculo.proyeccion.explicacion" xml:space="preserve">
-    <value>La projection enchaîne deux régressions linéaires faites avec les données du magasin, sans pourcentages fixes : 1) fréquentation selon les pas depuis l'entrée (rayons du plan en vigueur) et 2) ventes au m² selon la fréquentation (celle des Indicateurs). Si le scénario rapproche ou éloigne un rayon de l'entrée, la droite 1 estime sa nouvelle fréquentation ; la pente de la droite 2 ajuste ses ventes au m², multipliées par la surface du scénario. Les rayons qui ne changent pas gardent leurs valeurs réelles.</value>
+    <value>La projection utilise les données du magasin, sans pourcentages fixes. Une régression linéaire de la fréquentation selon les pas depuis l'entrée (rayons du plan en vigueur) estime la nouvelle fréquentation de chaque rayon que le scénario rapproche ou éloigne. Les ventes au m² changent dans la même proportion que la fréquentation : chaque rayon garde sa conversion (ce qu'il vend par point de fréquentation), donc un rayon sans vente reste sans vente. Elles sont ensuite multipliées par la surface du scénario. Les rayons qui ne changent pas gardent leurs valeurs réelles.</value>
   </data>
   <data name="calculo.paso.rectaDistancia" xml:space="preserve">
     <value>Droite 1 : fréquentation selon les pas depuis l'entrée (plan en vigueur)</value>
@@ -4242,10 +4242,10 @@
     <value>Nouvelle fréquentation de chaque rayon dont la distance à l'entrée change (entre 0 et 100 %)</value>
   </data>
   <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
-    <value>Nouvelles ventes au m² : elles se déplacent selon la pente de la droite 2</value>
+    <value>Nouvelles ventes au m² : elles changent dans la même proportion que la fréquentation</value>
   </data>
   <data name="calculo.paso.nuevasVentas" xml:space="preserve">
-    <value>Nouvelles ventes : ventes au m² multipliées par la surface du scénario (sans surface, en proportion de l'attendu par la droite 2)</value>
+    <value>Nouvelles ventes : ventes au m² multipliées par la surface du scénario (sans surface, les ventes changent en proportion de la fréquentation)</value>
   </data>
   <data name="calculo.paso.reubicar" xml:space="preserve">
     <value>Déplacer les produits phares : le rayon monte au moins jusqu'aux ventes au m² attendues pour sa fréquentation</value>
@@ -4303,5 +4303,8 @@
   </data>
   <data name="calculo.paso.sinCambios" xml:space="preserve">
     <value>Le scénario ne change ni la distance à l'entrée, ni la surface, ni l'exposition d'aucun rayon : les valeurs réelles sont conservées</value>
+  </data>
+  <data name="auditoria.paginaDe" xml:space="preserve">
+    <value>Page {0} sur {1}</value>
   </data>
 </root>

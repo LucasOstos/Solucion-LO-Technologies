@@ -2436,7 +2436,7 @@
     <value>Wie wird ein Szenario prognostiziert?</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>Die Prognose verwendet keine festen Prozentsätze: Aus den Daten der Filiale wird eine Gerade für Frequenz gegen Abstand zum Eingang und eine für Verkäufe pro m² gegen Frequenz angepasst. Jedes Szenario hat sein eigenes „Berechnung ansehen“ mit den Zahlen.</value>
+    <value>Die Prognose verwendet keine festen Prozentsätze: Aus den Daten der Filiale wird eine Gerade für Frequenz gegen Abstand zum Eingang angepasst, und die Verkäufe jedes Bereichs ändern sich im gleichen Verhältnis wie seine Frequenz. Jedes Szenario hat sein eigenes „Berechnung ansehen“ mit den Zahlen.</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>Aktion</value>
@@ -2805,10 +2805,10 @@
     <value>Wie ein Szenario prognostiziert wird</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>Die Schätzungen beruhen auf zwei Geraden aus den Daten der Filiale: Frequenz nach Schritten vom Eingang (aktueller Grundriss) und Verkäufe pro m² nach Frequenz. Rückt das Szenario einen Bereich näher an den Eingang, wird seine neue Frequenz geschätzt, daraus die Verkäufe pro m², die mit der Fläche des Szenarios multipliziert werden.</value>
+    <value>Die Schätzungen beruhen auf einer Geraden aus den Daten der Filiale: Frequenz nach Schritten vom Eingang (aktueller Grundriss). Rückt das Szenario einen Bereich näher an den Eingang, wird seine neue Frequenz geschätzt; die Verkäufe pro m² ändern sich im gleichen Verhältnis und werden mit der Fläche des Szenarios multipliziert.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>Klicken Sie auf der Szenariokarte auf **Berechnung ansehen**.|Sehen Sie sich die beiden Geraden an: Die Steigung b₁ zeigt, wie viel Frequenz pro Schritt näher am Eingang gewonnen wird, b₂ wie viel pro m² je Frequenzpunkt verkauft wird.|Die Tabelle zeigt nur die Bereiche, die sich ändern, mit ihren Werten vorher und nachher (′).|Hat die Filiale keinen gezeichneten Grundriss oder wenige Bereiche, kann die Gerade nicht angepasst werden; die Berechnung weist darauf hin.|Beachten Sie, dass es Schätzungen sind: Sie sagen weder das genaue Ergebnis noch die Wirkung auf andere Bereiche voraus.</value>
+    <value>Klicken Sie auf der Szenariokarte auf **Berechnung ansehen**.|Sehen Sie sich die Gerade an: Die Steigung b₁ zeigt, wie viel Frequenz pro Schritt zum Eingang gewonnen oder verloren wird.|Die Verkäufe pro m² jedes Bereichs ändern sich im gleichen Verhältnis wie seine Frequenz (steigt die Frequenz um 20 %, steigen auch die Verkäufe pro m²).|Die Tabelle zeigt nur die Bereiche, die sich ändern, mit ihren Werten vorher und nachher (′).|Hat die Filiale keinen gezeichneten Grundriss oder wenige Bereiche, kann die Gerade nicht angepasst werden; die Berechnung weist darauf hin.|Beachten Sie, dass es Schätzungen sind: Sie sagen weder das genaue Ergebnis noch die Wirkung auf andere Bereiche voraus.</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>Ein Szenario löschen</value>
@@ -4224,7 +4224,7 @@
     <value>Prognose des Szenarios</value>
   </data>
   <data name="calculo.proyeccion.explicacion" xml:space="preserve">
-    <value>Die Prognose verkettet zwei lineare Regressionen aus den Daten der Filiale, ohne feste Prozentsätze: 1) Frequenz gegen Schritte vom Eingang (Bereiche des aktuellen Grundrisses) und 2) Verkäufe pro m² gegen Frequenz (die aus den Kennzahlen). Rückt das Szenario einen Bereich näher an den Eingang oder weiter weg, schätzt Gerade 1 die neue Frequenz; die Steigung von Gerade 2 passt die Verkäufe pro m² an, die mit der Fläche des Szenarios multipliziert werden. Unveränderte Bereiche behalten ihre tatsächlichen Werte.</value>
+    <value>Die Prognose nutzt die Daten der Filiale, ohne feste Prozentsätze. Eine lineare Regression der Frequenz gegen die Schritte vom Eingang (Bereiche des aktuellen Grundrisses) schätzt die neue Frequenz jedes Bereichs, den das Szenario näher heranrückt oder entfernt. Die Verkäufe pro m² ändern sich im gleichen Verhältnis wie die Frequenz: Jeder Bereich behält seine Konversion (Umsatz je Frequenzpunkt), ein Bereich ohne Verkäufe bleibt also ohne Verkäufe. Danach werden sie mit der Fläche des Szenarios multipliziert. Unveränderte Bereiche behalten ihre tatsächlichen Werte.</value>
   </data>
   <data name="calculo.paso.rectaDistancia" xml:space="preserve">
     <value>Gerade 1: Frequenz nach Schritten vom Eingang (aktueller Grundriss)</value>
@@ -4242,10 +4242,10 @@
     <value>Neue Frequenz jedes Bereichs, dessen Abstand zum Eingang sich ändert (zwischen 0 und 100 %)</value>
   </data>
   <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
-    <value>Neue Verkäufe pro m²: sie verschieben sich entlang der Steigung von Gerade 2</value>
+    <value>Neue Verkäufe pro m²: sie ändern sich im gleichen Verhältnis wie die Frequenz</value>
   </data>
   <data name="calculo.paso.nuevasVentas" xml:space="preserve">
-    <value>Neue Verkäufe: Verkäufe pro m² mal Fläche des Szenarios (ohne Fläche im Verhältnis zum Erwartungswert von Gerade 2)</value>
+    <value>Neue Verkäufe: Verkäufe pro m² mal Fläche des Szenarios (ohne Fläche ändern sich die Verkäufe im Verhältnis zur Frequenz)</value>
   </data>
   <data name="calculo.paso.reubicar" xml:space="preserve">
     <value>Top-Produkte umplatzieren: Der Bereich steigt mindestens auf die für seine Frequenz erwarteten Verkäufe pro m²</value>
@@ -4303,5 +4303,8 @@
   </data>
   <data name="calculo.paso.sinCambios" xml:space="preserve">
     <value>Das Szenario ändert bei keinem Bereich den Abstand zum Eingang, die Fläche oder die Präsentation: Die tatsächlichen Werte bleiben</value>
+  </data>
+  <data name="auditoria.paginaDe" xml:space="preserve">
+    <value>Seite {0} von {1}</value>
   </data>
 </root>

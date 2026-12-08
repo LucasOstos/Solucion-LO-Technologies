@@ -2436,7 +2436,7 @@
     <value>¿Cómo se proyecta un escenario?</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>La proyección no usa porcentajes fijos: con los datos del local se ajusta una recta de circulación contra distancia a la entrada y otra de ventas por m² contra circulación. Cada escenario tiene su «Ver cálculo» con los números.</value>
+    <value>La proyección no usa porcentajes fijos: con los datos del local se ajusta una recta de circulación contra distancia a la entrada, y las ventas de cada sector cambian en la misma proporción que su circulación. Cada escenario tiene su «Ver cálculo» con los números.</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>Acción</value>
@@ -2805,10 +2805,10 @@
     <value>Cómo se proyecta un escenario</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>Las estimaciones salen de dos rectas ajustadas con los datos del local: la circulación según los pasos desde la entrada (plano vigente) y las ventas por m² según la circulación. Si el escenario acerca un sector a la entrada, se estima su nueva circulación, con ella sus ventas por m², y se multiplican por la superficie del escenario.</value>
+    <value>Las estimaciones salen de una recta ajustada con los datos del local: la circulación según los pasos desde la entrada (plano vigente). Si el escenario acerca un sector a la entrada, se estima su nueva circulación; sus ventas por m² cambian en la misma proporción y se multiplican por la superficie del escenario.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>En la tarjeta del escenario, hacé clic en **Ver cálculo**.|Mirá las dos rectas: la pendiente b₁ dice cuánta circulación se gana por cada paso menos hasta la entrada y b₂ cuánto venden por m² por cada punto de circulación.|La tabla muestra solo los sectores que cambian, con sus valores antes y después (′).|Si el local no tiene plano dibujado o hay pocos sectores, la recta no se puede ajustar y el cálculo lo indica.|Tené en cuenta que son estimaciones: no predicen el resultado exacto ni el efecto sobre los otros sectores.</value>
+    <value>En la tarjeta del escenario, hacé clic en **Ver cálculo**.|Mirá la recta: la pendiente b₁ dice cuánta circulación se gana o se pierde por cada paso hasta la entrada.|Las ventas por m² de cada sector cambian en la misma proporción que su circulación (si la circulación sube un 20 %, sus ventas por m² también).|La tabla muestra solo los sectores que cambian, con sus valores antes y después (′).|Si el local no tiene plano dibujado o hay pocos sectores, la recta no se puede ajustar y el cálculo lo indica.|Tené en cuenta que son estimaciones: no predicen el resultado exacto ni el efecto sobre los otros sectores.</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>Eliminar un escenario</value>
@@ -4224,7 +4224,7 @@
     <value>Proyección del escenario</value>
   </data>
   <data name="calculo.proyeccion.explicacion" xml:space="preserve">
-    <value>La proyección encadena dos regresiones lineales hechas con los datos del local, sin porcentajes fijos: 1) circulación contra pasos desde la entrada (sectores del plano vigente) y 2) ventas por m² contra circulación (la de Indicadores). Si el escenario acerca o aleja un sector de la entrada, con la recta 1 se estima su nueva circulación; con la pendiente de la recta 2 se ajustan sus ventas por m², que se multiplican por la superficie del escenario. Los sectores que no cambian conservan sus valores reales.</value>
+    <value>La proyección usa los datos del local, sin porcentajes fijos. Con una regresión lineal de la circulación contra los pasos desde la entrada (sectores del plano vigente) se estima la nueva circulación de cada sector que el escenario acerca o aleja. Las ventas por m² cambian en la misma proporción que la circulación: cada sector conserva su conversión (lo que vende por cada punto de circulación), así que un sector que no vende sigue sin vender. Después se multiplican por la superficie del escenario. Los sectores que no cambian conservan sus valores reales.</value>
   </data>
   <data name="calculo.paso.rectaDistancia" xml:space="preserve">
     <value>Recta 1: circulación según los pasos desde la entrada (plano vigente)</value>
@@ -4242,10 +4242,10 @@
     <value>Nueva circulación de cada sector que cambia de distancia a la entrada (entre 0 y 100 %)</value>
   </data>
   <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
-    <value>Nuevas ventas por m²: se desplazan sobre la pendiente de la recta 2</value>
+    <value>Nuevas ventas por m²: cambian en la misma proporción que la circulación</value>
   </data>
   <data name="calculo.paso.nuevasVentas" xml:space="preserve">
-    <value>Nuevas ventas: ventas por m² por la superficie del escenario (sin superficie, en proporción a lo esperado por la recta 2)</value>
+    <value>Nuevas ventas: ventas por m² por la superficie del escenario (sin superficie, las ventas cambian en proporción a la circulación)</value>
   </data>
   <data name="calculo.paso.reubicar" xml:space="preserve">
     <value>Reubicar productos destacados: el sector sube al menos hasta las ventas por m² esperadas para su circulación</value>
@@ -4303,5 +4303,8 @@
   </data>
   <data name="calculo.paso.sinCambios" xml:space="preserve">
     <value>El escenario no cambia la distancia a la entrada, la superficie ni la exhibición de ningún sector: se mantienen los valores reales</value>
+  </data>
+  <data name="auditoria.paginaDe" xml:space="preserve">
+    <value>Página {0} de {1}</value>
   </data>
 </root>

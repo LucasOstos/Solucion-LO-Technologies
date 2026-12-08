@@ -142,7 +142,7 @@
 
                     <details class="tarjeta ce-supuestos">
                         <summary runat="server" Clave="escenarios.supuestos">¿Cómo se proyecta un escenario?</summary>
-                        <p class="texto-secundario" runat="server" Clave="escenarios.ayudaSupuestos">La proyección no usa porcentajes fijos: con los datos del local se ajusta una recta de circulación contra distancia a la entrada y otra de ventas por m² contra circulación. Cada escenario tiene su «Ver cálculo» con los números.</p>
+                        <p class="texto-secundario" runat="server" Clave="escenarios.ayudaSupuestos">La proyección no usa porcentajes fijos: con los datos del local se ajusta una recta de circulación contra distancia a la entrada, y las ventas de cada sector cambian en la misma proporción que su circulación. Cada escenario tiene su «Ver cálculo» con los números.</p>
                     </details>
 
                     <asp:Literal ID="litPanelesCalculo" runat="server" />

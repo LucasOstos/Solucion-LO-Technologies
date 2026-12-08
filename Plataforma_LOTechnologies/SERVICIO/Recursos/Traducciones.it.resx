@@ -2436,7 +2436,7 @@
     <value>Come si proietta uno scenario?</value>
   </data>
   <data name="escenarios.ayudaSupuestos" xml:space="preserve">
-    <value>La proiezione non usa percentuali fisse: con i dati del negozio si stima una retta di affluenza rispetto alla distanza dall'ingresso e un'altra di vendite al m² rispetto all'affluenza. Ogni scenario ha il suo «Vedi calcolo» con i numeri.</value>
+    <value>La proiezione non usa percentuali fisse: con i dati del negozio si stima una retta di affluenza rispetto alla distanza dall'ingresso, e le vendite di ogni reparto cambiano nella stessa proporzione della sua affluenza. Ogni scenario ha il suo «Vedi calcolo» con i numeri.</value>
   </data>
   <data name="escenarios.colAccion" xml:space="preserve">
     <value>Azione</value>
@@ -2805,10 +2805,10 @@
     <value>Come si proietta uno scenario</value>
   </data>
   <data name="ayuda.escenarios.supuestos.cuerpo" xml:space="preserve">
-    <value>Le stime derivano da due rette stimate con i dati del negozio: l'affluenza in base ai passi dall'ingresso (pianta vigente) e le vendite al m² in base all'affluenza. Se lo scenario avvicina un reparto all'ingresso, si stima la nuova affluenza, poi le vendite al m², moltiplicate per la superficie dello scenario.</value>
+    <value>Le stime derivano da una retta stimata con i dati del negozio: l'affluenza in base ai passi dall'ingresso (pianta vigente). Se lo scenario avvicina un reparto all'ingresso, si stima la nuova affluenza; le vendite al m² cambiano nella stessa proporzione e si moltiplicano per la superficie dello scenario.</value>
   </data>
   <data name="ayuda.escenarios.supuestos.pasos" xml:space="preserve">
-    <value>Nella scheda dello scenario, fai clic su **Vedi calcolo**.|Guarda le due rette: la pendenza b₁ dice quanta affluenza si guadagna per ogni passo in meno fino all'ingresso e b₂ quanto si vende al m² per punto di affluenza.|La tabella mostra solo i reparti che cambiano, con i valori prima e dopo (′).|Se il negozio non ha una pianta disegnata o ha pochi reparti, la retta non si può stimare e il calcolo lo indica.|Ricorda che sono stime: non prevedono il risultato esatto né l'effetto sugli altri reparti.</value>
+    <value>Nella scheda dello scenario, fai clic su **Vedi calcolo**.|Guarda la retta: la pendenza b₁ dice quanta affluenza si guadagna o si perde per ogni passo fino all'ingresso.|Le vendite al m² di ogni reparto cambiano nella stessa proporzione della sua affluenza (se l'affluenza sale del 20 %, anche le vendite al m²).|La tabella mostra solo i reparti che cambiano, con i valori prima e dopo (′).|Se il negozio non ha una pianta disegnata o ha pochi reparti, la retta non si può stimare e il calcolo lo indica.|Ricorda che sono stime: non prevedono il risultato esatto né l'effetto sugli altri reparti.</value>
   </data>
   <data name="ayuda.escenarios.eliminar.titulo" xml:space="preserve">
     <value>Eliminare uno scenario</value>
@@ -4224,7 +4224,7 @@
     <value>Proiezione dello scenario</value>
   </data>
   <data name="calculo.proyeccion.explicacion" xml:space="preserve">
-    <value>La proiezione concatena due regressioni lineari fatte con i dati del negozio, senza percentuali fisse: 1) affluenza rispetto ai passi dall'ingresso (reparti della pianta vigente) e 2) vendite al m² rispetto all'affluenza (quella degli Indicatori). Se lo scenario avvicina o allontana un reparto dall'ingresso, la retta 1 stima la nuova affluenza; la pendenza della retta 2 aggiusta le vendite al m², che vengono moltiplicate per la superficie dello scenario. I reparti che non cambiano mantengono i valori reali.</value>
+    <value>La proiezione usa i dati del negozio, senza percentuali fisse. Una regressione lineare dell'affluenza rispetto ai passi dall'ingresso (reparti della pianta vigente) stima la nuova affluenza di ogni reparto che lo scenario avvicina o allontana. Le vendite al m² cambiano nella stessa proporzione dell'affluenza: ogni reparto mantiene la sua conversione (quanto vende per punto di affluenza), quindi un reparto senza vendite resta senza vendite. Poi si moltiplicano per la superficie dello scenario. I reparti che non cambiano mantengono i valori reali.</value>
   </data>
   <data name="calculo.paso.rectaDistancia" xml:space="preserve">
     <value>Retta 1: affluenza in base ai passi dall'ingresso (pianta vigente)</value>
@@ -4242,10 +4242,10 @@
     <value>Nuova affluenza di ogni reparto che cambia distanza dall'ingresso (tra 0 e 100 %)</value>
   </data>
   <data name="calculo.paso.nuevasVentasM2" xml:space="preserve">
-    <value>Nuove vendite al m²: si spostano lungo la pendenza della retta 2</value>
+    <value>Nuove vendite al m²: cambiano nella stessa proporzione dell'affluenza</value>
   </data>
   <data name="calculo.paso.nuevasVentas" xml:space="preserve">
-    <value>Nuove vendite: vendite al m² per la superficie dello scenario (senza superficie, in proporzione all'atteso dalla retta 2)</value>
+    <value>Nuove vendite: vendite al m² per la superficie dello scenario (senza superficie, le vendite cambiano in proporzione all'affluenza)</value>
   </data>
   <data name="calculo.paso.reubicar" xml:space="preserve">
     <value>Ricollocare i prodotti di punta: il reparto sale almeno alle vendite al m² attese per la sua affluenza</value>
@@ -4303,5 +4303,8 @@
   </data>
   <data name="calculo.paso.sinCambios" xml:space="preserve">
     <value>Lo scenario non cambia la distanza dall'ingresso, la superficie né l'esposizione di nessun reparto: restano i valori reali</value>
+  </data>
+  <data name="auditoria.paginaDe" xml:space="preserve">
+    <value>Pagina {0} di {1}</value>
   </data>
 </root>
