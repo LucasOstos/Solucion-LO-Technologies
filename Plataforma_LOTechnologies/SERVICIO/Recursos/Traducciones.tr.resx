@@ -2196,7 +2196,7 @@
     <value>Mevcut stok ÷ günlük satılan birim: stok, dönemin satış hızında kaç gün yeter.</value>
   </data>
   <data name="indicadores.ayudaIndice" xml:space="preserve">
-    <value>0–100 arası: %40 trafik + %30 devir hızı + %30 satış/m². Devir hızı ve satış/m², mağazanın en iyi bölümüyle (100 puan alır) karşılaştırılır. Alan girilmemişse yalnızca trafik ve devir hızı kullanılır. 70'ten itibaren yeşil, 50'den itibaren sarı.</value>
+    <value>Trafik, devir hızı ve satış/m² z puanlarının ortalaması: reyonun mağaza ortalamasından kaç sapma uzakta olduğu. +0,5 üstü yeşil, −0,5 ile +0,5 arası sarı, −0,5 altı kırmızı.</value>
   </data>
   <data name="indicadores.evolucion" xml:space="preserve">
     <value>Mağaza satışlarının seyri</value>
@@ -2481,7 +2481,7 @@
     <value>{0} daha iyi seçenek.</value>
   </data>
   <data name="comparacion.conclusionDetalle" xml:space="preserve">
-    <value>{3} ile karşılaştırıldığında {0}, satışlarda {1} ve genel endekste {2} puan öngörüyor.</value>
+    <value>{3} ile karşılaştırıldığında {0}, satışlarda {1} ve genel endekste {2} öngörüyor.</value>
   </data>
   <data name="comparacion.conclusionM2" xml:space="preserve">
     <value>m² başına satış: {0}.</value>
@@ -2550,7 +2550,7 @@
     <value>Temele göre {0}</value>
   </data>
   <data name="pdf.puntosVsBase" xml:space="preserve">
-    <value>Temele göre {0} puan</value>
+    <value>Temele göre {0}</value>
   </data>
   <data name="pdf.sectoresMejoran" xml:space="preserve">
     <value>İyileşen sektörler</value>
@@ -2787,7 +2787,7 @@
     <value>En üstte **mevcut durum (değişiklik yok)** yer alır: mağazanın gerçek satışları, trafiği ve genel endeksi. Her senaryo tahmini değerlerini ve bu duruma göre ne kadar değiştiklerini gösterir.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.pasos" xml:space="preserve">
-    <value>Yukarı yeşil ok değerin iyileştiğini, aşağı kırmızı ok kötüleştiğini gösterir.|Satışlar yüzde olarak, genel endeks ise puan olarak (0–100) karşılaştırılır.|Endeks trafiği, devir hızını ve m² başına satışı birleştirir: ne kadar yüksekse mağaza o kadar iyi performans gösterir.</value>
+    <value>Yukarı yeşil ok değerin iyileştiğini, aşağı kırmızı ok kötüleştiğini gösterir.|Satışlar yüzde olarak, genel endeks ise sapma olarak (örneğin +0,25) karşılaştırılır.|Endeks, mağaza ortalamasına göre trafiği, devir hızını ve m² başına satışı birleştirir: ne kadar yüksekse performans o kadar iyidir.</value>
   </data>
   <data name="ayuda.escenarios.estado.titulo" xml:space="preserve">
     <value>Senaryonun durumunu değiştirme</value>
@@ -3054,16 +3054,16 @@
     <value>Reyon bazında göstergeleri okuma</value>
   </data>
   <data name="ayuda.indicadores.leer.cuerpo" xml:space="preserve">
-    <value>Tablo, seçilen dönemde her reyonun performansını gösterir. Reyonları karşılaştırmak için en yararlı değer 0–100 arası **Genel endeks** değeridir.</value>
+    <value>Tablo, seçilen dönemde her reyonun performansını gösterir. Reyonları karşılaştırmak için en yararlı veri **Genel endeks**'tir: 0 mağazanın ortalama bir reyonudur; pozitifler daha iyi, negatifler daha kötü performans gösterir.</value>
   </data>
   <data name="ayuda.indicadores.leer.pasos" xml:space="preserve">
-    <value>Mağazayı ve dönemi seçin, **Uygula** düğmesine tıklayın.|Endekse bakın: 70'ten itibaren yeşil, 50'den itibaren sarı, altı kırmızı.|%40 trafik, %30 devir hızı ve %30 m² başına satışı, mağazanın en iyi reyonuyla karşılaştırarak birleştirir.|Her sütunun nasıl hesaplandığını görmek için tablonun altındaki **Her gösterge nasıl hesaplanır?** bölümünü açın.</value>
+    <value>Mağazayı ve dönemi seçip **Uygula**'ya tıklayın.|Endekse bakın: +0,5 üstü yeşil, −0,5 ile +0,5 arası sarı, −0,5 altı kırmızı.|Reyonun trafik, devir hızı ve m² başına satışta mağaza ortalamasından kaç sapma uzakta olduğunun (z puanı) ortalamasıdır. **Her reyonun endeksinin nasıl hesaplandığını gör** hesabı gösterir.|Her sütunun nasıl hesaplandığını görmek için tablonun altındaki **Her gösterge nasıl hesaplanır?** bölümünü açın.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.titulo" xml:space="preserve">
     <value>Otomatik öneriler</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.cuerpo" xml:space="preserve">
-    <value>Sistem göstergeleri inceler ve eylemler önerir: bir reyonun alanını büyütmek veya küçültmek, öne taşımak, fiyatları gözden geçirmek, stok yenilemek veya eksik verileri girmek. Her birinin yüksek, orta veya düşük önceliği vardır.</value>
+    <value>Öneriler mağazanın istatistiksel analizinden gelir: trafiğine göre beklenenden fazla veya az satan reyonlar (regresyon), haftalık satış eğilimi ve ortalamanın çok altındaki marj. Düşük veya fazla stoku ve eksik verileri de bildirir.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.pasos" xml:space="preserve">
     <value>Her önerinin altındaki nedeni okuyun: hangi değerin onu oluşturduğunu açıklar.|**Senaryo oluştur** görünüyorsa bu düğme, değişiklik girilmiş olarak Senaryolar'ı açar.|Mağazada uygulamadan önce simüle edip karşılaştırın.</value>
@@ -3934,5 +3934,236 @@
   </data>
   <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
     <value>**Entegrasyon anahtarı geçerli değil**: yenilendi veya yanlış kopyalandı; yeniden kopyalayın veya yenisini oluşturun.|**XML şemaya uymuyor**: mesaj satırı belirtir; biçimler Esquemas klasöründedir (Ventas.xsd, Stock.xsd, Conteos.xsd).|**Mağaza anahtarın şirketine ait değil**: codigoLocal özniteliği o şirketin bir mağazası olmalı.|**Ürün veya reyon yok**: kod şirkette veya mağazada yok.|**Web servisine bağlanılamadı**: sitenin çalıştığını ve Bağlantı'daki adresi kontrol edin.</value>
+  </data>
+  <data name="calculo.verCalculo" xml:space="preserve">
+    <value>Hesaplamayı gör</value>
+  </data>
+  <data name="calculo.verCalculoIndice" xml:space="preserve">
+    <value>Her reyonun endeksinin nasıl hesaplandığını gör</value>
+  </data>
+  <data name="calculo.cerrar" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="calculo.pasoAPaso" xml:space="preserve">
+    <value>Adım adım</value>
+  </data>
+  <data name="calculo.datos" xml:space="preserve">
+    <value>Veriler</value>
+  </data>
+  <data name="calculo.porEncima" xml:space="preserve">
+    <value>Beklenenin üstünde</value>
+  </data>
+  <data name="calculo.porDebajo" xml:space="preserve">
+    <value>Beklenenin altında</value>
+  </data>
+  <data name="calculo.dentroDeLoEsperado" xml:space="preserve">
+    <value>Beklenen aralıkta</value>
+  </data>
+  <data name="calculo.rectaAjustada" xml:space="preserve">
+    <value>Uyumlanan doğru</value>
+  </data>
+  <data name="calculo.ventasReales" xml:space="preserve">
+    <value>Gerçek satışlar</value>
+  </data>
+  <data name="calculo.bandaProyeccion" xml:space="preserve">
+    <value>Projeksiyon ± 2 standart hata</value>
+  </data>
+  <data name="calculo.proyeccion" xml:space="preserve">
+    <value>projeksiyon</value>
+  </data>
+  <data name="calculo.regresion.titulo" xml:space="preserve">
+    <value>Trafik ve m² başına satış</value>
+  </data>
+  <data name="calculo.regresion.explicacion" xml:space="preserve">
+    <value>Her reyon için bir nokta ile en küçük kareler doğrusal regresyonu: x = trafik, y = m² başına satış. Doğru, bir reyonun trafiğine göre ne kadar satması beklendiğini gösterir; kalıntı (gerçek − beklenen) kimin beklenenden fazla ya da az sattığını gösterir.</value>
+  </data>
+  <data name="calculo.regresion.pocosSectores" xml:space="preserve">
+    <value>Doğruyu hesaplamak için alanı ve satışı olan en az {0} reyon gerekir (şu an {1}).</value>
+  </data>
+  <data name="calculo.regresion.mismaCirculacion" xml:space="preserve">
+    <value>Tüm reyonların trafiği aynı: satışlara etkisi ölçülemez.</value>
+  </data>
+  <data name="calculo.tendencia.titulo" xml:space="preserve">
+    <value>Haftalık satış eğilimi</value>
+  </data>
+  <data name="calculo.tendencia.explicacion" xml:space="preserve">
+    <value>Her haftanın satışlarının (bugün biten 7 günlük bloklar) hafta numarasına göre doğrusal regresyonu. Eğim satışların haftada ne kadar arttığını veya azaldığını gösterir; |t| ≥ 2 ise eğilim belirgindir. Doğru, sonraki 4 haftayı ± 2 standart hatalık bir bantla tahmin eder.</value>
+  </data>
+  <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
+    <value>Bir eğilim görmek için satış olan en az {0} hafta gerekir (şu an {1}).</value>
+  </data>
+  <data name="calculo.indice.titulo" xml:space="preserve">
+    <value>Reyon bazında genel endeks</value>
+  </data>
+  <data name="calculo.indice.explicacion" xml:space="preserve">
+    <value>Her gösterge (trafik, devir hızı ve m² başına satış) için reyonun mağaza ortalamasından kaç standart sapma uzakta olduğu hesaplanır (z puanı). Endeks bu puanların ortalamasıdır: 0 ortalama bir reyon, +1 bir sapma yukarısıdır.</value>
+  </data>
+  <data name="calculo.indice.pocosSectores" xml:space="preserve">
+    <value>Mağaza ortalamasıyla karşılaştırmak için en az 2 reyon gerekir.</value>
+  </data>
+  <data name="calculo.ejeCirculacion" xml:space="preserve">
+    <value>Trafik (%)</value>
+  </data>
+  <data name="calculo.ejeVentasM2" xml:space="preserve">
+    <value>m² başına satış</value>
+  </data>
+  <data name="calculo.ejeSemana" xml:space="preserve">
+    <value>Hafta</value>
+  </data>
+  <data name="calculo.ejeVentas" xml:space="preserve">
+    <value>Satışlar</value>
+  </data>
+  <data name="calculo.ejeIndice" xml:space="preserve">
+    <value>Endeks (sapma)</value>
+  </data>
+  <data name="calculo.colCirculacion" xml:space="preserve">
+    <value>Trafik (x)</value>
+  </data>
+  <data name="calculo.colVentasM2" xml:space="preserve">
+    <value>Satış/m² (y)</value>
+  </data>
+  <data name="calculo.colEsperado" xml:space="preserve">
+    <value>Beklenen (ŷ)</value>
+  </data>
+  <data name="calculo.colResiduo" xml:space="preserve">
+    <value>Kalıntı (y − ŷ)</value>
+  </data>
+  <data name="calculo.colZ" xml:space="preserve">
+    <value>z</value>
+  </data>
+  <data name="calculo.colVentas" xml:space="preserve">
+    <value>Satışlar (y)</value>
+  </data>
+  <data name="calculo.colZCirculacion" xml:space="preserve">
+    <value>z trafik</value>
+  </data>
+  <data name="calculo.colZRotacion" xml:space="preserve">
+    <value>z devir</value>
+  </data>
+  <data name="calculo.colZVentasM2" xml:space="preserve">
+    <value>z satış/m²</value>
+  </data>
+  <data name="calculo.colIndice" xml:space="preserve">
+    <value>Endeks</value>
+  </data>
+  <data name="calculo.paso.mediaX" xml:space="preserve">
+    <value>Ortalama trafik</value>
+  </data>
+  <data name="calculo.paso.mediaY" xml:space="preserve">
+    <value>Ortalama m² başına satış</value>
+  </data>
+  <data name="calculo.paso.pendiente" xml:space="preserve">
+    <value>Eğim: her trafik puanında m² başına satışın ne kadar arttığı</value>
+  </data>
+  <data name="calculo.paso.ordenada" xml:space="preserve">
+    <value>Kesişim</value>
+  </data>
+  <data name="calculo.paso.recta" xml:space="preserve">
+    <value>Uyumlanan doğru</value>
+  </data>
+  <data name="calculo.paso.r2" xml:space="preserve">
+    <value>R²: m² başına satış farklarının ne kadarını trafiğin açıkladığı (0–1)</value>
+  </data>
+  <data name="calculo.paso.desvioResiduos" xml:space="preserve">
+    <value>Kalıntıların sapması (doğrunun standart hatası)</value>
+  </data>
+  <data name="calculo.paso.residuo" xml:space="preserve">
+    <value>Her reyonun standartlaştırılmış kalıntısı: ± 1 sapmayı aşarsa vurgulanır</value>
+  </data>
+  <data name="calculo.paso.mediaSemana" xml:space="preserve">
+    <value>Ortalama hafta numarası</value>
+  </data>
+  <data name="calculo.paso.mediaVentas" xml:space="preserve">
+    <value>Ortalama haftalık satış</value>
+  </data>
+  <data name="calculo.paso.pendienteSemana" xml:space="preserve">
+    <value>Eğim: satışların haftadan haftaya ne kadar değiştiği</value>
+  </data>
+  <data name="calculo.paso.porcentajeSemana" xml:space="preserve">
+    <value>Haftalık ortalamanın yüzdesi olarak eğim</value>
+  </data>
+  <data name="calculo.paso.errorEstandar" xml:space="preserve">
+    <value>Doğrunun standart hatası</value>
+  </data>
+  <data name="calculo.paso.t" xml:space="preserve">
+    <value>Eğimin t istatistiği: |t| ≥ 2 ise eğilim belirgindir</value>
+  </data>
+  <data name="calculo.paso.banda" xml:space="preserve">
+    <value>Projeksiyon bandı</value>
+  </data>
+  <data name="calculo.paso.escalaCirculacion" xml:space="preserve">
+    <value>Reyonlar arasında trafiğin ortalaması (x̄) ve sapması (s)</value>
+  </data>
+  <data name="calculo.paso.escalaRotacion" xml:space="preserve">
+    <value>Devir hızının ortalaması (x̄) ve sapması (s) (stoklu reyonlar)</value>
+  </data>
+  <data name="calculo.paso.escalaVentasM2" xml:space="preserve">
+    <value>m² başına satışın ortalaması (x̄) ve sapması (s) (alanı olan reyonlar)</value>
+  </data>
+  <data name="calculo.paso.puntajeZ" xml:space="preserve">
+    <value>Her göstergenin z puanı: reyonun ortalamadan kaç sapma uzakta olduğu</value>
+  </data>
+  <data name="calculo.paso.indice" xml:space="preserve">
+    <value>Endeks = reyonun z puanlarının ortalaması. +0,5 üstü iyi, −0,5 ile +0,5 arası orta, −0,5 altı düşük</value>
+  </data>
+  <data name="indicadores.analisis" xml:space="preserve">
+    <value>Mağazanın istatistiksel analizi</value>
+  </data>
+  <data name="indicadores.analisisAyuda" xml:space="preserve">
+    <value>Her sonuç bu mağazanın verileriyle yapılan bir hesaplamadan gelir. "Hesaplamayı gör" formülü, gerçek sayıları ve grafiği gösterir.</value>
+  </data>
+  <data name="indicadores.resRegresion" xml:space="preserve">
+    <value>Her trafik puanı m² başına {0} ekler. {1} beklenenin üstünde, {2} altında.</value>
+  </data>
+  <data name="indicadores.porSemana" xml:space="preserve">
+    <value>haftalık</value>
+  </data>
+  <data name="indicadores.resTendenciaAlta" xml:space="preserve">
+    <value>Yükselişte: son {1} haftada haftalık %{0}.</value>
+  </data>
+  <data name="indicadores.resTendenciaBaja" xml:space="preserve">
+    <value>Düşüşte: son {1} haftada haftalık %{0}.</value>
+  </data>
+  <data name="indicadores.resTendenciaEstable" xml:space="preserve">
+    <value>Belirgin eğilim yok ({1} haftada haftalık %{0}, |t| &lt; 2).</value>
+  </data>
+  <data name="indicadores.resIndiceValor" xml:space="preserve">
+    <value>{0} iyi · {1} orta · {2} düşük</value>
+  </data>
+  <data name="indicadores.resIndice" xml:space="preserve">
+    <value>z puanı: her reyonun mağaza ortalamasından kaç sapma uzakta olduğu.</value>
+  </data>
+  <data name="recomendacion.regresionFrenteMotivo" xml:space="preserve">
+    <value>{0} m² başına {1:$#,##0} satıyor; trafiğine ({3:0.#}%) göre beklenenden {2:$#,##0} fazla: doğrunun {4:0.0} sapma üstünde. Daha fazla trafikle daha çok satabilir.</value>
+  </data>
+  <data name="recomendacion.regresionSuperficieMotivo" xml:space="preserve">
+    <value>{0} m² başına {1:$#,##0} satıyor; trafiğine ({3:0.#}%) göre beklenenden {2:$#,##0} fazla: doğrunun {4:0.0} sapma üstünde. Daha fazla alanla daha çok satabilir.</value>
+  </data>
+  <data name="recomendacion.regresionAbajo" xml:space="preserve">
+    <value>{0} reyonunun ürün çeşitliliğini ve teşhirini gözden geçirin</value>
+  </data>
+  <data name="recomendacion.regresionAbajoMotivo" xml:space="preserve">
+    <value>{0} m² başına {1:$#,##0} satıyor; trafiğine ({3:0.#}%) göre beklenenden {2:$#,##0} az: doğrunun {4:0.0} sapma altında. İnsanlar geçiyor ama az alıyor.</value>
+  </data>
+  <data name="recomendacion.tendenciaBaja" xml:space="preserve">
+    <value>Mağazanın satışları düşüyor</value>
+  </data>
+  <data name="recomendacion.tendenciaBajaMotivo" xml:space="preserve">
+    <value>Son {0} haftada satışlar haftada {1:$#,##0} düşüyor (haftalık ortalamanın %{2:0.#}'i) ve düşüş belirgin (t = {3:0.0}).</value>
+  </data>
+  <data name="recomendacion.tendenciaAlta" xml:space="preserve">
+    <value>Mağazanın satışları artıyor</value>
+  </data>
+  <data name="recomendacion.tendenciaAltaMotivo" xml:space="preserve">
+    <value>Son {0} haftada satışlar haftada {1:$#,##0} artıyor (haftalık ortalamanın %{2:0.#}'i) ve artış belirgin (t = {3:0.0}). Stokun yetiştiğinden emin olun.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.titulo" xml:space="preserve">
+    <value>Nasıl hesaplandığını görme</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.cuerpo" xml:space="preserve">
+    <value>Sonuçlar ve öneriler sabit kurallardan değil, mağazanın kendi verileriyle yapılan istatistiksel hesaplamalardan (regresyon, eğilim ve z puanı) gelir. Her birinde **Hesaplamayı gör** düğmesi vardır.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
+    <value>Bir analiz kartında veya öneride **Hesaplamayı gör**'e tıklayın.|Panel formülü, mağazanın sayılarıyla aynı formülü ve grafiği gösterir. Bir öneriden geldiyseniz o reyon vurgulanır.|**Veriler**'de tüm değerlerin tablosu vardır; ▲ ve ▼ beklenenin üstünde veya altında olanı gösterir.|Veri eksikse (örneğin alanı olan 3'ten az reyon), panel güvenilmez bir sonuç göstermek yerine bunu söyler.|**×** veya Esc tuşuyla kapatın.</value>
   </data>
 </root>

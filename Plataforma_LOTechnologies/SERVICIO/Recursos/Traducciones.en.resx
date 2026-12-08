@@ -2196,7 +2196,7 @@
     <value>Current stock ÷ units sold per day: how many days the stock lasts at the period's sales pace.</value>
   </data>
   <data name="indicadores.ayudaIndice" xml:space="preserve">
-    <value>From 0 to 100: 40% traffic + 30% turnover + 30% sales/m². Turnover and sales/m² are compared with the store's best section (which scores 100). Without an area set, only traffic and turnover are used. Green from 70, yellow from 50.</value>
+    <value>Average of the z-scores of traffic, turnover and sales/m²: how many deviations the section is from the store average. Green above +0.5, yellow between −0.5 and +0.5, red below −0.5.</value>
   </data>
   <data name="indicadores.evolucion" xml:space="preserve">
     <value>Store sales trend</value>
@@ -2481,7 +2481,7 @@
     <value>{0} is the better option.</value>
   </data>
   <data name="comparacion.conclusionDetalle" xml:space="preserve">
-    <value>Compared with {3}, {0} projects {1} in sales and {2} points of global index.</value>
+    <value>Compared with {3}, {0} projects {1} in sales and {2} in global index.</value>
   </data>
   <data name="comparacion.conclusionM2" xml:space="preserve">
     <value>Sales per m²: {0}.</value>
@@ -2550,7 +2550,7 @@
     <value>{0} vs. baseline</value>
   </data>
   <data name="pdf.puntosVsBase" xml:space="preserve">
-    <value>{0} points vs. baseline</value>
+    <value>{0} vs. baseline</value>
   </data>
   <data name="pdf.sectoresMejoran" xml:space="preserve">
     <value>Sectors that improve</value>
@@ -2787,7 +2787,7 @@
     <value>At the top is the **current situation (no changes)**: the store's real sales, traffic and overall index. Each scenario shows its estimated values and how much they change compared with that situation.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.pasos" xml:space="preserve">
-    <value>A green up arrow means the value improves; a red down arrow means it gets worse.|Sales are compared as a percentage and the overall index in points (0 to 100).|The index combines traffic, turnover and sales per m²: the higher it is, the better the store performs.</value>
+    <value>A green up arrow means the value improves; a red down arrow means it gets worse.|Sales are compared as a percentage and the global index in deviations (for example, +0.25).|The index combines traffic, turnover and sales per m² against the store average: the higher it is, the better the performance.</value>
   </data>
   <data name="ayuda.escenarios.estado.titulo" xml:space="preserve">
     <value>Changing a scenario's status</value>
@@ -3054,16 +3054,16 @@
     <value>Reading the indicators by section</value>
   </data>
   <data name="ayuda.indicadores.leer.cuerpo" xml:space="preserve">
-    <value>The table shows how each section performs in the chosen period. The most useful value for comparing sections is the **Global index**, from 0 to 100.</value>
+    <value>The table shows how each section performs in the chosen period. The most useful figure to compare sections is the **Global index**: 0 is an average section of the store; positive values perform better and negative ones worse.</value>
   </data>
   <data name="ayuda.indicadores.leer.pasos" xml:space="preserve">
-    <value>Choose the store and period, and click **Apply**.|Look at the index: green from 70, yellow from 50 and red below.|It combines 40% traffic, 30% turnover and 30% sales per m², compared with the best section in the store.|To see how each column is calculated, open **How is each indicator calculated?** below the table.</value>
+    <value>Choose the store and the period, and click **Apply**.|Look at the index: green above +0.5, yellow between −0.5 and +0.5, red below −0.5.|It is the average number of deviations the section is from the store average in traffic, turnover and sales per m² (z-score). **See how each section's index is calculated** shows the math.|To see how each column is calculated, open **How is each indicator calculated?** below the table.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.titulo" xml:space="preserve">
     <value>Automatic recommendations</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.cuerpo" xml:space="preserve">
-    <value>The system reviews the indicators and suggests actions: enlarging or reducing a section's area, moving it to the front, reviewing prices, restocking or loading missing data. Each has high, medium or low priority.</value>
+    <value>Recommendations come from the store's statistical analysis: sections that sell more or less than expected for their traffic (regression), the weekly sales trend and margins well below average. It also flags low or excess stock and missing data.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.pasos" xml:space="preserve">
     <value>Read the reason below each recommendation: it explains which value triggered it.|If it shows **Create scenario**, that button opens Scenarios with the change already loaded.|Simulate and compare it before applying it in the store.</value>
@@ -3934,5 +3934,236 @@
   </data>
   <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
     <value>**The integration key is not valid**: it was regenerated or copied wrongly; copy it again or generate a new one.|**The XML does not follow the schema**: the message gives the line; the formats are in Esquemas (Ventas.xsd, Stock.xsd, Conteos.xsd).|**The store does not belong to the key's company**: the codigoLocal attribute must be a store of that company.|**Product or section does not exist**: the code does not exist in the company or the store.|**Could not connect to the web service**: check that the site is running and the address under Connection.</value>
+  </data>
+  <data name="calculo.verCalculo" xml:space="preserve">
+    <value>See calculation</value>
+  </data>
+  <data name="calculo.verCalculoIndice" xml:space="preserve">
+    <value>See how each section's index is calculated</value>
+  </data>
+  <data name="calculo.cerrar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="calculo.pasoAPaso" xml:space="preserve">
+    <value>Step by step</value>
+  </data>
+  <data name="calculo.datos" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="calculo.porEncima" xml:space="preserve">
+    <value>Above expected</value>
+  </data>
+  <data name="calculo.porDebajo" xml:space="preserve">
+    <value>Below expected</value>
+  </data>
+  <data name="calculo.dentroDeLoEsperado" xml:space="preserve">
+    <value>Within expected range</value>
+  </data>
+  <data name="calculo.rectaAjustada" xml:space="preserve">
+    <value>Fitted line</value>
+  </data>
+  <data name="calculo.ventasReales" xml:space="preserve">
+    <value>Actual sales</value>
+  </data>
+  <data name="calculo.bandaProyeccion" xml:space="preserve">
+    <value>Projection ± 2 standard errors</value>
+  </data>
+  <data name="calculo.proyeccion" xml:space="preserve">
+    <value>projection</value>
+  </data>
+  <data name="calculo.regresion.titulo" xml:space="preserve">
+    <value>Traffic and sales per m²</value>
+  </data>
+  <data name="calculo.regresion.explicacion" xml:space="preserve">
+    <value>Least-squares linear regression with one point per section: x = traffic, y = sales per m². The line shows how much a section is expected to sell given its traffic; the residual (actual − expected) shows who sells more or less than expected.</value>
+  </data>
+  <data name="calculo.regresion.pocosSectores" xml:space="preserve">
+    <value>At least {0} sections with area and sales are needed to fit the line (there are {1}).</value>
+  </data>
+  <data name="calculo.regresion.mismaCirculacion" xml:space="preserve">
+    <value>All sections have the same traffic: its effect on sales cannot be measured.</value>
+  </data>
+  <data name="calculo.tendencia.titulo" xml:space="preserve">
+    <value>Weekly sales trend</value>
+  </data>
+  <data name="calculo.tendencia.explicacion" xml:space="preserve">
+    <value>Linear regression of each week's sales (7-day blocks ending today) against the week number. The slope shows how much sales rise or fall per week; with |t| ≥ 2 the trend is clear. The line projects the next 4 weeks with a band of ± 2 standard errors.</value>
+  </data>
+  <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
+    <value>At least {0} weeks with sales are needed to see a trend (there are {1}).</value>
+  </data>
+  <data name="calculo.indice.titulo" xml:space="preserve">
+    <value>Global index by section</value>
+  </data>
+  <data name="calculo.indice.explicacion" xml:space="preserve">
+    <value>For each indicator (traffic, turnover and sales per m²) the number of standard deviations the section is from the store average is calculated (z-score). The index is the average of those scores: 0 is an average section, +1 is one deviation above.</value>
+  </data>
+  <data name="calculo.indice.pocosSectores" xml:space="preserve">
+    <value>At least 2 sections are needed to compare against the store average.</value>
+  </data>
+  <data name="calculo.ejeCirculacion" xml:space="preserve">
+    <value>Traffic (%)</value>
+  </data>
+  <data name="calculo.ejeVentasM2" xml:space="preserve">
+    <value>Sales per m²</value>
+  </data>
+  <data name="calculo.ejeSemana" xml:space="preserve">
+    <value>Week</value>
+  </data>
+  <data name="calculo.ejeVentas" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="calculo.ejeIndice" xml:space="preserve">
+    <value>Index (deviations)</value>
+  </data>
+  <data name="calculo.colCirculacion" xml:space="preserve">
+    <value>Traffic (x)</value>
+  </data>
+  <data name="calculo.colVentasM2" xml:space="preserve">
+    <value>Sales/m² (y)</value>
+  </data>
+  <data name="calculo.colEsperado" xml:space="preserve">
+    <value>Expected (ŷ)</value>
+  </data>
+  <data name="calculo.colResiduo" xml:space="preserve">
+    <value>Residual (y − ŷ)</value>
+  </data>
+  <data name="calculo.colZ" xml:space="preserve">
+    <value>z</value>
+  </data>
+  <data name="calculo.colVentas" xml:space="preserve">
+    <value>Sales (y)</value>
+  </data>
+  <data name="calculo.colZCirculacion" xml:space="preserve">
+    <value>z traffic</value>
+  </data>
+  <data name="calculo.colZRotacion" xml:space="preserve">
+    <value>z turnover</value>
+  </data>
+  <data name="calculo.colZVentasM2" xml:space="preserve">
+    <value>z sales/m²</value>
+  </data>
+  <data name="calculo.colIndice" xml:space="preserve">
+    <value>Index</value>
+  </data>
+  <data name="calculo.paso.mediaX" xml:space="preserve">
+    <value>Average traffic</value>
+  </data>
+  <data name="calculo.paso.mediaY" xml:space="preserve">
+    <value>Average sales per m²</value>
+  </data>
+  <data name="calculo.paso.pendiente" xml:space="preserve">
+    <value>Slope: how much sales per m² rise for each point of traffic</value>
+  </data>
+  <data name="calculo.paso.ordenada" xml:space="preserve">
+    <value>Intercept</value>
+  </data>
+  <data name="calculo.paso.recta" xml:space="preserve">
+    <value>Fitted line</value>
+  </data>
+  <data name="calculo.paso.r2" xml:space="preserve">
+    <value>R²: how much of the differences in sales per m² traffic explains (0 to 1)</value>
+  </data>
+  <data name="calculo.paso.desvioResiduos" xml:space="preserve">
+    <value>Standard deviation of residuals (standard error of the line)</value>
+  </data>
+  <data name="calculo.paso.residuo" xml:space="preserve">
+    <value>Standardized residual of each section: highlighted beyond ± 1 deviation</value>
+  </data>
+  <data name="calculo.paso.mediaSemana" xml:space="preserve">
+    <value>Average week number</value>
+  </data>
+  <data name="calculo.paso.mediaVentas" xml:space="preserve">
+    <value>Average weekly sales</value>
+  </data>
+  <data name="calculo.paso.pendienteSemana" xml:space="preserve">
+    <value>Slope: how much sales change from one week to the next</value>
+  </data>
+  <data name="calculo.paso.porcentajeSemana" xml:space="preserve">
+    <value>Slope as a percentage of the weekly average</value>
+  </data>
+  <data name="calculo.paso.errorEstandar" xml:space="preserve">
+    <value>Standard error of the line</value>
+  </data>
+  <data name="calculo.paso.t" xml:space="preserve">
+    <value>t statistic of the slope: with |t| ≥ 2 the trend is clear</value>
+  </data>
+  <data name="calculo.paso.banda" xml:space="preserve">
+    <value>Projection band</value>
+  </data>
+  <data name="calculo.paso.escalaCirculacion" xml:space="preserve">
+    <value>Average (x̄) and standard deviation (s) of traffic across sections</value>
+  </data>
+  <data name="calculo.paso.escalaRotacion" xml:space="preserve">
+    <value>Average (x̄) and standard deviation (s) of turnover (sections with stock)</value>
+  </data>
+  <data name="calculo.paso.escalaVentasM2" xml:space="preserve">
+    <value>Average (x̄) and standard deviation (s) of sales per m² (sections with area)</value>
+  </data>
+  <data name="calculo.paso.puntajeZ" xml:space="preserve">
+    <value>z-score of each indicator: how many deviations the section is from the average</value>
+  </data>
+  <data name="calculo.paso.indice" xml:space="preserve">
+    <value>Index = average of the section's z-scores. Good above +0.5, fair between −0.5 and +0.5, low below −0.5</value>
+  </data>
+  <data name="indicadores.analisis" xml:space="preserve">
+    <value>Statistical analysis of the store</value>
+  </data>
+  <data name="indicadores.analisisAyuda" xml:space="preserve">
+    <value>Each result comes from a calculation with this store's data. "See calculation" shows the formula, the actual numbers and the chart.</value>
+  </data>
+  <data name="indicadores.resRegresion" xml:space="preserve">
+    <value>Each point of traffic adds {0} per m². {1} above expected, {2} below.</value>
+  </data>
+  <data name="indicadores.porSemana" xml:space="preserve">
+    <value>per week</value>
+  </data>
+  <data name="indicadores.resTendenciaAlta" xml:space="preserve">
+    <value>Rising: {0}% per week over the last {1} weeks.</value>
+  </data>
+  <data name="indicadores.resTendenciaBaja" xml:space="preserve">
+    <value>Falling: {0}% per week over the last {1} weeks.</value>
+  </data>
+  <data name="indicadores.resTendenciaEstable" xml:space="preserve">
+    <value>No clear trend ({0}% per week over {1} weeks, |t| &lt; 2).</value>
+  </data>
+  <data name="indicadores.resIndiceValor" xml:space="preserve">
+    <value>{0} good · {1} fair · {2} low</value>
+  </data>
+  <data name="indicadores.resIndice" xml:space="preserve">
+    <value>z-score: how many deviations each section is from the store average.</value>
+  </data>
+  <data name="recomendacion.regresionFrenteMotivo" xml:space="preserve">
+    <value>{0} sells {1:$#,##0} per m², {2:$#,##0} more than expected for its traffic ({3:0.#}%): {4:0.0} deviations above the line. With more traffic it could sell more.</value>
+  </data>
+  <data name="recomendacion.regresionSuperficieMotivo" xml:space="preserve">
+    <value>{0} sells {1:$#,##0} per m², {2:$#,##0} more than expected for its traffic ({3:0.#}%): {4:0.0} deviations above the line. With more space it could sell more.</value>
+  </data>
+  <data name="recomendacion.regresionAbajo" xml:space="preserve">
+    <value>Review the assortment and display of {0}</value>
+  </data>
+  <data name="recomendacion.regresionAbajoMotivo" xml:space="preserve">
+    <value>{0} sells {1:$#,##0} per m², {2:$#,##0} less than expected for its traffic ({3:0.#}%): {4:0.0} deviations below the line. People walk by, but buy little.</value>
+  </data>
+  <data name="recomendacion.tendenciaBaja" xml:space="preserve">
+    <value>Store sales are falling</value>
+  </data>
+  <data name="recomendacion.tendenciaBajaMotivo" xml:space="preserve">
+    <value>Over the last {0} weeks sales fall {1:$#,##0} per week ({2:0.#}% of the weekly average), and the drop is clear (t = {3:0.0}).</value>
+  </data>
+  <data name="recomendacion.tendenciaAlta" xml:space="preserve">
+    <value>Store sales are rising</value>
+  </data>
+  <data name="recomendacion.tendenciaAltaMotivo" xml:space="preserve">
+    <value>Over the last {0} weeks sales grow {1:$#,##0} per week ({2:0.#}% of the weekly average), and the rise is clear (t = {3:0.0}). Make sure stock keeps up.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.titulo" xml:space="preserve">
+    <value>See how it is calculated</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.cuerpo" xml:space="preserve">
+    <value>Results and recommendations do not come from fixed rules: they come from statistical calculations with the store's own data (regression, trend and z-score). Each has a **See calculation** button.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
+    <value>Click **See calculation** on an analysis card or a recommendation.|The panel shows the formula, the same formula with the store's numbers and the chart. If you came from a recommendation, its section is highlighted.|**Data** has the table with every value; ▲ and ▼ mark what is above or below expected.|If data is missing (for example, fewer than 3 sections with area), the panel says so instead of showing an unreliable result.|Close with **×** or the Esc key.</value>
   </data>
 </root>

@@ -97,7 +97,7 @@ public class ConstructorReportePdf : IConstructorReporte
     {
         Seccion(T("reportes.resumen"));
         List<IndicadorSectorListado> indicadores = datos.Indicadores ?? new List<IndicadorSectorListado>();
-        int indicePromedio = indicadores.Count > 0 ? (int)Math.Round(indicadores.Average(i => i.IndiceGlobal), 0) : 0;
+        decimal indicePromedio = indicadores.Count > 0 ? Math.Round(indicadores.Average(i => i.IndiceGlobal), 2) : 0;
         Kpi variacion = datos.VariacionVentas == null
             ? new Kpi(T("indicadores.ventasPeriodo"), Moneda(datos.VentasPeriodo), T("pdf.sinPeriodoAnterior"), GRIS)
             : new Kpi(T("indicadores.ventasPeriodo"), Moneda(datos.VentasPeriodo), T("pdf.vsPeriodoAnterior", Porcentaje(datos.VariacionVentas.Value, true)), ColorVariacion(datos.VariacionVentas.Value));
@@ -107,7 +107,7 @@ public class ConstructorReportePdf : IConstructorReporte
         Kpi ventasM2 = datos.SuperficieLocal == null || datos.SuperficieLocal <= 0
             ? new Kpi(T("indicadores.ventasM2Local"), "–", T("pdf.sinSuperficie"), GRIS)
             : new Kpi(T("indicadores.ventasM2Local"), Moneda(datos.VentasPeriodo / datos.SuperficieLocal.Value), T("pdf.superficieLocal", datos.SuperficieLocal.Value.ToString("#,##0.#")), GRIS);
-        Kpi indice = new Kpi(T("comparacion.indicePromedio"), indicadores.Count > 0 ? indicePromedio.ToString() : "–",
+        Kpi indice = new Kpi(T("comparacion.indicePromedio"), indicadores.Count > 0 ? PanelCalculo.FormatearIndice(indicePromedio) : "–",
                              indicadores.Count > 0 ? TextoIndice(indicePromedio) : T("pdf.sinSectores"), indicadores.Count > 0 ? ColorIndice(indicePromedio) : GRIS);
         Tarjetas(variacion, margen, ventasM2, indice);
 
@@ -116,11 +116,11 @@ public class ConstructorReportePdf : IConstructorReporte
         if (indicadores.Count > 0)
         {
             IndicadorSectorListado mejor = indicadores.OrderByDescending(i => i.IndiceGlobal).First();
-            destacados.Add(T("pdf.mejorSector", mejor.Sector, mejor.IndiceGlobal));
+            destacados.Add(T("pdf.mejorSector", mejor.Sector, PanelCalculo.FormatearIndice(mejor.IndiceGlobal)));
             if (indicadores.Count > 1)
             {
                 IndicadorSectorListado peor = indicadores.OrderBy(i => i.IndiceGlobal).First();
-                destacados.Add(T("pdf.sectorRevisar", peor.Sector, peor.IndiceGlobal));
+                destacados.Add(T("pdf.sectorRevisar", peor.Sector, PanelCalculo.FormatearIndice(peor.IndiceGlobal)));
             }
         }
         if (datos.AlertasStock > 0) destacados.Add(T("pdf.alertasStock", datos.AlertasStock));
@@ -197,7 +197,7 @@ public class ConstructorReportePdf : IConstructorReporte
             tabla.AddCell(Celda(Porcentaje(ind.Circulacion, false), fila, Element.ALIGN_RIGHT));
             tabla.AddCell(Celda(Porcentaje(ind.Rotacion, false), fila, Element.ALIGN_RIGHT));
             tabla.AddCell(Celda(ind.CoberturaDias == null ? "–" : T("pdf.dias", ind.CoberturaDias.Value.ToString("#,##0")), fila, Element.ALIGN_RIGHT));
-            tabla.AddCell(CeldaEtiqueta(ind.IndiceGlobal.ToString(), ColorIndice(ind.IndiceGlobal), fila, Element.ALIGN_RIGHT, 24, 3));
+            tabla.AddCell(CeldaEtiqueta(PanelCalculo.FormatearIndice(ind.IndiceGlobal), ColorIndice(ind.IndiceGlobal), fila, Element.ALIGN_RIGHT, 24, 3));
             fila++;
         }
         documento.Add(tabla);
@@ -251,8 +251,8 @@ public class ConstructorReportePdf : IConstructorReporte
         documento.Add(encabezado);
 
         decimal ventasBase = comp.Base.Sum(i => i.Ventas), ventasPropuesto = comp.Propuesto.Sum(i => i.Ventas);
-        int indiceBase = comp.Base.Count > 0 ? (int)Math.Round(comp.Base.Average(i => i.IndiceGlobal), 0) : 0;
-        int indicePropuesto = comp.Propuesto.Count > 0 ? (int)Math.Round(comp.Propuesto.Average(i => i.IndiceGlobal), 0) : 0;
+        decimal indiceBase = comp.Base.Count > 0 ? Math.Round(comp.Base.Average(i => i.IndiceGlobal), 2) : 0;
+        decimal indicePropuesto = comp.Propuesto.Count > 0 ? Math.Round(comp.Propuesto.Average(i => i.IndiceGlobal), 2) : 0;
         var filas = new List<Tuple<IndicadorSectorListado, IndicadorSectorListado>>();
         foreach (IndicadorSectorListado propuesto in comp.Propuesto)
         {
@@ -266,7 +266,7 @@ public class ConstructorReportePdf : IConstructorReporte
             new Kpi(T("comparacion.ventasEstimadas"), Moneda(ventasPropuesto),
                     variacion == null ? T("pdf.sinBase") : T("pdf.vsBase", Porcentaje(variacion.Value, true) + " (" + Signo(ventasPropuesto - ventasBase) + Moneda(ventasPropuesto - ventasBase) + ")"),
                     variacion == null ? GRIS : ColorVariacion(variacion.Value)),
-            new Kpi(T("comparacion.indicePromedio"), indicePropuesto.ToString(), T("pdf.puntosVsBase", Signo(indicePropuesto - indiceBase) + (indicePropuesto - indiceBase)),
+            new Kpi(T("comparacion.indicePromedio"), PanelCalculo.FormatearIndice(indicePropuesto), T("pdf.puntosVsBase", PanelCalculo.FormatearIndice(indicePropuesto - indiceBase)),
                     ColorVariacion(indicePropuesto - indiceBase)),
             new Kpi(T("pdf.sectoresMejoran"), T("pdf.xDeY", mejoran, filas.Count), T("pdf.empeoran", empeoran), empeoran > 0 ? ROJO_TEXTO : GRIS));
 
@@ -282,7 +282,7 @@ public class ConstructorReportePdf : IConstructorReporte
             tabla.AddCell(Celda(Moneda(par.Item1.Ventas), fila, Element.ALIGN_RIGHT));
             tabla.AddCell(Celda(Moneda(par.Item2.Ventas), fila, Element.ALIGN_RIGHT));
             tabla.AddCell(Celda(Porcentaje(diferencia, true), fila, Element.ALIGN_RIGHT, Fuente(8.5f, diferencia != 0, ColorVariacion(diferencia))));
-            tabla.AddCell(Celda(par.Item1.IndiceGlobal + "  →  " + par.Item2.IndiceGlobal, fila, Element.ALIGN_RIGHT));
+            tabla.AddCell(Celda(PanelCalculo.FormatearIndice(par.Item1.IndiceGlobal) + "  →  " + PanelCalculo.FormatearIndice(par.Item2.IndiceGlobal), fila, Element.ALIGN_RIGHT));
             fila++;
         }
         documento.Add(tabla);
@@ -765,16 +765,17 @@ public class ConstructorReportePdf : IConstructorReporte
         DateTime fecha;
         return DateTime.TryParseExact(pPeriodo + "-01", "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out fecha) ? fecha.ToString("MM/yyyy") : pPeriodo;
     }
-    private string TextoIndice(int pIndice)
+    // Índice global = puntaje z: bueno por encima de +0,5, regular entre −0,5 y +0,5, bajo por debajo de −0,5
+    private string TextoIndice(decimal pIndice)
     {
-        if (pIndice >= IndicadorBLL.INDICE_BUENO) return T("pdf.indiceBueno");
-        if (pIndice >= IndicadorBLL.INDICE_REGULAR) return T("pdf.indiceRegular");
+        if (pIndice > IndicadorBLL.CORTE_INDICE) return T("pdf.indiceBueno");
+        if (pIndice >= -IndicadorBLL.CORTE_INDICE) return T("pdf.indiceRegular");
         return T("pdf.indiceBajo");
     }
-    private static BaseColor ColorIndice(int pIndice)
+    private static BaseColor ColorIndice(decimal pIndice)
     {
-        if (pIndice >= IndicadorBLL.INDICE_BUENO) return VERDE;
-        if (pIndice >= IndicadorBLL.INDICE_REGULAR) return AMARILLO;
+        if (pIndice > IndicadorBLL.CORTE_INDICE) return VERDE;
+        if (pIndice >= -IndicadorBLL.CORTE_INDICE) return AMARILLO;
         return ROJO;
     }
     private static BaseColor ColorVariacion(decimal pValor)

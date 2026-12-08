@@ -2196,7 +2196,7 @@
     <value>Текущий остаток ÷ продажи в день: на сколько дней хватит остатка при темпе продаж за период.</value>
   </data>
   <data name="indicadores.ayudaIndice" xml:space="preserve">
-    <value>От 0 до 100: 40% проходимость + 30% оборачиваемость + 30% продажи/м². Оборачиваемость и продажи/м² сравниваются с лучшим сектором магазина (он получает 100). Без площади учитываются только проходимость и оборачиваемость. Зелёный от 70, жёлтый от 50.</value>
+    <value>Среднее z-оценок проходимости, оборачиваемости и продаж/м²: на сколько отклонений секция отличается от среднего по магазину. Зелёный — выше +0,5, жёлтый — от −0,5 до +0,5, красный — ниже −0,5.</value>
   </data>
   <data name="indicadores.evolucion" xml:space="preserve">
     <value>Динамика продаж магазина</value>
@@ -2481,7 +2481,7 @@
     <value>Выгоднее {0}.</value>
   </data>
   <data name="comparacion.conclusionDetalle" xml:space="preserve">
-    <value>По сравнению с {3}, {0} даёт {1} по продажам и {2} п. общего индекса.</value>
+    <value>По сравнению с {3}, {0} даёт {1} по продажам и {2} по общему индексу.</value>
   </data>
   <data name="comparacion.conclusionM2" xml:space="preserve">
     <value>Продажи на м²: {0}.</value>
@@ -2550,7 +2550,7 @@
     <value>{0} к базовому</value>
   </data>
   <data name="pdf.puntosVsBase" xml:space="preserve">
-    <value>{0} п. к базовому</value>
+    <value>{0} к базовому</value>
   </data>
   <data name="pdf.sectoresMejoran" xml:space="preserve">
     <value>Секторы с улучшением</value>
@@ -2787,7 +2787,7 @@
     <value>Вверху показана **текущая ситуация (без изменений)**: реальные продажи, проходимость и общий индекс магазина. Каждый сценарий показывает свои расчётные значения и их отличие от текущей ситуации.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.pasos" xml:space="preserve">
-    <value>Зелёная стрелка вверх означает улучшение, красная вниз — ухудшение.|Продажи сравниваются в процентах, общий индекс — в пунктах (от 0 до 100).|Индекс объединяет проходимость, оборачиваемость и продажи на м²: чем он выше, тем лучше работает магазин.</value>
+    <value>Зелёная стрелка вверх означает улучшение, красная вниз — ухудшение.|Продажи сравниваются в процентах, общий индекс — в отклонениях (например, +0,25).|Индекс объединяет проходимость, оборачиваемость и продажи на м² относительно среднего по магазину: чем выше, тем лучше.</value>
   </data>
   <data name="ayuda.escenarios.estado.titulo" xml:space="preserve">
     <value>Изменение статуса сценария</value>
@@ -3054,16 +3054,16 @@
     <value>Как читать показатели по секциям</value>
   </data>
   <data name="ayuda.indicadores.leer.cuerpo" xml:space="preserve">
-    <value>Таблица показывает результаты каждой секции за выбранный период. Для сравнения секций удобнее всего **Общий индекс** от 0 до 100.</value>
+    <value>Таблица показывает работу каждой секции за выбранный период. Удобнее всего сравнивать секции по **Общему индексу**: 0 — средняя секция магазина; положительные значения лучше, отрицательные хуже.</value>
   </data>
   <data name="ayuda.indicadores.leer.pasos" xml:space="preserve">
-    <value>Выберите магазин и период и нажмите **Применить**.|Смотрите на индекс: зелёный от 70, жёлтый от 50, ниже — красный.|Он складывается из 40 % проходимости, 30 % оборачиваемости и 30 % продаж на м² в сравнении с лучшей секцией магазина.|Как считается каждый столбец, смотрите в блоке **Как рассчитывается каждый показатель?** под таблицей.</value>
+    <value>Выберите магазин и период и нажмите **Применить**.|Смотрите на индекс: зелёный — выше +0,5, жёлтый — от −0,5 до +0,5, красный — ниже −0,5.|Это среднее того, на сколько отклонений секция отличается от среднего по магазину по проходимости, оборачиваемости и продажам на м² (z-оценка). **Как считается индекс каждой секции** показывает расчёт.|Чтобы увидеть расчёт каждого столбца, откройте **Как рассчитывается каждый показатель?** под таблицей.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.titulo" xml:space="preserve">
     <value>Автоматические рекомендации</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.cuerpo" xml:space="preserve">
-    <value>Система анализирует показатели и предлагает действия: увеличить или уменьшить площадь секции, перенести её ближе к входу, пересмотреть цены, пополнить запасы или внести недостающие данные. У каждой рекомендации высокий, средний или низкий приоритет.</value>
+    <value>Рекомендации получаются из статистического анализа магазина: секции, продающие больше или меньше ожидаемого при своей проходимости (регрессия), недельный тренд продаж и маржа намного ниже средней. Также сообщается о низких или избыточных остатках и недостающих данных.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.pasos" xml:space="preserve">
     <value>Прочитайте причину под каждой рекомендацией: она объясняет, какой показатель её вызвал.|Если есть кнопка **Создать сценарий**, она открывает Сценарии с уже внесённым изменением.|Смоделируйте и сравните изменение, прежде чем вносить его в магазине.</value>
@@ -3934,5 +3934,236 @@
   </data>
   <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
     <value>**Ключ интеграции недействителен**: его пересоздали или скопировали с ошибкой; скопируйте снова или создайте новый.|**XML не соответствует схеме**: в сообщении указана строка; форматы лежат в Esquemas (Ventas.xsd, Stock.xsd, Conteos.xsd).|**Магазин не принадлежит компании ключа**: атрибут codigoLocal должен быть магазином этой компании.|**Товар или секция не существуют**: кода нет в компании или магазине.|**Не удалось подключиться к веб-сервису**: проверьте, что сайт работает, и адрес в разделе Подключение.</value>
+  </data>
+  <data name="calculo.verCalculo" xml:space="preserve">
+    <value>Показать расчёт</value>
+  </data>
+  <data name="calculo.verCalculoIndice" xml:space="preserve">
+    <value>Как считается индекс каждой секции</value>
+  </data>
+  <data name="calculo.cerrar" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="calculo.pasoAPaso" xml:space="preserve">
+    <value>По шагам</value>
+  </data>
+  <data name="calculo.datos" xml:space="preserve">
+    <value>Данные</value>
+  </data>
+  <data name="calculo.porEncima" xml:space="preserve">
+    <value>Выше ожидаемого</value>
+  </data>
+  <data name="calculo.porDebajo" xml:space="preserve">
+    <value>Ниже ожидаемого</value>
+  </data>
+  <data name="calculo.dentroDeLoEsperado" xml:space="preserve">
+    <value>В пределах ожидаемого</value>
+  </data>
+  <data name="calculo.rectaAjustada" xml:space="preserve">
+    <value>Линия регрессии</value>
+  </data>
+  <data name="calculo.ventasReales" xml:space="preserve">
+    <value>Фактические продажи</value>
+  </data>
+  <data name="calculo.bandaProyeccion" xml:space="preserve">
+    <value>Прогноз ± 2 стандартные ошибки</value>
+  </data>
+  <data name="calculo.proyeccion" xml:space="preserve">
+    <value>прогноз</value>
+  </data>
+  <data name="calculo.regresion.titulo" xml:space="preserve">
+    <value>Проходимость и продажи на м²</value>
+  </data>
+  <data name="calculo.regresion.explicacion" xml:space="preserve">
+    <value>Линейная регрессия методом наименьших квадратов, одна точка на секцию: x = проходимость, y = продажи на м². Линия показывает, сколько секция должна продавать при своей проходимости; остаток (факт − ожидание) показывает, кто продаёт больше или меньше ожидаемого.</value>
+  </data>
+  <data name="calculo.regresion.pocosSectores" xml:space="preserve">
+    <value>Для расчёта линии нужно не меньше {0} секций с площадью и продажами (сейчас {1}).</value>
+  </data>
+  <data name="calculo.regresion.mismaCirculacion" xml:space="preserve">
+    <value>У всех секций одинаковая проходимость: её влияние на продажи оценить нельзя.</value>
+  </data>
+  <data name="calculo.tendencia.titulo" xml:space="preserve">
+    <value>Тренд продаж по неделям</value>
+  </data>
+  <data name="calculo.tendencia.explicacion" xml:space="preserve">
+    <value>Линейная регрессия продаж каждой недели (блоки по 7 дней, заканчивающиеся сегодня) от номера недели. Наклон показывает, на сколько продажи растут или падают за неделю; при |t| ≥ 2 тренд явный. Линия прогнозирует следующие 4 недели с полосой ± 2 стандартные ошибки.</value>
+  </data>
+  <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
+    <value>Чтобы увидеть тренд, нужно не меньше {0} недель с продажами (сейчас {1}).</value>
+  </data>
+  <data name="calculo.indice.titulo" xml:space="preserve">
+    <value>Общий индекс по секциям</value>
+  </data>
+  <data name="calculo.indice.explicacion" xml:space="preserve">
+    <value>Для каждого показателя (проходимость, оборачиваемость и продажи на м²) считается, на сколько стандартных отклонений секция отличается от среднего по магазину (z-оценка). Индекс — среднее этих оценок: 0 — средняя секция, +1 — на одно отклонение выше.</value>
+  </data>
+  <data name="calculo.indice.pocosSectores" xml:space="preserve">
+    <value>Для сравнения со средним по магазину нужно не меньше 2 секций.</value>
+  </data>
+  <data name="calculo.ejeCirculacion" xml:space="preserve">
+    <value>Проходимость (%)</value>
+  </data>
+  <data name="calculo.ejeVentasM2" xml:space="preserve">
+    <value>Продажи на м²</value>
+  </data>
+  <data name="calculo.ejeSemana" xml:space="preserve">
+    <value>Неделя</value>
+  </data>
+  <data name="calculo.ejeVentas" xml:space="preserve">
+    <value>Продажи</value>
+  </data>
+  <data name="calculo.ejeIndice" xml:space="preserve">
+    <value>Индекс (отклонения)</value>
+  </data>
+  <data name="calculo.colCirculacion" xml:space="preserve">
+    <value>Проходимость (x)</value>
+  </data>
+  <data name="calculo.colVentasM2" xml:space="preserve">
+    <value>Продажи/м² (y)</value>
+  </data>
+  <data name="calculo.colEsperado" xml:space="preserve">
+    <value>Ожидаемое (ŷ)</value>
+  </data>
+  <data name="calculo.colResiduo" xml:space="preserve">
+    <value>Остаток (y − ŷ)</value>
+  </data>
+  <data name="calculo.colZ" xml:space="preserve">
+    <value>z</value>
+  </data>
+  <data name="calculo.colVentas" xml:space="preserve">
+    <value>Продажи (y)</value>
+  </data>
+  <data name="calculo.colZCirculacion" xml:space="preserve">
+    <value>z проходимость</value>
+  </data>
+  <data name="calculo.colZRotacion" xml:space="preserve">
+    <value>z оборачиваемость</value>
+  </data>
+  <data name="calculo.colZVentasM2" xml:space="preserve">
+    <value>z продажи/м²</value>
+  </data>
+  <data name="calculo.colIndice" xml:space="preserve">
+    <value>Индекс</value>
+  </data>
+  <data name="calculo.paso.mediaX" xml:space="preserve">
+    <value>Средняя проходимость</value>
+  </data>
+  <data name="calculo.paso.mediaY" xml:space="preserve">
+    <value>Средние продажи на м²</value>
+  </data>
+  <data name="calculo.paso.pendiente" xml:space="preserve">
+    <value>Наклон: на сколько растут продажи на м² с каждым пунктом проходимости</value>
+  </data>
+  <data name="calculo.paso.ordenada" xml:space="preserve">
+    <value>Свободный член</value>
+  </data>
+  <data name="calculo.paso.recta" xml:space="preserve">
+    <value>Линия регрессии</value>
+  </data>
+  <data name="calculo.paso.r2" xml:space="preserve">
+    <value>R²: какую часть различий в продажах на м² объясняет проходимость (от 0 до 1)</value>
+  </data>
+  <data name="calculo.paso.desvioResiduos" xml:space="preserve">
+    <value>Отклонение остатков (стандартная ошибка линии)</value>
+  </data>
+  <data name="calculo.paso.residuo" xml:space="preserve">
+    <value>Стандартизованный остаток каждой секции: выделяется за пределами ± 1 отклонения</value>
+  </data>
+  <data name="calculo.paso.mediaSemana" xml:space="preserve">
+    <value>Средний номер недели</value>
+  </data>
+  <data name="calculo.paso.mediaVentas" xml:space="preserve">
+    <value>Средние продажи за неделю</value>
+  </data>
+  <data name="calculo.paso.pendienteSemana" xml:space="preserve">
+    <value>Наклон: насколько меняются продажи от недели к неделе</value>
+  </data>
+  <data name="calculo.paso.porcentajeSemana" xml:space="preserve">
+    <value>Наклон в процентах от среднего за неделю</value>
+  </data>
+  <data name="calculo.paso.errorEstandar" xml:space="preserve">
+    <value>Стандартная ошибка линии</value>
+  </data>
+  <data name="calculo.paso.t" xml:space="preserve">
+    <value>t-статистика наклона: при |t| ≥ 2 тренд явный</value>
+  </data>
+  <data name="calculo.paso.banda" xml:space="preserve">
+    <value>Полоса прогноза</value>
+  </data>
+  <data name="calculo.paso.escalaCirculacion" xml:space="preserve">
+    <value>Среднее (x̄) и отклонение (s) проходимости по секциям</value>
+  </data>
+  <data name="calculo.paso.escalaRotacion" xml:space="preserve">
+    <value>Среднее (x̄) и отклонение (s) оборачиваемости (секции с остатками)</value>
+  </data>
+  <data name="calculo.paso.escalaVentasM2" xml:space="preserve">
+    <value>Среднее (x̄) и отклонение (s) продаж на м² (секции с площадью)</value>
+  </data>
+  <data name="calculo.paso.puntajeZ" xml:space="preserve">
+    <value>z-оценка каждого показателя: на сколько отклонений секция отличается от среднего</value>
+  </data>
+  <data name="calculo.paso.indice" xml:space="preserve">
+    <value>Индекс = среднее z-оценок секции. Хорошо — выше +0,5, средне — от −0,5 до +0,5, низко — ниже −0,5</value>
+  </data>
+  <data name="indicadores.analisis" xml:space="preserve">
+    <value>Статистический анализ магазина</value>
+  </data>
+  <data name="indicadores.analisisAyuda" xml:space="preserve">
+    <value>Каждый результат — расчёт по данным этого магазина. «Показать расчёт» открывает формулу, реальные числа и график.</value>
+  </data>
+  <data name="indicadores.resRegresion" xml:space="preserve">
+    <value>Каждый пункт проходимости добавляет {0} на м². Выше ожидаемого: {1}, ниже: {2}.</value>
+  </data>
+  <data name="indicadores.porSemana" xml:space="preserve">
+    <value>в неделю</value>
+  </data>
+  <data name="indicadores.resTendenciaAlta" xml:space="preserve">
+    <value>Рост: {0}% в неделю за последние {1} недель.</value>
+  </data>
+  <data name="indicadores.resTendenciaBaja" xml:space="preserve">
+    <value>Снижение: {0}% в неделю за последние {1} недель.</value>
+  </data>
+  <data name="indicadores.resTendenciaEstable" xml:space="preserve">
+    <value>Явного тренда нет ({0}% в неделю за {1} недель, |t| &lt; 2).</value>
+  </data>
+  <data name="indicadores.resIndiceValor" xml:space="preserve">
+    <value>{0} хорошо · {1} средне · {2} низко</value>
+  </data>
+  <data name="indicadores.resIndice" xml:space="preserve">
+    <value>z-оценка: на сколько отклонений каждая секция отличается от среднего по магазину.</value>
+  </data>
+  <data name="recomendacion.regresionFrenteMotivo" xml:space="preserve">
+    <value>{0} продаёт {1:$#,##0} на м², на {2:$#,##0} больше ожидаемого при его проходимости ({3:0.#}%): на {4:0.0} отклонения выше линии. При большем потоке мог бы продавать больше.</value>
+  </data>
+  <data name="recomendacion.regresionSuperficieMotivo" xml:space="preserve">
+    <value>{0} продаёт {1:$#,##0} на м², на {2:$#,##0} больше ожидаемого при его проходимости ({3:0.#}%): на {4:0.0} отклонения выше линии. С большей площадью мог бы продавать больше.</value>
+  </data>
+  <data name="recomendacion.regresionAbajo" xml:space="preserve">
+    <value>Пересмотреть ассортимент и выкладку в {0}</value>
+  </data>
+  <data name="recomendacion.regresionAbajoMotivo" xml:space="preserve">
+    <value>{0} продаёт {1:$#,##0} на м², на {2:$#,##0} меньше ожидаемого при его проходимости ({3:0.#}%): на {4:0.0} отклонения ниже линии. Люди проходят, но покупают мало.</value>
+  </data>
+  <data name="recomendacion.tendenciaBaja" xml:space="preserve">
+    <value>Продажи магазина снижаются</value>
+  </data>
+  <data name="recomendacion.tendenciaBajaMotivo" xml:space="preserve">
+    <value>За последние {0} недель продажи падают на {1:$#,##0} в неделю ({2:0.#}% от среднего за неделю), и снижение явное (t = {3:0.0}).</value>
+  </data>
+  <data name="recomendacion.tendenciaAlta" xml:space="preserve">
+    <value>Продажи магазина растут</value>
+  </data>
+  <data name="recomendacion.tendenciaAltaMotivo" xml:space="preserve">
+    <value>За последние {0} недель продажи растут на {1:$#,##0} в неделю ({2:0.#}% от среднего за неделю), и рост явный (t = {3:0.0}). Проверьте, хватает ли остатков.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.titulo" xml:space="preserve">
+    <value>Как это считается</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.cuerpo" xml:space="preserve">
+    <value>Результаты и рекомендации получаются не по фиксированным правилам, а из статистических расчётов по данным самого магазина (регрессия, тренд и z-оценка). У каждого есть кнопка **Показать расчёт**.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
+    <value>Нажмите **Показать расчёт** на карточке анализа или у рекомендации.|В окне — формула, та же формула с числами магазина и график. Если вы пришли из рекомендации, её секция выделена.|В разделе **Данные** — таблица со всеми значениями; ▲ и ▼ отмечают то, что выше или ниже ожидаемого.|Если данных не хватает (например, меньше 3 секций с площадью), окно сообщает об этом вместо ненадёжного результата.|Закройте кнопкой **×** или клавишей Esc.</value>
   </data>
 </root>

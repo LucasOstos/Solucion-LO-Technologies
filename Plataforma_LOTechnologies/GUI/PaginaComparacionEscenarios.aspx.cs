@@ -71,11 +71,11 @@ public partial class PaginaComparacionEscenarios : PaginaSegura
     private void ArmarConclusion(string pNombreA, string pNombreB, List<IndicadorSectorListado> pA, List<IndicadorSectorListado> pB)
     {
         decimal ventasA = pA.Sum(p => p.Ventas), ventasB = pB.Sum(p => p.Ventas);
-        int indiceA = pA.Count > 0 ? (int)Math.Round(pA.Average(p => p.IndiceGlobal), 0) : 0;
-        int indiceB = pB.Count > 0 ? (int)Math.Round(pB.Average(p => p.IndiceGlobal), 0) : 0;
+        decimal indiceA = pA.Count > 0 ? Math.Round(pA.Average(p => p.IndiceGlobal), 2) : 0;
+        decimal indiceB = pB.Count > 0 ? Math.Round(pB.Average(p => p.IndiceGlobal), 2) : 0;
         decimal? ventasM2A = VentasPorM2(pA), ventasM2B = VentasPorM2(pB);
         decimal variacionVentas = IndicadorBLL.Variacion(ventasB, ventasA) ?? 0;
-        int diferenciaIndice = indiceB - indiceA;
+        decimal diferenciaIndice = indiceB - indiceA;
         if (variacionVentas == 0 && diferenciaIndice == 0)
         {
             litConclusion.Text = HttpUtility.HtmlEncode(Traducir("comparacion.conclusionIgual", pNombreA, pNombreB));
@@ -85,7 +85,7 @@ public partial class PaginaComparacionEscenarios : PaginaSegura
             bool convieneB = variacionVentas > 0 || (variacionVentas == 0 && diferenciaIndice > 0);
             litConclusion.Text = "<strong>" + HttpUtility.HtmlEncode(Traducir("comparacion.conclusionConviene", convieneB ? pNombreB : pNombreA)) + "</strong> "
                 + HttpUtility.HtmlEncode(Traducir("comparacion.conclusionDetalle", pNombreB, Signo(variacionVentas) + variacionVentas.ToString("0.#") + "%",
-                                                  Signo(diferenciaIndice) + diferenciaIndice, pNombreA));
+                                                  PanelCalculo.FormatearIndice(diferenciaIndice), pNombreA));
         }
         decimal? variacionM2 = ventasM2A != null && ventasM2B != null ? IndicadorBLL.Variacion(ventasM2B.Value, ventasM2A.Value) : null;
         litConclusionDetalle.Text = variacionM2 == null ? ""
@@ -244,7 +244,7 @@ public partial class PaginaComparacionEscenarios : PaginaSegura
             new IndicadorComparado { Nombre = Traducir("indicadores.colVentasM2"), Valor = ventasPorM2 },
             new IndicadorComparado { Nombre = Traducir("comparacion.circulacionPromedio"), Valor = $"{circulacionPromedio:0.0}%" },
             new IndicadorComparado { Nombre = Traducir("comparacion.rotacionPromedio"), Valor = $"{rotacionPromedio:0.0}%" },
-            new IndicadorComparado { Nombre = Traducir("comparacion.indicePromedio"), Valor = indiceGlobalPromedio.ToString("0") }
+            new IndicadorComparado { Nombre = Traducir("comparacion.indicePromedio"), Valor = PanelCalculo.FormatearIndice(Math.Round(indiceGlobalPromedio, 2)) }
         };
     }
     private List<DiferenciaComparacion> ArmarDiferenciasPorSector(List<IndicadorSectorListado> proyectadosA, List<IndicadorSectorListado> proyectadosB)

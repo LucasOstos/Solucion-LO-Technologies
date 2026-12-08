@@ -102,6 +102,26 @@ namespace DAL
             }
             return meses;
         }
+        // Ventas del local por día entre dos fechas inclusive (los días sin ventas no aparecen)
+        public Dictionary<DateTime, decimal> ObtenerVentasPorDia(int pCodigoLocal, DateTime pDesde, DateTime pHasta)
+        {
+            var dias = new Dictionary<DateTime, decimal>();
+            string query = @"SELECT CAST(Fecha AS DATE) AS Dia, SUM(ImporteTotal) AS Monto FROM Venta
+                             WHERE CodigoLocal = @CodigoLocal AND Fecha >= @Desde AND Fecha < @HastaExclusivo GROUP BY CAST(Fecha AS DATE)";
+            using (SqlConnection CO = acceso.NuevaConexion())
+            using (SqlCommand CM = new SqlCommand(query, CO))
+            {
+                CM.Parameters.AddWithValue("@CodigoLocal", pCodigoLocal);
+                CM.Parameters.AddWithValue("@Desde", pDesde.Date);
+                CM.Parameters.AddWithValue("@HastaExclusivo", pHasta.Date.AddDays(1));
+                CO.Open();
+                using (SqlDataReader DR = CM.ExecuteReader())
+                {
+                    while (DR.Read()) dias[Convert.ToDateTime(DR["Dia"]).Date] = Convert.ToDecimal(DR["Monto"]);
+                }
+            }
+            return dias;
+        }
         public decimal ObtenerTotalVentasEntreFechas(int pCodigoLocal, DateTime pDesde, DateTime pHasta)
         {
             string query = @"SELECT ISNULL(SUM(ImporteTotal), 0) FROM Venta

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Web;
@@ -62,6 +63,11 @@ public partial class PaginaIndicadores : PaginaSegura
         litVariacionLocal.Text = MostrarVariacion(IndicadorBLL.Variacion(ventasLocal, ventasAnteriorLocal), ventasLocal, ventasAnteriorLocal)
             + " " + HttpUtility.HtmlEncode(Traducir("indicadores.vsAnterior"));
         MostrarEvolucion();
+        // Análisis estadísticos (Strategy: IndicadorBLL es el contexto)
+        ResultadoAnalisis tendencia = indicadorBLL.AnalizarTendencia(CodigoLocalActual);
+        ResultadoAnalisis regresion = indicadorBLL.AnalizarRegresion(indicadores);
+        ResultadoAnalisis indice = indicadorBLL.AnalizarIndice(indicadores);
+        MostrarAnalisis(regresion, tendencia, indice, indicadores.Count > 0);
         if (indicadores.Count == 0)
         {
             rptIndicadoresSector.Visible = false;
@@ -78,7 +84,7 @@ public partial class PaginaIndicadores : PaginaSegura
         MostrarMapa(indicadores);
         if (meses == 1) indicadorBLL.GuardarIndicadores(CodigoLocalActual, DateTime.Now.ToString("yyyy-MM"), indicadores);
         List<StockListado> stock = stockBLL.ObtenerStockPorLocal(CodigoLocalActual);
-        List<RecomendacionBE> recomendaciones = recomendacionBLL.GenerarRecomendaciones(CodigoLocalActual, indicadores, stock);
+        List<RecomendacionBE> recomendaciones = recomendacionBLL.GenerarRecomendaciones(CodigoLocalActual, indicadores, stock, regresion, tendencia);
         if (recomendaciones.Count == 0)
         {
             rptRecomendaciones.Visible = false;
@@ -93,6 +99,82 @@ public partial class PaginaIndicadores : PaginaSegura
         }
         if (meses == 1) recomendacionBLL.GuardarRecomendaciones(CodigoLocalActual, recomendaciones);
     }
+    #region Análisis estadístico
+    // Tres tarjetas (regresión, tendencia, índice) con su resultado en una línea y el botón "Ver cálculo"; los paneles van ocultos al pie
+    private void MostrarAnalisis(ResultadoAnalisis pRegresion, ResultadoAnalisis pTendencia, ResultadoAnalisis pIndice, bool pHaySectores)
+    {
+        var sb = new StringBuilder();
+        // Regresión
+        string valor, detalle;
+        if (pRegresion.DatosSuficientes)
+        {
+            valor = "R² = " + pRegresion.Valor("r2").ToString("0.00", CultureInfo.CurrentCulture);
+            detalle = Traducir("indicadores.resRegresion", pRegresion.Valor("b").ToString("$#,##0.##", CultureInfo.CurrentCulture),
+                               pRegresion.Filas.Count(f => f.Clasificacion == "arriba"), pRegresion.Filas.Count(f => f.Clasificacion == "abajo"));
+        }
+        else
+        {
+            valor = "—";
+            detalle = Traducir(pRegresion.ClaveDatosInsuficientes, pRegresion.ParametrosInsuficientes);
+        }
+        sb.Append(Tarjeta("calculo.regresion.titulo", valor, detalle, ResultadoAnalisis.REGRESION, ""));
+        // Tendencia
+        string clase = "";
+        if (pTendencia.DatosSuficientes)
+        {
+            decimal b = pTendencia.Valor("b"), t = pTendencia.Valor("t");
+            clase = t >= Estadistica.CORTE_T ? "ind-analisis-sube" : t <= -Estadistica.CORTE_T ? "ind-analisis-baja" : "";
+            valor = (b > 0 ? "▲ +" : b < 0 ? "▼ " : "") + b.ToString("$#,##0", CultureInfo.CurrentCulture) + " " + Traducir("indicadores.porSemana");
+            detalle = Traducir(t >= Estadistica.CORTE_T ? "indicadores.resTendenciaAlta" : t <= -Estadistica.CORTE_T ? "indicadores.resTendenciaBaja" : "indicadores.resTendenciaEstable",
+                               pTendencia.Valor("porcentaje").ToString("+0.#;-0.#;0", CultureInfo.CurrentCulture), (int)pTendencia.Valor("n"));
+        }
+        else
+        {
+            valor = "—";
+            detalle = Traducir(pTendencia.ClaveDatosInsuficientes, pTendencia.ParametrosInsuficientes);
+        }
+        sb.Append(Tarjeta("calculo.tendencia.titulo", valor, detalle, ResultadoAnalisis.TENDENCIA, clase));
+        // Índice
+        if (pIndice.DatosSuficientes)
+        {
+            valor = Traducir("indicadores.resIndiceValor", pIndice.Filas.Count(f => f.Clasificacion == "arriba"),
+                             pIndice.Filas.Count(f => f.Clasificacion == "normal"), pIndice.Filas.Count(f => f.Clasificacion == "abajo"));
+            detalle = Traducir("indicadores.resIndice");
+        }
+        else
+        {
+            valor = "—";
+            detalle = Traducir(pIndice.ClaveDatosInsuficientes, pIndice.ParametrosInsuficientes);
+        }
+        sb.Append(Tarjeta("calculo.indice.titulo", valor, detalle, ResultadoAnalisis.INDICE, ""));
+        litAnalisis.Text = sb.ToString();
+        pnlAnalisis.Visible = true;
+
+        Func<string, object[], string> traducir = Traducir;
+        litPanelesCalculo.Text = PanelCalculo.Generar(pRegresion, traducir) + PanelCalculo.Generar(pTendencia, traducir) + PanelCalculo.Generar(pIndice, traducir);
+        litBotonIndice.Text = pHaySectores ? PanelCalculo.Boton(ResultadoAnalisis.INDICE, Traducir("calculo.verCalculoIndice")) : "";
+    }
+    private string Tarjeta(string pClaveTitulo, string pValor, string pDetalle, string pCodigo, string pClase)
+    {
+        return "<div class=\"ind-analisis-tarjeta " + pClase + "\">"
+             + "<div class=\"texto-secundario\">" + HttpUtility.HtmlEncode(Traducir(pClaveTitulo)) + "</div>"
+             + "<div class=\"ind-analisis-valor\">" + HttpUtility.HtmlEncode(pValor) + "</div>"
+             + "<div class=\"ind-analisis-detalle\">" + HttpUtility.HtmlEncode(pDetalle) + "</div>"
+             + PanelCalculo.Boton(pCodigo, Traducir("calculo.verCalculo")) + "</div>";
+    }
+    // Botón "Ver cálculo" de una recomendación que salió de un análisis (marca el sector en el panel)
+    protected string BotonCalculo(object pDato)
+    {
+        RecomendacionBE recomendacion = pDato as RecomendacionBE;
+        if (recomendacion == null || string.IsNullOrEmpty(recomendacion.Analisis)) return "";
+        return PanelCalculo.Boton(recomendacion.Analisis, Traducir("calculo.verCalculo"), recomendacion.CodigoSector);
+    }
+    // Puntaje z con signo y dos decimales: +0,83 / −0,41
+    protected static string FormatearIndice(object pIndice)
+    {
+        return PanelCalculo.FormatearIndice(pIndice == null ? 0 : Convert.ToDecimal(pIndice));
+    }
+    #endregion
     protected string UrlCrearEscenario(object pDato)
     {
         RecomendacionBE recomendacion = pDato as RecomendacionBE;
@@ -173,7 +255,7 @@ public partial class PaginaIndicadores : PaginaSegura
                 Nombre = sector.Nombre,
                 Ubicacion = sector.Ubicacion,
                 Valor = valor,
-                ValorTexto = indicador == "indice" ? valor?.ToString("0") : esMoneda ? MapaLocal.FormatearMoneda(valor) : MapaLocal.FormatearPorcentaje(valor)
+                ValorTexto = indicador == "indice" ? (valor == null ? null : FormatearIndice(valor.Value)) : esMoneda ? MapaLocal.FormatearMoneda(valor) : MapaLocal.FormatearPorcentaje(valor)
             });
         }
         // Plano dibujado del local si existe; si no, la grilla de 3 x 3 sobre la imagen del layout vigente

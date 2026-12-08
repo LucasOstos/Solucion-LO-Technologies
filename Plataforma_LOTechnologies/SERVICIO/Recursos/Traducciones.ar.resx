@@ -2196,7 +2196,7 @@
     <value>المخزون الحالي ÷ الوحدات المباعة يومياً: عدد الأيام التي يكفيها المخزون بوتيرة بيع الفترة.</value>
   </data>
   <data name="indicadores.ayudaIndice" xml:space="preserve">
-    <value>من 0 إلى 100: 40% الحركة + 30% الدوران + 30% المبيعات/م². يُقارن الدوران والمبيعات/م² بأفضل قسم في المتجر (الذي يحصل على 100). بدون مساحة مسجلة تُستخدم الحركة والدوران فقط. أخضر من 70، أصفر من 50.</value>
+    <value>متوسط الدرجات z للحركة ودوران المخزون والمبيعات/م²: عدد الانحرافات بين القسم ومتوسط المتجر. أخضر فوق +0.5، وأصفر بين −0.5 و+0.5، وأحمر تحت −0.5.</value>
   </data>
   <data name="indicadores.evolucion" xml:space="preserve">
     <value>تطور مبيعات المتجر</value>
@@ -2481,7 +2481,7 @@
     <value>{0} هو الخيار الأفضل.</value>
   </data>
   <data name="comparacion.conclusionDetalle" xml:space="preserve">
-    <value>مقارنةً بـ {3}، يتوقع {0} {1} في المبيعات و{2} نقاط في المؤشر العام.</value>
+    <value>مقارنةً بـ {3}، يتوقع {0} {1} في المبيعات و{2} في المؤشر العام.</value>
   </data>
   <data name="comparacion.conclusionM2" xml:space="preserve">
     <value>المبيعات لكل م²: {0}.</value>
@@ -2550,7 +2550,7 @@
     <value>{0} مقارنة بالأساس</value>
   </data>
   <data name="pdf.puntosVsBase" xml:space="preserve">
-    <value>{0} نقطة مقارنة بالأساس</value>
+    <value>{0} مقارنة بالأساس</value>
   </data>
   <data name="pdf.sectoresMejoran" xml:space="preserve">
     <value>الأقسام التي تتحسن</value>
@@ -2787,7 +2787,7 @@
     <value>في الأعلى يظهر **الوضع الحالي (دون تغييرات)**: المبيعات وحركة المرور والمؤشر العام الفعلية للمتجر. ويعرض كل سيناريو قيمه المقدّرة ومقدار تغيرها مقارنة بهذا الوضع.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.pasos" xml:space="preserve">
-    <value>السهم الأخضر للأعلى يعني تحسّن القيمة، والسهم الأحمر للأسفل يعني تراجعها.|تُقارن المبيعات بالنسبة المئوية والمؤشر العام بالنقاط (من 0 إلى 100).|يجمع المؤشر بين حركة المرور ودوران المخزون والمبيعات لكل م²: كلما ارتفع كان أداء المتجر أفضل.</value>
+    <value>السهم الأخضر للأعلى يعني تحسّن القيمة، والسهم الأحمر للأسفل يعني تراجعها.|تُقارن المبيعات بالنسبة المئوية والمؤشر العام بالانحرافات (مثلًا +0.25).|يجمع المؤشر بين الحركة ودوران المخزون والمبيعات لكل م² مقارنةً بمتوسط المتجر: كلما ارتفع كان الأداء أفضل.</value>
   </data>
   <data name="ayuda.escenarios.estado.titulo" xml:space="preserve">
     <value>تغيير حالة السيناريو</value>
@@ -3054,16 +3054,16 @@
     <value>قراءة المؤشرات حسب القسم</value>
   </data>
   <data name="ayuda.indicadores.leer.cuerpo" xml:space="preserve">
-    <value>يعرض الجدول أداء كل قسم في الفترة المختارة. أنفع قيمة لمقارنة الأقسام هي **المؤشر العام**، من 0 إلى 100.</value>
+    <value>يبيّن الجدول أداء كل قسم في الفترة المختارة. أنفع رقم لمقارنة الأقسام هو **المؤشر العام**: 0 قسم متوسط في المتجر؛ والقيم الموجبة أداؤها أفضل والسالبة أسوأ.</value>
   </data>
   <data name="ayuda.indicadores.leer.pasos" xml:space="preserve">
-    <value>اختر المتجر والفترة وانقر على **تطبيق**.|انظر إلى المؤشر: أخضر من 70، وأصفر من 50، وأحمر دون ذلك.|يجمع 40% حركة المرور و30% دوران المخزون و30% المبيعات لكل م²، مقارنة بأفضل قسم في المتجر.|لمعرفة طريقة حساب كل عمود، افتح **كيف يُحسب كل مؤشر؟** أسفل الجدول.</value>
+    <value>اختر المتجر والفترة، ثم انقر على **تطبيق**.|انظر إلى المؤشر: أخضر فوق +0.5، وأصفر بين −0.5 و+0.5، وأحمر تحت −0.5.|هو متوسط عدد الانحرافات بين القسم ومتوسط المتجر في الحركة ودوران المخزون والمبيعات لكل م² (الدرجة z). يعرض **عرض طريقة حساب مؤشر كل قسم** الحساب.|لمعرفة طريقة حساب كل عمود، افتح **كيف يُحسب كل مؤشر؟** أسفل الجدول.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.titulo" xml:space="preserve">
     <value>التوصيات التلقائية</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.cuerpo" xml:space="preserve">
-    <value>يراجع النظام المؤشرات ويقترح إجراءات: توسيع مساحة قسم أو تقليصها، أو نقله إلى الواجهة، أو مراجعة الأسعار، أو إعادة التخزين، أو إدخال بيانات ناقصة. ولكل منها أولوية عالية أو متوسطة أو منخفضة.</value>
+    <value>تأتي التوصيات من التحليل الإحصائي للمتجر: الأقسام التي تبيع أكثر أو أقل من المتوقع لحركتها (الانحدار)، واتجاه المبيعات الأسبوعية، والهامش الأقل بكثير من المتوسط. كما تنبّه إلى المخزون المنخفض أو الزائد والبيانات الناقصة.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.pasos" xml:space="preserve">
     <value>اقرأ السبب أسفل كل توصية: فهو يوضح القيمة التي أدّت إليها.|إذا ظهر **إنشاء سيناريو**، يفتح هذا الزر السيناريوهات مع التغيير مُدخلًا مسبقًا.|حاكِه وقارنه قبل تطبيقه في المتجر.</value>
@@ -3934,5 +3934,236 @@
   </data>
   <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
     <value>**مفتاح التكامل غير صالح**: أُعيد إنشاؤه أو نُسخ خطأً؛ انسخه مجددًا أو أنشئ مفتاحًا جديدًا.|**ملف XML لا يطابق المخطط**: تشير الرسالة إلى السطر؛ الصيغ موجودة في Esquemas (Ventas.xsd وStock.xsd وConteos.xsd).|**المتجر لا يتبع شركة المفتاح**: يجب أن تكون السمة codigoLocal متجرًا لتلك الشركة.|**منتج أو قسم غير موجود**: الرمز غير موجود في الشركة أو المتجر.|**تعذّر الاتصال بخدمة الويب**: تحقق من أن الموقع يعمل ومن العنوان في الاتصال.</value>
+  </data>
+  <data name="calculo.verCalculo" xml:space="preserve">
+    <value>عرض الحساب</value>
+  </data>
+  <data name="calculo.verCalculoIndice" xml:space="preserve">
+    <value>عرض طريقة حساب مؤشر كل قسم</value>
+  </data>
+  <data name="calculo.cerrar" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="calculo.pasoAPaso" xml:space="preserve">
+    <value>خطوة بخطوة</value>
+  </data>
+  <data name="calculo.datos" xml:space="preserve">
+    <value>البيانات</value>
+  </data>
+  <data name="calculo.porEncima" xml:space="preserve">
+    <value>أعلى من المتوقع</value>
+  </data>
+  <data name="calculo.porDebajo" xml:space="preserve">
+    <value>أقل من المتوقع</value>
+  </data>
+  <data name="calculo.dentroDeLoEsperado" xml:space="preserve">
+    <value>ضمن المتوقع</value>
+  </data>
+  <data name="calculo.rectaAjustada" xml:space="preserve">
+    <value>خط الانحدار</value>
+  </data>
+  <data name="calculo.ventasReales" xml:space="preserve">
+    <value>المبيعات الفعلية</value>
+  </data>
+  <data name="calculo.bandaProyeccion" xml:space="preserve">
+    <value>التوقع ± خطأين معياريين</value>
+  </data>
+  <data name="calculo.proyeccion" xml:space="preserve">
+    <value>توقع</value>
+  </data>
+  <data name="calculo.regresion.titulo" xml:space="preserve">
+    <value>الحركة والمبيعات لكل م²</value>
+  </data>
+  <data name="calculo.regresion.explicacion" xml:space="preserve">
+    <value>انحدار خطي بطريقة المربعات الصغرى بنقطة لكل قسم: x = الحركة، y = المبيعات لكل م². يبيّن الخط ما يُتوقع أن يبيعه القسم وفق حركته، ويُظهر الباقي (الفعلي − المتوقع) من يبيع أكثر أو أقل من المتوقع.</value>
+  </data>
+  <data name="calculo.regresion.pocosSectores" xml:space="preserve">
+    <value>يلزم {0} أقسام على الأقل لها مساحة ومبيعات لحساب الخط (يوجد {1}).</value>
+  </data>
+  <data name="calculo.regresion.mismaCirculacion" xml:space="preserve">
+    <value>لكل الأقسام الحركة نفسها: لا يمكن قياس أثرها على المبيعات.</value>
+  </data>
+  <data name="calculo.tendencia.titulo" xml:space="preserve">
+    <value>اتجاه المبيعات الأسبوعية</value>
+  </data>
+  <data name="calculo.tendencia.explicacion" xml:space="preserve">
+    <value>انحدار خطي لمبيعات كل أسبوع (فترات من 7 أيام تنتهي اليوم) مقابل رقم الأسبوع. يبيّن الميل مقدار ارتفاع المبيعات أو انخفاضها أسبوعيًا؛ ومع |t| ≥ 2 يكون الاتجاه واضحًا. ويتوقع الخط الأسابيع الأربعة التالية بنطاق ± خطأين معياريين.</value>
+  </data>
+  <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
+    <value>يلزم {0} أسابيع على الأقل بها مبيعات لرؤية اتجاه (يوجد {1}).</value>
+  </data>
+  <data name="calculo.indice.titulo" xml:space="preserve">
+    <value>المؤشر العام لكل قسم</value>
+  </data>
+  <data name="calculo.indice.explicacion" xml:space="preserve">
+    <value>لكل مؤشر (الحركة ودوران المخزون والمبيعات لكل م²) يُحسب عدد الانحرافات المعيارية التي يبتعد بها القسم عن متوسط المتجر (الدرجة المعيارية z). والمؤشر هو متوسط هذه الدرجات: 0 قسم متوسط، و+1 أعلى بانحراف واحد.</value>
+  </data>
+  <data name="calculo.indice.pocosSectores" xml:space="preserve">
+    <value>يلزم قسمان على الأقل للمقارنة بمتوسط المتجر.</value>
+  </data>
+  <data name="calculo.ejeCirculacion" xml:space="preserve">
+    <value>الحركة (%)</value>
+  </data>
+  <data name="calculo.ejeVentasM2" xml:space="preserve">
+    <value>المبيعات لكل م²</value>
+  </data>
+  <data name="calculo.ejeSemana" xml:space="preserve">
+    <value>الأسبوع</value>
+  </data>
+  <data name="calculo.ejeVentas" xml:space="preserve">
+    <value>المبيعات</value>
+  </data>
+  <data name="calculo.ejeIndice" xml:space="preserve">
+    <value>المؤشر (انحرافات)</value>
+  </data>
+  <data name="calculo.colCirculacion" xml:space="preserve">
+    <value>الحركة (x)</value>
+  </data>
+  <data name="calculo.colVentasM2" xml:space="preserve">
+    <value>المبيعات/م² (y)</value>
+  </data>
+  <data name="calculo.colEsperado" xml:space="preserve">
+    <value>المتوقع (ŷ)</value>
+  </data>
+  <data name="calculo.colResiduo" xml:space="preserve">
+    <value>الباقي (y − ŷ)</value>
+  </data>
+  <data name="calculo.colZ" xml:space="preserve">
+    <value>z</value>
+  </data>
+  <data name="calculo.colVentas" xml:space="preserve">
+    <value>المبيعات (y)</value>
+  </data>
+  <data name="calculo.colZCirculacion" xml:space="preserve">
+    <value>z الحركة</value>
+  </data>
+  <data name="calculo.colZRotacion" xml:space="preserve">
+    <value>z الدوران</value>
+  </data>
+  <data name="calculo.colZVentasM2" xml:space="preserve">
+    <value>z المبيعات/م²</value>
+  </data>
+  <data name="calculo.colIndice" xml:space="preserve">
+    <value>المؤشر</value>
+  </data>
+  <data name="calculo.paso.mediaX" xml:space="preserve">
+    <value>متوسط الحركة</value>
+  </data>
+  <data name="calculo.paso.mediaY" xml:space="preserve">
+    <value>متوسط المبيعات لكل م²</value>
+  </data>
+  <data name="calculo.paso.pendiente" xml:space="preserve">
+    <value>الميل: مقدار ارتفاع المبيعات لكل م² مع كل نقطة حركة</value>
+  </data>
+  <data name="calculo.paso.ordenada" xml:space="preserve">
+    <value>نقطة التقاطع</value>
+  </data>
+  <data name="calculo.paso.recta" xml:space="preserve">
+    <value>خط الانحدار</value>
+  </data>
+  <data name="calculo.paso.r2" xml:space="preserve">
+    <value>R²: نسبة اختلافات المبيعات لكل م² التي تفسرها الحركة (من 0 إلى 1)</value>
+  </data>
+  <data name="calculo.paso.desvioResiduos" xml:space="preserve">
+    <value>انحراف البواقي (الخطأ المعياري للخط)</value>
+  </data>
+  <data name="calculo.paso.residuo" xml:space="preserve">
+    <value>الباقي المعياري لكل قسم: يُبرز إذا تجاوز ± انحرافًا واحدًا</value>
+  </data>
+  <data name="calculo.paso.mediaSemana" xml:space="preserve">
+    <value>متوسط رقم الأسبوع</value>
+  </data>
+  <data name="calculo.paso.mediaVentas" xml:space="preserve">
+    <value>متوسط المبيعات الأسبوعية</value>
+  </data>
+  <data name="calculo.paso.pendienteSemana" xml:space="preserve">
+    <value>الميل: مقدار تغير المبيعات من أسبوع لآخر</value>
+  </data>
+  <data name="calculo.paso.porcentajeSemana" xml:space="preserve">
+    <value>الميل كنسبة مئوية من المتوسط الأسبوعي</value>
+  </data>
+  <data name="calculo.paso.errorEstandar" xml:space="preserve">
+    <value>الخطأ المعياري للخط</value>
+  </data>
+  <data name="calculo.paso.t" xml:space="preserve">
+    <value>إحصاءة t للميل: مع |t| ≥ 2 يكون الاتجاه واضحًا</value>
+  </data>
+  <data name="calculo.paso.banda" xml:space="preserve">
+    <value>نطاق التوقع</value>
+  </data>
+  <data name="calculo.paso.escalaCirculacion" xml:space="preserve">
+    <value>متوسط (x̄) وانحراف (s) الحركة بين الأقسام</value>
+  </data>
+  <data name="calculo.paso.escalaRotacion" xml:space="preserve">
+    <value>متوسط (x̄) وانحراف (s) الدوران (الأقسام التي بها مخزون)</value>
+  </data>
+  <data name="calculo.paso.escalaVentasM2" xml:space="preserve">
+    <value>متوسط (x̄) وانحراف (s) المبيعات لكل م² (الأقسام ذات المساحة)</value>
+  </data>
+  <data name="calculo.paso.puntajeZ" xml:space="preserve">
+    <value>الدرجة z لكل مؤشر: عدد الانحرافات بين القسم والمتوسط</value>
+  </data>
+  <data name="calculo.paso.indice" xml:space="preserve">
+    <value>المؤشر = متوسط الدرجات z للقسم. جيد فوق +0.5، ومتوسط بين −0.5 و+0.5، ومنخفض تحت −0.5</value>
+  </data>
+  <data name="indicadores.analisis" xml:space="preserve">
+    <value>التحليل الإحصائي للمتجر</value>
+  </data>
+  <data name="indicadores.analisisAyuda" xml:space="preserve">
+    <value>كل نتيجة ناتجة عن حساب ببيانات هذا المتجر. يعرض "عرض الحساب" الصيغة والأرقام الفعلية والرسم البياني.</value>
+  </data>
+  <data name="indicadores.resRegresion" xml:space="preserve">
+    <value>كل نقطة حركة تضيف {0} لكل م². {1} أعلى من المتوقع، {2} أقل.</value>
+  </data>
+  <data name="indicadores.porSemana" xml:space="preserve">
+    <value>أسبوعيًا</value>
+  </data>
+  <data name="indicadores.resTendenciaAlta" xml:space="preserve">
+    <value>في ارتفاع: {0}% أسبوعيًا خلال آخر {1} أسابيع.</value>
+  </data>
+  <data name="indicadores.resTendenciaBaja" xml:space="preserve">
+    <value>في انخفاض: {0}% أسبوعيًا خلال آخر {1} أسابيع.</value>
+  </data>
+  <data name="indicadores.resTendenciaEstable" xml:space="preserve">
+    <value>لا يوجد اتجاه واضح ({0}% أسبوعيًا خلال {1} أسابيع، |t| &lt; 2).</value>
+  </data>
+  <data name="indicadores.resIndiceValor" xml:space="preserve">
+    <value>{0} جيد · {1} متوسط · {2} منخفض</value>
+  </data>
+  <data name="indicadores.resIndice" xml:space="preserve">
+    <value>الدرجة z: عدد الانحرافات بين كل قسم ومتوسط المتجر.</value>
+  </data>
+  <data name="recomendacion.regresionFrenteMotivo" xml:space="preserve">
+    <value>يبيع {0} {1:$#,##0} لكل م²، أي {2:$#,##0} أكثر من المتوقع لحركته ({3:0.#}%): {4:0.0} انحرافات فوق الخط. مع حركة أكبر قد يبيع أكثر.</value>
+  </data>
+  <data name="recomendacion.regresionSuperficieMotivo" xml:space="preserve">
+    <value>يبيع {0} {1:$#,##0} لكل م²، أي {2:$#,##0} أكثر من المتوقع لحركته ({3:0.#}%): {4:0.0} انحرافات فوق الخط. مع مساحة أكبر قد يبيع أكثر.</value>
+  </data>
+  <data name="recomendacion.regresionAbajo" xml:space="preserve">
+    <value>مراجعة تشكيلة {0} وطريقة عرضها</value>
+  </data>
+  <data name="recomendacion.regresionAbajoMotivo" xml:space="preserve">
+    <value>يبيع {0} {1:$#,##0} لكل م²، أي {2:$#,##0} أقل من المتوقع لحركته ({3:0.#}%): {4:0.0} انحرافات تحت الخط. يمر الناس لكنهم يشترون قليلًا.</value>
+  </data>
+  <data name="recomendacion.tendenciaBaja" xml:space="preserve">
+    <value>مبيعات المتجر في انخفاض</value>
+  </data>
+  <data name="recomendacion.tendenciaBajaMotivo" xml:space="preserve">
+    <value>خلال آخر {0} أسابيع تنخفض المبيعات {1:$#,##0} أسبوعيًا ({2:0.#}% من المتوسط الأسبوعي)، والانخفاض واضح (t = {3:0.0}).</value>
+  </data>
+  <data name="recomendacion.tendenciaAlta" xml:space="preserve">
+    <value>مبيعات المتجر في ارتفاع</value>
+  </data>
+  <data name="recomendacion.tendenciaAltaMotivo" xml:space="preserve">
+    <value>خلال آخر {0} أسابيع ترتفع المبيعات {1:$#,##0} أسبوعيًا ({2:0.#}% من المتوسط الأسبوعي)، والارتفاع واضح (t = {3:0.0}). تأكد من أن المخزون يواكب ذلك.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.titulo" xml:space="preserve">
+    <value>عرض طريقة الحساب</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.cuerpo" xml:space="preserve">
+    <value>لا تأتي النتائج والتوصيات من قواعد ثابتة، بل من حسابات إحصائية ببيانات المتجر نفسه (الانحدار والاتجاه والدرجة z). ولكل منها زر **عرض الحساب**.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
+    <value>انقر على **عرض الحساب** في بطاقة التحليل أو في توصية.|تعرض اللوحة الصيغة، والصيغة نفسها بأرقام المتجر، والرسم البياني. إذا جئت من توصية فسيُبرز قسمها.|في **البيانات** جدول بكل القيم؛ ويشير ▲ و▼ إلى ما هو أعلى أو أقل من المتوقع.|إذا نقصت البيانات (مثلًا أقل من 3 أقسام لها مساحة)، تخبرك اللوحة بذلك بدل عرض نتيجة غير موثوقة.|أغلق بـ **×** أو بمفتاح Esc.</value>
   </data>
 </root>

@@ -14,11 +14,11 @@ namespace BLL
         private IndicadorDAL indicadorDAL = new IndicadorDAL();
         private VentaDAL ventaDAL = new VentaDAL();
         private DigitoVerificador digitos = new DigitoVerificador();
-        public const decimal PESO_CIRCULACION = 0.4m;
-        public const decimal PESO_ROTACION = 0.3m;
-        public const decimal PESO_VENTAS_M2 = 0.3m;
-        public const int INDICE_BUENO = 70;    // verde desde 70
-        public const int INDICE_REGULAR = 50;  // amarillo desde 50, menos de 50 rojo
+        // Índice global = promedio de los puntajes z de circulación, rotación y ventas por m² (cuántos desvíos está el
+        // sector del promedio del local). "Bueno" por encima de +0,5; "bajo" por debajo de −0,5; "regular" en el medio.
+        public const decimal CORTE_INDICE = 0.5m;
+        public const int SEMANAS_TENDENCIA = 12;
+        public const int SEMANAS_PROYECCION = 4;
 
         // pPeriodoHasta null = hasta hoy. Si el período hasta es el mes en curso, se cuenta hasta hoy
         public List<IndicadorSectorListado> CalcularIndicadoresPorSector(int pCodigoLocal, string pPeriodoDesde, string pPeriodoHasta = null)
@@ -37,7 +37,7 @@ namespace BLL
                 ind.CoberturaDias = ind.StockDisponible > 0 && ind.UnidadesVendidas > 0
                     ? Math.Round(ind.StockDisponible / (ind.UnidadesVendidas / (decimal)dias), 0) : (decimal?)null;
             }
-            AsignarIndices(indicadores, MaximaRotacion(indicadores), MaximasVentasPorM2(indicadores));
+            AsignarIndices(indicadores, EscalaIndice.Calcular(indicadores));
             return indicadores;
         }
         public decimal CompletarVariacion(int pCodigoLocal, int pMeses, List<IndicadorSectorListado> pIndicadores)
@@ -107,7 +107,7 @@ namespace BLL
                 GuardarUnIndicador(existentes, modificados, pCodigoLocal, ind.CodigoSector, pPeriodo, "Ventas", ind.Ventas, "$");
                 GuardarUnIndicador(existentes, modificados, pCodigoLocal, ind.CodigoSector, pPeriodo, "Circulación", ind.Circulacion, "%");
                 GuardarUnIndicador(existentes, modificados, pCodigoLocal, ind.CodigoSector, pPeriodo, "Rotación", ind.Rotacion, "%/mes");
-                GuardarUnIndicador(existentes, modificados, pCodigoLocal, ind.CodigoSector, pPeriodo, "Índice Global", ind.IndiceGlobal, "pts");
+                GuardarUnIndicador(existentes, modificados, pCodigoLocal, ind.CodigoSector, pPeriodo, "Índice Global", ind.IndiceGlobal, "z");
                 if (ind.Margen != null) GuardarUnIndicador(existentes, modificados, pCodigoLocal, ind.CodigoSector, pPeriodo, "Margen", ind.Margen.Value, "%");
                 if (ind.VentasPorM2 != null) GuardarUnIndicador(existentes, modificados, pCodigoLocal, ind.CodigoSector, pPeriodo, "Ventas por m²", ind.VentasPorM2.Value, "$/m²");
                 if (ind.Superficie != null) GuardarUnIndicador(existentes, modificados, pCodigoLocal, ind.CodigoSector, pPeriodo, "Superficie", ind.Superficie.Value, "m²");
@@ -152,43 +152,141 @@ namespace BLL
             DateTime fin = pInicioMes.AddMonths(1).AddDays(-1);
             return fin > DateTime.Today ? DateTime.Today : fin;
         }
-        private static decimal MaximaRotacion(List<IndicadorSectorListado> pIndicadores)
+        // Promedio y desvío de cada indicador entre los sectores del local: la escala del puntaje z.
+        // En un escenario se usa la escala de los valores REALES, así lo proyectado se mide con la misma vara.
+        public class EscalaIndice
         {
-            return pIndicadores.Count == 0 ? 0 : pIndicadores.Max(i => i.Rotacion);
+            public decimal MediaCirculacion, DesvioCirculacion, MediaRotacion, DesvioRotacion, MediaVentasM2, DesvioVentasM2;
+            public int Sectores, SectoresConStock, SectoresConSuperficie;
+            public static EscalaIndice Calcular(List<IndicadorSectorListado> pIndicadores)
+            {
+                List<decimal> circulacion = pIndicadores.Select(i => i.Circulacion).ToList();
+                List<decimal> rotacion = pIndicadores.Where(i => i.StockDisponible > 0).Select(i => i.Rotacion).ToList();
+                List<decimal> ventasM2 = pIndicadores.Where(i => i.VentasPorM2 != null).Select(i => i.VentasPorM2.Value).ToList();
+                return new EscalaIndice
+                {
+                    Sectores = circulacion.Count,
+                    SectoresConStock = rotacion.Count,
+                    SectoresConSuperficie = ventasM2.Count,
+                    MediaCirculacion = Estadistica.Media(circulacion),
+                    DesvioCirculacion = Estadistica.Desvio(circulacion),
+                    MediaRotacion = Estadistica.Media(rotacion),
+                    DesvioRotacion = Estadistica.Desvio(rotacion),
+                    MediaVentasM2 = Estadistica.Media(ventasM2),
+                    DesvioVentasM2 = Estadistica.Desvio(ventasM2)
+                };
+            }
         }
-        private static decimal MaximasVentasPorM2(List<IndicadorSectorListado> pIndicadores)
+        private static decimal? PuntajeZ(decimal? pValor, decimal pMedia, decimal pDesvio)
         {
-            return pIndicadores.Where(i => i.VentasPorM2 != null).Select(i => i.VentasPorM2.Value).DefaultIfEmpty(0).Max();
+            if (pValor == null) return null;
+            return pDesvio > 0 ? (pValor.Value - pMedia) / pDesvio : 0;
         }
-        private static void AsignarIndices(List<IndicadorSectorListado> pIndicadores, decimal pMaximaRotacion, decimal pMaximasVentasM2)
+        public static decimal? ZCirculacion(IndicadorSectorListado pInd, EscalaIndice pEscala)
+        {
+            return PuntajeZ(pInd.Circulacion, pEscala.MediaCirculacion, pEscala.DesvioCirculacion);
+        }
+        public static decimal? ZRotacion(IndicadorSectorListado pInd, EscalaIndice pEscala)
+        {
+            return pInd.StockDisponible > 0 ? PuntajeZ(pInd.Rotacion, pEscala.MediaRotacion, pEscala.DesvioRotacion) : null;
+        }
+        public static decimal? ZVentasM2(IndicadorSectorListado pInd, EscalaIndice pEscala)
+        {
+            return PuntajeZ(pInd.VentasPorM2, pEscala.MediaVentasM2, pEscala.DesvioVentasM2);
+        }
+        // Promedio de los puntajes z que el sector tiene (sin stock no hay rotación; sin superficie no hay ventas por m²)
+        public static decimal CalcularIndice(IndicadorSectorListado pInd, EscalaIndice pEscala)
+        {
+            var puntajes = new[] { ZCirculacion(pInd, pEscala), ZRotacion(pInd, pEscala), ZVentasM2(pInd, pEscala) }.Where(z => z != null).Select(z => z.Value).ToList();
+            return puntajes.Count == 0 ? 0 : Estadistica.R(puntajes.Average());
+        }
+        private static void AsignarIndices(List<IndicadorSectorListado> pIndicadores, EscalaIndice pEscala)
         {
             foreach (var ind in pIndicadores)
             {
-                ind.IndiceGlobal = CalcularIndice(ind.Circulacion, ind.Rotacion, ind.VentasPorM2, pMaximaRotacion, pMaximasVentasM2);
+                ind.IndiceGlobal = CalcularIndice(ind, pEscala);
                 ind.ClaseIndiceGlobal = ClasificarIndice(ind.IndiceGlobal);
             }
         }
-        public static int CalcularIndice(decimal pCirculacion, decimal pRotacion, decimal? pVentasM2, decimal pMaximaRotacion, decimal pMaximasVentasM2)
+        public static string ClasificarIndice(decimal pIndice)
         {
-            decimal circulacion = Math.Max(0, Math.Min(100, pCirculacion));
-            decimal rotacion = pMaximaRotacion > 0 ? Math.Min(100, pRotacion / pMaximaRotacion * 100) : 0;
-            decimal indice;
-            if (pVentasM2 != null && pMaximasVentasM2 > 0)
-            {
-                decimal ventasM2 = Math.Min(100, pVentasM2.Value / pMaximasVentasM2 * 100);
-                indice = PESO_CIRCULACION * circulacion + PESO_ROTACION * rotacion + PESO_VENTAS_M2 * ventasM2;
-            }
-            else
-            {
-                indice = (PESO_CIRCULACION * circulacion + PESO_ROTACION * rotacion) / (PESO_CIRCULACION + PESO_ROTACION);
-            }
-            return (int)Math.Round(indice, 0, MidpointRounding.AwayFromZero);
-        }
-        public static string ClasificarIndice(int pIndice)
-        {
-            if (pIndice >= INDICE_BUENO) return "etiqueta-activo";
-            if (pIndice >= INDICE_REGULAR) return "etiqueta-bloqueado";
+            if (pIndice > CORTE_INDICE) return "etiqueta-activo";
+            if (pIndice >= -CORTE_INDICE) return "etiqueta-bloqueado";
             return "etiqueta-inactivo";
+        }
+        #endregion
+
+        #region Análisis estadísticos (Strategy: este es el CONTEXTO)
+        public ResultadoAnalisis Analizar(IAnalisisEstadistico pAnalisis, DatosAnalisis pDatos)
+        {
+            return pAnalisis.Calcular(pDatos);
+        }
+        // Regresión: un punto por sector con superficie (x = circulación, y = ventas por m²)
+        public ResultadoAnalisis AnalizarRegresion(List<IndicadorSectorListado> pIndicadores)
+        {
+            var datos = new DatosAnalisis();
+            foreach (var ind in pIndicadores.Where(i => i.VentasPorM2 != null))
+                datos.Puntos.Add(new PuntoAnalisis { Codigo = ind.CodigoSector, Etiqueta = ind.Sector, X = ind.Circulacion, Y = Math.Round(ind.VentasPorM2.Value, 2) });
+            return Analizar(new AnalisisRegresion(), datos);
+        }
+        // Tendencia: ventas del local por semana (bloques de 7 días que terminan hoy), desde la primera semana con ventas
+        public ResultadoAnalisis AnalizarTendencia(int pCodigoLocal)
+        {
+            ControlAcceso.Validar(EntidadEmpresa.Local, pCodigoLocal);
+            DateTime hoy = DateTime.Today;
+            DateTime inicio = hoy.AddDays(-7 * SEMANAS_TENDENCIA + 1);
+            Dictionary<DateTime, decimal> porDia = ventaDAL.ObtenerVentasPorDia(pCodigoLocal, inicio, hoy);
+            var semanas = new List<PuntoAnalisis>();
+            for (int k = 0; k < SEMANAS_TENDENCIA; k++)
+            {
+                DateTime desde = inicio.AddDays(7 * k), hasta = desde.AddDays(6);
+                decimal total = porDia.Where(d => d.Key >= desde && d.Key <= hasta).Sum(d => d.Value);
+                if (semanas.Count == 0 && total <= 0) continue; // antes de la primera venta no hay datos del local
+                semanas.Add(new PuntoAnalisis { Codigo = semanas.Count + 1, X = semanas.Count + 1, Y = total, Etiqueta = desde.ToString("dd/MM") + "–" + hasta.ToString("dd/MM") });
+            }
+            return Analizar(new AnalisisTendencia(), new DatosAnalisis { Puntos = semanas, SemanasAProyectar = SEMANAS_PROYECCION });
+        }
+        // El índice global también se muestra paso a paso: promedio y desvío de cada indicador, y el puntaje de cada sector
+        public ResultadoAnalisis AnalizarIndice(List<IndicadorSectorListado> pIndicadores)
+        {
+            var resultado = new ResultadoAnalisis { Codigo = ResultadoAnalisis.INDICE, ClaveTitulo = "calculo.indice.titulo", ClaveExplicacion = "calculo.indice.explicacion" };
+            if (pIndicadores.Count < 2)
+            {
+                resultado.DatosSuficientes = false;
+                resultado.ClaveDatosInsuficientes = "calculo.indice.pocosSectores";
+                return resultado;
+            }
+            EscalaIndice escala = EscalaIndice.Calcular(pIndicadores);
+            resultado.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.escalaCirculacion", "x̄, s", "x̄ = {0} · s = {1} · n = {2}", escala.MediaCirculacion, escala.DesvioCirculacion, escala.Sectores));
+            resultado.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.escalaRotacion", "x̄, s", "x̄ = {0} · s = {1} · n = {2}", escala.MediaRotacion, escala.DesvioRotacion, escala.SectoresConStock));
+            resultado.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.escalaVentasM2", "x̄, s", "x̄ = {0} · s = {1} · n = {2}", escala.MediaVentasM2, escala.DesvioVentasM2, escala.SectoresConSuperficie));
+            resultado.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.puntajeZ", "z = (x − x̄) ÷ s", "z = (x − x̄) ÷ s"));
+            resultado.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.indice", "índice = (z₁ + z₂ + z₃) ÷ 3", "> +{0} · ±{0} · < −{0}", CORTE_INDICE));
+            var grafico = new GraficoAnalisis
+            {
+                Tipo = GraficoAnalisis.BARRAS,
+                ClaveEjeY = "calculo.ejeIndice",
+                ClavesColumnas = { "calculo.colZCirculacion", "calculo.colZRotacion", "calculo.colZVentasM2", "calculo.colIndice" }
+            };
+            int orden = 0;
+            foreach (var ind in pIndicadores.OrderByDescending(i => i.IndiceGlobal))
+            {
+                string clase = ind.IndiceGlobal > CORTE_INDICE ? "arriba" : ind.IndiceGlobal < -CORTE_INDICE ? "abajo" : "normal";
+                resultado.Filas.Add(new FilaAnalisis
+                {
+                    Codigo = ind.CodigoSector,
+                    Etiqueta = ind.Sector,
+                    Valores = { Redondear(ZCirculacion(ind, escala)), Redondear(ZRotacion(ind, escala)), Redondear(ZVentasM2(ind, escala)), ind.IndiceGlobal },
+                    Clasificacion = clase
+                });
+                grafico.Puntos.Add(new PuntoGrafico { X = ++orden, Y = ind.IndiceGlobal, Etiqueta = ind.Sector, Clasificacion = clase });
+            }
+            resultado.Grafico = grafico;
+            return resultado;
+        }
+        private static decimal? Redondear(decimal? pValor)
+        {
+            return pValor == null ? (decimal?)null : Estadistica.R(pValor.Value);
         }
         #endregion
         private class CoeficienteCambio
@@ -240,9 +338,8 @@ namespace BLL
                     accionesPorNombre[nombre].Add(cambio.Descripcion.Substring(pos + 2));
                 }
             }
-            // El índice proyectado se mide contra los MEJORES valores reales, así dos escenarios comparten la misma escala
-            decimal maximaRotacion = MaximaRotacion(pIndicadoresReales);
-            decimal maximasVentasM2 = MaximasVentasPorM2(pIndicadoresReales);
+            // El índice proyectado se mide con la escala (promedio y desvío) de los valores REALES, así dos escenarios comparten la misma vara
+            EscalaIndice escala = EscalaIndice.Calcular(pIndicadoresReales);
             var proyectados = new List<IndicadorSectorListado>();
             foreach (var real in pIndicadoresReales)
             {
@@ -262,8 +359,7 @@ namespace BLL
                 MetricaSectorPlano metrica;
                 if (metricasPlano.TryGetValue(real.CodigoSector, out metrica)) superficieProyectada = metrica.Superficie;
                 decimal? ventasM2Proyectadas = DAL.IndicadorDAL.CalcularVentasPorM2(ventasProyectadas, superficieProyectada);
-                int indiceGlobalProyectado = CalcularIndice(circulacionProyectada, real.Rotacion, ventasM2Proyectadas, maximaRotacion, maximasVentasM2);
-                proyectados.Add(new IndicadorSectorListado
+                var proyectado = new IndicadorSectorListado
                 {
                     CodigoSector = real.CodigoSector,
                     Sector = real.Sector,
@@ -275,10 +371,11 @@ namespace BLL
                     Rotacion = real.Rotacion,
                     CoberturaDias = real.CoberturaDias,
                     UnidadesVendidas = real.UnidadesVendidas,
-                    StockDisponible = real.StockDisponible,
-                    IndiceGlobal = indiceGlobalProyectado,
-                    ClaseIndiceGlobal = ClasificarIndice(indiceGlobalProyectado)
-                });
+                    StockDisponible = real.StockDisponible
+                };
+                proyectado.IndiceGlobal = CalcularIndice(proyectado, escala);
+                proyectado.ClaseIndiceGlobal = ClasificarIndice(proyectado.IndiceGlobal);
+                proyectados.Add(proyectado);
             }
             return proyectados;
         }

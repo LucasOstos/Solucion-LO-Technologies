@@ -2196,7 +2196,7 @@
     <value>Aktueller Bestand ÷ verkaufte Einheiten pro Tag: wie viele Tage der Bestand beim Verkaufstempo des Zeitraums reicht.</value>
   </data>
   <data name="indicadores.ayudaIndice" xml:space="preserve">
-    <value>Von 0 bis 100: 40 % Frequenz + 30 % Umschlag + 30 % Umsatz/m². Umschlag und Umsatz/m² werden mit dem besten Bereich der Filiale verglichen (der 100 erhält). Ohne Fläche werden nur Frequenz und Umschlag verwendet. Grün ab 70, gelb ab 50.</value>
+    <value>Durchschnitt der z-Werte von Frequenz, Umschlag und Verkäufen/m²: wie viele Standardabweichungen der Bereich vom Filialdurchschnitt entfernt ist. Grün über +0,5, gelb zwischen −0,5 und +0,5, rot unter −0,5.</value>
   </data>
   <data name="indicadores.evolucion" xml:space="preserve">
     <value>Umsatzentwicklung der Filiale</value>
@@ -2481,7 +2481,7 @@
     <value>{0} ist die bessere Option.</value>
   </data>
   <data name="comparacion.conclusionDetalle" xml:space="preserve">
-    <value>Im Vergleich zu {3} ergibt {0} {1} beim Umsatz und {2} Punkte beim Gesamtindex.</value>
+    <value>Im Vergleich zu {3} ergibt {0} {1} beim Umsatz und {2} beim Gesamtindex.</value>
   </data>
   <data name="comparacion.conclusionM2" xml:space="preserve">
     <value>Umsatz pro m²: {0}.</value>
@@ -2550,7 +2550,7 @@
     <value>{0} ggü. Basis</value>
   </data>
   <data name="pdf.puntosVsBase" xml:space="preserve">
-    <value>{0} Punkte ggü. Basis</value>
+    <value>{0} ggü. Basis</value>
   </data>
   <data name="pdf.sectoresMejoran" xml:space="preserve">
     <value>Sektoren mit Verbesserung</value>
@@ -2787,7 +2787,7 @@
     <value>Ganz oben steht die **aktuelle Situation (ohne Änderungen)**: die echten Verkäufe, die Kundenfrequenz und der Gesamtindex der Filiale. Jedes Szenario zeigt seine geschätzten Werte und deren Abweichung von dieser Situation.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.pasos" xml:space="preserve">
-    <value>Ein grüner Pfeil nach oben bedeutet eine Verbesserung, ein roter Pfeil nach unten eine Verschlechterung.|Verkäufe werden in Prozent verglichen, der Gesamtindex in Punkten (0 bis 100).|Der Index kombiniert Kundenfrequenz, Umschlag und Verkäufe pro m²: je höher, desto besser schneidet die Filiale ab.</value>
+    <value>Ein grüner Pfeil nach oben bedeutet eine Verbesserung, ein roter Pfeil nach unten eine Verschlechterung.|Verkäufe werden in Prozent verglichen, der Gesamtindex in Standardabweichungen (z. B. +0,25).|Der Index kombiniert Frequenz, Umschlag und Verkäufe pro m² im Vergleich zum Filialdurchschnitt: je höher, desto besser.</value>
   </data>
   <data name="ayuda.escenarios.estado.titulo" xml:space="preserve">
     <value>Status eines Szenarios ändern</value>
@@ -3054,16 +3054,16 @@
     <value>Kennzahlen nach Bereich lesen</value>
   </data>
   <data name="ayuda.indicadores.leer.cuerpo" xml:space="preserve">
-    <value>Die Tabelle zeigt die Leistung jedes Bereichs im gewählten Zeitraum. Am nützlichsten zum Vergleichen ist der **Gesamtindex** von 0 bis 100.</value>
+    <value>Die Tabelle zeigt die Leistung jedes Bereichs im gewählten Zeitraum. Am nützlichsten für den Vergleich ist der **Gesamtindex**: 0 ist ein durchschnittlicher Bereich der Filiale; positive Werte schneiden besser ab, negative schlechter.</value>
   </data>
   <data name="ayuda.indicadores.leer.pasos" xml:space="preserve">
-    <value>Wählen Sie Filiale und Zeitraum und klicken Sie auf **Anwenden**.|Achten Sie auf den Index: grün ab 70, gelb ab 50, darunter rot.|Er kombiniert 40 % Kundenfrequenz, 30 % Umschlag und 30 % Verkäufe pro m², verglichen mit dem besten Bereich der Filiale.|Wie jede Spalte berechnet wird, sehen Sie unter **Wie wird jede Kennzahl berechnet?** unter der Tabelle.</value>
+    <value>Wählen Sie Filiale und Zeitraum und klicken Sie auf **Anwenden**.|Achten Sie auf den Index: grün über +0,5, gelb zwischen −0,5 und +0,5, rot unter −0,5.|Er ist der Durchschnitt, wie viele Standardabweichungen der Bereich bei Frequenz, Umschlag und Verkäufen pro m² vom Filialdurchschnitt entfernt ist (z-Wert). **Ansehen, wie der Index jedes Bereichs berechnet wird** zeigt die Rechnung.|Um zu sehen, wie jede Spalte berechnet wird, öffnen Sie **Wie wird jede Kennzahl berechnet?** unter der Tabelle.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.titulo" xml:space="preserve">
     <value>Automatische Empfehlungen</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.cuerpo" xml:space="preserve">
-    <value>Das System prüft die Kennzahlen und schlägt Maßnahmen vor: die Fläche eines Bereichs vergrößern oder verkleinern, ihn nach vorne verlegen, Preise prüfen, Bestand auffüllen oder fehlende Daten erfassen. Jede hat hohe, mittlere oder niedrige Priorität.</value>
+    <value>Die Empfehlungen stammen aus der statistischen Analyse der Filiale: Bereiche, die mehr oder weniger verkaufen als für ihre Frequenz erwartet (Regression), der wöchentliche Umsatztrend und Margen weit unter dem Durchschnitt. Außerdem werden niedriger oder zu hoher Bestand und fehlende Daten gemeldet.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.pasos" xml:space="preserve">
     <value>Lesen Sie den Grund unter jeder Empfehlung: Er erklärt, welcher Wert sie ausgelöst hat.|Wird **Szenario erstellen** angezeigt, öffnet diese Schaltfläche die Szenarien mit bereits eingetragener Änderung.|Simulieren und vergleichen Sie, bevor Sie es in der Filiale umsetzen.</value>
@@ -3934,5 +3934,236 @@
   </data>
   <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
     <value>**Der Integrationsschlüssel ist ungültig**: Er wurde neu erzeugt oder falsch kopiert; kopieren Sie ihn erneut oder erzeugen Sie einen neuen.|**Das XML entspricht nicht dem Schema**: Die Meldung nennt die Zeile; die Formate liegen in Esquemas (Ventas.xsd, Stock.xsd, Conteos.xsd).|**Die Filiale gehört nicht zum Unternehmen des Schlüssels**: Das Attribut codigoLocal muss eine Filiale dieses Unternehmens sein.|**Produkt oder Bereich existiert nicht**: Der Code existiert im Unternehmen oder in der Filiale nicht.|**Keine Verbindung zum Webservice**: Prüfen Sie, ob die Website läuft, und die Adresse unter Verbindung.</value>
+  </data>
+  <data name="calculo.verCalculo" xml:space="preserve">
+    <value>Berechnung ansehen</value>
+  </data>
+  <data name="calculo.verCalculoIndice" xml:space="preserve">
+    <value>Ansehen, wie der Index jedes Bereichs berechnet wird</value>
+  </data>
+  <data name="calculo.cerrar" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="calculo.pasoAPaso" xml:space="preserve">
+    <value>Schritt für Schritt</value>
+  </data>
+  <data name="calculo.datos" xml:space="preserve">
+    <value>Daten</value>
+  </data>
+  <data name="calculo.porEncima" xml:space="preserve">
+    <value>Über dem Erwarteten</value>
+  </data>
+  <data name="calculo.porDebajo" xml:space="preserve">
+    <value>Unter dem Erwarteten</value>
+  </data>
+  <data name="calculo.dentroDeLoEsperado" xml:space="preserve">
+    <value>Im erwarteten Bereich</value>
+  </data>
+  <data name="calculo.rectaAjustada" xml:space="preserve">
+    <value>Angepasste Gerade</value>
+  </data>
+  <data name="calculo.ventasReales" xml:space="preserve">
+    <value>Tatsächliche Verkäufe</value>
+  </data>
+  <data name="calculo.bandaProyeccion" xml:space="preserve">
+    <value>Prognose ± 2 Standardfehler</value>
+  </data>
+  <data name="calculo.proyeccion" xml:space="preserve">
+    <value>Prognose</value>
+  </data>
+  <data name="calculo.regresion.titulo" xml:space="preserve">
+    <value>Frequenz und Verkäufe pro m²</value>
+  </data>
+  <data name="calculo.regresion.explicacion" xml:space="preserve">
+    <value>Lineare Regression nach der Methode der kleinsten Quadrate mit einem Punkt pro Bereich: x = Frequenz, y = Verkäufe pro m². Die Gerade zeigt, wie viel ein Bereich bei seiner Frequenz verkaufen sollte; das Residuum (tatsächlich − erwartet) zeigt, wer mehr oder weniger als erwartet verkauft.</value>
+  </data>
+  <data name="calculo.regresion.pocosSectores" xml:space="preserve">
+    <value>Für die Gerade sind mindestens {0} Bereiche mit Fläche und Verkäufen nötig (vorhanden: {1}).</value>
+  </data>
+  <data name="calculo.regresion.mismaCirculacion" xml:space="preserve">
+    <value>Alle Bereiche haben dieselbe Frequenz: Ihr Einfluss auf die Verkäufe ist nicht messbar.</value>
+  </data>
+  <data name="calculo.tendencia.titulo" xml:space="preserve">
+    <value>Wöchentlicher Umsatztrend</value>
+  </data>
+  <data name="calculo.tendencia.explicacion" xml:space="preserve">
+    <value>Lineare Regression der Wochenumsätze (7-Tage-Blöcke bis heute) gegen die Wochennummer. Die Steigung zeigt, wie stark die Verkäufe pro Woche steigen oder sinken; bei |t| ≥ 2 ist der Trend eindeutig. Die Gerade prognostiziert die nächsten 4 Wochen mit einem Band von ± 2 Standardfehlern.</value>
+  </data>
+  <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
+    <value>Für einen Trend sind mindestens {0} Wochen mit Verkäufen nötig (vorhanden: {1}).</value>
+  </data>
+  <data name="calculo.indice.titulo" xml:space="preserve">
+    <value>Gesamtindex nach Bereich</value>
+  </data>
+  <data name="calculo.indice.explicacion" xml:space="preserve">
+    <value>Für jede Kennzahl (Frequenz, Umschlag und Verkäufe pro m²) wird berechnet, wie viele Standardabweichungen der Bereich vom Filialdurchschnitt entfernt ist (z-Wert). Der Index ist der Durchschnitt dieser Werte: 0 ist ein durchschnittlicher Bereich, +1 liegt eine Standardabweichung darüber.</value>
+  </data>
+  <data name="calculo.indice.pocosSectores" xml:space="preserve">
+    <value>Für den Vergleich mit dem Filialdurchschnitt sind mindestens 2 Bereiche nötig.</value>
+  </data>
+  <data name="calculo.ejeCirculacion" xml:space="preserve">
+    <value>Frequenz (%)</value>
+  </data>
+  <data name="calculo.ejeVentasM2" xml:space="preserve">
+    <value>Verkäufe pro m²</value>
+  </data>
+  <data name="calculo.ejeSemana" xml:space="preserve">
+    <value>Woche</value>
+  </data>
+  <data name="calculo.ejeVentas" xml:space="preserve">
+    <value>Verkäufe</value>
+  </data>
+  <data name="calculo.ejeIndice" xml:space="preserve">
+    <value>Index (Standardabw.)</value>
+  </data>
+  <data name="calculo.colCirculacion" xml:space="preserve">
+    <value>Frequenz (x)</value>
+  </data>
+  <data name="calculo.colVentasM2" xml:space="preserve">
+    <value>Verkäufe/m² (y)</value>
+  </data>
+  <data name="calculo.colEsperado" xml:space="preserve">
+    <value>Erwartet (ŷ)</value>
+  </data>
+  <data name="calculo.colResiduo" xml:space="preserve">
+    <value>Residuum (y − ŷ)</value>
+  </data>
+  <data name="calculo.colZ" xml:space="preserve">
+    <value>z</value>
+  </data>
+  <data name="calculo.colVentas" xml:space="preserve">
+    <value>Verkäufe (y)</value>
+  </data>
+  <data name="calculo.colZCirculacion" xml:space="preserve">
+    <value>z Frequenz</value>
+  </data>
+  <data name="calculo.colZRotacion" xml:space="preserve">
+    <value>z Umschlag</value>
+  </data>
+  <data name="calculo.colZVentasM2" xml:space="preserve">
+    <value>z Verkäufe/m²</value>
+  </data>
+  <data name="calculo.colIndice" xml:space="preserve">
+    <value>Index</value>
+  </data>
+  <data name="calculo.paso.mediaX" xml:space="preserve">
+    <value>Durchschnittliche Frequenz</value>
+  </data>
+  <data name="calculo.paso.mediaY" xml:space="preserve">
+    <value>Durchschnittliche Verkäufe pro m²</value>
+  </data>
+  <data name="calculo.paso.pendiente" xml:space="preserve">
+    <value>Steigung: wie stark die Verkäufe pro m² je Frequenzpunkt steigen</value>
+  </data>
+  <data name="calculo.paso.ordenada" xml:space="preserve">
+    <value>Achsenabschnitt</value>
+  </data>
+  <data name="calculo.paso.recta" xml:space="preserve">
+    <value>Angepasste Gerade</value>
+  </data>
+  <data name="calculo.paso.r2" xml:space="preserve">
+    <value>R²: welcher Anteil der Unterschiede bei den Verkäufen pro m² durch die Frequenz erklärt wird (0 bis 1)</value>
+  </data>
+  <data name="calculo.paso.desvioResiduos" xml:space="preserve">
+    <value>Standardabweichung der Residuen (Standardfehler der Geraden)</value>
+  </data>
+  <data name="calculo.paso.residuo" xml:space="preserve">
+    <value>Standardisiertes Residuum jedes Bereichs: hervorgehoben ab ± 1 Standardabweichung</value>
+  </data>
+  <data name="calculo.paso.mediaSemana" xml:space="preserve">
+    <value>Durchschnittliche Wochennummer</value>
+  </data>
+  <data name="calculo.paso.mediaVentas" xml:space="preserve">
+    <value>Durchschnittlicher Wochenumsatz</value>
+  </data>
+  <data name="calculo.paso.pendienteSemana" xml:space="preserve">
+    <value>Steigung: wie stark sich die Verkäufe von Woche zu Woche ändern</value>
+  </data>
+  <data name="calculo.paso.porcentajeSemana" xml:space="preserve">
+    <value>Steigung in Prozent des Wochendurchschnitts</value>
+  </data>
+  <data name="calculo.paso.errorEstandar" xml:space="preserve">
+    <value>Standardfehler der Geraden</value>
+  </data>
+  <data name="calculo.paso.t" xml:space="preserve">
+    <value>t-Wert der Steigung: bei |t| ≥ 2 ist der Trend eindeutig</value>
+  </data>
+  <data name="calculo.paso.banda" xml:space="preserve">
+    <value>Prognoseband</value>
+  </data>
+  <data name="calculo.paso.escalaCirculacion" xml:space="preserve">
+    <value>Durchschnitt (x̄) und Standardabweichung (s) der Frequenz über die Bereiche</value>
+  </data>
+  <data name="calculo.paso.escalaRotacion" xml:space="preserve">
+    <value>Durchschnitt (x̄) und Standardabweichung (s) des Umschlags (Bereiche mit Bestand)</value>
+  </data>
+  <data name="calculo.paso.escalaVentasM2" xml:space="preserve">
+    <value>Durchschnitt (x̄) und Standardabweichung (s) der Verkäufe pro m² (Bereiche mit Fläche)</value>
+  </data>
+  <data name="calculo.paso.puntajeZ" xml:space="preserve">
+    <value>z-Wert jeder Kennzahl: wie viele Standardabweichungen der Bereich vom Durchschnitt entfernt ist</value>
+  </data>
+  <data name="calculo.paso.indice" xml:space="preserve">
+    <value>Index = Durchschnitt der z-Werte des Bereichs. Gut über +0,5, mittel zwischen −0,5 und +0,5, niedrig unter −0,5</value>
+  </data>
+  <data name="indicadores.analisis" xml:space="preserve">
+    <value>Statistische Analyse der Filiale</value>
+  </data>
+  <data name="indicadores.analisisAyuda" xml:space="preserve">
+    <value>Jedes Ergebnis stammt aus einer Berechnung mit den Daten dieser Filiale. „Berechnung ansehen“ zeigt die Formel, die echten Zahlen und das Diagramm.</value>
+  </data>
+  <data name="indicadores.resRegresion" xml:space="preserve">
+    <value>Jeder Frequenzpunkt bringt {0} pro m². {1} über dem Erwarteten, {2} darunter.</value>
+  </data>
+  <data name="indicadores.porSemana" xml:space="preserve">
+    <value>pro Woche</value>
+  </data>
+  <data name="indicadores.resTendenciaAlta" xml:space="preserve">
+    <value>Steigend: {0} % pro Woche in den letzten {1} Wochen.</value>
+  </data>
+  <data name="indicadores.resTendenciaBaja" xml:space="preserve">
+    <value>Fallend: {0} % pro Woche in den letzten {1} Wochen.</value>
+  </data>
+  <data name="indicadores.resTendenciaEstable" xml:space="preserve">
+    <value>Kein eindeutiger Trend ({0} % pro Woche in {1} Wochen, |t| &lt; 2).</value>
+  </data>
+  <data name="indicadores.resIndiceValor" xml:space="preserve">
+    <value>{0} gut · {1} mittel · {2} niedrig</value>
+  </data>
+  <data name="indicadores.resIndice" xml:space="preserve">
+    <value>z-Wert: wie viele Standardabweichungen jeder Bereich vom Filialdurchschnitt entfernt ist.</value>
+  </data>
+  <data name="recomendacion.regresionFrenteMotivo" xml:space="preserve">
+    <value>{0} verkauft {1:$#,##0} pro m², {2:$#,##0} mehr als bei seiner Frequenz ({3:0.#} %) erwartet: {4:0.0} Standardabweichungen über der Geraden. Mit mehr Laufkundschaft könnte er mehr verkaufen.</value>
+  </data>
+  <data name="recomendacion.regresionSuperficieMotivo" xml:space="preserve">
+    <value>{0} verkauft {1:$#,##0} pro m², {2:$#,##0} mehr als bei seiner Frequenz ({3:0.#} %) erwartet: {4:0.0} Standardabweichungen über der Geraden. Mit mehr Fläche könnte er mehr verkaufen.</value>
+  </data>
+  <data name="recomendacion.regresionAbajo" xml:space="preserve">
+    <value>Sortiment und Präsentation von {0} überprüfen</value>
+  </data>
+  <data name="recomendacion.regresionAbajoMotivo" xml:space="preserve">
+    <value>{0} verkauft {1:$#,##0} pro m², {2:$#,##0} weniger als bei seiner Frequenz ({3:0.#} %) erwartet: {4:0.0} Standardabweichungen unter der Geraden. Es kommen Leute vorbei, aber sie kaufen wenig.</value>
+  </data>
+  <data name="recomendacion.tendenciaBaja" xml:space="preserve">
+    <value>Die Verkäufe der Filiale sinken</value>
+  </data>
+  <data name="recomendacion.tendenciaBajaMotivo" xml:space="preserve">
+    <value>In den letzten {0} Wochen sinken die Verkäufe um {1:$#,##0} pro Woche ({2:0.#} % des Wochendurchschnitts), und der Rückgang ist eindeutig (t = {3:0.0}).</value>
+  </data>
+  <data name="recomendacion.tendenciaAlta" xml:space="preserve">
+    <value>Die Verkäufe der Filiale steigen</value>
+  </data>
+  <data name="recomendacion.tendenciaAltaMotivo" xml:space="preserve">
+    <value>In den letzten {0} Wochen steigen die Verkäufe um {1:$#,##0} pro Woche ({2:0.#} % des Wochendurchschnitts), und der Anstieg ist eindeutig (t = {3:0.0}). Prüfen Sie, ob der Bestand mithält.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.titulo" xml:space="preserve">
+    <value>Ansehen, wie gerechnet wird</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.cuerpo" xml:space="preserve">
+    <value>Ergebnisse und Empfehlungen stammen nicht aus festen Regeln, sondern aus statistischen Berechnungen mit den Daten der Filiale (Regression, Trend und z-Wert). Jedes hat eine Schaltfläche **Berechnung ansehen**.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
+    <value>Klicken Sie auf einer Analysekarte oder bei einer Empfehlung auf **Berechnung ansehen**.|Das Fenster zeigt die Formel, dieselbe Formel mit den Zahlen der Filiale und das Diagramm. Kommen Sie von einer Empfehlung, ist ihr Bereich markiert.|Unter **Daten** steht die Tabelle mit allen Werten; ▲ und ▼ markieren, was über oder unter dem Erwarteten liegt.|Fehlen Daten (z. B. weniger als 3 Bereiche mit Fläche), sagt das Fenster das, statt ein unzuverlässiges Ergebnis zu zeigen.|Schließen mit **×** oder der Esc-Taste.</value>
   </data>
 </root>

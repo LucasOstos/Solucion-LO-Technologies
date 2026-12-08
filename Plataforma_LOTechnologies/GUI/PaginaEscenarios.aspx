@@ -88,7 +88,7 @@
                                 </div>
                                 <div>
                                     <div class="texto-secundario"><%# Traducir("indicadores.colIndice") %></div>
-                                    <div class="texto-principal"><%# Eval("IndiceGlobalEstimado") %>/100</div>
+                                    <div class="texto-principal"><%# PanelCalculo.FormatearIndice((decimal)Eval("IndiceGlobalEstimado")) %></div>
                                     <div><%# MostrarVariacionPuntos(Eval("VariacionIndice")) %></div>
                                 </div>
                             </div>

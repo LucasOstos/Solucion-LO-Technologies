@@ -2196,7 +2196,7 @@
     <value>Scorte attuali ÷ unità vendute al giorno: quanti giorni durano le scorte al ritmo di vendita del periodo.</value>
   </data>
   <data name="indicadores.ayudaIndice" xml:space="preserve">
-    <value>Da 0 a 100: 40% circolazione + 30% rotazione + 30% vendite/m². Rotazione e vendite/m² si confrontano con il miglior reparto del punto vendita (che ottiene 100). Senza superficie si usano solo circolazione e rotazione. Verde da 70, giallo da 50.</value>
+    <value>Media dei punteggi z di affluenza, rotazione e vendite/m²: di quante deviazioni il reparto si discosta dalla media del punto vendita. Verde sopra +0,5, giallo tra −0,5 e +0,5, rosso sotto −0,5.</value>
   </data>
   <data name="indicadores.evolucion" xml:space="preserve">
     <value>Andamento delle vendite del punto vendita</value>
@@ -2481,7 +2481,7 @@
     <value>{0} è l'opzione migliore.</value>
   </data>
   <data name="comparacion.conclusionDetalle" xml:space="preserve">
-    <value>Rispetto a {3}, {0} proietta {1} di vendite e {2} punti di indice globale.</value>
+    <value>Rispetto a {3}, {0} proietta {1} di vendite e {2} di indice globale.</value>
   </data>
   <data name="comparacion.conclusionM2" xml:space="preserve">
     <value>Vendite al m²: {0}.</value>
@@ -2550,7 +2550,7 @@
     <value>{0} vs. base</value>
   </data>
   <data name="pdf.puntosVsBase" xml:space="preserve">
-    <value>{0} punti vs. base</value>
+    <value>{0} vs. base</value>
   </data>
   <data name="pdf.sectoresMejoran" xml:space="preserve">
     <value>Settori che migliorano</value>
@@ -2787,7 +2787,7 @@
     <value>In alto c'è la **situazione attuale (senza modifiche)**: vendite, affluenza e indice globale reali del punto vendita. Ogni scenario mostra i valori stimati e quanto cambiano rispetto a quella situazione.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.pasos" xml:space="preserve">
-    <value>Una freccia verde verso l'alto indica che il valore migliora; una rossa verso il basso, che peggiora.|Le vendite si confrontano in percentuale e l'indice globale in punti (da 0 a 100).|L'indice combina affluenza, rotazione e vendite al m²: più è alto, migliore è il rendimento del punto vendita.</value>
+    <value>Una freccia verde verso l'alto indica che il valore migliora; una rossa verso il basso, che peggiora.|Le vendite si confrontano in percentuale e l'indice globale in deviazioni (ad esempio +0,25).|L'indice combina affluenza, rotazione e vendite al m² rispetto alla media del punto vendita: più è alto, migliore è il rendimento.</value>
   </data>
   <data name="ayuda.escenarios.estado.titulo" xml:space="preserve">
     <value>Cambiare lo stato di uno scenario</value>
@@ -3054,16 +3054,16 @@
     <value>Leggere gli indicatori per reparto</value>
   </data>
   <data name="ayuda.indicadores.leer.cuerpo" xml:space="preserve">
-    <value>La tabella mostra il rendimento di ogni reparto nel periodo scelto. Il dato più utile per confrontare i reparti è l'**Indice globale**, da 0 a 100.</value>
+    <value>La tabella mostra il rendimento di ogni reparto nel periodo scelto. Il dato più utile per confrontare i reparti è l'**Indice globale**: 0 è un reparto nella media del punto vendita; i valori positivi rendono meglio, i negativi peggio.</value>
   </data>
   <data name="ayuda.indicadores.leer.pasos" xml:space="preserve">
-    <value>Scegli punto vendita e periodo e fai clic su **Applica**.|Guarda l'indice: verde da 70, giallo da 50 e rosso sotto.|Combina 40% affluenza, 30% rotazione e 30% vendite al m², confrontate con il miglior reparto del punto vendita.|Per vedere come si calcola ogni colonna, apri **Come si calcola ogni indicatore?** sotto la tabella.</value>
+    <value>Scegli il punto vendita e il periodo e fai clic su **Applica**.|Guarda l'indice: verde sopra +0,5, giallo tra −0,5 e +0,5, rosso sotto −0,5.|È la media di quante deviazioni il reparto si discosta dalla media del punto vendita in affluenza, rotazione e vendite al m² (punteggio z). **Vedi come si calcola l'indice di ogni reparto** mostra il conto.|Per vedere come si calcola ogni colonna, apri **Come si calcola ogni indicatore?** sotto la tabella.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.titulo" xml:space="preserve">
     <value>Raccomandazioni automatiche</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.cuerpo" xml:space="preserve">
-    <value>Il sistema analizza gli indicatori e suggerisce azioni: ampliare o ridurre la superficie di un reparto, avvicinarlo all'ingresso, rivedere i prezzi, riassortire o caricare dati mancanti. Ognuna ha priorità alta, media o bassa.</value>
+    <value>Le raccomandazioni nascono dall'analisi statistica del punto vendita: i reparti che vendono più o meno del previsto per la loro affluenza (regressione), la tendenza delle vendite settimanali e i margini molto sotto la media. Segnalano anche stock basso o in eccesso e dati mancanti.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.pasos" xml:space="preserve">
     <value>Leggi il motivo sotto ogni raccomandazione: spiega quale dato l'ha generata.|Se compare **Crea scenario**, quel pulsante apre Scenari con la modifica già caricata.|Simulala e confrontala prima di applicarla nel punto vendita.</value>
@@ -3934,5 +3934,236 @@
   </data>
   <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
     <value>**La chiave di integrazione non è valida**: è stata rigenerata o copiata male; copiala di nuovo o generane una nuova.|**L'XML non rispetta lo schema**: il messaggio indica la riga; i formati sono in Esquemas (Ventas.xsd, Stock.xsd, Conteos.xsd).|**Il punto vendita non è dell'azienda della chiave**: l'attributo codigoLocal deve essere un punto vendita di quell'azienda.|**Prodotto o reparto inesistente**: il codice non esiste nell'azienda o nel punto vendita.|**Impossibile connettersi al web service**: verifica che il sito funzioni e l'indirizzo in Connessione.</value>
+  </data>
+  <data name="calculo.verCalculo" xml:space="preserve">
+    <value>Vedi calcolo</value>
+  </data>
+  <data name="calculo.verCalculoIndice" xml:space="preserve">
+    <value>Vedi come si calcola l'indice di ogni reparto</value>
+  </data>
+  <data name="calculo.cerrar" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="calculo.pasoAPaso" xml:space="preserve">
+    <value>Passo per passo</value>
+  </data>
+  <data name="calculo.datos" xml:space="preserve">
+    <value>Dati</value>
+  </data>
+  <data name="calculo.porEncima" xml:space="preserve">
+    <value>Sopra l'atteso</value>
+  </data>
+  <data name="calculo.porDebajo" xml:space="preserve">
+    <value>Sotto l'atteso</value>
+  </data>
+  <data name="calculo.dentroDeLoEsperado" xml:space="preserve">
+    <value>Nella norma</value>
+  </data>
+  <data name="calculo.rectaAjustada" xml:space="preserve">
+    <value>Retta stimata</value>
+  </data>
+  <data name="calculo.ventasReales" xml:space="preserve">
+    <value>Vendite reali</value>
+  </data>
+  <data name="calculo.bandaProyeccion" xml:space="preserve">
+    <value>Proiezione ± 2 errori standard</value>
+  </data>
+  <data name="calculo.proyeccion" xml:space="preserve">
+    <value>proiezione</value>
+  </data>
+  <data name="calculo.regresion.titulo" xml:space="preserve">
+    <value>Affluenza e vendite al m²</value>
+  </data>
+  <data name="calculo.regresion.explicacion" xml:space="preserve">
+    <value>Regressione lineare ai minimi quadrati con un punto per reparto: x = affluenza, y = vendite al m². La retta dice quanto ci si aspetta che venda un reparto per il passaggio che ha; il residuo (reale − atteso) mostra chi vende più o meno del previsto.</value>
+  </data>
+  <data name="calculo.regresion.pocosSectores" xml:space="preserve">
+    <value>Servono almeno {0} reparti con superficie e vendite per calcolare la retta (ce ne sono {1}).</value>
+  </data>
+  <data name="calculo.regresion.mismaCirculacion" xml:space="preserve">
+    <value>Tutti i reparti hanno la stessa affluenza: non se ne può vedere l'effetto sulle vendite.</value>
+  </data>
+  <data name="calculo.tendencia.titulo" xml:space="preserve">
+    <value>Tendenza delle vendite settimanali</value>
+  </data>
+  <data name="calculo.tendencia.explicacion" xml:space="preserve">
+    <value>Regressione lineare delle vendite di ogni settimana (blocchi di 7 giorni che terminano oggi) rispetto al numero di settimana. La pendenza dice quanto salgono o scendono le vendite a settimana; con |t| ≥ 2 la tendenza è chiara. La retta proietta le prossime 4 settimane con una banda di ± 2 errori standard.</value>
+  </data>
+  <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
+    <value>Servono almeno {0} settimane con vendite per vedere una tendenza (ce ne sono {1}).</value>
+  </data>
+  <data name="calculo.indice.titulo" xml:space="preserve">
+    <value>Indice globale per reparto</value>
+  </data>
+  <data name="calculo.indice.explicacion" xml:space="preserve">
+    <value>Per ogni indicatore (affluenza, rotazione e vendite al m²) si calcola di quante deviazioni standard il reparto si discosta dalla media del punto vendita (punteggio z). L'indice è la media di questi punteggi: 0 è un reparto nella media, +1 è una deviazione sopra.</value>
+  </data>
+  <data name="calculo.indice.pocosSectores" xml:space="preserve">
+    <value>Servono almeno 2 reparti per confrontare con la media del punto vendita.</value>
+  </data>
+  <data name="calculo.ejeCirculacion" xml:space="preserve">
+    <value>Affluenza (%)</value>
+  </data>
+  <data name="calculo.ejeVentasM2" xml:space="preserve">
+    <value>Vendite al m²</value>
+  </data>
+  <data name="calculo.ejeSemana" xml:space="preserve">
+    <value>Settimana</value>
+  </data>
+  <data name="calculo.ejeVentas" xml:space="preserve">
+    <value>Vendite</value>
+  </data>
+  <data name="calculo.ejeIndice" xml:space="preserve">
+    <value>Indice (deviazioni)</value>
+  </data>
+  <data name="calculo.colCirculacion" xml:space="preserve">
+    <value>Affluenza (x)</value>
+  </data>
+  <data name="calculo.colVentasM2" xml:space="preserve">
+    <value>Vendite/m² (y)</value>
+  </data>
+  <data name="calculo.colEsperado" xml:space="preserve">
+    <value>Atteso (ŷ)</value>
+  </data>
+  <data name="calculo.colResiduo" xml:space="preserve">
+    <value>Residuo (y − ŷ)</value>
+  </data>
+  <data name="calculo.colZ" xml:space="preserve">
+    <value>z</value>
+  </data>
+  <data name="calculo.colVentas" xml:space="preserve">
+    <value>Vendite (y)</value>
+  </data>
+  <data name="calculo.colZCirculacion" xml:space="preserve">
+    <value>z affluenza</value>
+  </data>
+  <data name="calculo.colZRotacion" xml:space="preserve">
+    <value>z rotazione</value>
+  </data>
+  <data name="calculo.colZVentasM2" xml:space="preserve">
+    <value>z vendite/m²</value>
+  </data>
+  <data name="calculo.colIndice" xml:space="preserve">
+    <value>Indice</value>
+  </data>
+  <data name="calculo.paso.mediaX" xml:space="preserve">
+    <value>Media dell'affluenza</value>
+  </data>
+  <data name="calculo.paso.mediaY" xml:space="preserve">
+    <value>Media delle vendite al m²</value>
+  </data>
+  <data name="calculo.paso.pendiente" xml:space="preserve">
+    <value>Pendenza: quanto salgono le vendite al m² per ogni punto di affluenza</value>
+  </data>
+  <data name="calculo.paso.ordenada" xml:space="preserve">
+    <value>Intercetta</value>
+  </data>
+  <data name="calculo.paso.recta" xml:space="preserve">
+    <value>Retta stimata</value>
+  </data>
+  <data name="calculo.paso.r2" xml:space="preserve">
+    <value>R²: quanta parte delle differenze di vendite al m² spiega l'affluenza (da 0 a 1)</value>
+  </data>
+  <data name="calculo.paso.desvioResiduos" xml:space="preserve">
+    <value>Deviazione dei residui (errore standard della retta)</value>
+  </data>
+  <data name="calculo.paso.residuo" xml:space="preserve">
+    <value>Residuo standardizzato di ogni reparto: si evidenzia oltre ± 1 deviazione</value>
+  </data>
+  <data name="calculo.paso.mediaSemana" xml:space="preserve">
+    <value>Media del numero di settimana</value>
+  </data>
+  <data name="calculo.paso.mediaVentas" xml:space="preserve">
+    <value>Media delle vendite settimanali</value>
+  </data>
+  <data name="calculo.paso.pendienteSemana" xml:space="preserve">
+    <value>Pendenza: quanto cambiano le vendite da una settimana all'altra</value>
+  </data>
+  <data name="calculo.paso.porcentajeSemana" xml:space="preserve">
+    <value>Pendenza in percentuale della media settimanale</value>
+  </data>
+  <data name="calculo.paso.errorEstandar" xml:space="preserve">
+    <value>Errore standard della retta</value>
+  </data>
+  <data name="calculo.paso.t" xml:space="preserve">
+    <value>Statistica t della pendenza: con |t| ≥ 2 la tendenza è chiara</value>
+  </data>
+  <data name="calculo.paso.banda" xml:space="preserve">
+    <value>Banda della proiezione</value>
+  </data>
+  <data name="calculo.paso.escalaCirculacion" xml:space="preserve">
+    <value>Media (x̄) e deviazione (s) dell'affluenza tra i reparti</value>
+  </data>
+  <data name="calculo.paso.escalaRotacion" xml:space="preserve">
+    <value>Media (x̄) e deviazione (s) della rotazione (reparti con stock)</value>
+  </data>
+  <data name="calculo.paso.escalaVentasM2" xml:space="preserve">
+    <value>Media (x̄) e deviazione (s) delle vendite al m² (reparti con superficie)</value>
+  </data>
+  <data name="calculo.paso.puntajeZ" xml:space="preserve">
+    <value>Punteggio z di ogni indicatore: di quante deviazioni il reparto si discosta dalla media</value>
+  </data>
+  <data name="calculo.paso.indice" xml:space="preserve">
+    <value>Indice = media dei punteggi z del reparto. Buono sopra +0,5, regolare tra −0,5 e +0,5, basso sotto −0,5</value>
+  </data>
+  <data name="indicadores.analisis" xml:space="preserve">
+    <value>Analisi statistica del punto vendita</value>
+  </data>
+  <data name="indicadores.analisisAyuda" xml:space="preserve">
+    <value>Ogni risultato nasce da un calcolo con i dati di questo punto vendita. "Vedi calcolo" mostra la formula, i numeri reali e il grafico.</value>
+  </data>
+  <data name="indicadores.resRegresion" xml:space="preserve">
+    <value>Ogni punto di affluenza aggiunge {0} al m². {1} sopra l'atteso, {2} sotto.</value>
+  </data>
+  <data name="indicadores.porSemana" xml:space="preserve">
+    <value>a settimana</value>
+  </data>
+  <data name="indicadores.resTendenciaAlta" xml:space="preserve">
+    <value>In crescita: {0}% a settimana nelle ultime {1} settimane.</value>
+  </data>
+  <data name="indicadores.resTendenciaBaja" xml:space="preserve">
+    <value>In calo: {0}% a settimana nelle ultime {1} settimane.</value>
+  </data>
+  <data name="indicadores.resTendenciaEstable" xml:space="preserve">
+    <value>Nessuna tendenza chiara ({0}% a settimana in {1} settimane, |t| &lt; 2).</value>
+  </data>
+  <data name="indicadores.resIndiceValor" xml:space="preserve">
+    <value>{0} buono · {1} regolare · {2} basso</value>
+  </data>
+  <data name="indicadores.resIndice" xml:space="preserve">
+    <value>Punteggio z: di quante deviazioni ogni reparto si discosta dalla media del punto vendita.</value>
+  </data>
+  <data name="recomendacion.regresionFrenteMotivo" xml:space="preserve">
+    <value>{0} vende {1:$#,##0} al m², {2:$#,##0} in più di quanto atteso per la sua affluenza ({3:0.#}%): {4:0.0} deviazioni sopra la retta. Con più passaggio potrebbe vendere di più.</value>
+  </data>
+  <data name="recomendacion.regresionSuperficieMotivo" xml:space="preserve">
+    <value>{0} vende {1:$#,##0} al m², {2:$#,##0} in più di quanto atteso per la sua affluenza ({3:0.#}%): {4:0.0} deviazioni sopra la retta. Con più spazio potrebbe vendere di più.</value>
+  </data>
+  <data name="recomendacion.regresionAbajo" xml:space="preserve">
+    <value>Rivedere l'assortimento e l'esposizione di {0}</value>
+  </data>
+  <data name="recomendacion.regresionAbajoMotivo" xml:space="preserve">
+    <value>{0} vende {1:$#,##0} al m², {2:$#,##0} in meno di quanto atteso per la sua affluenza ({3:0.#}%): {4:0.0} deviazioni sotto la retta. La gente passa, ma compra poco.</value>
+  </data>
+  <data name="recomendacion.tendenciaBaja" xml:space="preserve">
+    <value>Le vendite del punto vendita sono in calo</value>
+  </data>
+  <data name="recomendacion.tendenciaBajaMotivo" xml:space="preserve">
+    <value>Nelle ultime {0} settimane le vendite calano di {1:$#,##0} a settimana ({2:0.#}% della media settimanale), e il calo è chiaro (t = {3:0.0}).</value>
+  </data>
+  <data name="recomendacion.tendenciaAlta" xml:space="preserve">
+    <value>Le vendite del punto vendita sono in crescita</value>
+  </data>
+  <data name="recomendacion.tendenciaAltaMotivo" xml:space="preserve">
+    <value>Nelle ultime {0} settimane le vendite crescono di {1:$#,##0} a settimana ({2:0.#}% della media settimanale), e la crescita è chiara (t = {3:0.0}). Verifica che lo stock tenga il passo.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.titulo" xml:space="preserve">
+    <value>Vedere come si calcola</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.cuerpo" xml:space="preserve">
+    <value>Risultati e raccomandazioni non nascono da regole fisse: nascono da calcoli statistici sui dati del punto vendita (regressione, tendenza e punteggio z). Ognuno ha un pulsante **Vedi calcolo**.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
+    <value>Fai clic su **Vedi calcolo** in una scheda dell'analisi o in una raccomandazione.|Il pannello mostra la formula, la stessa formula con i numeri del punto vendita e il grafico. Se arrivi da una raccomandazione, il suo reparto è evidenziato.|In **Dati** c'è la tabella con tutti i valori; ▲ e ▼ indicano ciò che è sopra o sotto l'atteso.|Se mancano dati (ad esempio meno di 3 reparti con superficie), il pannello lo dice invece di mostrare un risultato poco affidabile.|Chiudi con **×** o con il tasto Esc.</value>
   </data>
 </root>

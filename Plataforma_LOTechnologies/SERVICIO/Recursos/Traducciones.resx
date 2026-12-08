@@ -2196,7 +2196,7 @@
     <value>Stock actual ÷ unidades vendidas por día: cuántos días alcanza el stock al ritmo de venta del período.</value>
   </data>
   <data name="indicadores.ayudaIndice" xml:space="preserve">
-    <value>De 0 a 100: 40% circulación + 30% rotación + 30% ventas/m². Rotación y ventas/m² se comparan con el mejor sector del local (que saca 100). Sin superficie cargada se usan solo circulación y rotación. Verde desde 70, amarillo desde 50.</value>
+    <value>Promedio de los puntajes z de circulación, rotación y ventas/m²: cuántos desvíos está el sector del promedio del local. Verde por encima de +0,5, amarillo entre −0,5 y +0,5, rojo por debajo de −0,5.</value>
   </data>
   <data name="indicadores.evolucion" xml:space="preserve">
     <value>Evolución de las ventas del local</value>
@@ -2481,7 +2481,7 @@
     <value>Conviene {0}.</value>
   </data>
   <data name="comparacion.conclusionDetalle" xml:space="preserve">
-    <value>Frente a {3}, {0} proyecta {1} de ventas y {2} puntos de índice global.</value>
+    <value>Frente a {3}, {0} proyecta {1} de ventas y {2} de índice global.</value>
   </data>
   <data name="comparacion.conclusionM2" xml:space="preserve">
     <value>Ventas por m²: {0}.</value>
@@ -2550,7 +2550,7 @@
     <value>{0} vs. base</value>
   </data>
   <data name="pdf.puntosVsBase" xml:space="preserve">
-    <value>{0} puntos vs. base</value>
+    <value>{0} vs. base</value>
   </data>
   <data name="pdf.sectoresMejoran" xml:space="preserve">
     <value>Sectores que mejoran</value>
@@ -2787,7 +2787,7 @@
     <value>Arriba de todo está la **situación actual (sin cambios)**: las ventas, la circulación y el índice global reales del local. Cada escenario muestra sus valores estimados y cuánto cambian contra esa situación.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.pasos" xml:space="preserve">
-    <value>Una flecha verde hacia arriba indica que el valor mejora; una roja hacia abajo, que empeora.|Las ventas se comparan en porcentaje y el índice global en puntos (de 0 a 100).|El índice combina circulación, rotación y ventas por m²: cuanto más alto, mejor rinde el local.</value>
+    <value>Una flecha verde hacia arriba indica que el valor mejora; una roja hacia abajo, que empeora.|Las ventas se comparan en porcentaje y el índice global en desvíos (por ejemplo, +0,25).|El índice combina circulación, rotación y ventas por m² contra el promedio del local: cuanto más alto, mejor rinde.</value>
   </data>
   <data name="ayuda.escenarios.estado.titulo" xml:space="preserve">
     <value>Cambiar el estado de un escenario</value>
@@ -3054,16 +3054,16 @@
     <value>Leer los indicadores por sector</value>
   </data>
   <data name="ayuda.indicadores.leer.cuerpo" xml:space="preserve">
-    <value>La tabla muestra cómo rinde cada sector en el período elegido. El dato más útil para comparar sectores es el **Índice global**, de 0 a 100.</value>
+    <value>La tabla muestra cómo rinde cada sector en el período elegido. El dato más útil para comparar sectores es el **Índice global**: 0 es un sector promedio del local; los positivos rinden mejor y los negativos peor.</value>
   </data>
   <data name="ayuda.indicadores.leer.pasos" xml:space="preserve">
-    <value>Elegí el local y el período, y hacé clic en **Aplicar**.|Mirá el índice: verde desde 70, amarillo desde 50 y rojo por debajo.|Combina 40% circulación, 30% rotación y 30% ventas por m², comparadas con el mejor sector del local.|Para ver cómo se calcula cada columna, abrí **¿Cómo se calcula cada indicador?** debajo de la tabla.</value>
+    <value>Elegí el local y el período, y hacé clic en **Aplicar**.|Mirá el índice: verde por encima de +0,5, amarillo entre −0,5 y +0,5, rojo por debajo de −0,5.|Es el promedio de cuántos desvíos está el sector del promedio del local en circulación, rotación y ventas por m² (puntaje z). **Ver cómo se calcula el índice de cada sector** muestra la cuenta.|Para ver cómo se calcula cada columna, abrí **¿Cómo se calcula cada indicador?** debajo de la tabla.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.titulo" xml:space="preserve">
     <value>Recomendaciones automáticas</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.cuerpo" xml:space="preserve">
-    <value>El sistema revisa los indicadores y sugiere acciones: ampliar o reducir la superficie de un sector, acercarlo al frente, revisar precios, reponer stock o cargar datos que faltan. Cada una tiene prioridad alta, media o baja.</value>
+    <value>Las recomendaciones salen del análisis estadístico del local: los sectores que venden más o menos de lo que se espera para su circulación (regresión), la tendencia de las ventas por semana y el margen muy por debajo del promedio. También avisa stock bajo o en exceso y datos que faltan.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.pasos" xml:space="preserve">
     <value>Leé el motivo debajo de cada recomendación: explica qué dato la generó.|Si muestra **Crear escenario**, ese botón abre Escenarios con el cambio ya cargado.|Simulalo y comparalo antes de aplicarlo en el local.</value>
@@ -3934,5 +3934,236 @@
   </data>
   <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
     <value>**La clave de integración no es válida**: se regeneró o se copió mal; volvé a copiarla o generá una nueva.|**El XML no respeta el esquema**: el mensaje indica la línea; los formatos están en Esquemas (Ventas.xsd, Stock.xsd, Conteos.xsd).|**El local no es de la empresa de la clave**: el atributo codigoLocal tiene que ser un local de esa empresa.|**Producto o sector inexistente**: el código no existe en la empresa o en el local.|**No se pudo conectar con el web service**: revisá que el sitio esté funcionando y la dirección de Conexión.</value>
+  </data>
+  <data name="calculo.verCalculo" xml:space="preserve">
+    <value>Ver cálculo</value>
+  </data>
+  <data name="calculo.verCalculoIndice" xml:space="preserve">
+    <value>Ver cómo se calcula el índice de cada sector</value>
+  </data>
+  <data name="calculo.cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="calculo.pasoAPaso" xml:space="preserve">
+    <value>Paso a paso</value>
+  </data>
+  <data name="calculo.datos" xml:space="preserve">
+    <value>Datos</value>
+  </data>
+  <data name="calculo.porEncima" xml:space="preserve">
+    <value>Por encima de lo esperado</value>
+  </data>
+  <data name="calculo.porDebajo" xml:space="preserve">
+    <value>Por debajo de lo esperado</value>
+  </data>
+  <data name="calculo.dentroDeLoEsperado" xml:space="preserve">
+    <value>Dentro de lo esperado</value>
+  </data>
+  <data name="calculo.rectaAjustada" xml:space="preserve">
+    <value>Recta ajustada</value>
+  </data>
+  <data name="calculo.ventasReales" xml:space="preserve">
+    <value>Ventas reales</value>
+  </data>
+  <data name="calculo.bandaProyeccion" xml:space="preserve">
+    <value>Proyección ± 2 errores estándar</value>
+  </data>
+  <data name="calculo.proyeccion" xml:space="preserve">
+    <value>proyección</value>
+  </data>
+  <data name="calculo.regresion.titulo" xml:space="preserve">
+    <value>Circulación y ventas por m²</value>
+  </data>
+  <data name="calculo.regresion.explicacion" xml:space="preserve">
+    <value>Regresión lineal por mínimos cuadrados con un punto por sector: x = circulación, y = ventas por m². La recta dice cuánto se espera que venda un sector por el tránsito que tiene; el residuo (real − esperado) muestra quién vende más o menos de lo esperado.</value>
+  </data>
+  <data name="calculo.regresion.pocosSectores" xml:space="preserve">
+    <value>Hacen falta al menos {0} sectores con superficie y ventas para calcular la recta (hay {1}).</value>
+  </data>
+  <data name="calculo.regresion.mismaCirculacion" xml:space="preserve">
+    <value>Todos los sectores tienen la misma circulación: no se puede ver su efecto en las ventas.</value>
+  </data>
+  <data name="calculo.tendencia.titulo" xml:space="preserve">
+    <value>Tendencia de las ventas por semana</value>
+  </data>
+  <data name="calculo.tendencia.explicacion" xml:space="preserve">
+    <value>Regresión lineal de las ventas de cada semana (bloques de 7 días que terminan hoy) contra el número de semana. La pendiente dice cuánto suben o bajan las ventas por semana; con |t| ≥ 2 la tendencia es clara. La recta proyecta las próximas 4 semanas con una banda de ± 2 errores estándar.</value>
+  </data>
+  <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
+    <value>Hacen falta al menos {0} semanas con ventas para ver una tendencia (hay {1}).</value>
+  </data>
+  <data name="calculo.indice.titulo" xml:space="preserve">
+    <value>Índice global por sector</value>
+  </data>
+  <data name="calculo.indice.explicacion" xml:space="preserve">
+    <value>Para cada indicador (circulación, rotación y ventas por m²) se calcula cuántos desvíos está el sector del promedio del local (puntaje z). El índice es el promedio de esos puntajes: 0 es un sector promedio, +1 está un desvío por encima.</value>
+  </data>
+  <data name="calculo.indice.pocosSectores" xml:space="preserve">
+    <value>Hacen falta al menos 2 sectores para comparar contra el promedio del local.</value>
+  </data>
+  <data name="calculo.ejeCirculacion" xml:space="preserve">
+    <value>Circulación (%)</value>
+  </data>
+  <data name="calculo.ejeVentasM2" xml:space="preserve">
+    <value>Ventas por m²</value>
+  </data>
+  <data name="calculo.ejeSemana" xml:space="preserve">
+    <value>Semana</value>
+  </data>
+  <data name="calculo.ejeVentas" xml:space="preserve">
+    <value>Ventas</value>
+  </data>
+  <data name="calculo.ejeIndice" xml:space="preserve">
+    <value>Índice (desvíos)</value>
+  </data>
+  <data name="calculo.colCirculacion" xml:space="preserve">
+    <value>Circulación (x)</value>
+  </data>
+  <data name="calculo.colVentasM2" xml:space="preserve">
+    <value>Ventas/m² (y)</value>
+  </data>
+  <data name="calculo.colEsperado" xml:space="preserve">
+    <value>Esperado (ŷ)</value>
+  </data>
+  <data name="calculo.colResiduo" xml:space="preserve">
+    <value>Residuo (y − ŷ)</value>
+  </data>
+  <data name="calculo.colZ" xml:space="preserve">
+    <value>z</value>
+  </data>
+  <data name="calculo.colVentas" xml:space="preserve">
+    <value>Ventas (y)</value>
+  </data>
+  <data name="calculo.colZCirculacion" xml:space="preserve">
+    <value>z circulación</value>
+  </data>
+  <data name="calculo.colZRotacion" xml:space="preserve">
+    <value>z rotación</value>
+  </data>
+  <data name="calculo.colZVentasM2" xml:space="preserve">
+    <value>z ventas/m²</value>
+  </data>
+  <data name="calculo.colIndice" xml:space="preserve">
+    <value>Índice</value>
+  </data>
+  <data name="calculo.paso.mediaX" xml:space="preserve">
+    <value>Promedio de la circulación</value>
+  </data>
+  <data name="calculo.paso.mediaY" xml:space="preserve">
+    <value>Promedio de las ventas por m²</value>
+  </data>
+  <data name="calculo.paso.pendiente" xml:space="preserve">
+    <value>Pendiente: cuánto suben las ventas por m² por cada punto de circulación</value>
+  </data>
+  <data name="calculo.paso.ordenada" xml:space="preserve">
+    <value>Ordenada al origen</value>
+  </data>
+  <data name="calculo.paso.recta" xml:space="preserve">
+    <value>Recta ajustada</value>
+  </data>
+  <data name="calculo.paso.r2" xml:space="preserve">
+    <value>R²: qué parte de las diferencias de ventas por m² explica la circulación (de 0 a 1)</value>
+  </data>
+  <data name="calculo.paso.desvioResiduos" xml:space="preserve">
+    <value>Desvío de los residuos (error estándar de la recta)</value>
+  </data>
+  <data name="calculo.paso.residuo" xml:space="preserve">
+    <value>Residuo estandarizado de cada sector: se destaca si pasa ± 1 desvío</value>
+  </data>
+  <data name="calculo.paso.mediaSemana" xml:space="preserve">
+    <value>Promedio del número de semana</value>
+  </data>
+  <data name="calculo.paso.mediaVentas" xml:space="preserve">
+    <value>Promedio de ventas por semana</value>
+  </data>
+  <data name="calculo.paso.pendienteSemana" xml:space="preserve">
+    <value>Pendiente: cuánto cambian las ventas de una semana a la siguiente</value>
+  </data>
+  <data name="calculo.paso.porcentajeSemana" xml:space="preserve">
+    <value>Pendiente como porcentaje del promedio semanal</value>
+  </data>
+  <data name="calculo.paso.errorEstandar" xml:space="preserve">
+    <value>Error estándar de la recta</value>
+  </data>
+  <data name="calculo.paso.t" xml:space="preserve">
+    <value>Estadístico t de la pendiente: con |t| ≥ 2 la tendencia es clara</value>
+  </data>
+  <data name="calculo.paso.banda" xml:space="preserve">
+    <value>Banda de la proyección</value>
+  </data>
+  <data name="calculo.paso.escalaCirculacion" xml:space="preserve">
+    <value>Promedio (x̄) y desvío (s) de la circulación entre los sectores</value>
+  </data>
+  <data name="calculo.paso.escalaRotacion" xml:space="preserve">
+    <value>Promedio (x̄) y desvío (s) de la rotación (sectores con stock)</value>
+  </data>
+  <data name="calculo.paso.escalaVentasM2" xml:space="preserve">
+    <value>Promedio (x̄) y desvío (s) de las ventas por m² (sectores con superficie)</value>
+  </data>
+  <data name="calculo.paso.puntajeZ" xml:space="preserve">
+    <value>Puntaje z de cada indicador: cuántos desvíos está el sector del promedio</value>
+  </data>
+  <data name="calculo.paso.indice" xml:space="preserve">
+    <value>Índice = promedio de los puntajes z del sector. Bueno por encima de +0,5, regular entre −0,5 y +0,5, bajo por debajo de −0,5</value>
+  </data>
+  <data name="indicadores.analisis" xml:space="preserve">
+    <value>Análisis estadístico del local</value>
+  </data>
+  <data name="indicadores.analisisAyuda" xml:space="preserve">
+    <value>Cada resultado sale de un cálculo con los datos de este local. «Ver cálculo» muestra la fórmula, los números reales y el gráfico.</value>
+  </data>
+  <data name="indicadores.resRegresion" xml:space="preserve">
+    <value>Cada punto de circulación suma {0} por m². {1} por encima de lo esperado, {2} por debajo.</value>
+  </data>
+  <data name="indicadores.porSemana" xml:space="preserve">
+    <value>por semana</value>
+  </data>
+  <data name="indicadores.resTendenciaAlta" xml:space="preserve">
+    <value>En alza: {0}% por semana en las últimas {1} semanas.</value>
+  </data>
+  <data name="indicadores.resTendenciaBaja" xml:space="preserve">
+    <value>En baja: {0}% por semana en las últimas {1} semanas.</value>
+  </data>
+  <data name="indicadores.resTendenciaEstable" xml:space="preserve">
+    <value>Sin tendencia clara ({0}% por semana en {1} semanas, |t| &lt; 2).</value>
+  </data>
+  <data name="indicadores.resIndiceValor" xml:space="preserve">
+    <value>{0} bien · {1} regular · {2} bajo</value>
+  </data>
+  <data name="indicadores.resIndice" xml:space="preserve">
+    <value>Puntaje z: cuántos desvíos está cada sector del promedio del local.</value>
+  </data>
+  <data name="recomendacion.regresionFrenteMotivo" xml:space="preserve">
+    <value>{0} vende {1:$#,##0} por m², {2:$#,##0} más de lo que se espera para su circulación ({3:0.#}%): {4:0.0} desvíos por encima de la recta. Con más tránsito podría vender más.</value>
+  </data>
+  <data name="recomendacion.regresionSuperficieMotivo" xml:space="preserve">
+    <value>{0} vende {1:$#,##0} por m², {2:$#,##0} más de lo que se espera para su circulación ({3:0.#}%): {4:0.0} desvíos por encima de la recta. Con más espacio podría vender más.</value>
+  </data>
+  <data name="recomendacion.regresionAbajo" xml:space="preserve">
+    <value>Revisar el surtido y la exhibición de {0}</value>
+  </data>
+  <data name="recomendacion.regresionAbajoMotivo" xml:space="preserve">
+    <value>{0} vende {1:$#,##0} por m², {2:$#,##0} menos de lo que se espera para su circulación ({3:0.#}%): {4:0.0} desvíos por debajo de la recta. Pasa gente, pero compra poco.</value>
+  </data>
+  <data name="recomendacion.tendenciaBaja" xml:space="preserve">
+    <value>Las ventas del local vienen bajando</value>
+  </data>
+  <data name="recomendacion.tendenciaBajaMotivo" xml:space="preserve">
+    <value>En las últimas {0} semanas las ventas caen {1:$#,##0} por semana ({2:0.#}% del promedio semanal), y la caída es clara (t = {3:0.0}).</value>
+  </data>
+  <data name="recomendacion.tendenciaAlta" xml:space="preserve">
+    <value>Las ventas del local vienen subiendo</value>
+  </data>
+  <data name="recomendacion.tendenciaAltaMotivo" xml:space="preserve">
+    <value>En las últimas {0} semanas las ventas crecen {1:$#,##0} por semana ({2:0.#}% del promedio semanal), y la suba es clara (t = {3:0.0}). Revisá que el stock acompañe.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.titulo" xml:space="preserve">
+    <value>Ver cómo se calcula</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.cuerpo" xml:space="preserve">
+    <value>Los resultados y las recomendaciones no salen de reglas fijas: salen de cálculos estadísticos con los datos del propio local (regresión, tendencia y puntaje z). Cada uno tiene un botón **Ver cálculo**.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
+    <value>Hacé clic en **Ver cálculo** en una tarjeta del análisis o en una recomendación.|El panel muestra la fórmula, la misma fórmula con los números del local y el gráfico. Si venís de una recomendación, su sector queda marcado.|En **Datos** está la tabla con todos los valores; ▲ y ▼ marcan lo que está por encima o por debajo de lo esperado.|Si faltan datos (por ejemplo, menos de 3 sectores con superficie), el panel lo dice en lugar de mostrar un resultado poco confiable.|Cerrá con **×** o con la tecla Esc.</value>
   </data>
 </root>

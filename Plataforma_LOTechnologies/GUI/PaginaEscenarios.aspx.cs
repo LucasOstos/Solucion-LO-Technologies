@@ -135,7 +135,7 @@ public partial class PaginaEscenarios : PaginaSegura
         litPeriodoActual.Text = HttpUtility.HtmlEncode(Traducir("stock.rangoPeriodo", DescribirPeriodo(1)));
         litVentasActual.Text = reales.Sum(r => r.Ventas).ToString("$#,##0");
         litCirculacionActual.Text = reales.Average(r => r.Circulacion).ToString("0.#") + "%";
-        litIndiceActual.Text = ((int)Math.Round(reales.Average(r => r.IndiceGlobal), 0)) + "/100";
+        litIndiceActual.Text = PanelCalculo.FormatearIndice(Math.Round(reales.Average(r => r.IndiceGlobal), 2));
         pnlSituacionActual.Visible = true;
     }
     // Ventas, circulación e índice global que tendría el local con los cambios de cada escenario, y cuánto cambian
@@ -145,14 +145,14 @@ public partial class PaginaEscenarios : PaginaSegura
         List<IndicadorSectorListado> reales = IndicadoresReales;
         if (reales.Count == 0) return;
         decimal ventasActuales = reales.Sum(r => r.Ventas);
-        int indiceActual = (int)Math.Round(reales.Average(r => r.IndiceGlobal), 0);
+        decimal indiceActual = Math.Round(reales.Average(r => r.IndiceGlobal), 2);
         foreach (EscenarioListado escenario in pEscenarios)
         {
             List<IndicadorSectorListado> proyectados = indicadorBLL.ProyectarIndicadores(reales, escenarioBLL.ObtenerCambiosPorEscenario(escenario.CodigoEscenario),
                                                                                          escenarioBLL.ObtenerPlanoEscenario(escenario.CodigoEscenario));
             escenario.VentasEstimadas = proyectados.Sum(p => p.Ventas);
             escenario.CirculacionEstimada = Math.Round(proyectados.Average(p => p.Circulacion), 1);
-            escenario.IndiceGlobalEstimado = (int)Math.Round(proyectados.Average(p => p.IndiceGlobal), 0);
+            escenario.IndiceGlobalEstimado = Math.Round(proyectados.Average(p => p.IndiceGlobal), 2);
             escenario.VariacionVentas = IndicadorBLL.Variacion(escenario.VentasEstimadas, ventasActuales);
             escenario.VariacionIndice = escenario.IndiceGlobalEstimado - indiceActual;
         }
@@ -165,8 +165,9 @@ public partial class PaginaEscenarios : PaginaSegura
     }
     protected string MostrarVariacionPuntos(object pPuntos)
     {
-        int puntos = pPuntos == null ? 0 : Convert.ToInt32(pPuntos);
-        return SpanVariacion(puntos, Traducir("escenarios.puntos", (puntos > 0 ? "+" : "") + puntos));
+        // El índice es un puntaje z: la variación se muestra en desvíos, con signo (+0,25)
+        decimal puntos = pPuntos == null ? 0 : Convert.ToDecimal(pPuntos);
+        return SpanVariacion(puntos, PanelCalculo.FormatearIndice(puntos));
     }
     // Verde si sube, rojo si baja; la flecha y el signo hacen que no dependa solo del color
     private string SpanVariacion(decimal pValor, string pTexto)

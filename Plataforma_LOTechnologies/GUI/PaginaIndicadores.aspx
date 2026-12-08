@@ -12,6 +12,8 @@
     <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/EstilosIndicadores.css" />
     <link rel="stylesheet" type="text/css" href="/Estilos/MapaLocal.css" />
+    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosCalculo.css" />
+    <script type="text/javascript" src="/JS/CalculoJS.js" defer="defer"></script>
 </head>
 <body>
     <form id="formIndicadores" runat="server">
@@ -61,6 +63,15 @@
                     </div>
                 </asp:Panel>
 
+                <%-- Análisis estadístico del local: cada resultado con su "Ver cálculo" --%>
+                <asp:Panel ID="pnlAnalisis" runat="server" CssClass="tarjeta" Visible="false">
+                    <h2 runat="server" Clave="indicadores.analisis">Análisis estadístico del local</h2>
+                    <p class="texto-secundario" runat="server" Clave="indicadores.analisisAyuda">Cada resultado sale de un cálculo con los datos de este local. «Ver cálculo» muestra la fórmula, los números reales y el gráfico.</p>
+                    <div class="ind-analisis">
+                        <asp:Literal ID="litAnalisis" runat="server" />
+                    </div>
+                </asp:Panel>
+
                 <div class="tarjeta">
                     <h2>&#128200; <span runat="server" Clave="indicadores.recomendaciones">Recomendaciones Automáticas</span></h2>
                     <asp:Repeater ID="rptRecomendaciones" runat="server">
@@ -72,6 +83,7 @@
                                 </div>
                                 <div class="ind-recomendacion-acciones">
                                     <span class='<%# "etiqueta ind-etiqueta-" + Eval("Prioridad").ToString().ToLower() %>'><%# TraducirValor(Eval("Prioridad")) %></span>
+                                    <%# BotonCalculo(Container.DataItem) %>
                                     <asp:HyperLink runat="server" CssClass="ind-crear-escenario" NavigateUrl='<%# UrlCrearEscenario(Container.DataItem) %>'
                                         Visible='<%# UrlCrearEscenario(Container.DataItem) != null %>' Text="Crear escenario" Clave="indicadores.crearEscenario"
                                         ClaveTitle="indicadores.crearEscenarioAyuda" />
@@ -110,7 +122,7 @@
                                         <td><%# Eval("Circulacion") %>%</td>
                                         <td><%# Eval("Rotacion") %>%</td>
                                         <td><%# MostrarCobertura(Eval("CoberturaDias"), Eval("StockDisponible")) %></td>
-                                        <td><span class='<%# "etiqueta " + Eval("ClaseIndiceGlobal") %>'><%# Eval("IndiceGlobal") %></span></td>
+                                        <td><span class='<%# "etiqueta " + Eval("ClaseIndiceGlobal") %>'><%# FormatearIndice(Eval("IndiceGlobal")) %></span></td>
                                     </tr>
                                 </ItemTemplate>
                             </asp:Repeater>
@@ -134,9 +146,10 @@
                             <dt runat="server" Clave="indicadores.colCobertura">Cobertura</dt>
                             <dd runat="server" Clave="indicadores.ayudaCobertura">Stock actual ÷ unidades vendidas por día: cuántos días alcanza el stock al ritmo de venta del período.</dd>
                             <dt runat="server" Clave="indicadores.colIndice">Índice global</dt>
-                            <dd runat="server" Clave="indicadores.ayudaIndice">De 0 a 100: 40% circulación + 30% rotación + 30% ventas/m². Rotación y ventas/m² se comparan con el mejor sector del local (que saca 100). Sin superficie cargada se usan solo circulación y rotación. Verde desde 70, amarillo desde 50.</dd>
+                            <dd runat="server" Clave="indicadores.ayudaIndice">Promedio de los puntajes z de circulación, rotación y ventas/m²: cuántos desvíos está el sector del promedio del local. Verde por encima de +0,5, amarillo entre −0,5 y +0,5, rojo por debajo de −0,5.</dd>
                         </dl>
                     </details>
+                    <div class="ind-ver-indice"><asp:Literal ID="litBotonIndice" runat="server" /></div>
                 </div>
 
                 <asp:Panel ID="pnlEvolucion" runat="server" CssClass="tarjeta" Visible="false">
@@ -163,6 +176,9 @@
                     <p class="texto-secundario" runat="server" Clave="mapa.ayuda">Cada sector se ubica en una de las 9 zonas del plano según su ubicación. El frente (entrada) es la parte inferior de la imagen.</p>
                     <asp:Literal ID="litMapa" runat="server" />
                 </asp:Panel>
+
+                <%-- Paneles "Ver cálculo" (ocultos hasta que se abren) --%>
+                <asp:Literal ID="litPanelesCalculo" runat="server" />
 
             </div>
         </div>

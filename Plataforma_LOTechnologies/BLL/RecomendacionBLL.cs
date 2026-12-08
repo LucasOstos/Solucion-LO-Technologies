@@ -15,21 +15,23 @@ namespace BLL
         private RecomendacionDAL recomendacionDAL = new RecomendacionDAL();
         private DigitoVerificador digitos = new DigitoVerificador();
 
-        public const decimal FACTOR_VENTAS_M2_ALTAS = 1.5m;   // ventas/m2 >= 1,5 veces el promedio -> ampliar
-        public const decimal FACTOR_VENTAS_M2_BAJAS = 0.5m;   // ventas/m2 <= la mitad del promedio -> reducir
-        public const decimal PUNTOS_CIRCULACION = 15m;        // circulación 15 puntos debajo / arriba del promedio
-        public const decimal FACTOR_ROTACION_BAJA = 0.5m;     // rotación menor a la mitad del promedio
-        public const decimal PUNTOS_MARGEN_BAJO = 10m;        // margen 10 puntos debajo del promedio
         public const int MAXIMO_POR_ESTADO_STOCK = 5;         // productos que se listan por estado de stock (el resto se resume)
-        private const int MINIMO_SECTORES = 2;                // para comparar contra el promedio hacen falta al menos 2 sectores
 
         private const string ALTO = "Alto", MEDIO = "Medio", POSITIVO = "Positivo", BAJO = "Bajo";
         private static readonly CultureInfo ES = new CultureInfo("es-AR");
 
-        public List<RecomendacionBE> GenerarRecomendaciones(int pCodigoLocal, List<IndicadorSectorListado> pIndicadores, List<StockListado> pStock)
+        // Las recomendaciones de sector salen de los análisis estadísticos del local (lote 18), no de umbrales fijos:
+        // - regresión circulación → ventas/m²: residuo estandarizado mayor a +1 o menor a −1;
+        // - tendencia semanal: pendiente con |t| ≥ 2;
+        // - margen: puntaje z menor a −1 (un desvío por debajo del promedio del local).
+        // Cada recomendación guarda de qué análisis salió (Analisis) para abrir su "Ver cálculo".
+        public List<RecomendacionBE> GenerarRecomendaciones(int pCodigoLocal, List<IndicadorSectorListado> pIndicadores, List<StockListado> pStock,
+                                                            ResultadoAnalisis pRegresion = null, ResultadoAnalisis pTendencia = null)
         {
             ControlAcceso.Validar(EntidadEmpresa.Local, pCodigoLocal);
             var recomendaciones = new List<RecomendacionBE>();
+            AgregarRecomendacionesDeRegresion(pCodigoLocal, pIndicadores, pRegresion, recomendaciones);
+            AgregarRecomendacionesDeTendencia(pCodigoLocal, pTendencia, recomendaciones);
             AgregarRecomendacionesDeSector(pCodigoLocal, pIndicadores, recomendaciones);
             AgregarRecomendacionesDeStock(pCodigoLocal, pStock, recomendaciones);
             AgregarRecomendacionesDeDatos(pCodigoLocal, pIndicadores, recomendaciones);
@@ -37,65 +39,89 @@ namespace BLL
             return recomendaciones.OrderBy(r => Array.IndexOf(orden, r.Prioridad)).ToList();
         }
 
-        #region Reglas
+        #region Análisis
+        // Por encima de la recta: vende más de lo esperado para su tránsito → ganar ubicación (si tiene poco tránsito) o superficie.
+        // Por debajo: vende menos de lo esperado para el tránsito que tiene → revisar surtido y exhibición.
+        private void AgregarRecomendacionesDeRegresion(int pCodigoLocal, List<IndicadorSectorListado> pIndicadores, ResultadoAnalisis pRegresion, List<RecomendacionBE> pRecomendaciones)
+        {
+            if (pRegresion == null || !pRegresion.DatosSuficientes) return;
+            decimal mediaCirculacion = pIndicadores.Count > 0 ? pIndicadores.Average(i => i.Circulacion) : 0;
+            foreach (FilaAnalisis fila in pRegresion.Filas)
+            {
+                IndicadorSectorListado ind = pIndicadores.FirstOrDefault(i => i.CodigoSector == fila.Codigo);
+                if (ind == null || ind.Ventas <= 0) continue;
+                decimal real = fila.Valores[1] ?? 0, esperado = fila.Valores[2] ?? 0, z = fila.Valores[4] ?? 0;
+                decimal diferencia = Math.Abs(real - esperado);
+                RecomendacionBE recomendacion = null;
+                if (fila.Clasificacion == "arriba" && ind.Circulacion < mediaCirculacion)
+                {
+                    recomendacion = Nueva(pCodigoLocal, ind.CodigoSector, null, "Circulación", POSITIVO, "Mover al frente",
+                        "recomendacion.moverFrente", $"Acercar {ind.Sector} al frente del local",
+                        "recomendacion.regresionFrenteMotivo", "{0} vende {1:$#,##0} por m², {2:$#,##0} más de lo que se espera para su circulación ({3:0.#}%): {4:0.0} desvíos por encima de la recta. Con más tránsito podría vender más.",
+                        ind.Sector, real, diferencia, ind.Circulacion, z);
+                }
+                else if (fila.Clasificacion == "arriba")
+                {
+                    recomendacion = Nueva(pCodigoLocal, ind.CodigoSector, null, "Superficie", POSITIVO, "Ampliar superficie",
+                        "recomendacion.ampliarSuperficie", $"Ampliar la superficie de {ind.Sector}",
+                        "recomendacion.regresionSuperficieMotivo", "{0} vende {1:$#,##0} por m², {2:$#,##0} más de lo que se espera para su circulación ({3:0.#}%): {4:0.0} desvíos por encima de la recta. Con más espacio podría vender más.",
+                        ind.Sector, real, diferencia, ind.Circulacion, z);
+                }
+                else if (fila.Clasificacion == "abajo")
+                {
+                    recomendacion = Nueva(pCodigoLocal, ind.CodigoSector, null, "Ventas", MEDIO, "Reubicar productos destacados",
+                        "recomendacion.regresionAbajo", $"Revisar el surtido y la exhibición de {ind.Sector}",
+                        "recomendacion.regresionAbajoMotivo", "{0} vende {1:$#,##0} por m², {2:$#,##0} menos de lo que se espera para su circulación ({3:0.#}%): {4:0.0} desvíos por debajo de la recta. Pasa gente, pero compra poco.",
+                        ind.Sector, real, diferencia, ind.Circulacion, Math.Abs(z));
+                }
+                if (recomendacion == null) continue;
+                recomendacion.Analisis = ResultadoAnalisis.REGRESION;
+                pRecomendaciones.Add(recomendacion);
+            }
+        }
+        // Tendencia del local: solo si la pendiente es distinta de cero con |t| ≥ 2
+        private void AgregarRecomendacionesDeTendencia(int pCodigoLocal, ResultadoAnalisis pTendencia, List<RecomendacionBE> pRecomendaciones)
+        {
+            if (pTendencia == null || !pTendencia.DatosSuficientes) return;
+            decimal t = pTendencia.Valor("t"), b = pTendencia.Valor("b"), porcentaje = pTendencia.Valor("porcentaje");
+            int semanas = (int)pTendencia.Valor("n");
+            RecomendacionBE recomendacion = null;
+            if (t <= -Estadistica.CORTE_T)
+            {
+                recomendacion = Nueva(pCodigoLocal, null, null, "Tendencia", ALTO, null,
+                    "recomendacion.tendenciaBaja", "Las ventas del local vienen bajando",
+                    "recomendacion.tendenciaBajaMotivo", "En las últimas {0} semanas las ventas caen {1:$#,##0} por semana ({2:0.#}% del promedio semanal), y la caída es clara (t = {3:0.0}).",
+                    semanas, Math.Abs(b), Math.Abs(porcentaje), t);
+            }
+            else if (t >= Estadistica.CORTE_T)
+            {
+                recomendacion = Nueva(pCodigoLocal, null, null, "Tendencia", POSITIVO, null,
+                    "recomendacion.tendenciaAlta", "Las ventas del local vienen subiendo",
+                    "recomendacion.tendenciaAltaMotivo", "En las últimas {0} semanas las ventas crecen {1:$#,##0} por semana ({2:0.#}% del promedio semanal), y la suba es clara (t = {3:0.0}). Revisá que el stock acompañe.",
+                    semanas, b, porcentaje, t);
+            }
+            if (recomendacion == null) return;
+            recomendacion.Analisis = ResultadoAnalisis.TENDENCIA;
+            pRecomendaciones.Add(recomendacion);
+        }
+        #endregion
+
+        #region Sectores
         private void AgregarRecomendacionesDeSector(int pCodigoLocal, List<IndicadorSectorListado> pIndicadores, List<RecomendacionBE> pRecomendaciones)
         {
-            List<decimal> ventasM2 = pIndicadores.Where(i => i.Ventas > 0 && i.VentasPorM2 != null).Select(i => i.VentasPorM2.Value).ToList();
-            decimal? promedioVentasM2 = ventasM2.Count >= MINIMO_SECTORES ? ventasM2.Average() : (decimal?)null;
-            decimal? promedioCirculacion = pIndicadores.Count >= MINIMO_SECTORES ? pIndicadores.Average(i => i.Circulacion) : (decimal?)null;
-            List<decimal> rotaciones = pIndicadores.Where(i => i.StockDisponible > 0).Select(i => i.Rotacion).ToList();
-            decimal? promedioRotacion = rotaciones.Count >= MINIMO_SECTORES && rotaciones.Average() > 0 ? rotaciones.Average() : (decimal?)null;
             List<decimal> margenes = pIndicadores.Where(i => i.Margen != null).Select(i => i.Margen.Value).ToList();
-            decimal? promedioMargen = margenes.Count >= MINIMO_SECTORES ? margenes.Average() : (decimal?)null;
-
+            decimal mediaMargen = Estadistica.Media(margenes), desvioMargen = Estadistica.Desvio(margenes);
             foreach (var ind in pIndicadores)
             {
-                // 1) Superficie: el sector vende mucho (o muy poco) por cada m2 comparado con el resto del local
-                if (promedioVentasM2 != null && ind.VentasPorM2 != null && ind.Ventas > 0)
-                {
-                    decimal veces = Math.Round(ind.VentasPorM2.Value / promedioVentasM2.Value, 1);
-                    if (ind.VentasPorM2 >= promedioVentasM2 * FACTOR_VENTAS_M2_ALTAS)
-                    {
-                        pRecomendaciones.Add(Nueva(pCodigoLocal, ind.CodigoSector, null, "Superficie", POSITIVO, "Ampliar superficie",
-                            "recomendacion.ampliarSuperficie", $"Ampliar la superficie de {ind.Sector}",
-                            "recomendacion.ampliarSuperficieMotivo", "{0} vende {1:$#,##0} por m², {2:0.#} veces el promedio del local ({3:$#,##0}/m²). Con más espacio podría vender más.",
-                            ind.Sector, ind.VentasPorM2.Value, veces, promedioVentasM2.Value));
-                    }
-                    else if (ind.VentasPorM2 <= promedioVentasM2 * FACTOR_VENTAS_M2_BAJAS)
-                    {
-                        pRecomendaciones.Add(Nueva(pCodigoLocal, ind.CodigoSector, null, "Superficie", MEDIO, "Reducir superficie",
-                            "recomendacion.reducirSuperficie", $"Reducir la superficie de {ind.Sector}",
-                            "recomendacion.reducirSuperficieMotivo", "{0} vende {1:$#,##0} por m², menos de la mitad del promedio del local ({2:$#,##0}/m²). Ese espacio podría rendir más en otro sector.",
-                            ind.Sector, ind.VentasPorM2.Value, promedioVentasM2.Value));
-                    }
-                }
-                // 2) Ubicación: buena rotación con poco tránsito, o mucho tránsito con poca rotación
-                if (promedioCirculacion != null && promedioRotacion != null && ind.StockDisponible > 0)
-                {
-                    if (ind.Circulacion <= promedioCirculacion - PUNTOS_CIRCULACION && ind.Rotacion >= promedioRotacion)
-                    {
-                        pRecomendaciones.Add(Nueva(pCodigoLocal, ind.CodigoSector, null, "Circulación", MEDIO, "Mover al frente",
-                            "recomendacion.moverFrente", $"Acercar {ind.Sector} al frente del local",
-                            "recomendacion.moverFrenteMotivo", "{0} rota bien ({1:0.#}% por mes, el promedio es {2:0.#}%) pero tiene poca circulación ({3:0.#}% contra {4:0.#}% del local). En una zona de más tránsito podría vender más.",
-                            ind.Sector, ind.Rotacion, promedioRotacion.Value, ind.Circulacion, promedioCirculacion.Value));
-                    }
-                    else if (ind.Circulacion >= promedioCirculacion + PUNTOS_CIRCULACION && ind.Rotacion < promedioRotacion * FACTOR_ROTACION_BAJA)
-                    {
-                        pRecomendaciones.Add(Nueva(pCodigoLocal, ind.CodigoSector, null, "Circulación", MEDIO, "Reubicar productos destacados",
-                            "recomendacion.aprovecharTransito", $"Aprovechar el tránsito de {ind.Sector}",
-                            "recomendacion.aprovecharTransitoMotivo", "{0} es una de las zonas más transitadas ({1:0.#}% de circulación) pero rota poco ({2:0.#}% por mes, el promedio es {3:0.#}%). Conviene exhibir ahí los productos que más se venden.",
-                            ind.Sector, ind.Circulacion, ind.Rotacion, promedioRotacion.Value));
-                    }
-                }
-                // 3) Margen bajo: no se resuelve moviendo el sector, sino revisando precios y costos
-                if (promedioMargen != null && ind.Margen != null && ind.Margen <= promedioMargen - PUNTOS_MARGEN_BAJO)
+                // Margen bajo: un desvío o más por debajo del promedio del local. No se resuelve moviendo el sector, sino revisando precios y costos
+                if (desvioMargen > 0 && ind.Margen != null && (ind.Margen.Value - mediaMargen) / desvioMargen <= -Estadistica.CORTE_RESIDUO)
                 {
                     pRecomendaciones.Add(Nueva(pCodigoLocal, ind.CodigoSector, null, "Margen", MEDIO, null,
                         "recomendacion.margenBajo", $"Revisar precios y costos de {ind.Sector}",
                         "recomendacion.margenBajoMotivo", "{0} tiene un margen de {1:0.#}%, por debajo del promedio del local ({2:0.#}%).",
-                        ind.Sector, ind.Margen.Value, promedioMargen.Value));
+                        ind.Sector, ind.Margen.Value, mediaMargen));
                 }
-                // 4) Sector con mercadería y sin ventas en el período
+                // Sector con mercadería y sin ventas en el período (no hace falta estadística: no vendió nada)
                 if (ind.Ventas <= 0 && ind.StockDisponible > 0)
                 {
                     pRecomendaciones.Add(Nueva(pCodigoLocal, ind.CodigoSector, null, "Ventas", MEDIO, "Mover al frente",
@@ -105,7 +131,9 @@ namespace BLL
                 }
             }
         }
+        #endregion
 
+        #region Stock y datos
         private void AgregarRecomendacionesDeStock(int pCodigoLocal, List<StockListado> pStock, List<RecomendacionBE> pRecomendaciones)
         {
             // Mismos estados que la pestaña "Datos de stock" (según el mínimo y el máximo de cada producto)

@@ -17,7 +17,7 @@ namespace BE
         public decimal Circulacion { get; set; }
         public decimal Rotacion { get; set; }        //% del stock que se vende por mes (unidades por mes / stock), sin tope
         public decimal? CoberturaDias { get; set; }  //días que alcanza el stock al ritmo de venta del período (null = sin ventas o sin stock)
-        public int IndiceGlobal { get; set; }
+        public decimal IndiceGlobal { get; set; }  //promedio de los puntajes z (desvíos respecto del promedio del local)
         public string ClaseIndiceGlobal { get; set; }
         public int UnidadesVendidas { get; set; }
         public int StockDisponible { get; set; }

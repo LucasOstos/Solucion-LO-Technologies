@@ -307,10 +307,10 @@ public partial class PaginaReportes : PaginaSegura
     private void ArmarConclusion(DatosComparacionReporte pComparacion)
     {
         decimal ventasBase = pComparacion.Base.Sum(p => p.Ventas), ventasPropuesto = pComparacion.Propuesto.Sum(p => p.Ventas);
-        int indiceBase = pComparacion.Base.Count > 0 ? (int)Math.Round(pComparacion.Base.Average(p => p.IndiceGlobal), 0) : 0;
-        int indicePropuesto = pComparacion.Propuesto.Count > 0 ? (int)Math.Round(pComparacion.Propuesto.Average(p => p.IndiceGlobal), 0) : 0;
+        decimal indiceBase = pComparacion.Base.Count > 0 ? Math.Round(pComparacion.Base.Average(p => p.IndiceGlobal), 2) : 0;
+        decimal indicePropuesto = pComparacion.Propuesto.Count > 0 ? Math.Round(pComparacion.Propuesto.Average(p => p.IndiceGlobal), 2) : 0;
         decimal variacionVentas = IndicadorBLL.Variacion(ventasPropuesto, ventasBase) ?? 0;
-        int diferenciaIndice = indicePropuesto - indiceBase;
+        decimal diferenciaIndice = indicePropuesto - indiceBase;
         if (variacionVentas == 0 && diferenciaIndice == 0)
         {
             pComparacion.ConclusionTitulo = T("comparacion.conclusionIgual", pComparacion.NombreBase, pComparacion.NombrePropuesto);
@@ -320,7 +320,7 @@ public partial class PaginaReportes : PaginaSegura
         bool convienePropuesto = variacionVentas > 0 || (variacionVentas == 0 && diferenciaIndice > 0);
         pComparacion.ConclusionTitulo = T("comparacion.conclusionConviene", convienePropuesto ? pComparacion.NombrePropuesto : pComparacion.NombreBase);
         pComparacion.ConclusionDetalle = T("comparacion.conclusionDetalle", pComparacion.NombrePropuesto, (variacionVentas > 0 ? "+" : "") + variacionVentas.ToString("0.#") + "%",
-                                           (diferenciaIndice > 0 ? "+" : "") + diferenciaIndice, pComparacion.NombreBase);
+                                           PanelCalculo.FormatearIndice(diferenciaIndice), pComparacion.NombreBase);
     }
     private List<FilaOportunidad> ArmarOportunidades(DateTime pDesde, DateTime pFin)
     {

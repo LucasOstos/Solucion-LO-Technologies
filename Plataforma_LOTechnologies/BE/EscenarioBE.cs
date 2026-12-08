@@ -18,9 +18,9 @@ namespace BE
         public decimal VentasEstimadas { get; set; }
         public decimal CirculacionEstimada { get; set; }
         public decimal SatisfaccionEstimada { get; set; }
-        public int IndiceGlobalEstimado { get; set; }
+        public decimal IndiceGlobalEstimado { get; set; }
         public decimal? VariacionVentas { get; set; }
-        public int VariacionIndice { get; set; }
+        public decimal VariacionIndice { get; set; }
         public int? CodigoLayout { get; set; }
         public string NombreLayout { get; set; }
     }

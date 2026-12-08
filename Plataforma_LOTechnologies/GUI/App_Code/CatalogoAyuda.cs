@@ -83,7 +83,8 @@ public static class CatalogoAyuda
         {
             "indicadores", Pantalla("indicadores", "principal.indicadores.titulo", "PaginaIndicadores.aspx", PermisoNombres.VisualizarIndicadores, new[] { "escenarios", "analisis", "reportes" },
                 new TemaAyuda("indicadores.leer", "&#9636;", ".ind-como-se-calcula|#pnlResumenLocal", false, "indicadores.faltanDatos"),
-                new TemaAyuda("indicadores.recomendaciones", "&#10148;", ".ind-recomendacion-acciones|#lblSinRecomendaciones", false, "indicadores.leer"),
+                new TemaAyuda("indicadores.recomendaciones", "&#10148;", ".ind-recomendacion-acciones|#lblSinRecomendaciones", false, "indicadores.calculo", "indicadores.leer"),
+                new TemaAyuda("indicadores.calculo", "&#8721;", ".calc-boton|#pnlAnalisis", true, "indicadores.recomendaciones", "indicadores.leer"),
                 new TemaAyuda("indicadores.mapa", "&#9638;", "#ddlIndicadorMapa|#pnlMapa", false, "indicadores.leer"),
                 new TemaAyuda("indicadores.faltanDatos", "!", "#lblSinCostos|#lblSinSuperficie|#lblSinIndicadores|#lblSinRecomendaciones", false, "indicadores.leer"))
         },

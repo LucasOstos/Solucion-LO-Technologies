@@ -2196,7 +2196,7 @@
     <value>Stock actuel ÷ unités vendues par jour : nombre de jours de stock au rythme de vente de la période.</value>
   </data>
   <data name="indicadores.ayudaIndice" xml:space="preserve">
-    <value>De 0 à 100 : 40 % circulation + 30 % rotation + 30 % ventes/m². La rotation et les ventes/m² sont comparées au meilleur rayon du magasin (qui obtient 100). Sans surface saisie, seules la circulation et la rotation sont utilisées. Vert à partir de 70, jaune à partir de 50.</value>
+    <value>Moyenne des scores z de fréquentation, rotation et ventes/m² : nombre d'écarts types entre le rayon et la moyenne du magasin. Vert au-dessus de +0,5, jaune entre −0,5 et +0,5, rouge en dessous de −0,5.</value>
   </data>
   <data name="indicadores.evolucion" xml:space="preserve">
     <value>Évolution des ventes du magasin</value>
@@ -2481,7 +2481,7 @@
     <value>{0} est la meilleure option.</value>
   </data>
   <data name="comparacion.conclusionDetalle" xml:space="preserve">
-    <value>Par rapport à {3}, {0} projette {1} de ventes et {2} points d'indice global.</value>
+    <value>Par rapport à {3}, {0} projette {1} de ventes et {2} d'indice global.</value>
   </data>
   <data name="comparacion.conclusionM2" xml:space="preserve">
     <value>Ventes par m² : {0}.</value>
@@ -2550,7 +2550,7 @@
     <value>{0} vs. base</value>
   </data>
   <data name="pdf.puntosVsBase" xml:space="preserve">
-    <value>{0} points vs. base</value>
+    <value>{0} vs. base</value>
   </data>
   <data name="pdf.sectoresMejoran" xml:space="preserve">
     <value>Secteurs en amélioration</value>
@@ -2787,7 +2787,7 @@
     <value>En haut se trouve la **situation actuelle (sans changements)** : les ventes, la fréquentation et l'indice global réels du magasin. Chaque scénario affiche ses valeurs estimées et leur écart avec cette situation.</value>
   </data>
   <data name="ayuda.escenarios.variaciones.pasos" xml:space="preserve">
-    <value>Une flèche verte vers le haut indique une amélioration ; une flèche rouge vers le bas, une dégradation.|Les ventes sont comparées en pourcentage et l'indice global en points (de 0 à 100).|L'indice combine fréquentation, rotation et ventes au m² : plus il est élevé, plus le magasin est performant.</value>
+    <value>Une flèche verte vers le haut indique une amélioration ; une flèche rouge vers le bas, une dégradation.|Les ventes sont comparées en pourcentage et l'indice global en écarts types (par exemple +0,25).|L'indice combine fréquentation, rotation et ventes au m² par rapport à la moyenne du magasin : plus il est élevé, meilleure est la performance.</value>
   </data>
   <data name="ayuda.escenarios.estado.titulo" xml:space="preserve">
     <value>Changer le statut d'un scénario</value>
@@ -3054,16 +3054,16 @@
     <value>Lire les indicateurs par rayon</value>
   </data>
   <data name="ayuda.indicadores.leer.cuerpo" xml:space="preserve">
-    <value>Le tableau montre la performance de chaque rayon sur la période choisie. La donnée la plus utile pour comparer les rayons est l'**Indice global**, de 0 à 100.</value>
+    <value>Le tableau montre la performance de chaque rayon sur la période choisie. Le chiffre le plus utile pour comparer les rayons est l'**Indice global** : 0 correspond à un rayon moyen du magasin ; les valeurs positives sont meilleures, les négatives moins bonnes.</value>
   </data>
   <data name="ayuda.indicadores.leer.pasos" xml:space="preserve">
-    <value>Choisissez le magasin et la période, puis cliquez sur **Appliquer**.|Regardez l'indice : vert à partir de 70, jaune à partir de 50 et rouge en dessous.|Il combine 40 % fréquentation, 30 % rotation et 30 % ventes au m², comparées au meilleur rayon du magasin.|Pour voir le calcul de chaque colonne, ouvrez **Comment chaque indicateur est-il calculé ?** sous le tableau.</value>
+    <value>Choisissez le magasin et la période, puis cliquez sur **Appliquer**.|Regardez l'indice : vert au-dessus de +0,5, jaune entre −0,5 et +0,5, rouge en dessous de −0,5.|C'est la moyenne du nombre d'écarts types entre le rayon et la moyenne du magasin en fréquentation, rotation et ventes au m² (score z). **Voir comment l'indice de chaque rayon est calculé** montre le calcul.|Pour voir le calcul de chaque colonne, ouvrez **Comment chaque indicateur est-il calculé ?** sous le tableau.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.titulo" xml:space="preserve">
     <value>Recommandations automatiques</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.cuerpo" xml:space="preserve">
-    <value>Le système analyse les indicateurs et propose des actions : agrandir ou réduire la surface d'un rayon, le rapprocher de l'entrée, revoir les prix, réapprovisionner ou saisir des données manquantes. Chacune a une priorité haute, moyenne ou basse.</value>
+    <value>Les recommandations viennent de l'analyse statistique du magasin : les rayons qui vendent plus ou moins que prévu pour leur fréquentation (régression), la tendance des ventes par semaine et les marges très inférieures à la moyenne. Elles signalent aussi le stock bas ou excessif et les données manquantes.</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.pasos" xml:space="preserve">
     <value>Lisez le motif sous chaque recommandation : il explique quelle donnée l'a déclenchée.|Si **Créer un scénario** s'affiche, ce bouton ouvre les Scénarios avec le changement déjà saisi.|Simulez-le et comparez-le avant de l'appliquer en magasin.</value>
@@ -3934,5 +3934,236 @@
   </data>
   <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
     <value>**La clé d'intégration n'est pas valide** : elle a été régénérée ou mal copiée ; copiez-la à nouveau ou générez-en une nouvelle.|**Le XML ne respecte pas le schéma** : le message indique la ligne ; les formats sont dans Esquemas (Ventas.xsd, Stock.xsd, Conteos.xsd).|**Le magasin n'appartient pas à l'entreprise de la clé** : l'attribut codigoLocal doit être un magasin de cette entreprise.|**Produit ou rayon inexistant** : le code n'existe pas dans l'entreprise ou le magasin.|**Impossible de se connecter au service web** : vérifiez que le site fonctionne et l'adresse dans Connexion.</value>
+  </data>
+  <data name="calculo.verCalculo" xml:space="preserve">
+    <value>Voir le calcul</value>
+  </data>
+  <data name="calculo.verCalculoIndice" xml:space="preserve">
+    <value>Voir comment l'indice de chaque rayon est calculé</value>
+  </data>
+  <data name="calculo.cerrar" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="calculo.pasoAPaso" xml:space="preserve">
+    <value>Pas à pas</value>
+  </data>
+  <data name="calculo.datos" xml:space="preserve">
+    <value>Données</value>
+  </data>
+  <data name="calculo.porEncima" xml:space="preserve">
+    <value>Au-dessus de l'attendu</value>
+  </data>
+  <data name="calculo.porDebajo" xml:space="preserve">
+    <value>En dessous de l'attendu</value>
+  </data>
+  <data name="calculo.dentroDeLoEsperado" xml:space="preserve">
+    <value>Dans l'attendu</value>
+  </data>
+  <data name="calculo.rectaAjustada" xml:space="preserve">
+    <value>Droite ajustée</value>
+  </data>
+  <data name="calculo.ventasReales" xml:space="preserve">
+    <value>Ventes réelles</value>
+  </data>
+  <data name="calculo.bandaProyeccion" xml:space="preserve">
+    <value>Projection ± 2 erreurs types</value>
+  </data>
+  <data name="calculo.proyeccion" xml:space="preserve">
+    <value>projection</value>
+  </data>
+  <data name="calculo.regresion.titulo" xml:space="preserve">
+    <value>Fréquentation et ventes au m²</value>
+  </data>
+  <data name="calculo.regresion.explicacion" xml:space="preserve">
+    <value>Régression linéaire par les moindres carrés avec un point par rayon : x = fréquentation, y = ventes au m². La droite indique ce qu'un rayon devrait vendre selon sa fréquentation ; le résidu (réel − attendu) montre qui vend plus ou moins que prévu.</value>
+  </data>
+  <data name="calculo.regresion.pocosSectores" xml:space="preserve">
+    <value>Il faut au moins {0} rayons avec surface et ventes pour calculer la droite (il y en a {1}).</value>
+  </data>
+  <data name="calculo.regresion.mismaCirculacion" xml:space="preserve">
+    <value>Tous les rayons ont la même fréquentation : son effet sur les ventes ne peut pas être mesuré.</value>
+  </data>
+  <data name="calculo.tendencia.titulo" xml:space="preserve">
+    <value>Tendance des ventes par semaine</value>
+  </data>
+  <data name="calculo.tendencia.explicacion" xml:space="preserve">
+    <value>Régression linéaire des ventes de chaque semaine (blocs de 7 jours se terminant aujourd'hui) en fonction du numéro de semaine. La pente indique de combien les ventes montent ou baissent par semaine ; avec |t| ≥ 2, la tendance est nette. La droite projette les 4 semaines suivantes avec une bande de ± 2 erreurs types.</value>
+  </data>
+  <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
+    <value>Il faut au moins {0} semaines de ventes pour voir une tendance (il y en a {1}).</value>
+  </data>
+  <data name="calculo.indice.titulo" xml:space="preserve">
+    <value>Indice global par rayon</value>
+  </data>
+  <data name="calculo.indice.explicacion" xml:space="preserve">
+    <value>Pour chaque indicateur (fréquentation, rotation et ventes au m²), on calcule de combien d'écarts types le rayon s'éloigne de la moyenne du magasin (score z). L'indice est la moyenne de ces scores : 0 correspond à un rayon moyen, +1 à un écart type au-dessus.</value>
+  </data>
+  <data name="calculo.indice.pocosSectores" xml:space="preserve">
+    <value>Il faut au moins 2 rayons pour comparer à la moyenne du magasin.</value>
+  </data>
+  <data name="calculo.ejeCirculacion" xml:space="preserve">
+    <value>Fréquentation (%)</value>
+  </data>
+  <data name="calculo.ejeVentasM2" xml:space="preserve">
+    <value>Ventes au m²</value>
+  </data>
+  <data name="calculo.ejeSemana" xml:space="preserve">
+    <value>Semaine</value>
+  </data>
+  <data name="calculo.ejeVentas" xml:space="preserve">
+    <value>Ventes</value>
+  </data>
+  <data name="calculo.ejeIndice" xml:space="preserve">
+    <value>Indice (écarts types)</value>
+  </data>
+  <data name="calculo.colCirculacion" xml:space="preserve">
+    <value>Fréquentation (x)</value>
+  </data>
+  <data name="calculo.colVentasM2" xml:space="preserve">
+    <value>Ventes/m² (y)</value>
+  </data>
+  <data name="calculo.colEsperado" xml:space="preserve">
+    <value>Attendu (ŷ)</value>
+  </data>
+  <data name="calculo.colResiduo" xml:space="preserve">
+    <value>Résidu (y − ŷ)</value>
+  </data>
+  <data name="calculo.colZ" xml:space="preserve">
+    <value>z</value>
+  </data>
+  <data name="calculo.colVentas" xml:space="preserve">
+    <value>Ventes (y)</value>
+  </data>
+  <data name="calculo.colZCirculacion" xml:space="preserve">
+    <value>z fréquentation</value>
+  </data>
+  <data name="calculo.colZRotacion" xml:space="preserve">
+    <value>z rotation</value>
+  </data>
+  <data name="calculo.colZVentasM2" xml:space="preserve">
+    <value>z ventes/m²</value>
+  </data>
+  <data name="calculo.colIndice" xml:space="preserve">
+    <value>Indice</value>
+  </data>
+  <data name="calculo.paso.mediaX" xml:space="preserve">
+    <value>Moyenne de la fréquentation</value>
+  </data>
+  <data name="calculo.paso.mediaY" xml:space="preserve">
+    <value>Moyenne des ventes au m²</value>
+  </data>
+  <data name="calculo.paso.pendiente" xml:space="preserve">
+    <value>Pente : hausse des ventes au m² pour chaque point de fréquentation</value>
+  </data>
+  <data name="calculo.paso.ordenada" xml:space="preserve">
+    <value>Ordonnée à l'origine</value>
+  </data>
+  <data name="calculo.paso.recta" xml:space="preserve">
+    <value>Droite ajustée</value>
+  </data>
+  <data name="calculo.paso.r2" xml:space="preserve">
+    <value>R² : part des écarts de ventes au m² expliquée par la fréquentation (de 0 à 1)</value>
+  </data>
+  <data name="calculo.paso.desvioResiduos" xml:space="preserve">
+    <value>Écart type des résidus (erreur type de la droite)</value>
+  </data>
+  <data name="calculo.paso.residuo" xml:space="preserve">
+    <value>Résidu standardisé de chaque rayon : mis en évidence au-delà de ± 1 écart type</value>
+  </data>
+  <data name="calculo.paso.mediaSemana" xml:space="preserve">
+    <value>Moyenne du numéro de semaine</value>
+  </data>
+  <data name="calculo.paso.mediaVentas" xml:space="preserve">
+    <value>Moyenne des ventes par semaine</value>
+  </data>
+  <data name="calculo.paso.pendienteSemana" xml:space="preserve">
+    <value>Pente : variation des ventes d'une semaine à l'autre</value>
+  </data>
+  <data name="calculo.paso.porcentajeSemana" xml:space="preserve">
+    <value>Pente en pourcentage de la moyenne hebdomadaire</value>
+  </data>
+  <data name="calculo.paso.errorEstandar" xml:space="preserve">
+    <value>Erreur type de la droite</value>
+  </data>
+  <data name="calculo.paso.t" xml:space="preserve">
+    <value>Statistique t de la pente : avec |t| ≥ 2, la tendance est nette</value>
+  </data>
+  <data name="calculo.paso.banda" xml:space="preserve">
+    <value>Bande de projection</value>
+  </data>
+  <data name="calculo.paso.escalaCirculacion" xml:space="preserve">
+    <value>Moyenne (x̄) et écart type (s) de la fréquentation entre les rayons</value>
+  </data>
+  <data name="calculo.paso.escalaRotacion" xml:space="preserve">
+    <value>Moyenne (x̄) et écart type (s) de la rotation (rayons avec stock)</value>
+  </data>
+  <data name="calculo.paso.escalaVentasM2" xml:space="preserve">
+    <value>Moyenne (x̄) et écart type (s) des ventes au m² (rayons avec surface)</value>
+  </data>
+  <data name="calculo.paso.puntajeZ" xml:space="preserve">
+    <value>Score z de chaque indicateur : nombre d'écarts types entre le rayon et la moyenne</value>
+  </data>
+  <data name="calculo.paso.indice" xml:space="preserve">
+    <value>Indice = moyenne des scores z du rayon. Bon au-dessus de +0,5, moyen entre −0,5 et +0,5, faible en dessous de −0,5</value>
+  </data>
+  <data name="indicadores.analisis" xml:space="preserve">
+    <value>Analyse statistique du magasin</value>
+  </data>
+  <data name="indicadores.analisisAyuda" xml:space="preserve">
+    <value>Chaque résultat provient d'un calcul sur les données de ce magasin. « Voir le calcul » montre la formule, les chiffres réels et le graphique.</value>
+  </data>
+  <data name="indicadores.resRegresion" xml:space="preserve">
+    <value>Chaque point de fréquentation ajoute {0} au m². {1} au-dessus de l'attendu, {2} en dessous.</value>
+  </data>
+  <data name="indicadores.porSemana" xml:space="preserve">
+    <value>par semaine</value>
+  </data>
+  <data name="indicadores.resTendenciaAlta" xml:space="preserve">
+    <value>En hausse : {0} % par semaine sur les {1} dernières semaines.</value>
+  </data>
+  <data name="indicadores.resTendenciaBaja" xml:space="preserve">
+    <value>En baisse : {0} % par semaine sur les {1} dernières semaines.</value>
+  </data>
+  <data name="indicadores.resTendenciaEstable" xml:space="preserve">
+    <value>Pas de tendance nette ({0} % par semaine sur {1} semaines, |t| &lt; 2).</value>
+  </data>
+  <data name="indicadores.resIndiceValor" xml:space="preserve">
+    <value>{0} bon · {1} moyen · {2} faible</value>
+  </data>
+  <data name="indicadores.resIndice" xml:space="preserve">
+    <value>Score z : nombre d'écarts types entre chaque rayon et la moyenne du magasin.</value>
+  </data>
+  <data name="recomendacion.regresionFrenteMotivo" xml:space="preserve">
+    <value>{0} vend {1:$#,##0} au m², {2:$#,##0} de plus que prévu pour sa fréquentation ({3:0.#} %) : {4:0.0} écarts types au-dessus de la droite. Avec plus de passage, il pourrait vendre davantage.</value>
+  </data>
+  <data name="recomendacion.regresionSuperficieMotivo" xml:space="preserve">
+    <value>{0} vend {1:$#,##0} au m², {2:$#,##0} de plus que prévu pour sa fréquentation ({3:0.#} %) : {4:0.0} écarts types au-dessus de la droite. Avec plus d'espace, il pourrait vendre davantage.</value>
+  </data>
+  <data name="recomendacion.regresionAbajo" xml:space="preserve">
+    <value>Revoir l'assortiment et la présentation de {0}</value>
+  </data>
+  <data name="recomendacion.regresionAbajoMotivo" xml:space="preserve">
+    <value>{0} vend {1:$#,##0} au m², {2:$#,##0} de moins que prévu pour sa fréquentation ({3:0.#} %) : {4:0.0} écarts types sous la droite. Les clients passent, mais achètent peu.</value>
+  </data>
+  <data name="recomendacion.tendenciaBaja" xml:space="preserve">
+    <value>Les ventes du magasin baissent</value>
+  </data>
+  <data name="recomendacion.tendenciaBajaMotivo" xml:space="preserve">
+    <value>Sur les {0} dernières semaines, les ventes baissent de {1:$#,##0} par semaine ({2:0.#} % de la moyenne hebdomadaire), et la baisse est nette (t = {3:0.0}).</value>
+  </data>
+  <data name="recomendacion.tendenciaAlta" xml:space="preserve">
+    <value>Les ventes du magasin augmentent</value>
+  </data>
+  <data name="recomendacion.tendenciaAltaMotivo" xml:space="preserve">
+    <value>Sur les {0} dernières semaines, les ventes augmentent de {1:$#,##0} par semaine ({2:0.#} % de la moyenne hebdomadaire), et la hausse est nette (t = {3:0.0}). Vérifiez que le stock suit.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.titulo" xml:space="preserve">
+    <value>Voir comment c'est calculé</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.cuerpo" xml:space="preserve">
+    <value>Les résultats et les recommandations ne viennent pas de règles fixes : ils viennent de calculs statistiques sur les données du magasin (régression, tendance et score z). Chacun a un bouton **Voir le calcul**.</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
+    <value>Cliquez sur **Voir le calcul** dans une carte de l'analyse ou une recommandation.|Le panneau montre la formule, la même formule avec les chiffres du magasin et le graphique. Si vous venez d'une recommandation, son rayon est mis en évidence.|**Données** contient le tableau de toutes les valeurs ; ▲ et ▼ indiquent ce qui est au-dessus ou en dessous de l'attendu.|S'il manque des données (par exemple moins de 3 rayons avec surface), le panneau l'indique au lieu d'afficher un résultat peu fiable.|Fermez avec **×** ou la touche Échap.</value>
   </data>
 </root>

@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AnalisisProductoBLL.cs" />
+    <Compile Include="AnalisisEstadistico.cs" />
     <Compile Include="CategoriaBLL.cs" />
     <Compile Include="CirculacionBLL.cs" />
     <Compile Include="ComparacionBLL.cs" />

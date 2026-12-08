@@ -227,3 +227,48 @@
         flex-direction: row;
     }
 }
+
+/* Análisis estadístico del local (lote 18) */
+.ind-analisis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+}
+
+.ind-analisis-tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.ind-analisis-valor {
+    font-size: 22px;
+    font-weight: 700;
+    color: #17223a;
+}
+
+.ind-analisis-detalle {
+    flex: 1;
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.ind-analisis-sube .ind-analisis-valor {
+    color: #146c43;
+}
+
+.ind-analisis-baja .ind-analisis-valor {
+    color: #b42318;
+}
+
+.ind-recomendacion-acciones .calc-boton {
+    margin-top: 6px;
+}
+
+.ind-ver-indice {
+    margin-top: 10px;
+}

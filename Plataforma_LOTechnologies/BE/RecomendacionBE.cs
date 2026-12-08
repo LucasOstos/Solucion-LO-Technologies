@@ -23,5 +23,6 @@ namespace BE
         public string ClaveMotivo { get; set; }
         public object[] Parametros { get; set; }
         public string AccionEscenario { get; set; }
+        public string Analisis { get; set; } // análisis del que salió (regresion / tendencia): abre su "Ver cálculo". No se guarda en la base
     }
 }

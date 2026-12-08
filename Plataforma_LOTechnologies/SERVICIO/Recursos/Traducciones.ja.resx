@@ -2196,7 +2196,7 @@
     <value>現在庫 ÷ 1日あたり販売数：期間の販売ペースで在庫が何日もつか。</value>
   </data>
   <data name="indicadores.ayudaIndice" xml:space="preserve">
-    <value>0〜100：動線 40% + 回転率 30% + 面積あたり売上 30%。回転率と面積あたり売上は店舗内で最も良い売場（100点）と比較します。面積未登録の場合は動線と回転率のみ使用。70以上は緑、50以上は黄。</value>
+    <value>通行量・回転率・売上/m²のzスコアの平均：売り場が店舗平均から標準偏差いくつ分離れているか。+0.5より上は緑、−0.5〜+0.5は黄、−0.5より下は赤。</value>
   </data>
   <data name="indicadores.evolucion" xml:space="preserve">
     <value>店舗売上の推移</value>
@@ -2481,7 +2481,7 @@
     <value>{0} の方が有利です。</value>
   </data>
   <data name="comparacion.conclusionDetalle" xml:space="preserve">
-    <value>{3} と比べて、{0} は売上 {1}、総合指数 {2} ポイントと予測されます。</value>
+    <value>{3} と比べて、{0} は売上 {1}、総合指数 {2} と予測されます。</value>
   </data>
   <data name="comparacion.conclusionM2" xml:space="preserve">
     <value>面積あたり売上：{0}。</value>
@@ -2550,7 +2550,7 @@
     <value>基準比 {0}</value>
   </data>
   <data name="pdf.puntosVsBase" xml:space="preserve">
-    <value>基準比 {0} ポイント</value>
+    <value>基準比 {0}</value>
   </data>
   <data name="pdf.sectoresMejoran" xml:space="preserve">
     <value>改善するセクター</value>
@@ -2787,7 +2787,7 @@
     <value>一番上に**現状（変更なし）**として、店舗の実際の売上・通行量・総合指数が表示されます。各シナリオには見積もり値と、現状からの変化が表示されます。</value>
   </data>
   <data name="ayuda.escenarios.variaciones.pasos" xml:space="preserve">
-    <value>緑の上向き矢印は改善、赤の下向き矢印は悪化を示します。|売上はパーセントで、総合指数はポイント（0〜100）で比較します。|指数は通行量・回転率・1m²あたり売上を組み合わせたもので、高いほど店舗の成績が良いことを示します。</value>
+    <value>緑の上向き矢印は改善、赤の下向き矢印は悪化を示します。|売上はパーセントで、総合指数は標準偏差（例：+0.25）で比較します。|指数は通行量・回転率・1m²あたり売上を店舗平均と比べて組み合わせたもので、高いほど成績が良いことを示します。</value>
   </data>
   <data name="ayuda.escenarios.estado.titulo" xml:space="preserve">
     <value>シナリオの状態を変更する</value>
@@ -3054,16 +3054,16 @@
     <value>売り場別の指標の読み方</value>
   </data>
   <data name="ayuda.indicadores.leer.cuerpo" xml:space="preserve">
-    <value>表は、選んだ期間における各売り場の成績を示します。売り場を比べるのに最も役立つのは、0〜100の**総合指数**です。</value>
+    <value>表は選んだ期間の各売り場の成績を示します。売り場を比べるのに最も役立つのは**総合指数**です。0が店舗の平均的な売り場で、プラスは良く、マイナスは悪い成績です。</value>
   </data>
   <data name="ayuda.indicadores.leer.pasos" xml:space="preserve">
-    <value>店舗と期間を選び、**適用**をクリックします。|指数を確認します：70以上は緑、50以上は黄、それ未満は赤です。|通行量40%、回転率30%、1m²あたり売上30%を組み合わせ、店舗内で最も良い売り場と比較しています。|各列の計算方法は、表の下の**各指標の計算方法**を開くと確認できます。</value>
+    <value>店舗と期間を選び、**適用**をクリックします。|指数を確認します：+0.5より上は緑、−0.5〜+0.5は黄、−0.5より下は赤。|通行量・回転率・1m²あたり売上で、売り場が店舗平均から標準偏差いくつ分離れているか（zスコア）の平均です。**各売り場の指数の計算方法を見る**で計算を確認できます。|各列の計算方法は、表の下の**各指標の計算方法**を開いてください。</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.titulo" xml:space="preserve">
     <value>自動推奨事項</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.cuerpo" xml:space="preserve">
-    <value>システムは指標を確認して、売り場の面積の拡大・縮小、前方への移動、価格の見直し、在庫補充、不足データの登録などを提案します。それぞれに優先度（高・中・低）が付きます。</value>
+    <value>推奨事項は店舗の統計分析から出ています：通行量からの期待より多く・少なく売れている売り場（回帰）、週ごとの売上の傾向、平均を大きく下回る利益率。在庫の不足・過剰や不足データも知らせます。</value>
   </data>
   <data name="ayuda.indicadores.recomendaciones.pasos" xml:space="preserve">
     <value>各推奨事項の下にある理由を読みます。どのデータから生じたかが説明されています。|**シナリオを作成**が表示されている場合、そのボタンで変更を設定済みのシナリオ画面が開きます。|店舗で実施する前に、シミュレーションして比較します。</value>
@@ -3934,5 +3934,236 @@
   </data>
   <data name="ayuda.integracion.errores.pasos" xml:space="preserve">
     <value>**連携キーが無効です**：再発行されたか、コピーを誤っています。もう一度コピーするか、新しく発行してください。|**XMLがスキーマに合っていません**：メッセージに行番号が出ます。形式はEsquemas（Ventas.xsd、Stock.xsd、Conteos.xsd）にあります。|**店舗がキーの企業のものではありません**：codigoLocal 属性はその企業の店舗である必要があります。|**商品または売り場が存在しません**：コードが企業または店舗にありません。|**Webサービスに接続できません**：サイトが動作しているか、**接続**のアドレスを確認してください。</value>
+  </data>
+  <data name="calculo.verCalculo" xml:space="preserve">
+    <value>計算を見る</value>
+  </data>
+  <data name="calculo.verCalculoIndice" xml:space="preserve">
+    <value>各売り場の指数の計算方法を見る</value>
+  </data>
+  <data name="calculo.cerrar" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="calculo.pasoAPaso" xml:space="preserve">
+    <value>計算の手順</value>
+  </data>
+  <data name="calculo.datos" xml:space="preserve">
+    <value>データ</value>
+  </data>
+  <data name="calculo.porEncima" xml:space="preserve">
+    <value>予想より上</value>
+  </data>
+  <data name="calculo.porDebajo" xml:space="preserve">
+    <value>予想より下</value>
+  </data>
+  <data name="calculo.dentroDeLoEsperado" xml:space="preserve">
+    <value>予想の範囲内</value>
+  </data>
+  <data name="calculo.rectaAjustada" xml:space="preserve">
+    <value>回帰直線</value>
+  </data>
+  <data name="calculo.ventasReales" xml:space="preserve">
+    <value>実際の売上</value>
+  </data>
+  <data name="calculo.bandaProyeccion" xml:space="preserve">
+    <value>予測 ± 標準誤差の2倍</value>
+  </data>
+  <data name="calculo.proyeccion" xml:space="preserve">
+    <value>予測</value>
+  </data>
+  <data name="calculo.regresion.titulo" xml:space="preserve">
+    <value>通行量と1m²あたり売上</value>
+  </data>
+  <data name="calculo.regresion.explicacion" xml:space="preserve">
+    <value>売り場ごとに1点をとる最小二乗法の線形回帰です：x = 通行量、y = 1m²あたり売上。直線は通行量から期待される売上を示し、残差（実績 − 期待値）で期待より多く売れているか少ないかがわかります。</value>
+  </data>
+  <data name="calculo.regresion.pocosSectores" xml:space="preserve">
+    <value>直線を求めるには、面積と売上のある売り場が {0} つ以上必要です（現在 {1}）。</value>
+  </data>
+  <data name="calculo.regresion.mismaCirculacion" xml:space="preserve">
+    <value>すべての売り場の通行量が同じため、売上への影響を測れません。</value>
+  </data>
+  <data name="calculo.tendencia.titulo" xml:space="preserve">
+    <value>週ごとの売上の傾向</value>
+  </data>
+  <data name="calculo.tendencia.explicacion" xml:space="preserve">
+    <value>各週（今日までの7日間ごと）の売上を週番号に対して線形回帰したものです。傾きは1週間あたりの売上の増減を示し、|t| ≥ 2 なら傾向ははっきりしています。直線で今後4週間を予測し、± 標準誤差2つ分の幅を表示します。</value>
+  </data>
+  <data name="calculo.tendencia.pocasSemanas" xml:space="preserve">
+    <value>傾向を見るには、売上のある週が {0} 週以上必要です（現在 {1}）。</value>
+  </data>
+  <data name="calculo.indice.titulo" xml:space="preserve">
+    <value>売り場ごとの総合指数</value>
+  </data>
+  <data name="calculo.indice.explicacion" xml:space="preserve">
+    <value>各指標（通行量・回転率・1m²あたり売上）について、売り場が店舗平均から標準偏差いくつ分離れているか（zスコア）を計算します。指数はそれらの平均で、0は平均的な売り場、+1は標準偏差1つ分上です。</value>
+  </data>
+  <data name="calculo.indice.pocosSectores" xml:space="preserve">
+    <value>店舗平均と比べるには、売り場が2つ以上必要です。</value>
+  </data>
+  <data name="calculo.ejeCirculacion" xml:space="preserve">
+    <value>通行量（%）</value>
+  </data>
+  <data name="calculo.ejeVentasM2" xml:space="preserve">
+    <value>1m²あたり売上</value>
+  </data>
+  <data name="calculo.ejeSemana" xml:space="preserve">
+    <value>週</value>
+  </data>
+  <data name="calculo.ejeVentas" xml:space="preserve">
+    <value>売上</value>
+  </data>
+  <data name="calculo.ejeIndice" xml:space="preserve">
+    <value>指数（標準偏差）</value>
+  </data>
+  <data name="calculo.colCirculacion" xml:space="preserve">
+    <value>通行量（x）</value>
+  </data>
+  <data name="calculo.colVentasM2" xml:space="preserve">
+    <value>売上/m²（y）</value>
+  </data>
+  <data name="calculo.colEsperado" xml:space="preserve">
+    <value>期待値（ŷ）</value>
+  </data>
+  <data name="calculo.colResiduo" xml:space="preserve">
+    <value>残差（y − ŷ）</value>
+  </data>
+  <data name="calculo.colZ" xml:space="preserve">
+    <value>z</value>
+  </data>
+  <data name="calculo.colVentas" xml:space="preserve">
+    <value>売上（y）</value>
+  </data>
+  <data name="calculo.colZCirculacion" xml:space="preserve">
+    <value>z 通行量</value>
+  </data>
+  <data name="calculo.colZRotacion" xml:space="preserve">
+    <value>z 回転率</value>
+  </data>
+  <data name="calculo.colZVentasM2" xml:space="preserve">
+    <value>z 売上/m²</value>
+  </data>
+  <data name="calculo.colIndice" xml:space="preserve">
+    <value>指数</value>
+  </data>
+  <data name="calculo.paso.mediaX" xml:space="preserve">
+    <value>通行量の平均</value>
+  </data>
+  <data name="calculo.paso.mediaY" xml:space="preserve">
+    <value>1m²あたり売上の平均</value>
+  </data>
+  <data name="calculo.paso.pendiente" xml:space="preserve">
+    <value>傾き：通行量1ポイントあたりの1m²売上の増加</value>
+  </data>
+  <data name="calculo.paso.ordenada" xml:space="preserve">
+    <value>切片</value>
+  </data>
+  <data name="calculo.paso.recta" xml:space="preserve">
+    <value>回帰直線</value>
+  </data>
+  <data name="calculo.paso.r2" xml:space="preserve">
+    <value>R²：1m²売上の差のうち通行量で説明できる割合（0〜1）</value>
+  </data>
+  <data name="calculo.paso.desvioResiduos" xml:space="preserve">
+    <value>残差の標準偏差（直線の標準誤差）</value>
+  </data>
+  <data name="calculo.paso.residuo" xml:space="preserve">
+    <value>各売り場の標準化残差：± 1標準偏差を超えると強調</value>
+  </data>
+  <data name="calculo.paso.mediaSemana" xml:space="preserve">
+    <value>週番号の平均</value>
+  </data>
+  <data name="calculo.paso.mediaVentas" xml:space="preserve">
+    <value>週あたり売上の平均</value>
+  </data>
+  <data name="calculo.paso.pendienteSemana" xml:space="preserve">
+    <value>傾き：週ごとの売上の変化</value>
+  </data>
+  <data name="calculo.paso.porcentajeSemana" xml:space="preserve">
+    <value>週平均に対する傾きの割合</value>
+  </data>
+  <data name="calculo.paso.errorEstandar" xml:space="preserve">
+    <value>直線の標準誤差</value>
+  </data>
+  <data name="calculo.paso.t" xml:space="preserve">
+    <value>傾きのt値：|t| ≥ 2 なら傾向ははっきりしている</value>
+  </data>
+  <data name="calculo.paso.banda" xml:space="preserve">
+    <value>予測の幅</value>
+  </data>
+  <data name="calculo.paso.escalaCirculacion" xml:space="preserve">
+    <value>売り場間の通行量の平均（x̄）と標準偏差（s）</value>
+  </data>
+  <data name="calculo.paso.escalaRotacion" xml:space="preserve">
+    <value>回転率の平均（x̄）と標準偏差（s）（在庫のある売り場）</value>
+  </data>
+  <data name="calculo.paso.escalaVentasM2" xml:space="preserve">
+    <value>1m²あたり売上の平均（x̄）と標準偏差（s）（面積のある売り場）</value>
+  </data>
+  <data name="calculo.paso.puntajeZ" xml:space="preserve">
+    <value>各指標のzスコア：売り場が平均から標準偏差いくつ分離れているか</value>
+  </data>
+  <data name="calculo.paso.indice" xml:space="preserve">
+    <value>指数 = 売り場のzスコアの平均。+0.5より上は良好、−0.5〜+0.5は普通、−0.5より下は低い</value>
+  </data>
+  <data name="indicadores.analisis" xml:space="preserve">
+    <value>店舗の統計分析</value>
+  </data>
+  <data name="indicadores.analisisAyuda" xml:space="preserve">
+    <value>各結果はこの店舗のデータで計算したものです。「計算を見る」で式・実際の数値・グラフを確認できます。</value>
+  </data>
+  <data name="indicadores.resRegresion" xml:space="preserve">
+    <value>通行量1ポイントごとに1m²あたり {0} 増加。予想より上 {1}、下 {2}。</value>
+  </data>
+  <data name="indicadores.porSemana" xml:space="preserve">
+    <value>/週</value>
+  </data>
+  <data name="indicadores.resTendenciaAlta" xml:space="preserve">
+    <value>上昇傾向：直近 {1} 週で週 {0}%。</value>
+  </data>
+  <data name="indicadores.resTendenciaBaja" xml:space="preserve">
+    <value>下降傾向：直近 {1} 週で週 {0}%。</value>
+  </data>
+  <data name="indicadores.resTendenciaEstable" xml:space="preserve">
+    <value>はっきりした傾向なし（{1} 週で週 {0}%、|t| &lt; 2）。</value>
+  </data>
+  <data name="indicadores.resIndiceValor" xml:space="preserve">
+    <value>良好 {0} · 普通 {1} · 低い {2}</value>
+  </data>
+  <data name="indicadores.resIndice" xml:space="preserve">
+    <value>zスコア：各売り場が店舗平均から標準偏差いくつ分離れているか。</value>
+  </data>
+  <data name="recomendacion.regresionFrenteMotivo" xml:space="preserve">
+    <value>{0} は1m²あたり {1:$#,##0} を売り上げ、通行量（{3:0.#}%）からの期待より {2:$#,##0} 多く、直線より標準偏差 {4:0.0} 個分上です。通行量が増えればさらに売れる可能性があります。</value>
+  </data>
+  <data name="recomendacion.regresionSuperficieMotivo" xml:space="preserve">
+    <value>{0} は1m²あたり {1:$#,##0} を売り上げ、通行量（{3:0.#}%）からの期待より {2:$#,##0} 多く、直線より標準偏差 {4:0.0} 個分上です。面積を広げればさらに売れる可能性があります。</value>
+  </data>
+  <data name="recomendacion.regresionAbajo" xml:space="preserve">
+    <value>{0} の品ぞろえと陳列を見直す</value>
+  </data>
+  <data name="recomendacion.regresionAbajoMotivo" xml:space="preserve">
+    <value>{0} は1m²あたり {1:$#,##0} の売上で、通行量（{3:0.#}%）からの期待より {2:$#,##0} 少なく、直線より標準偏差 {4:0.0} 個分下です。人は通るのに、あまり買われていません。</value>
+  </data>
+  <data name="recomendacion.tendenciaBaja" xml:space="preserve">
+    <value>店舗の売上が下がっています</value>
+  </data>
+  <data name="recomendacion.tendenciaBajaMotivo" xml:space="preserve">
+    <value>直近 {0} 週で売上は週 {1:$#,##0}（週平均の {2:0.#}%）ずつ減っており、減少ははっきりしています（t = {3:0.0}）。</value>
+  </data>
+  <data name="recomendacion.tendenciaAlta" xml:space="preserve">
+    <value>店舗の売上が伸びています</value>
+  </data>
+  <data name="recomendacion.tendenciaAltaMotivo" xml:space="preserve">
+    <value>直近 {0} 週で売上は週 {1:$#,##0}（週平均の {2:0.#}%）ずつ伸びており、増加ははっきりしています（t = {3:0.0}）。在庫が追いつくか確認してください。</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.titulo" xml:space="preserve">
+    <value>計算方法を見る</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.cuerpo" xml:space="preserve">
+    <value>結果や推奨事項は固定のルールではなく、店舗自身のデータによる統計計算（回帰・傾向・zスコア）から出ています。それぞれに**計算を見る**ボタンがあります。</value>
+  </data>
+  <data name="ayuda.indicadores.calculo.pasos" xml:space="preserve">
+    <value>分析カードや推奨事項の**計算を見る**をクリックします。|パネルには式、店舗の数値を入れた式、グラフが表示されます。推奨事項から開いた場合はその売り場が強調されます。|**データ**には全数値の表があり、▲と▼は予想より上か下かを示します。|データが足りない場合（例：面積のある売り場が3つ未満）は、信頼性の低い結果を出さずにその旨を表示します。|**×**またはEscキーで閉じます。</value>
   </data>
 </root>
