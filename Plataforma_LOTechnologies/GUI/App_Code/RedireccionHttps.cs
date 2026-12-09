@@ -2,15 +2,6 @@
 using System.Configuration;
 using System.Web;
 
-/// <summary>
-/// HTTPS en la comunicación cliente-servidor.
-/// Si llega un pedido por http, lo redirige a la misma dirección con https, así los datos que viajan entre
-/// el navegador y el servidor (contraseñas, datos del negocio, cookie de sesión) van siempre cifrados.
-/// HTTPS combina cifrado asimétrico (el certificado, para acordar una clave) y simétrico (AES, para los datos).
-/// Se llama desde Global.asax en cada pedido, así cubre también las páginas que no heredan de PaginaBase
-/// (inicio de sesión, recuperar contraseña, landing).
-/// Web.config: ForzarHttps = "true" para activarlo y PuertoHttps = puerto del sitio https (443 en IIS; 443xx en IIS Express).
-/// </summary>
 public static class RedireccionHttps
 {
     private const int PUERTO_HTTPS_PREDETERMINADO = 443;

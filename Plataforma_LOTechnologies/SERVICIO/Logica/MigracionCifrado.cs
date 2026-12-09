@@ -12,13 +12,6 @@ namespace SERVICIO.Logica
         public Dictionary<string, int> PorTabla { get; } = new Dictionary<string, int>();
     }
 
-    /// <summary>
-    /// Cifra con AES los datos sensibles que todavía están en texto normal (los cargados antes del cifrado o los que
-    /// vuelven al restaurar un backup viejo). Se ejecuta al iniciar la aplicación (Global.asax) y después de cada restore.
-    /// Es segura de repetir: un valor ya cifrado se detecta y no se vuelve a cifrar.
-    /// Antes de cifrar, amplía las columnas que son muy chicas para el texto cifrado (NVARCHAR(4000)).
-    /// Después de cifrar, recalcula los dígitos verificadores de las filas que cambió.
-    /// </summary>
     public class MigracionCifrado
     {
         private readonly CifradoDAL cifradoDAL = new CifradoDAL();

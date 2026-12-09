@@ -10,12 +10,6 @@ using System.Xml;
 using System.Xml.Linq;
 using BE;
 
-/// <summary>
-/// Cliente del web service IntegracionWS, como el que tendría el sistema de punto de venta del cliente.
-/// Arma el mensaje SOAP 1.1, lo manda por HTTP POST (HTTPS cuando el sitio lo usa) y lee la respuesta.
-/// Lo usa el sistema de punto de venta simulado de la pantalla Integración: el envío es real, pasa por la red
-/// y por el web service igual que si viniera de otro sistema.
-/// </summary>
 public class ClienteIntegracion
 {
     private const int TIEMPO_ESPERA_MS = 120000;

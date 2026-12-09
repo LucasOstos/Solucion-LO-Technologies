@@ -7,11 +7,6 @@ using SERVICIO.Logica;
 
 namespace BLL
 {
-    /// <summary>
-    /// Circulación de cada sector calculada con los conteos de personas que llegan por la integración:
-    ///     circulación = personas que pasaron por el sector ÷ personas que entraron al local × 100
-    /// sobre los últimos DIAS_CALCULO días con conteos. Mientras el local no tenga conteos, la circulación se carga a mano.
-    /// </summary>
     public class CirculacionBLL
     {
         public const int DIAS_CALCULO = 30;

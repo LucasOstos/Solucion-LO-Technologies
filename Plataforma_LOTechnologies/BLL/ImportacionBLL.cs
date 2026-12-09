@@ -11,11 +11,7 @@ using SERVICIO.Logica;
 
 namespace BLL
 {
-    /// <summary>
-    /// Importación de ventas y stock desde archivos, y de ventas, stock y conteos desde la integración (IntegracionBLL).
-    /// Patrón Strategy — rol: CONTEXTO. Elige el lector (ILectorDatos) según la extensión del archivo
-    /// y trabaja con las filas que devuelve, sin saber si venían de un CSV, un Excel o un XML.
-    /// </summary>
+    // Patrón Strategy — rol: CONTEXTO
     public class ImportacionBLL
     {
         #region Strategy — Contexto: estrategias de lectura disponibles
@@ -110,10 +106,7 @@ namespace BLL
             return resultado;
         }
 
-        // Valida las filas leídas (la primera es el encabezado) y guarda las correctas.
-        // pParcial = false (archivos): si una fila tiene error no se guarda ninguna.
-        // pParcial = true (integración): se guardan las filas correctas y las demás se cuentan como rechazadas.
-        // No usa la sesión: la integración llega sin usuario conectado (la empresa ya viene validada).
+        // Valida y guarda las filas; con pParcial (integración) guarda las correctas y cuenta las rechazadas.
         internal void Procesar(int pCodigoEmpresa, ImportacionBE pImportacion, List<string[]> pFilas, bool pParcial, ResultadoImportacion pResultado)
         {
             string tipo = pImportacion.Tipo;

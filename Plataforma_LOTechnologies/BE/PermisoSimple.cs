@@ -6,10 +6,6 @@ using System.Threading.Tasks;
 
 namespace BE
 {
-    /// <summary>
-    /// Patrón Composite — rol: HOJA. Un permiso concreto sobre una pantalla o acción ("Gestionar usuarios").
-    /// No tiene hijos: responde TienePermiso comparando su propio nombre.
-    /// </summary>
     #region Composite — Hoja
     public class PermisoSimple : Permiso
     {

@@ -20,11 +20,7 @@ namespace BLL
         private const string ALTO = "Alto", MEDIO = "Medio", POSITIVO = "Positivo", BAJO = "Bajo";
         private static readonly CultureInfo ES = new CultureInfo("es-AR");
 
-        // Las recomendaciones de sector salen de los análisis estadísticos del local (lote 18), no de umbrales fijos:
-        // - regresión circulación → ventas/m²: residuo estandarizado mayor a +1 o menor a −1;
-        // - tendencia semanal: pendiente con |t| ≥ 2;
-        // - margen: puntaje z menor a −1 (un desvío por debajo del promedio del local).
-        // Cada recomendación guarda de qué análisis salió (Analisis) para abrir su "Ver cálculo".
+        // Recomendaciones según los análisis estadísticos: residuo de la regresión (±1), tendencia (|t| ≥ 2) y margen (z ≤ −1).
         public List<RecomendacionBE> GenerarRecomendaciones(int pCodigoLocal, List<IndicadorSectorListado> pIndicadores, List<StockListado> pStock,
                                                             ResultadoAnalisis pRegresion = null, ResultadoAnalisis pTendencia = null)
         {

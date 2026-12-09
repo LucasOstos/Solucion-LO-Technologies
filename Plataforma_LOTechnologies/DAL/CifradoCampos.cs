@@ -5,23 +5,12 @@ using System.Linq;
 
 namespace DAL
 {
-    /// <summary>
-    /// Cifrado reversible de los datos sensibles. Lo implementa SERVICIO.Logica.Encriptado (AES) y se conecta
-    /// al iniciar la aplicación (Global.asax). La DAL no puede usar SERVICIO directamente porque SERVICIO
-    /// depende de la DAL: por eso la DAL define la interfaz y SERVICIO la implementa (inversión de dependencias).
-    /// </summary>
     public interface ICifradorDatos
     {
         string Cifrar(string pTexto);
         string Descifrar(string pTextoCifrado);
     }
 
-    /// <summary>
-    /// Cifrado de campos en la DAL: se cifra justo antes de guardar y se descifra al leer.
-    /// BE, BLL y GUI siempre trabajan con el texto normal.
-    /// El cifrado es determinístico (mismo texto → mismo cifrado), así que se puede buscar por igualdad
-    /// (por ejemplo, el email en el inicio de sesión). Ordenar y buscar "contiene" se hace en C# después de descifrar.
-    /// </summary>
     public static class CifradoCampos
     {
         private static ICifradorDatos cifrador;

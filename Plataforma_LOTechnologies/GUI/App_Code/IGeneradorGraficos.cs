@@ -1,11 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 
-/// <summary>
-/// Patrón Strategy — rol: ESTRATEGIA (interfaz).
-/// Define cómo se pide un gráfico, sin decir con qué herramienta se dibuja.
-/// Estrategia concreta: GraficosMsChart. Contexto: ConstructorReportePdf, que la recibe en su constructor.
-/// </summary>
 #region Strategy — Estrategia
 public interface IGeneradorGraficos
 {

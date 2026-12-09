@@ -6,11 +6,6 @@ using BE;
 
 namespace BLL
 {
-    /// <summary>
-    /// Cálculos sobre el plano dibujado del local: superficie, ubicación y distancia a la entrada de cada sector,
-    /// y la conversión del plano a texto (para pasarlo entre el editor de la pantalla y el servidor).
-    /// Son funciones puras: no leen ni escriben la base.
-    /// </summary>
     public static class GeometriaPlano
     {
         private static readonly string[] FILAS_UBICACION = { "Fondo", "Centro", "Frente" };      // de arriba hacia abajo
@@ -97,11 +92,7 @@ namespace BLL
         public const string ACCION_AMPLIAR = "Ampliar superficie";
         public const string ACCION_REDUCIR = "Reducir superficie";
 
-        // Cambios de cada sector entre los dos planos:
-        //   más celdas = Ampliar superficie, menos celdas = Reducir superficie,
-        //   más cerca de la entrada (menos pasos) = Mover al frente, más lejos = Mover al fondo.
-        // Un sector puede tener dos cambios (por ejemplo, moverse y agrandarse). Los sectores que estaban en el vigente
-        // y no aparecen en el propuesto se devuelven en pQuitados.
+        // Cambios de cada sector entre el plano vigente y el propuesto (mover al frente o al fondo, ampliar o reducir).
         public static List<KeyValuePair<int, string>> CompararPlanos(PlanoLocal pVigente, PlanoLocal pPropuesto, out List<int> pQuitados)
         {
             Dictionary<int, MetricaSectorPlano> antes = CalcularMetricas(pVigente);
@@ -126,11 +117,7 @@ namespace BLL
         #endregion
 
         #region Plano sugerido
-        // Grilla de 12 x 8 armada con la zona de 3 x 3 de cada sector ("Frente - Izquierda", etc.):
-        //   columnas 0-2 izquierda, 3 pasillo, 4-7 centro, 8 pasillo, 9-11 derecha
-        //   filas 0-1 fondo, 2 pasillo, 3-4 centro, 5 pasillo, 6 frente, 7 cajas / entrada / pasillo
-        // Los pasillos verticales conectan la entrada con todos los pasillos, así todos los sectores tienen acceso.
-        // Los sectores de una misma zona se reparten sus columnas; si hay más sectores que columnas, los que sobran quedan sin dibujar.
+        // Grilla de 12 x 8 armada desde la zona 3 x 3 de cada sector (layouts anteriores al plano dibujado).
         public static PlanoLocal ArmarPlanoSugerido(decimal pMetrosPorCelda, List<KeyValuePair<int, string>> pSectoresYUbicacion)
         {
             var plano = new PlanoLocal { Columnas = PlanoLocal.COLUMNAS_PREDETERMINADAS, Filas = PlanoLocal.FILAS_PREDETERMINADAS, MetrosPorCelda = pMetrosPorCelda };

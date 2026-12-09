@@ -6,11 +6,6 @@ using System.Threading.Tasks;
 
 namespace BE
 {
-    /// <summary>
-    /// Patrón Composite — rol: COMPUESTO. Agrupa permisos simples y otros compuestos, y delega en sus hijos:
-    /// tiene un permiso si alguno de sus hijos lo tiene.
-    /// Compuestos concretos: Familia (puede contener familias) y Perfil (el que se asigna al usuario).
-    /// </summary>
     #region Composite — Compuesto
     public abstract class PermisoCompuesto : Permiso
     {

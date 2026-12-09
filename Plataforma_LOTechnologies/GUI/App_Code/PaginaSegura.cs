@@ -6,13 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using SERVICIO.Logica;
 
-/// <summary>
-/// Página base de las pantallas que requieren sesión iniciada.
-/// Patrón Template Method — rol: CLASE ABSTRACTA. OnInit es el método plantilla: fija los pasos del control de acceso
-/// (sesión iniciada → integridad de la base → permiso de la pantalla) y deja que cada página complete los pasos
-/// variables sobrescribiendo PermisoRequerido y PermitidaConIntegridadComprometida (las clases concretas son
-/// PaginaUsuarios, PaginaStockVentas, etc.).
-/// </summary>
+// Patrón Template Method — rol: CLASE ABSTRACTA (OnInit es el método plantilla)
 public class PaginaSegura : PaginaBase
 {
     #region Template Method — Pasos variables (los define cada página)

@@ -1,8 +1,4 @@
-﻿// Ayuda en línea: panel acoplado a la derecha (lo arma Controles/PanelAyuda.ascx).
-// - Botón "? Ayuda" o F1: abre o cierra. Con un modal abierto, abre el tema de ese modal (atributo data-ayuda-tema).
-// - Esc: cierra y devuelve el foco al botón.
-// - El estado (abierto y tema) se guarda en sessionStorage para que sobreviva a los postbacks.
-// - "Mostrármelo en la pantalla" marca el primer elemento visible de los selectores del tema.
+﻿// Ayuda en línea: panel lateral (F1 / Esc), estado en sessionStorage y "Mostrármelo en la pantalla".
 (function () {
     var CLAVE_ESTADO = 'loAyuda';
     var CLASE_ABIERTA = 'ayuda-abierta';

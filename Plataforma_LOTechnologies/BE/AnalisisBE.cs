@@ -3,10 +3,6 @@ using System.Collections.Generic;
 
 namespace BE
 {
-    /// <summary>
-    /// Datos de entrada de un análisis estadístico: un punto por elemento (sector, semana o producto).
-    /// X e Y dependen del análisis (por ejemplo, circulación y ventas por m² en la regresión).
-    /// </summary>
     public class DatosAnalisis
     {
         public List<PuntoAnalisis> Puntos { get; set; } = new List<PuntoAnalisis>();
@@ -20,10 +16,6 @@ namespace BE
         public decimal Y { get; set; }
     }
 
-    /// <summary>
-    /// Resultado de un análisis: los valores calculados, los pasos del cálculo con los números reales,
-    /// una fila por elemento y la serie para el gráfico. El panel "Ver cálculo" lo muestra sin saber de qué análisis viene.
-    /// </summary>
     public class ResultadoAnalisis
     {
         public const string REGRESION = "regresion";

@@ -10,14 +10,6 @@ using SERVICIO.Logica;
 
 namespace BLL
 {
-    /// <summary>
-    /// Integración con el sistema de punto de venta del cliente.
-    /// - La empresa genera una clave de integración (se guarda solo su hash SHA-256, como las contraseñas).
-    /// - El sistema del cliente llama al web service IntegracionWS con la clave y un XML de ventas, stock o conteos de personas.
-    /// - Acá se valida la clave (identifica la empresa), el XML contra su XSD y el local, y se guardan las filas correctas
-    ///   con la misma validación de la importación de archivos (ImportacionBLL.Procesar).
-    /// Recibir* no usa la sesión: el web service se llama sin usuario conectado.
-    /// </summary>
     public class IntegracionBLL
     {
         public const string METODO_VENTAS = "RecibirVentas";

@@ -8,11 +8,7 @@ using System.Web.UI.WebControls;
 using BE;
 using SERVICIO.Logica;
 
-/// <summary>
-/// Página base de todas las pantallas: traducción de textos, idioma del HTML y utilidades comunes.
-/// Patrón Observer — rol: OBSERVADOR CONCRETO. Cada página se suscribe a GestorIdioma (el sujeto) al iniciar
-/// y se desuscribe al terminar; cuando el usuario cambia de idioma, GestorIdioma llama a ActualizarIdioma.
-/// </summary>
+// Patrón Observer — rol: OBSERVADOR CONCRETO
 public class PaginaBase : Page, IObservadorIdioma
 {
     private const string ATR_CLAVE = "Clave";

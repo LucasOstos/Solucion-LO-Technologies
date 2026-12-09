@@ -6,11 +6,6 @@ using System.Text;
 using System.Web;
 using BE;
 
-/// <summary>
-/// Panel "Ver cálculo": muestra cualquier ResultadoAnalisis (regresión, tendencia, índice, Pareto) sin saber de qué
-/// análisis viene: la explicación, el gráfico, los pasos con la fórmula y los números reales, y la tabla de datos.
-/// Se genera oculto en la página; JS/CalculoJS.js lo abre con los botones que tienen data-calculo="codigo".
-/// </summary>
 public static class PanelCalculo
 {
     // Botón que abre el panel; pResaltar = código del sector o producto que se marca en la tabla y en el gráfico

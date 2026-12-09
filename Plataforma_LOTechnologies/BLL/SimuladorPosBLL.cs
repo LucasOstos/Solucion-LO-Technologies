@@ -9,15 +9,6 @@ using SERVICIO.Logica;
 
 namespace BLL
 {
-    /// <summary>
-    /// Sistema de punto de venta simulado (pantalla Integración). Genera los datos que mandaría el sistema del cliente,
-    /// en el mismo XML que valida el web service:
-    /// - Ventas: tickets por hora con picos al mediodía y a la tarde; cada ticket lleva productos elegidos según su
-    ///   popularidad (lo vendido en los últimos 90 días) y la atracción de su sector.
-    /// - Stock: el saldo al cierre: stock actual menos lo vendido, con reposición cuando baja del mínimo.
-    /// - Conteos: personas por hora en la entrada y en cada sector. La parte que llega a cada sector depende de su
-    ///   distancia a la entrada en el plano dibujado (o de su ubicación si no hay plano), más una variación al azar.
-    /// </summary>
     public class SimuladorPosBLL
     {
         public const int MAXIMO_TICKETS_POR_DIA = 2000;

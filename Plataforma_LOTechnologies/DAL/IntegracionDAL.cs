@@ -5,10 +5,6 @@ using BE;
 
 namespace DAL
 {
-    /// <summary>
-    /// Datos de la integración con el sistema de punto de venta: la clave de cada empresa,
-    /// los conteos de personas y lo que el simulador necesita saber del local.
-    /// </summary>
     public class IntegracionDAL
     {
         private AccesoDatos acceso = new AccesoDatos();

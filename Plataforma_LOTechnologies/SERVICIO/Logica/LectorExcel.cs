@@ -7,10 +7,7 @@ using System.Xml.Linq;
 
 namespace SERVICIO.Logica
 {
-    /// <summary>
-    /// Patrón Strategy — rol: ESTRATEGIA CONCRETA. Lee la primera hoja de un libro de Excel (.xlsx).
-    /// Un .xlsx es un ZIP con archivos XML adentro, así que se lee sin librerías externas.
-    /// </summary>
+    // Patrón Strategy — rol: ESTRATEGIA CONCRETA
     public class LectorExcel : ILectorDatos
     {
         private static readonly XNamespace NS_HOJA = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";

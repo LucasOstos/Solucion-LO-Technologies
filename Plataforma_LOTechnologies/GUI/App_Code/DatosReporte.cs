@@ -4,10 +4,6 @@ using System.Linq;
 using System.Web;
 using BE;
 
-/// <summary>
-/// Datos que necesita el reporte, ya calculados y traducidos. El director los usa para decidir
-/// qué secciones pedir y el constructor concreto para dibujarlas (patrón Builder).
-/// </summary>
 public class DatosReporte
 {
     public string TituloTipo { get; set; } // "Reporte completo"

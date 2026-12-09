@@ -9,11 +9,7 @@ using BE;
 
 namespace SERVICIO.Logica
 {
-    /// <summary>
-    /// Patrón Strategy — rol: ESTRATEGIA CONCRETA. Lee archivos XML de ventas, de stock o de conteos de personas (estos solo por la integración).
-    /// Antes de leer, valida el archivo contra su esquema XSD (Esquemas/Ventas.xsd o Esquemas/Stock.xsd, en la carpeta del sitio).
-    /// Devuelve las mismas filas que los lectores tabulares, así la validación de cada registro es la misma para todos los formatos.
-    /// </summary>
+    // Patrón Strategy — rol: ESTRATEGIA CONCRETA
     public class LectorXml : ILectorDatos
     {
         public const string CARPETA_ESQUEMAS = "Esquemas";

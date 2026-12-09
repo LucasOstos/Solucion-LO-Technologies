@@ -1,9 +1,4 @@
-﻿// Editor del plano del local (Layout y sectores).
-// El plano es una grilla de columnas x filas; cada celda puede ser un sector, pasillo, entrada, cajas o quedar vacía.
-// Se pinta con clic o arrastrando (mouse, lápiz o dedo) y también con el teclado: flechas para moverse y Espacio o Enter para pintar.
-// Todo el plano se guarda como texto en el campo oculto hfPlano, que el servidor valida al guardar.
-// Modo escenario (atributo data-vigente del editor con el plano vigente): el tamaño queda fijo, las celdas cambiadas se marcan
-// y el resumen muestra los cambios que se van a guardar (mover al frente / al fondo, ampliar / reducir).
+﻿// Editor del plano del local: grilla que se pinta con mouse, dedo o teclado y se guarda en hfPlano.
 (function () {
     'use strict';
 
@@ -190,9 +185,7 @@
         guardar();
     }
 
-    // ---------- Resumen y avisos (se recalculan con cada cambio) ----------
-    // Por cada sector dibujado: cantidad de celdas y pasos desde la entrada más cercana (null = sin acceso).
-    // Es el mismo cálculo que hace el servidor (GeometriaPlano.CalcularMetricas).
+    // ---------- Resumen y avisos: celdas y pasos desde la entrada de cada sector (mismo cálculo que GeometriaPlano.CalcularMetricas) ----------
     function metricas(celdas) {
         var total = celdas.length, pasos = [], cola = [], i, resultado = {};
         for (i = 0; i < total; i++) {

@@ -9,13 +9,7 @@ using BLL;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
 
-/// <summary>
-/// Patrón Builder — rol: CONSTRUCTOR CONCRETO.
-/// Implementa cada paso de IConstructorReporte dibujando el reporte en PDF con iTextSharp.
-/// No decide qué secciones lleva el reporte ni en qué orden: eso lo resuelve DirectorReporte.
-/// El producto que arma es el PDF (byte[]) que devuelve ObtenerResultado().
-/// Para los gráficos usa una estrategia (IGeneradorGraficos), que recibe en el constructor.
-/// </summary>
+// Patrón Builder — rol: CONSTRUCTOR CONCRETO
 public class ConstructorReportePdf : IConstructorReporte
 {
     #region Estilo

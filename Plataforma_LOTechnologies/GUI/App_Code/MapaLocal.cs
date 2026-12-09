@@ -6,10 +6,6 @@ using System.Text;
 using System.Web;
 using BE;
 
-/// <summary>
-/// Mapa del local en HTML. Si el layout tiene plano dibujado, se dibuja la grilla real (GenerarPlano);
-/// si no (layouts viejos cargados como imagen), la grilla de 3 x 3 zonas sobre la imagen (Generar).
-/// </summary>
 
 public class SectorMapa
 {
@@ -109,10 +105,6 @@ public static class MapaLocal
         return pCodigosSector.Distinct().OrderBy(c => c).Select((codigo, i) => new { codigo, i }).ToDictionary(x => x.codigo, x => ColorSector(x.i));
     }
 
-    /// <summary>
-    /// Dibuja el plano real del local. Con pColorPorSector = true cada sector tiene su color (vista del plano);
-    /// si no, el color indica el valor del indicador (de rojo = menor a verde = mayor) y el valor va escrito.
-    /// </summary>
     public static string GenerarPlano(PlanoLocal pPlano, List<SectorMapa> pSectores, Func<string, string> pTraducir,
                                       decimal? pMinimo = null, decimal? pMaximo = null, bool pColorPorSector = false)
     {

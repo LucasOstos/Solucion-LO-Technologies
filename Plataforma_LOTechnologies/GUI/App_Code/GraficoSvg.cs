@@ -6,13 +6,6 @@ using System.Text;
 using System.Web;
 using BE;
 
-/// <summary>
-/// Dibuja en SVG el gráfico de un ResultadoAnalisis para el panel "Ver cálculo" (en el navegador, sin imágenes):
-/// - dispersión: un punto por sector y la recta ajustada;
-/// - serie: valores en el tiempo, la recta y la banda de la proyección;
-/// - barras: una barra por elemento (valores negativos hacia abajo) y, si hay, la curva acumulada.
-/// Los colores no son el único dato: cada punto lleva su nombre y la tabla del panel tiene todos los números.
-/// </summary>
 public static class GraficoSvg
 {
     private const int ANCHO = 640, ALTO = 300;

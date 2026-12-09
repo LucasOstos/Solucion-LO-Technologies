@@ -3,14 +3,6 @@ using System.Web.Services;
 using BE;
 using BLL;
 
-/// <summary>
-/// Web service que recibe los datos del sistema de punto de venta del cliente (ventas, stock y conteos de personas).
-/// Cada método recibe la clave de integración de la empresa y un XML con el formato de Esquemas/Ventas.xsd,
-/// Esquemas/Stock.xsd o Esquemas/Conteos.xsd (con el atributo codigoLocal en la raíz).
-/// Devuelve el número de lote, los registros aceptados y rechazados, y los errores con su clave de traducción.
-/// No usa la sesión: la empresa se identifica por la clave. Se publica por HTTPS (ver RedireccionHttps).
-/// En el proyecto lo llama el sistema de punto de venta simulado de la pantalla Integración (App_Code/ClienteIntegracion.cs).
-/// </summary>
 [WebService(Namespace = IntegracionWS.ESPACIO_NOMBRES, Description = "Integración de LO Technologies con el sistema de punto de venta")]
 [WebServiceBinding(ConformsTo = WsiProfiles.BasicProfile1_1)]
 public class IntegracionWS : WebService

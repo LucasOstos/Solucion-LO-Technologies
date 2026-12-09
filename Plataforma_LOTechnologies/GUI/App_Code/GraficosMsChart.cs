@@ -6,12 +6,7 @@ using System.Linq;
 using System.Web;
 using System.Windows.Forms.DataVisualization.Charting;
 
-/// <summary>
-/// Patrón Strategy — rol: ESTRATEGIA CONCRETA.
-/// Dibuja los gráficos del reporte con el control Chart de .NET (System.Windows.Forms.DataVisualization)
-/// y los devuelve como imagen PNG. Otra estrategia (por ejemplo, una que dibuje con otra librería)
-/// podría reemplazarla sin cambiar ConstructorReportePdf.
-/// </summary>
+// Patrón Strategy — rol: ESTRATEGIA CONCRETA
 public class GraficosMsChart : IGeneradorGraficos
 {
     private static readonly Color AZUL = ColorTranslator.FromHtml("#3b82f6");

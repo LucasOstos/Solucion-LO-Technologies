@@ -1,11 +1,5 @@
 ﻿using System;
 
-/// <summary>
-/// Patrón Builder — rol: CONSTRUCTOR ABSTRACTO (interfaz).
-/// Declara los pasos para armar un reporte, uno por sección. No dice cómo se dibuja cada una:
-/// eso lo resuelve el constructor concreto (ConstructorReportePdf).
-/// El director (DirectorReporte) decide qué pasos llamar y en qué orden.
-/// </summary>
 #region Builder — Constructor abstracto
 public interface IConstructorReporte
 {

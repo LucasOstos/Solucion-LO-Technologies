@@ -9,11 +9,8 @@ using DAL;
 
 namespace SERVICIO.Logica
 {
-    /// <summary>
-    /// Patrón Observer — rol: SUJETO CONCRETO. Cuando el usuario cambia de idioma, avisa a todas las páginas
-    /// suscriptas (PaginaBase, el observador) para que se traduzcan.
-    /// Patrón Singleton: una única instancia para toda la aplicación (GestorIdioma.Instancia).
-    /// </summary>
+    // Patrón Observer — rol: SUJETO CONCRETO
+    // Patrón Singleton
     public class GestorIdioma : ISujetoIdioma
     {
         #region Singleton

@@ -18,10 +18,7 @@ namespace DAL
         private AccesoDatos acceso = new AccesoDatos();
         public const int LARGO_CIFRADO = 4000;
 
-        // El texto cifrado (AES + Base64) ocupa más que el original: una columna NVARCHAR(50) no alcanza.
-        // Si la columna es más chica que NVARCHAR(4000) (y no es MAX), la amplía conservando si acepta NULL.
-        // Agrandar una columna NVARCHAR está permitido aunque tenga índices o estadísticas.
-        // Devuelve true si la modificó.
+        // Amplía la columna a NVARCHAR(4000) si es más chica (el texto cifrado ocupa más); devuelve true si la modificó.
         public bool AmpliarColumna(string pTabla, string pColumna)
         {
             string consulta = @"SELECT DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, IS_NULLABLE FROM INFORMATION_SCHEMA.COLUMNS

@@ -6,9 +6,7 @@ using System.Text;
 
 namespace SERVICIO.Logica
 {
-    /// <summary>
-    /// Patrón Strategy — rol: ESTRATEGIA CONCRETA. Lee archivos CSV (texto separado por ";" o ",").
-    /// </summary>
+    // Patrón Strategy — rol: ESTRATEGIA CONCRETA
     public class LectorCsv : ILectorDatos
     {
         #region Strategy — Estrategia concreta: implementación de ILectorDatos

@@ -1,11 +1,5 @@
 ﻿using System;
 
-/// <summary>
-/// Patrón Builder — rol: DIRECTOR.
-/// Conoce la receta del reporte: qué secciones van, según lo que eligió el usuario, y en qué orden.
-/// Trabaja con cualquier IConstructorReporte, así que la misma receta serviría para otro formato
-/// (por ejemplo, un constructor que arme un Excel) sin cambiar esta clase.
-/// </summary>
 #region Builder — Director
 public class DirectorReporte
 {

@@ -298,13 +298,7 @@ namespace BLL
             ResultadoAnalisis calculo;
             return ProyectarIndicadores(pCodigoLocal, pIndicadoresReales, pCambios, pPlanoEscenario, out calculo);
         }
-        // Cadena de la proyección, con dos rectas ajustadas con los datos del propio local:
-        //   1. circulación = a₁ + b₁ · pasos desde la entrada (sectores del plano vigente)  → circulación' = circulación + b₁ × (pasos' − pasos)
-        //   2. ventas/m² = a₂ + b₂ · circulación (la regresión de Indicadores)              → ventas/m²' = ventas/m² + b₂ × (circulación' − circulación)
-        //   3. ventas' = ventas/m²' × superficie'
-        // Los pasos y la superficie nuevos salen del plano dibujado del escenario. En un escenario hecho con la lista de acciones:
-        // "Mover al frente/al fondo" toma la distancia del sector más cerca/más lejos de la entrada, "Ampliar/Reducir" toma la superficie
-        // del siguiente sector más grande/más chico, y "Reubicar productos destacados" lleva las ventas/m² hasta lo esperado para su circulación.
+        // Proyección: circulación′ con la recta pasos → circulación, ventas/m² proporcionales a la circulación y ventas′ = ventas/m²′ × superficie′.
         public List<IndicadorSectorListado> ProyectarIndicadores(int pCodigoLocal, List<IndicadorSectorListado> pIndicadoresReales, List<EscenarioCambio> pCambios,
                                                                  PlanoLocal pPlanoEscenario, out ResultadoAnalisis pCalculo)
         {

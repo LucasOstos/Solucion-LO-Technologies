@@ -1,26 +1,16 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using BE;
 
 namespace BLL
 {
-    /// <summary>
-    /// Patrón Strategy — rol: ESTRATEGIA. Un análisis estadístico sobre los datos del propio local.
-    /// Contexto: IndicadorBLL (elige el análisis y le pasa los datos). Estrategias concretas: AnalisisRegresion,
-    /// AnalisisTendencia (y AnalisisPareto en el lote 18b). El panel "Ver cálculo" muestra cualquier ResultadoAnalisis
-    /// sin saber de qué análisis viene.
-    /// </summary>
+    // Patrón Strategy — rol: ESTRATEGIA
     public interface IAnalisisEstadistico
     {
         ResultadoAnalisis Calcular(DatosAnalisis pDatos);
     }
 
-    /// <summary>
-    /// Cuentas comunes: recta de mínimos cuadrados y medidas de dispersión.
-    /// Los cortes que se usan (±1 desvío para destacar un residuo, ±0,5 para el índice, |t| ≥ 2 para una tendencia)
-    /// son convenciones estadísticas, no números elegidos a mano.
-    /// </summary>
     public static class Estadistica
     {
         public const decimal CORTE_RESIDUO = 1m;  // residuo estandarizado destacado
@@ -80,10 +70,7 @@ namespace BLL
         }
     }
 
-    /// <summary>
-    /// Estrategia concreta: regresión lineal de las ventas por m² (y) contra la circulación (x), un punto por sector.
-    /// El residuo dice si el sector vende más o menos de lo que se espera para el tránsito que tiene.
-    /// </summary>
+    // Patrón Strategy — rol: ESTRATEGIA CONCRETA
     public class AnalisisRegresion : IAnalisisEstadistico
     {
         public const int MINIMO_SECTORES = 3;
@@ -160,10 +147,7 @@ namespace BLL
         }
     }
 
-    /// <summary>
-    /// Estrategia concreta: tendencia de las ventas por semana (y) contra el número de semana (x).
-    /// La pendiente dice si el local crece o cae; la recta proyecta las próximas semanas con una banda de ±2 errores estándar.
-    /// </summary>
+    // Patrón Strategy — rol: ESTRATEGIA CONCRETA
     public class AnalisisTendencia : IAnalisisEstadistico
     {
         public const int MINIMO_SEMANAS = 4;
@@ -255,13 +239,7 @@ namespace BLL
 
 namespace BLL
 {
-    /// <summary>
-    /// Estrategia concreta: curva ABC (Pareto) de los productos por importe vendido.
-    /// A = los productos que suman el primer 80 % de las ventas, B = hasta el 95 %, C = el resto.
-    /// Se cruza con la cobertura de stock (stock ÷ venta diaria promedio) usando sus cuartiles:
-    /// un A con cobertura por debajo del primer cuartil es riesgo de quiebre; un C por encima del tercer cuartil es exceso.
-    /// Datos: Y = importe vendido, X = cobertura en días (−1 = sin ventas o sin stock).
-    /// </summary>
+    // Patrón Strategy — rol: ESTRATEGIA CONCRETA
     public class AnalisisPareto : IAnalisisEstadistico
     {
         public const decimal CORTE_A = 80m;
