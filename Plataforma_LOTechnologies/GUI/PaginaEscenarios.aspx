@@ -9,15 +9,15 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Escenarios - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosEscenarios.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/MapaLocal.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/PlanoEditor.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosCalculo.css" />
-    <script type="text/javascript" src="/JS/CalculoJS.js" defer="defer"></script>
-    <script type="text/javascript" src="/JS/EscenariosJS.js"></script>
-    <script type="text/javascript" src="/JS/PlanoEditorJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosEscenarios.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/MapaLocal.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/PlanoEditor.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosCalculo.css" />
+    <script type="text/javascript" src="JS/CalculoJS.js" defer="defer"></script>
+    <script type="text/javascript" src="JS/EscenariosJS.js"></script>
+    <script type="text/javascript" src="JS/PlanoEditorJS.js"></script>
 </head>
 <body>
     <form id="formEscenarios" runat="server">

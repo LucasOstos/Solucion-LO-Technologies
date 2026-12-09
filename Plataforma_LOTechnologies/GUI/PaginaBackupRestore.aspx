@@ -8,10 +8,10 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Backup / Restore - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosBackupRestore.css" />
-    <script type="text/javascript" src="/JS/BackupRestoreJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosBackupRestore.css" />
+    <script type="text/javascript" src="JS/BackupRestoreJS.js"></script>
 </head>
 <body>
     <form id="formBackupRestore" runat="server">

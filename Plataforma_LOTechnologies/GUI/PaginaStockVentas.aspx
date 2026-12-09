@@ -8,10 +8,10 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Stock y Ventas - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosStockVentas.css" />
-    <script type="text/javascript" src="/JS/StockVentasJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosStockVentas.css" />
+    <script type="text/javascript" src="JS/StockVentasJS.js"></script>
 </head>
 <body>
     <form id="formStockVentas" runat="server">
@@ -351,10 +351,10 @@
                     <code>codigo ; fecha ; cantidad ; importe</code>
                     <span class="texto-secundario" runat="server" clave="importar.ayudaVentas">codigo: PROD-001 · fecha: 2026-10-15 o 15/10/2026 · cantidad: entero mayor que 0 · importe: opcional (vacío = precio × cantidad), sin separador de miles.</span>
                     <span class="sv-plantillas">
-                        <a href="/Plantillas/Plantilla_Ventas.xlsx" download="Plantilla_Ventas.xlsx" runat="server" clave="importar.plantillaExcel">Descargar plantilla Excel</a>
-                        <a href="/Plantillas/Plantilla_Ventas.csv" download="Plantilla_Ventas.csv" runat="server" clave="importar.plantillaCsv">Descargar plantilla CSV</a>
-                        <a href="/Plantillas/Plantilla_Ventas.xml" download="Plantilla_Ventas.xml" runat="server" clave="importar.plantillaXml">Descargar plantilla XML</a>
-                        <a href="/Esquemas/Ventas.xsd" download="Ventas.xsd" runat="server" clave="importar.esquemaXsd">Descargar esquema XSD</a>
+                        <a href="Plantillas/Plantilla_Ventas.xlsx" download="Plantilla_Ventas.xlsx" runat="server" clave="importar.plantillaExcel">Descargar plantilla Excel</a>
+                        <a href="Plantillas/Plantilla_Ventas.csv" download="Plantilla_Ventas.csv" runat="server" clave="importar.plantillaCsv">Descargar plantilla CSV</a>
+                        <a href="Plantillas/Plantilla_Ventas.xml" download="Plantilla_Ventas.xml" runat="server" clave="importar.plantillaXml">Descargar plantilla XML</a>
+                        <a href="Esquemas/Ventas.xsd" download="Ventas.xsd" runat="server" clave="importar.esquemaXsd">Descargar esquema XSD</a>
                     </span>
                 </div>
                 <div class="sv-formato" id="ayudaImportStock" style="display: none;">
@@ -362,10 +362,10 @@
                     <code>codigo ; cantidad ; minimo ; maximo</code>
                     <span class="texto-secundario" runat="server" clave="importar.ayudaStock">codigo: PROD-001 · cantidad: entero mayor o igual a 0 · minimo y maximo: opcionales. Si el producto ya tiene stock en el local, se reemplaza.</span>
                     <span class="sv-plantillas">
-                        <a href="/Plantillas/Plantilla_Stock.xlsx" download="Plantilla_Stock.xlsx" runat="server" clave="importar.plantillaExcel">Descargar plantilla Excel</a>
-                        <a href="/Plantillas/Plantilla_Stock.csv" download="Plantilla_Stock.csv" runat="server" clave="importar.plantillaCsv">Descargar plantilla CSV</a>
-                        <a href="/Plantillas/Plantilla_Stock.xml" download="Plantilla_Stock.xml" runat="server" clave="importar.plantillaXml">Descargar plantilla XML</a>
-                        <a href="/Esquemas/Stock.xsd" download="Stock.xsd" runat="server" clave="importar.esquemaXsd">Descargar esquema XSD</a>
+                        <a href="Plantillas/Plantilla_Stock.xlsx" download="Plantilla_Stock.xlsx" runat="server" clave="importar.plantillaExcel">Descargar plantilla Excel</a>
+                        <a href="Plantillas/Plantilla_Stock.csv" download="Plantilla_Stock.csv" runat="server" clave="importar.plantillaCsv">Descargar plantilla CSV</a>
+                        <a href="Plantillas/Plantilla_Stock.xml" download="Plantilla_Stock.xml" runat="server" clave="importar.plantillaXml">Descargar plantilla XML</a>
+                        <a href="Esquemas/Stock.xsd" download="Stock.xsd" runat="server" clave="importar.esquemaXsd">Descargar esquema XSD</a>
                     </span>
                 </div>
                 <p class="texto-secundario" runat="server" clave="importar.todoONada">El archivo se valida completo: si alguna fila tiene un error no se importa ninguna y se indica la fila y el motivo.</p>

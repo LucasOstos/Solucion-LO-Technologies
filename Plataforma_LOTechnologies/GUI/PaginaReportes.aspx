@@ -8,9 +8,9 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Generación de Reportes - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosReportes.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosReportes.css" />
 </head>
 <body>
     <form id="formReportes" runat="server">
@@ -131,6 +131,6 @@
             </div>
         </div>
     </form>
-    <script src="/JS/ReportesJS.js"></script>
+    <script src="JS/ReportesJS.js"></script>
 </body>
 </html>

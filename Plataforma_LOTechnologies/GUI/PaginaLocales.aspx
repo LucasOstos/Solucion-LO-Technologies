@@ -9,10 +9,10 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Locales - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosLocales.css" />
-    <script type="text/javascript" src="/JS/LocalesJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosLocales.css" />
+    <script type="text/javascript" src="JS/LocalesJS.js"></script>
 </head>
 <body>
     <form id="formLocales" runat="server">

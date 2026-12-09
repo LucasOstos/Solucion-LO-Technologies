@@ -8,10 +8,10 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Integración - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosIntegracion.css" />
-    <script type="text/javascript" src="/JS/IntegracionJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosIntegracion.css" />
+    <script type="text/javascript" src="JS/IntegracionJS.js"></script>
 </head>
 <body>
     <form id="formIntegracion" runat="server">

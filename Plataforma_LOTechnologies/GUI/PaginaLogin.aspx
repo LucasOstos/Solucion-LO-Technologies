@@ -7,8 +7,8 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Iniciar Sesión - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosLogin.css" />
-    <script type="text/javascript" src="/JS/LoginJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosLogin.css" />
+    <script type="text/javascript" src="JS/LoginJS.js"></script>
 </head>
 <body>
     <form id="formLogin" runat="server">

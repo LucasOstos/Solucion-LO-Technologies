@@ -8,9 +8,9 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Integridad del sistema - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosDigitos.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <script type="text/javascript" src="/JS/DigitosJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosDigitos.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <script type="text/javascript" src="JS/DigitosJS.js"></script>
 </head>
 <body>
     <form id="formDigitosVerificadores" runat="server">

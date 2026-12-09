@@ -7,7 +7,7 @@
 <head runat="server">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <title>Recuperar Contraseña - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosRecuperarContrasenia.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosRecuperarContrasenia.css" />
 </head>
 <body>
     <form id="formRecuperarContrasenia" runat="server">

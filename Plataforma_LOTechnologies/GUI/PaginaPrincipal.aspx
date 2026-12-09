@@ -8,9 +8,9 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Página Principal - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosPrincipal.css" />
-    <script type="text/javascript" src="/JS/PrincipalJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosPrincipal.css" />
+    <script type="text/javascript" src="JS/PrincipalJS.js"></script>
 </head>
 <body>
     <form id="formPaginaPrincipal" runat="server">

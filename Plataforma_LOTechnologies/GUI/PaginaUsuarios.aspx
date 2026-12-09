@@ -8,10 +8,10 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Maestro Usuarios - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosUsuarios.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <script type="text/javascript" src="/JS/UsuariosJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosUsuarios.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <script type="text/javascript" src="JS/UsuariosJS.js"></script>
 </head>
 <body>
     <form id="formUsuarios" runat="server">

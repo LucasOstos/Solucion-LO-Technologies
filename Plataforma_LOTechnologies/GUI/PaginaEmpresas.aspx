@@ -7,10 +7,10 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Maestro Empresas - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosEmpresas.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <script type="text/javascript" src="/JS/EmpresasJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosEmpresas.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <script type="text/javascript" src="JS/EmpresasJS.js"></script>
 </head>
 <body>
     <form id="formEmpresas" runat="server">

@@ -8,12 +8,12 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Comparación de Escenarios - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosComparacion.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/MapaLocal.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosCalculo.css" />
-    <script type="text/javascript" src="/JS/CalculoJS.js" defer="defer"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosComparacion.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/MapaLocal.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosCalculo.css" />
+    <script type="text/javascript" src="JS/CalculoJS.js" defer="defer"></script>
 </head>
 <body>
     <form id="formComparacion" runat="server">

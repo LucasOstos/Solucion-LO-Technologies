@@ -8,13 +8,13 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Layout y Sectores - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosLayoutSectores.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/PlanoEditor.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/MapaLocal.css" />
-    <script type="text/javascript" src="/JS/LayoutSectoresJS.js"></script>
-    <script type="text/javascript" src="/JS/PlanoEditorJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosLayoutSectores.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/PlanoEditor.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/MapaLocal.css" />
+    <script type="text/javascript" src="JS/LayoutSectoresJS.js"></script>
+    <script type="text/javascript" src="JS/PlanoEditorJS.js"></script>
 </head>
 <body>
     <form id="formLayoutSectores" runat="server">

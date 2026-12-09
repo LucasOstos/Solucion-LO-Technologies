@@ -7,8 +7,8 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>LO Technologies - Gestión inteligente de locales retail</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosLanding.css" />
-    <script type="text/javascript" src="/JS/LandingJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosLanding.css" />
+    <script type="text/javascript" src="JS/LandingJS.js"></script>
 </head>
 <body>
     <form id="formLanding" runat="server">

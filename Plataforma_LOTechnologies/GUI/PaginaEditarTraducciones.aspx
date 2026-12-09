@@ -8,10 +8,10 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Editar traducciones - LO Technologies</title>
-    <link rel="stylesheet" type="text/css" href="/Estilos/BotonVolverMenu.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/Comun.css" />
-    <link rel="stylesheet" type="text/css" href="/Estilos/EstilosIdiomas.css" />
-    <script type="text/javascript" src="/JS/EditarTraduccionesJS.js"></script>
+    <link rel="stylesheet" type="text/css" href="Estilos/BotonVolverMenu.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/Comun.css" />
+    <link rel="stylesheet" type="text/css" href="Estilos/EstilosIdiomas.css" />
+    <script type="text/javascript" src="JS/EditarTraduccionesJS.js"></script>
 </head>
 <body>
     <form id="formEditarTraducciones" runat="server">
