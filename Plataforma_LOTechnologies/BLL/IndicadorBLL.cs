@@ -324,7 +324,7 @@ namespace BLL
             decimal circulacionMaxima = pIndicadoresReales.Count > 0 ? pIndicadoresReales.Max(r => r.Circulacion) : 0;
             decimal circulacionMinima = pIndicadoresReales.Count > 0 ? pIndicadoresReales.Min(r => r.Circulacion) : 0;
 
-            pCalculo = ArmarCalculoProyeccion(recta1, regresion, puntosDistancia);
+            pCalculo = ArmarCalculoProyeccion(recta1, regresion, puntosDistancia, planoVigente != null);
             bool huboReubicacion = false;
             EscalaIndice escala = EscalaIndice.Calcular(pIndicadoresReales);
             var proyectados = new List<IndicadorSectorListado>();
@@ -447,14 +447,18 @@ namespace BLL
             return acciones;
         }
         // Pasos del "Ver cálculo" de un escenario: las dos rectas y cómo se encadenan
-        private static ResultadoAnalisis ArmarCalculoProyeccion(Estadistica.Recta pRecta1, ResultadoAnalisis pRegresion, List<PuntoAnalisis> pPuntosDistancia)
+        private static ResultadoAnalisis ArmarCalculoProyeccion(Estadistica.Recta pRecta1, ResultadoAnalisis pRegresion, List<PuntoAnalisis> pPuntosDistancia, bool pHayPlano)
         {
             var calculo = new ResultadoAnalisis { Codigo = "proyeccion", ClaveTitulo = "calculo.proyeccion.titulo", ClaveExplicacion = "calculo.proyeccion.explicacion" };
             if (pRecta1 != null)
                 calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.rectaDistancia", "circulación = a₁ + b₁ · pasos", "circulación = {0} + {1} · pasos · R² = {2} · n = {3}",
                     Estadistica.R(pRecta1.A), Estadistica.R(pRecta1.B), Estadistica.R(pRecta1.R2), pRecta1.N));
+            else if (!pHayPlano)
+                calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.sinPlanoVigente", "circulación′ = circulación", "circulación′ = circulación"));
+            else if (pPuntosDistancia.Count < AnalisisRegresion.MINIMO_SECTORES)
+                calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.sinRectaDistancia", "circulación′ = circulación", "n = {0} · mínimo {1}", pPuntosDistancia.Count, AnalisisRegresion.MINIMO_SECTORES));
             else
-                calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.sinRectaDistancia", "circulación′ = circulación", "n < {0}", AnalisisRegresion.MINIMO_SECTORES));
+                calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.sinRectaMismaDistancia", "circulación′ = circulación", "Σ(pasos − pasos promedio)² = 0 · n = {0}", pPuntosDistancia.Count));
             calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.nuevaCirculacion", "circulación′ = circulación + b₁ × (pasos′ − pasos)", "b₁ = {0}", pRecta1 == null ? 0 : Estadistica.R(pRecta1.B)));
             calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.nuevasVentasM2", "ventas/m²′ = ventas/m² × circulación′ ÷ circulación", "ventas/m²′ = ventas/m² × circulación′ ÷ circulación"));
             calculo.Pasos.Add(AnalisisRegresion.Paso("calculo.paso.nuevasVentas", "ventas′ = ventas/m²′ × superficie′", "ventas′ = ventas/m²′ × superficie′"));
@@ -466,10 +470,11 @@ namespace BLL
                 ClavesColumnas = { "calculo.colPasos", "calculo.colPasosNuevos", "calculo.colCirculacionActual", "calculo.colCirculacionNueva",
                                    "calculo.colVentasM2Nueva", "calculo.colSuperficieNueva", "calculo.colVentasActuales", "calculo.colVentasNuevas" }
             };
+            // Los sectores del plano vigente se muestran siempre, así se ve por qué no hay recta cuando falta
+            foreach (PuntoAnalisis p in pPuntosDistancia)
+                calculo.Grafico.Puntos.Add(new PuntoGrafico { X = p.X, Y = p.Y, Etiqueta = p.Etiqueta, Clasificacion = "normal" });
             if (pRecta1 != null)
             {
-                foreach (PuntoAnalisis p in pPuntosDistancia)
-                    calculo.Grafico.Puntos.Add(new PuntoGrafico { X = p.X, Y = p.Y, Etiqueta = p.Etiqueta, Clasificacion = "normal" });
                 decimal minimo = pPuntosDistancia.Min(p => p.X), maximo = pPuntosDistancia.Max(p => p.X);
                 calculo.Grafico.Linea.Add(new PuntoGrafico { X = minimo, Y = pRecta1.Estimar(minimo) });
                 calculo.Grafico.Linea.Add(new PuntoGrafico { X = maximo, Y = pRecta1.Estimar(maximo) });

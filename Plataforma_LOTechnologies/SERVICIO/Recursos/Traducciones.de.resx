@@ -4230,7 +4230,7 @@
     <value>Gerade 1: Frequenz nach Schritten vom Eingang (aktueller Grundriss)</value>
   </data>
   <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
-    <value>Gerade 1: kann nicht angepasst werden (zu wenige Bereiche im aktuellen Grundriss platziert). Ohne gezeichneten Grundriss übernimmt „nach vorne“ bzw. „nach hinten“ die Frequenz des Bereichs mit der höchsten bzw. niedrigsten Frequenz</value>
+    <value>Gerade 1: kann nicht angepasst werden, weil weniger als 3 Bereiche mit Daten im aktuellen Grundriss platziert sind (n). Die Frequenz der Bereiche ändert sich nicht</value>
   </data>
   <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
     <value>Gerade 2: Verkäufe pro m² nach Frequenz</value>
@@ -4306,5 +4306,11 @@
   </data>
   <data name="auditoria.paginaDe" xml:space="preserve">
     <value>Seite {0} von {1}</value>
+  </data>
+  <data name="calculo.paso.sinPlanoVigente" xml:space="preserve">
+    <value>Gerade 1: Die Filiale hat keinen gezeichneten aktuellen Grundriss. „Nach vorne“ bzw. „nach hinten“ übernimmt die Frequenz des Bereichs mit der höchsten bzw. niedrigsten Frequenz</value>
+  </data>
+  <data name="calculo.paso.sinRectaMismaDistancia" xml:space="preserve">
+    <value>Gerade 1: kann nicht angepasst werden, weil alle Bereiche gleich viele Schritte vom Eingang entfernt sind. Die Frequenz der Bereiche ändert sich nicht</value>
   </data>
 </root>

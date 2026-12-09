@@ -4230,7 +4230,7 @@
     <value>Droite 1 : fréquentation selon les pas depuis l'entrée (plan en vigueur)</value>
   </data>
   <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
-    <value>Droite 1 : impossible à ajuster (pas assez de rayons placés sur le plan en vigueur). Sans plan dessiné, déplacer à l'avant ou au fond prend la fréquentation du rayon le plus ou le moins fréquenté</value>
+    <value>Droite 1 : impossible à ajuster car moins de 3 rayons avec données sont placés sur le plan en vigueur (n). La fréquentation des rayons ne change pas</value>
   </data>
   <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
     <value>Droite 2 : ventes au m² selon la fréquentation</value>
@@ -4306,5 +4306,11 @@
   </data>
   <data name="auditoria.paginaDe" xml:space="preserve">
     <value>Page {0} sur {1}</value>
+  </data>
+  <data name="calculo.paso.sinPlanoVigente" xml:space="preserve">
+    <value>Droite 1 : le magasin n'a pas de plan en vigueur dessiné. Déplacer à l'avant ou au fond prend la fréquentation du rayon le plus ou le moins fréquenté</value>
+  </data>
+  <data name="calculo.paso.sinRectaMismaDistancia" xml:space="preserve">
+    <value>Droite 1 : impossible à ajuster car tous les rayons sont au même nombre de pas de l'entrée. La fréquentation des rayons ne change pas</value>
   </data>
 </root>

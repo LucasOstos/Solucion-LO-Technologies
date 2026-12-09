@@ -4230,7 +4230,7 @@
     <value>Doğru 1: girişten adım sayısına göre trafik (geçerli kat planı)</value>
   </data>
   <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
-    <value>Doğru 1: oluşturulamıyor (geçerli kat planında yeterli reyon yok). Çizilmiş plan yoksa öne veya arkaya taşıma, en çok veya en az trafikli reyonun trafiğini alır</value>
+    <value>Doğru 1: geçerli kat planında verisi olan 3'ten az reyon yerleştirildiği için oluşturulamıyor (n). Reyonların trafiği değişmez</value>
   </data>
   <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
     <value>Doğru 2: trafiğe göre m² başına satış</value>
@@ -4306,5 +4306,11 @@
   </data>
   <data name="auditoria.paginaDe" xml:space="preserve">
     <value>Sayfa {0} / {1}</value>
+  </data>
+  <data name="calculo.paso.sinPlanoVigente" xml:space="preserve">
+    <value>Doğru 1: mağazanın çizilmiş geçerli kat planı yok. Öne veya arkaya taşıma, en çok veya en az trafikli reyonun trafiğini alır</value>
+  </data>
+  <data name="calculo.paso.sinRectaMismaDistancia" xml:space="preserve">
+    <value>Doğru 1: tüm reyonlar girişten aynı adım sayısında olduğu için oluşturulamıyor. Reyonların trafiği değişmez</value>
   </data>
 </root>

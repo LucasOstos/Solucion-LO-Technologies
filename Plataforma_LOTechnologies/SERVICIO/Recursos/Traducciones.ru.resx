@@ -4230,7 +4230,7 @@
     <value>Прямая 1: проходимость по числу шагов от входа (текущий план)</value>
   </data>
   <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
-    <value>Прямая 1: построить нельзя (на текущем плане мало размещённых секций). Без нарисованного плана перенос вперёд или назад берёт проходимость самой или наименее посещаемой секции</value>
+    <value>Прямая 1: построить нельзя, на текущем плане размещено меньше 3 секций с данными (n). Проходимость секций не меняется</value>
   </data>
   <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
     <value>Прямая 2: продажи на м² по проходимости</value>
@@ -4306,5 +4306,11 @@
   </data>
   <data name="auditoria.paginaDe" xml:space="preserve">
     <value>Страница {0} из {1}</value>
+  </data>
+  <data name="calculo.paso.sinPlanoVigente" xml:space="preserve">
+    <value>Прямая 1: у магазина нет нарисованного текущего плана. Перенос вперёд или назад берёт проходимость самой или наименее посещаемой секции</value>
+  </data>
+  <data name="calculo.paso.sinRectaMismaDistancia" xml:space="preserve">
+    <value>Прямая 1: построить нельзя, все секции находятся на одинаковом числе шагов от входа. Проходимость секций не меняется</value>
   </data>
 </root>

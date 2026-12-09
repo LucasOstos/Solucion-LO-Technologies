@@ -39,14 +39,18 @@ public static class PanelCalculo
             return sb.ToString();
         }
 
-        sb.Append("<div class=\"calc-grafico\">").Append(GraficoSvg.Generar(pResultado.Grafico, t, titulo)).Append(Leyenda(pResultado, t)).Append("</div>");
+        if (pResultado.Grafico != null && (pResultado.Grafico.Puntos.Count > 0 || pResultado.Grafico.Linea.Count > 0))
+            sb.Append("<div class=\"calc-grafico\">").Append(GraficoSvg.Generar(pResultado.Grafico, t, titulo)).Append(Leyenda(pResultado, t)).Append("</div>");
 
         sb.Append("<h4>").Append(HttpUtility.HtmlEncode(t("calculo.pasoAPaso"))).Append("</h4><ol class=\"calc-pasos\">");
         foreach (PasoCalculo paso in pResultado.Pasos)
         {
+            string sustitucion = Sustituir(paso);
             sb.Append("<li><span class=\"calc-paso-texto\">").Append(HttpUtility.HtmlEncode(t(paso.ClaveDescripcion))).Append("</span>")
-              .Append("<code class=\"calc-formula\">").Append(HttpUtility.HtmlEncode(paso.Formula)).Append("</code>")
-              .Append("<code class=\"calc-sustitucion\">").Append(HttpUtility.HtmlEncode(Sustituir(paso))).Append("</code></li>");
+              .Append("<code class=\"calc-formula\">").Append(HttpUtility.HtmlEncode(paso.Formula)).Append("</code>");
+            if (sustitucion != paso.Formula) // sin números para reemplazar no se repite la fórmula
+                sb.Append("<code class=\"calc-sustitucion\">").Append(HttpUtility.HtmlEncode(sustitucion)).Append("</code>");
+            sb.Append("</li>");
         }
         sb.Append("</ol>");
 
@@ -124,8 +128,11 @@ public static class PanelCalculo
         if (pResultado.Codigo != null && pResultado.Codigo.StartsWith("proyeccion") && pResultado.Grafico != null && pResultado.Grafico.Puntos.Count > 0)
         {
             items.Add(Item("#2f6bff", t("calculo.sectoresHoy")));
-            items.Add(Item("#94a3b8", t("calculo.conElEscenario")));
-            items.Add(Item("#334155", t("calculo.rectaAjustada"), true));
+            if (pResultado.Grafico.Linea.Count > 0)
+            {
+                items.Add(Item("#94a3b8", t("calculo.conElEscenario")));
+                items.Add(Item("#334155", t("calculo.rectaAjustada"), true));
+            }
         }
         if (pResultado.Codigo == ResultadoAnalisis.PARETO)
         {

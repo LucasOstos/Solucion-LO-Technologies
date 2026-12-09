@@ -4230,7 +4230,7 @@
     <value>Line 1: traffic by steps from the entrance (current floor plan)</value>
   </data>
   <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
-    <value>Line 1: cannot be fitted (not enough sections placed on the current floor plan). With no floor plan drawn, moving to the front or back takes the traffic of the section with the most or least traffic</value>
+    <value>Line 1: cannot be fitted because fewer than 3 sections with data are placed on the current floor plan (n). Section traffic does not change</value>
   </data>
   <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
     <value>Line 2: sales per m² by traffic</value>
@@ -4306,5 +4306,11 @@
   </data>
   <data name="auditoria.paginaDe" xml:space="preserve">
     <value>Page {0} of {1}</value>
+  </data>
+  <data name="calculo.paso.sinPlanoVigente" xml:space="preserve">
+    <value>Line 1: the store has no current floor plan drawn. Moving to the front or back takes the traffic of the section with the most or least traffic</value>
+  </data>
+  <data name="calculo.paso.sinRectaMismaDistancia" xml:space="preserve">
+    <value>Line 1: cannot be fitted because all sections are the same number of steps from the entrance. Section traffic does not change</value>
   </data>
 </root>

@@ -4230,7 +4230,7 @@
     <value>Reta 1: circulação segundo os passos desde a entrada (planta vigente)</value>
   </data>
   <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
-    <value>Reta 1: não é possível ajustar (faltam setores posicionados na planta vigente). Sem planta desenhada, mover para a frente ou para o fundo usa a circulação do setor com mais ou menos movimento</value>
+    <value>Reta 1: não é possível ajustar porque há menos de 3 setores com dados posicionados na planta vigente (n). A circulação dos setores não muda</value>
   </data>
   <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
     <value>Reta 2: vendas por m² segundo a circulação</value>
@@ -4306,5 +4306,11 @@
   </data>
   <data name="auditoria.paginaDe" xml:space="preserve">
     <value>Página {0} de {1}</value>
+  </data>
+  <data name="calculo.paso.sinPlanoVigente" xml:space="preserve">
+    <value>Reta 1: a loja não tem planta vigente desenhada. Mover para a frente ou para o fundo usa a circulação do setor com mais ou menos movimento</value>
+  </data>
+  <data name="calculo.paso.sinRectaMismaDistancia" xml:space="preserve">
+    <value>Reta 1: não é possível ajustar porque todos os setores estão à mesma quantidade de passos da entrada. A circulação dos setores não muda</value>
   </data>
 </root>

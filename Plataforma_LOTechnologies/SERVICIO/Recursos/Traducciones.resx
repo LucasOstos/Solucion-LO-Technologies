@@ -4230,7 +4230,7 @@
     <value>Recta 1: circulación según los pasos desde la entrada (plano vigente)</value>
   </data>
   <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
-    <value>Recta 1: no se puede ajustar (faltan sectores ubicados en el plano vigente). Sin plano dibujado, mover al frente o al fondo toma la circulación del sector con más o con menos tránsito</value>
+    <value>Recta 1: no se puede ajustar porque hay menos de 3 sectores con datos ubicados en el plano vigente (n). La circulación de los sectores no cambia</value>
   </data>
   <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
     <value>Recta 2: ventas por m² según la circulación</value>
@@ -4306,5 +4306,11 @@
   </data>
   <data name="auditoria.paginaDe" xml:space="preserve">
     <value>Página {0} de {1}</value>
+  </data>
+  <data name="calculo.paso.sinPlanoVigente" xml:space="preserve">
+    <value>Recta 1: el local no tiene plano vigente dibujado. Mover al frente o al fondo toma la circulación del sector con más o con menos tránsito</value>
+  </data>
+  <data name="calculo.paso.sinRectaMismaDistancia" xml:space="preserve">
+    <value>Recta 1: no se puede ajustar porque todos los sectores están a la misma cantidad de pasos de la entrada. La circulación de los sectores no cambia</value>
   </data>
 </root>

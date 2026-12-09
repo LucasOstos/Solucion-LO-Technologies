@@ -4230,7 +4230,7 @@
     <value>الخط 1: الحركة حسب الخطوات من المدخل (المخطط الساري)</value>
   </data>
   <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
-    <value>الخط 1: لا يمكن حسابه (أقسام قليلة موضوعة في المخطط الساري). دون مخطط مرسوم، يأخذ النقل إلى الأمام أو الخلف حركة القسم الأعلى أو الأدنى حركة</value>
+    <value>الخط 1: لا يمكن حسابه لأن عدد الأقسام التي لها بيانات والموضوعة في المخطط الساري أقل من 3 (n). لا تتغير حركة الأقسام</value>
   </data>
   <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
     <value>الخط 2: المبيعات لكل م² حسب الحركة</value>
@@ -4306,5 +4306,11 @@
   </data>
   <data name="auditoria.paginaDe" xml:space="preserve">
     <value>الصفحة {0} من {1}</value>
+  </data>
+  <data name="calculo.paso.sinPlanoVigente" xml:space="preserve">
+    <value>الخط 1: ليس للفرع مخطط ساري مرسوم. يأخذ النقل إلى الأمام أو الخلف حركة القسم الأعلى أو الأدنى حركة</value>
+  </data>
+  <data name="calculo.paso.sinRectaMismaDistancia" xml:space="preserve">
+    <value>الخط 1: لا يمكن حسابه لأن جميع الأقسام على العدد نفسه من الخطوات من المدخل. لا تتغير حركة الأقسام</value>
   </data>
 </root>

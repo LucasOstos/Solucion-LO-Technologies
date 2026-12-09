@@ -4230,7 +4230,7 @@
     <value>Retta 1: affluenza in base ai passi dall'ingresso (pianta vigente)</value>
   </data>
   <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
-    <value>Retta 1: non si può stimare (pochi reparti posizionati nella pianta vigente). Senza pianta disegnata, spostare in fronte o in fondo prende l'affluenza del reparto più o meno frequentato</value>
+    <value>Retta 1: non si può stimare perché ci sono meno di 3 reparti con dati posizionati nella pianta vigente (n). L'affluenza dei reparti non cambia</value>
   </data>
   <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
     <value>Retta 2: vendite al m² in base all'affluenza</value>
@@ -4306,5 +4306,11 @@
   </data>
   <data name="auditoria.paginaDe" xml:space="preserve">
     <value>Pagina {0} di {1}</value>
+  </data>
+  <data name="calculo.paso.sinPlanoVigente" xml:space="preserve">
+    <value>Retta 1: il negozio non ha una pianta vigente disegnata. Spostare in fronte o in fondo prende l'affluenza del reparto più o meno frequentato</value>
+  </data>
+  <data name="calculo.paso.sinRectaMismaDistancia" xml:space="preserve">
+    <value>Retta 1: non si può stimare perché tutti i reparti sono allo stesso numero di passi dall'ingresso. L'affluenza dei reparti non cambia</value>
   </data>
 </root>

@@ -4230,7 +4230,7 @@
     <value>直線1：入口からの歩数による通行量（現行フロア図）</value>
   </data>
   <data name="calculo.paso.sinRectaDistancia" xml:space="preserve">
-    <value>直線1：作成できません（現行フロア図に配置された売り場が不足）。フロア図がない場合、前方・奥への移動は通行量が最も多い・少ない売り場の値を使います</value>
+    <value>直線1：現行フロア図に配置されたデータのある売り場が3つ未満のため作成できません（n）。売り場の通行量は変わりません</value>
   </data>
   <data name="calculo.paso.rectaCirculacion" xml:space="preserve">
     <value>直線2：通行量による1m²あたり売上</value>
@@ -4306,5 +4306,11 @@
   </data>
   <data name="auditoria.paginaDe" xml:space="preserve">
     <value>{1}ページ中{0}ページ</value>
+  </data>
+  <data name="calculo.paso.sinPlanoVigente" xml:space="preserve">
+    <value>直線1：店舗に現行フロア図がありません。前方・奥への移動は、通行量が最も多い・少ない売り場の値を使います</value>
+  </data>
+  <data name="calculo.paso.sinRectaMismaDistancia" xml:space="preserve">
+    <value>直線1：すべての売り場が入口から同じ歩数のため作成できません。売り場の通行量は変わりません</value>
   </data>
 </root>
