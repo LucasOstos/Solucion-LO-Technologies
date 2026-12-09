@@ -18,7 +18,7 @@
 USE master;
 GO
 
-DECLARE @Grupo sysname = N'LOTechnologies';   -- <<< nombre del grupo de aplicaciones de IIS
+DECLARE @Grupo sysname = N'DefaultAppPool';   -- <<< nombre del grupo de aplicaciones de IIS
 DECLARE @Login sysname = N'IIS APPPOOL\' + @Grupo;
 DECLARE @Sql nvarchar(400);
 
